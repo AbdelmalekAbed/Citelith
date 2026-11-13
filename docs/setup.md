@@ -1,8 +1,8 @@
 # Local setup and verification
 
-## Current verification limitation
+## Current verification status
 
-These commands describe the intended setup; full database execution remains blocked. Recovery confirmed an active host Docker service, socket root:docker 0660 and no docker-group membership for USER. No system permissions were changed. CI has a dedicated integration job requiring all nine database tests to pass with zero skips. See [current recovery evidence and required host action](reports/P1.1-recovery-report.md) and [original implementation results](reports/P1.1-engineering-report.md).
+P1.1 local verification recommends PASS pending independent review. Direct TCP checks passed PostgreSQL 18.7, pgvector 0.8.7, Alembic, all nine real database tests and direct/proxy readiness HTTP 200. An isolated marker survived the user's normal container restart; changed PostgreSQL start time and runtime recovery were independently verified. Database tests need no Docker access when PostgreSQL is already running. Sandbox TCP returns EPERM; sanctioned host execution works. See [current final verification evidence](reports/P1.1-final-verification-report.md); earlier reports are historical.
 
 ## Environment
 
@@ -49,7 +49,7 @@ uv run --no-sync python scripts/check_database.py
 
 Postgres publishes only to `127.0.0.1:55432`; local applications use that address. Database name is `evidoc`. The PostgreSQL 18 volume mounts the parent `/var/lib/postgresql` path. Initialization creates only roles, private schemas and vector extension; Alembic creates only its metadata table/revision. Initialization is one-time on an empty volume: restarting does not rotate passwords or rerun SQL. Do not delete a volume to repair a credential mismatch. Keep original credentials, or perform a separately reviewed rotation with the database administrator.
 
-The official container entrypoint starts with root bootstrap and drops to postgres. Our small wrapper reads owner-only role-secret files before that drop, since local Compose bind-backed secrets do not portably remap ownership. The sourced init script clears those transient variables after role provisioning. This behavior still requires real container verification. Do not set executable mode on `infra/postgres/init.sh`; it must remain sourced by the official entrypoint. Do not enable shell tracing or SQL statement logging during secret provisioning.
+The official container entrypoint starts with root bootstrap and drops to postgres. Our small wrapper reads owner-only role-secret files before that drop, since local Compose bind-backed secrets do not portably remap ownership. The sourced init script clears those transient variables after role provisioning. The running database now has the expected roles, schemas and extension; Codex verified them over TCP after user-operated startup. Do not set executable mode on `infra/postgres/init.sh`; it must remain sourced by the official entrypoint. Do not enable shell tracing or SQL statement logging during secret provisioning.
 
 `evidoc_owner` is NOLOGIN and owns the database/application schema. `evidoc_migrator` is NOINHERIT and explicitly switches to owner only in the migration command. `evidoc_runtime` has CONNECT, schema USAGE and SELECT on Alembic metadata, with no ownership, CREATE, TEMP, TRUNCATE, superuser/BYPASSRLS or privileged role membership. The backend accepts only this runtime username. Future identity/worker roles, tenant tables and RLS belong to later authorized milestones. This bootstrap is local-only and does not prove tenant isolation.
 
@@ -78,6 +78,7 @@ uv run --no-sync ruff check .
 uv run --no-sync ruff format --check .
 uv run --no-sync mypy
 uv run --no-sync pytest -m 'not integration'
+EVIDOC_RUN_DB_TESTS=1 uv run --no-sync pytest
 EVIDOC_RUN_DB_TESTS=1 uv run --no-sync pytest -m integration
 uv run --no-sync python scripts/check_integration.py
 uv run --no-sync python scripts/check_database.py
@@ -90,6 +91,28 @@ python3 scripts/check_docs.py
 ```
 
 Without `EVIDOC_RUN_DB_TESTS=1`, ordinary pytest runs explicitly skip real DB tests. Once enabled, unavailable PostgreSQL is a failure, never a mock/SQLite fallback. The dedicated CI job uses `check_integration.py`, which forces opt-in and also fails on skipped/missing/unsuccessful results or a case count other than nine. Use that wrapper for acceptance; update its expected count deliberately when the database suite changes. Its six unit tests use synthetic reports and provide no database proof. HTTP unit tests and frontend fetch fixtures are mocked and cannot establish end-to-end connectivity. The connectivity script needs both live servers. The recovery script creates a unique temporary probe schema as the migrator, verifies data through a container restart, checks runtime readiness and removes only its own probe. Run it only on the local development database; it restarts that service. It tests restart persistence, not backup/restore or tenant isolation.
+
+### Persistence when Docker requires user-operated sudo
+
+Keep the same root working directory, configuration and ignored `.cache/` state throughout both phases. Prepare over TCP, without Docker access:
+
+```bash
+.venv/bin/python scripts/check_recovery.py --prepare
+```
+
+The helper commits a marker in a unique probe schema, saves the server start time and writes private state under `.cache/p11-persistence-probe.json`. It refuses to overwrite a pending probe. The user then runs this **single command** in an ordinary terminal:
+
+```bash
+sudo docker restart evidoc-postgres-1
+```
+
+After PostgreSQL accepts connections again, verify over TCP:
+
+```bash
+.venv/bin/python scripts/check_recovery.py --verify
+```
+
+Expected: `PASS: PostgreSQL restart observed; marker persisted; runtime readiness recovered`. Successful verification removes only its probe table/schema and saved state. An unchanged server start time fails verification; failed manual verification keeps state for retry. Do not delete the volume or use a database reset. Five unit cases reject unsafe/invalid saved probe identifiers; actual persistence is proved separately against PostgreSQL. Without phase flags, the existing CI mode restarts through unprivileged Docker and cleans its own probe automatically; Codex does not run that mode where Docker requires sudo.
 
 ## Stop, restart and diagnose
 
@@ -105,7 +128,7 @@ docker compose down
 
 Do not use `down -v`, prune volumes or remove existing data without explicit authorization. A database outage should show service-not-ready; after restart, click Check again. A stopped backend may produce a proxy error and show connection-check-failed; a browser network failure shows unable-to-connect. Neither state claims readiness.
 
-- Docker socket denied: determine host permissions outside the sandbox first. This native-Ubuntu host has active Docker, root:docker socket 0660 and a user outside the docker group. An administrator must approve/grant Docker access; after any approved membership change, fully log out/in and restart the Codex session. Docker-group access permits host administration. Do not chmod the socket or change permissions automatically. WSL/Desktop integration is not relevant to this host.
+- Docker socket denied: this native-Ubuntu host uses user-operated sudo for Docker administration. If PostgreSQL is already running, connect to 127.0.0.1:55432 directly; tests/migrations/readiness do not require Docker daemon access. Use the two-phase persistence workflow above when a restart needs user action. Do not change socket permissions/groups automatically. Sandbox TCP EPERM is a separate execution restriction; use sanctioned host execution or an ordinary user terminal. WSL/Desktop integration is not relevant to this host.
 - Registry DNS/offline: restore network/DNS through the environment administrator. Existing caches did not contain the approved dependency set. Do not downgrade architecture silently to fit a cache.
 - Python missing: install the requested 3.13 interpreter through uv when network is available; do not claim testing under another Python proves the target.
 - Port conflict: check local ports 55432/8000/5173; Vite uses strictPort to prevent an unnoticed proxy mismatch. Coordinate port changes across Compose/settings/proxy.

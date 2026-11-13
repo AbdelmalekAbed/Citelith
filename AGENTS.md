@@ -2,7 +2,7 @@
 
 Codex is the sole implementation agent. The user owns product decisions and phase authorization; ChatGPT independently reviews deliverables. Current authorized scope: **P1.1 only**, engineering foundation. P1.A/authentication and all later milestones require separate authorization.
 
-P1.1 source is implemented and awaiting review; acceptance is blocked by unverified real database checks. Recovery diagnosed host Docker socket permissions and a separate sandbox-only read-only Git placeholder. Sanctioned host execution permits a normal local Git checkpoint. Completed checks and exact limitations are in PROJECT_STATE.md and the recovery report. Do not interpret passing unit tests as database or tenant-isolation proof.
+P1.1 final verification recommends PASS, awaiting ChatGPT independent review and user acceptance. Real PostgreSQL/pgvector, migrations, all nine database tests, restricted roles, live readiness and persistence across a user-operated restart passed. Database tests use direct TCP through sanctioned host execution; Docker administration remains user-operated. Current evidence is in PROJECT_STATE.md and the final verification report. P1.1 does not prove future tenant isolation or authorize later milestones.
 
 Read [project state](PROJECT_STATE.md), [decisions](DECISIONS.md), [backlog](docs/phase-0/09-milestone-backlog.md) and the relevant Phase 0 specifications before changes. Historical specification approval notices do not override newer explicit user authorization.
 

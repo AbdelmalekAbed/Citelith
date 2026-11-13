@@ -1,5 +1,12 @@
 # Changelog
 
+## P1.1 final verification — PASS recommended, awaiting review (2026-11-13)
+
+- Verified PostgreSQL 18.7/pgvector 0.8.7 over direct TCP, applied/rechecked Alembic head, audited owner/runtime/migrator separation and passed all nine real database tests without skips.
+- Verified liveness and actual direct/proxy readiness HTTP 200. Full backend suite: 31 passed, zero failed/skipped; five frontend tests, TypeScript/build, Ruff/format/mypy passed.
+- Added manual prepare/verify phases to the existing persistence helper, start-time proof and five saved-state guard tests. Marker survived the user-operated container restart; readiness and all nine database cases passed afterward. Probe cleanup completed, no existing data/volume reset.
+- Updated setup/current state/guidance and historical report pointers; added the final evidence report. Docker administration remained user-operated; no remote/push or subsequent milestone.
+
 ## P1.1 recovery — database acceptance still blocked (2026-11-13)
 
 - Diagnosed an active native-Linux Docker service with a genuine root:docker socket permission blocker; no system access changes performed.
