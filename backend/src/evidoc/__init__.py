@@ -1,0 +1,1 @@
+"""Evidoc application package."""

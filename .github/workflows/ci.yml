@@ -1,0 +1,78 @@
+name: Foundation checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: "0.13.8"
+          python-version: "3.13"
+          enable-cache: false
+      - name: Require resolved dependency locks and image digest
+        run: |
+          test -f uv.lock
+          test -f frontend/package-lock.json
+          python3 -c "from pathlib import Path; import re; assert re.search(r'^\s*image:\s+\S+@sha256:[0-9a-f]{64}\s*$', Path('compose.yaml').read_text(), re.M), 'Database image digest must be verified and pinned'"
+      - name: Install locked dependencies
+        run: |
+          uv sync --locked
+          npm --prefix frontend ci --ignore-scripts
+      - name: Check source and unit tests
+        run: |
+          python3 scripts/init_local.py
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+          uv run --no-sync mypy
+          uv run --no-sync pytest -m 'not integration'
+          npm --prefix frontend run typecheck
+          npm --prefix frontend test
+          npm --prefix frontend run build
+          python3 scripts/check_docs.py
+  integration:
+    needs: foundation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: "0.13.8"
+          python-version: "3.13"
+          enable-cache: false
+      - name: Install locked dependencies and local secrets
+        run: |
+          uv sync --locked
+          npm --prefix frontend ci --ignore-scripts
+          python3 scripts/init_local.py
+      - name: Start real database and migrate
+        run: |
+          docker compose up -d --wait
+          uv run --no-sync alembic upgrade head
+          uv run --no-sync python scripts/check_database.py
+          uv run --no-sync python scripts/check_integration.py
+          uv run --no-sync python scripts/check_recovery.py
+      - name: Check live API and frontend proxy
+        run: |
+          uv run --no-sync uvicorn evidoc.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log > /tmp/evidoc-api.log 2>&1 &
+          npm --prefix frontend run dev > /tmp/evidoc-web.log 2>&1 &
+          python3 scripts/check_connectivity.py
+      - name: Stop services without removing persistent data
+        if: always()
+        run: docker compose down

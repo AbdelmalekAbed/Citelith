@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "evidoc"
+version = "0.1.0"
+description = "Evidence-first document intelligence: engineering foundation"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "fastapi>=0.162.5,<0.163",
+  "pydantic-settings>=2.10,<3",
+  "SQLAlchemy>=2.1.8,<2.2",
+  "psycopg[binary]>=3.2,<4",
+  "alembic>=1.18,<2",
+  "uvicorn>=0.38,<1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9,<10",
+    "ruff>=0.15,<1",
+    "mypy>=1.19,<2",
+    "httpx2>=2.16.0,<3",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/src/evidoc"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+markers = ["integration: requires the real configured PostgreSQL instance"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = [".cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["backend/src", "backend/tests", "backend/migrations", "scripts"]
+plugins = ["pydantic.mypy"]
+
+[tool.uv]
+required-version = ">=0.13.8,<1"

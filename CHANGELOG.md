@@ -1,0 +1,16 @@
+# Changelog
+
+## P1.1 recovery — database acceptance still blocked (2026-11-13)
+
+- Diagnosed an active native-Linux Docker service with a genuine root:docker socket permission blocker; no system access changes performed.
+- Distinguished the sandbox-only Git placeholder from the writable host checkout; initialized normal local Git through sanctioned host execution for a checked local checkpoint.
+- Added a dedicated CI integration job and fail-closed nine-test/zero-skip gate, with six gate tests. Expanded existing real-DB ownership assertions to application-schema ownership and effective CREATE privileges.
+- Repeated checks: 17 backend tests passed, nine database tests skipped; Python lint/format/mypy, five frontend tests, TypeScript/build, live/proxy HTTP and source/configuration checks passed. Actual readiness remains 503; migrations/role/persistence checks remain unverified. Added a recovery report and exact host-action/verification instructions. No subsequent milestone started.
+
+## P1.1 — source prepared, acceptance blocked (2026-11-13)
+
+- Added FastAPI configuration, structured diagnostics/errors, OpenAPI and liveness/readiness foundation with initial pytest contracts.
+- Added React/TypeScript/Vite service shell and connectivity-state smoke tests.
+- Added PostgreSQL/pgvector Compose bootstrap, restricted role design, minimal Alembic baseline and real DB/restart/connectivity test commands.
+- Added Codex guidance, setup documentation, project state, decisions and initial CI definition.
+- Registry access recovered; both lock/install workflows passed. Backend: 11 passed, nine real-DB tests skipped, mypy/Ruff passed. Frontend: five tests, typecheck/build and live shell passed. Real API/proxy liveness/outage handling and API process restart passed. Updated TestClient transport to supported HTTPX2. Image/action identities are pinned; Docker blocks database acceptance and protected Git metadata prevents a commit. No acceptance pass claimed or later milestone started.

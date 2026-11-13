@@ -1,0 +1,92 @@
+import logging
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
+from time import perf_counter
+from uuid import uuid4
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, Response
+from pydantic import ValidationError
+from starlette.exceptions import HTTPException
+
+from evidoc.api.health import router
+from evidoc.core.config import Settings, get_settings
+from evidoc.core.logging import configure_logging
+from evidoc.persistence.database import create_database_engine
+
+logger = logging.getLogger("evidoc")
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    try:
+        resolved = settings or get_settings()
+    except ValidationError:
+        raise RuntimeError("Invalid Evidoc configuration; check the setup guide") from None
+    configure_logging(resolved.log_level)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        app.state.database = create_database_engine(resolved)
+        try:
+            yield
+        finally:
+            app.state.database.dispose()
+
+    app = FastAPI(
+        title="Evidoc API",
+        version="0.1.0",
+        lifespan=lifespan,
+        docs_url="/api/docs",
+        openapi_url="/api/openapi.json",
+        redoc_url=None,
+    )
+
+    def problem(request: Request, status: int, title: str, code: str) -> JSONResponse:
+        return JSONResponse(
+            status_code=status,
+            media_type="application/problem+json",
+            content={
+                "type": f"urn:evidoc:problem:{code}",
+                "title": title,
+                "status": status,
+                "code": code,
+                "request_id": request.state.request_id,
+            },
+        )
+
+    @app.middleware("http")
+    async def request_context(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        request.state.request_id = str(uuid4())
+        start = perf_counter()
+        try:
+            response = await call_next(request)
+        except Exception:
+            logger.error("request_failed", extra={"request_id": request.state.request_id})
+            response = problem(request, 500, "Internal server error", "internal_error")
+        response.headers["X-Request-ID"] = request.state.request_id
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        logger.info(
+            "request_completed",
+            extra={
+                "request_id": request.state.request_id,
+                "method": request.method,
+                "status": response.status_code,
+                "duration_ms": round((perf_counter() - start) * 1000, 2),
+            },
+        )
+        return response
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request: Request, _error: RequestValidationError) -> JSONResponse:
+        return problem(request, 422, "Request validation failed", "validation_error")
+
+    @app.exception_handler(HTTPException)
+    async def http_error(request: Request, error: HTTPException) -> JSONResponse:
+        return problem(request, error.status_code, "Request could not be completed", "http_error")
+
+    app.include_router(router, prefix="/api/v1")
+    return app

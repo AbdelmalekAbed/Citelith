@@ -1,0 +1,35 @@
+# Engineering decisions
+
+## P1.1 — foundation boundaries (2026-11-13)
+
+Keep the Phase 0.1 modular monolith and approved preferred stack. Add only `api`, `core` and `persistence` backend modules actually needed for health/configuration/connectivity. No authentication, identity pool, worker, full tenant schema or ML dependencies. Historical Phase 0 documents remain design/review snapshots; current authorization is recorded in PROJECT_STATE.md and AGENTS.md.
+
+## P1.1 — restricted readiness
+
+Liveness makes no database call. Readiness checks the expected runtime role, privileged flags/membership and exact migration baseline through a bounded SQLAlchemy pool; unavailable/unmigrated/incorrect identity returns a generic 503. It is a foundation probe, not a full role audit. Real integration tests additionally exercise forbidden DDL/TEMP/TRUNCATE/SET ROLE and vector version.
+
+Database/bootstrap uses NOLOGIN owner, separate NOINHERIT migrator and minimal runtime grants. pgvector is installed by bootstrap only; no runtime extension installation or automatic escalation. The application receives no migrator/admin credential. PostgreSQL 18 volume layout follows the pg18 image, requiring actual container validation.
+
+## P1.1 — configuration, errors and diagnostics
+
+Use Pydantic settings and SecretStr, reject placeholder passwords/privileged usernames/real inference, build SQLAlchemy URL without string interpolation. Generate ignored local secrets with restrictive permissions; never print them. Allowlisted JSON logs omit query strings and exception text; start Uvicorn with access logging disabled. Local/test environments only: no unsupported production-mode claim.
+
+## P1.1 — dependency verification blocked
+
+Retain intended Python 3.13, Node 24 and current API/SQLAlchemy/Vite/TypeScript families rather than silently downgrade to cached packages. Additional Node 24.16.0 was detected. Official documentation and registry metadata were reviewed. Initially registry DNS failed and Python 3.13 was absent; cached Ruff 0.15.14 allowed preliminary source checks while provisioning was blocked. Subsequent results below supersede those initial limitations.
+
+Sanctioned registry access subsequently recovered. Both real dependency locks/installations passed. Backend tests (11), mypy and Ruff passed with FastAPI 0.162.7, SQLAlchemy 2.1.8 and Pydantic 2.14.3; frontend typecheck/five tests/build passed with React 19.3.1, Vite 8.3.8 and TypeScript 7.0.2. Database image/action identities are verified/pinned; container execution remains blocked. No fabricated lock/digest or silent cache-driven downgrade. CI checks prerequisites and has not run remotely. The initial uv selected Python 3.13.9; current isolated uv 0.13.8 is now required to avoid a stale download catalogue during reproduction.
+
+The installed Starlette 1.10.0 TestClient deprecated legacy HTTPX. Replaced that dev dependency with HTTPX2 2.16.0 through its supported import path and reran all tests without the deprecation warning. This is a tested foundation compatibility correction, not an authentication change. No product provider SDK/AI inference integration was added.
+
+## P1.1 — protected Git
+
+`git init --initial-branch=main` failed on read-only `.git`. Do not remove protected metadata or redirect Git metadata elsewhere to bypass the restriction. No local commit exists; finish in an approved writable checkout. Remote creation/push/publication remain unauthorized.
+
+## P1.1 recovery — diagnosed environment and strict database CI
+
+The earlier Git failure was limited to a synthetic read-only sandbox mount. Sanctioned host execution sees the same owner-writable checkout without that placeholder; normal Git initialization succeeded there. Use this approved path without removing protected mounts, redirecting metadata or changing ownership. The local checkpoint is subject to source/ignore/staged secret checks; no remote action is authorized.
+
+Host Docker service/socket are active, but the actual socket is root:docker 0660 and USER is not in group docker. Sandbox remapping showed nobody:nogroup and additional read-only mounts; those observations alone could not diagnose host permission. Host execution confirms a real Unix permission blocker in addition to sandbox restrictions. No WSL, sudo, daemon/config/socket/group changes, container starts or volume resets during recovery. Stop for the user's confirmation of approved host access before database execution.
+
+Split CI into source checks and a dedicated real-PostgreSQL integration job. Its wrapper forces database opt-in and rejects nonzero pytest exits, fewer/more than nine cases, any skipped/failed/error cases, or missing/malformed reports. Six synthetic report tests prove the gate only. Extend the existing ownership integration case to inspect application-schema ownership and effective CREATE privileges; retain the nine-case database baseline. These are P1.1 verification corrections, not database acceptance evidence.
