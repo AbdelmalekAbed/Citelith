@@ -1,5 +1,12 @@
 # Changelog
 
+## P1.A — compatibility assessment stopped; revision required (2026-11-30)
+
+- Recorded P1.1 approval and bounded P1.A authorization. Verified real database readiness and current checkpoint/environment without Docker access.
+- Verified upstream wheel hashes, declared dependencies and public strategy/cookie/credential/async-adapter source. Reproduced the official adapter's SQLAlchemy <2.1 conflict against the approved 2.1.8 foundation; a metadata-only 2.0.58 control resolves.
+- Stopped before authentication implementation under the user's explicit incompatibility rule. Added isolated diagnostic requirements/provenance and a 17-section feasibility report recommending OPTION B; all authentication security cases remain NOT RUN.
+- Repeated existing regressions: 31 backend tests including nine real PostgreSQL cases, five frontend tests, lint/format/mypy, TypeScript/build passed. No production code, schema, root lock, installed dependency or Docker access changes. No P1.2/remote/push.
+
 ## P1.1 final verification — PASS recommended, awaiting review (2026-11-13)
 
 - Verified PostgreSQL 18.7/pgvector 0.8.7 over direct TCP, applied/rechecked Alembic head, audited owner/runtime/migrator separation and passed all nine real database tests without skips.

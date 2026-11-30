@@ -1,8 +1,12 @@
 # Local setup and verification
 
+## P1.A compatibility gate
+
+P1.1 is approved. P1.A currently stops before executable authentication work: official FastAPI Users SQLAlchemy adapter 7.0.0 requires SQLAlchemy <2.1, while the installed/locked foundation uses 2.1.8. Do not install experimental packages into this environment, override metadata or downgrade the foundation automatically. Diagnostic inputs are under spikes/p1a; the [P1.A report](reports/P1.A-authentication-feasibility-report.md) provides exact resolver commands, findings and the proposed revision. The SQLAlchemy 2.0.58 control is metadata-only, not application setup or a tested authentication path.
+
 ## Current verification status
 
-P1.1 local verification recommends PASS pending independent review. Direct TCP checks passed PostgreSQL 18.7, pgvector 0.8.7, Alembic, all nine real database tests and direct/proxy readiness HTTP 200. An isolated marker survived the user's normal container restart; changed PostgreSQL start time and runtime recovery were independently verified. Database tests need no Docker access when PostgreSQL is already running. Sandbox TCP returns EPERM; sanctioned host execution works. See [current final verification evidence](reports/P1.1-final-verification-report.md); earlier reports are historical.
+P1.1 is approved by the user's 2026-11-30 authorization. Its local verification passed PostgreSQL 18.7, pgvector 0.8.7, Alembic, all nine real database tests and direct/proxy readiness HTTP 200. An isolated marker survived the user's normal container restart; changed PostgreSQL start time and runtime recovery were independently verified. Database tests need no Docker access when PostgreSQL is already running. Sandbox TCP restrictions may require sanctioned host execution. See [P1.1 verification evidence](reports/P1.1-final-verification-report.md); its awaiting-review status is historical.
 
 ## Environment
 

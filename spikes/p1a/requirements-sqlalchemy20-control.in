@@ -1,0 +1,13 @@
+# Metadata-only proposed revision, NOT approved for application installation.
+# Only SQLAlchemy differs from requirements-current.in.
+fastapi==0.162.7
+starlette==1.10.0
+SQLAlchemy==2.0.58
+pydantic==2.14.3
+pydantic-settings==2.16.3
+psycopg[binary]==3.3.9
+alembic==1.20.1
+uvicorn==0.54.0
+fastapi-users[sqlalchemy]==15.0.5
+fastapi-users-db-sqlalchemy==7.0.0
+asyncpg==0.32.0

@@ -1,8 +1,8 @@
 # Evidoc engineering guidance
 
-Codex is the sole implementation agent. The user owns product decisions and phase authorization; ChatGPT independently reviews deliverables. Current authorized scope: **P1.1 only**, engineering foundation. P1.A/authentication and all later milestones require separate authorization.
+Codex is the sole implementation agent. The user owns product decisions and phase authorization; ChatGPT independently reviews deliverables. The user's 2026-11-30 authorization **approved P1.1 and authorized P1.A only**. P1.2 and all later milestones remain unauthorized.
 
-P1.1 final verification recommends PASS, awaiting ChatGPT independent review and user acceptance. Real PostgreSQL/pgvector, migrations, all nine database tests, restricted roles, live readiness and persistence across a user-operated restart passed. Database tests use direct TCP through sanctioned host execution; Docker administration remains user-operated. Current evidence is in PROJECT_STATE.md and the final verification report. P1.1 does not prove future tenant isolation or authorize later milestones.
+P1.A reached the user's explicit incompatibility stop condition before an executable authentication spike: official FastAPI Users SQLAlchemy adapter 7.0.0 requires SQLAlchemy <2.1; the approved foundation uses 2.1.8. Resolver failure is reproduced. Recommendation: OPTION B — REVISE DESIGN, pending independent review. A metadata-only SQLAlchemy 2.0.58 control resolves but is not installed/tested. Do not downgrade the foundation, override bounds, replace the adapter or proceed to authentication implementation automatically. No authentication security cases passed; P1.A feasibility remains BLOCKED. Current evidence is in PROJECT_STATE.md and the P1.A report. P1.1 remains approved and its 31 backend regressions passed again, including all nine real PostgreSQL cases.
 
 Read [project state](PROJECT_STATE.md), [decisions](DECISIONS.md), [backlog](docs/phase-0/09-milestone-backlog.md) and the relevant Phase 0 specifications before changes. Historical specification approval notices do not override newer explicit user authorization.
 

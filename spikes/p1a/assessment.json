@@ -1,0 +1,51 @@
+{
+  "assessed_on": "2026-11-30",
+  "foundation_checkpoint": "7852017ec90cdb19c1ef106a67526c6e82e90184",
+  "recommendation": "OPTION B — REVISE DESIGN",
+  "feasibility_status": "BLOCKED before executable authentication spike",
+  "foundation_dependencies_or_runtime_changed": false,
+  "packages_installed": false,
+  "authentication_tests_executed": 0,
+  "packages": [
+    {
+      "name": "fastapi-users",
+      "version": "15.0.5",
+      "published_at": "2026-03-27T09:01:16.158456Z",
+      "requires_python": ">=3.10",
+      "pypi_metadata": "https://pypi.org/pypi/fastapi-users/15.0.5/json",
+      "wheel": "fastapi_users-15.0.5-py3-none-any.whl",
+      "wheel_sha256": "10fd4f3e85ed66f694a6ca2ecac609af4e59d1f9ec64d1557f5912dccfd87c7f",
+      "relevant_requirements": [
+        "fastapi>=0.65.2",
+        "pwdlib[argon2,bcrypt]==0.3.0",
+        "fastapi-users-db-sqlalchemy>=7.0.0; extra == 'sqlalchemy'"
+      ]
+    },
+    {
+      "name": "fastapi-users-db-sqlalchemy",
+      "version": "7.0.0",
+      "published_at": "2025-01-04T13:09:02.869901Z",
+      "requires_python": ">=3.9",
+      "pypi_metadata": "https://pypi.org/pypi/fastapi-users-db-sqlalchemy/7.0.0/json",
+      "wheel": "fastapi_users_db_sqlalchemy-7.0.0-py3-none-any.whl",
+      "wheel_sha256": "5fceac018e7cfa69efc70834dd3035b3de7988eb4274154a0dbe8b14f5aa001e",
+      "relevant_requirements": [
+        "fastapi-users>=10.0.0",
+        "sqlalchemy[asyncio]>=2.0.0,<2.1.0"
+      ]
+    }
+  ],
+  "resolution": {
+    "current_foundation": {
+      "exit_code": 1,
+      "sqlalchemy": "2.1.8",
+      "result": "No solution; adapter requires SQLAlchemy below 2.1.0"
+    },
+    "sqlalchemy20_control": {
+      "exit_code": 0,
+      "sqlalchemy": "2.0.58",
+      "resolved_packages": 38,
+      "result": "Metadata resolution only; no import, functional, security or PostgreSQL session proof"
+    }
+  }
+}

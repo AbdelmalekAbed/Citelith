@@ -1,5 +1,13 @@
 # Engineering decisions
 
+## P1.A — proposed revision, not adopted (2026-11-30)
+
+P1.1 is approved and P1.A authorized by the user's new attachment. Its instruction to stop on serious architectural incompatibility governs this assessment. Current FastAPI Users 15.0.5 uses official SQLAlchemy adapter 7.0.0, whose published wheel requires sqlalchemy[asyncio]>=2.0.0,<2.1.0. The approved installed foundation is 2.1.8; uv independently reports no solution. Public Strategy read/write/destroy methods could support digest-only sessions, but this does not remove the persistence-adapter conflict. No dependency override, custom adapter, foundation downgrade or authentication implementation was adopted.
+
+Recommendation **OPTION B — REVISE DESIGN**, not a positive security finding. A temporary metadata-only control holding other foundation versions fixed resolves with SQLAlchemy 2.0.58. Propose a separately approved isolated P1.A continuation on that supported family, running all credential/session/CSRF/cancellation/async-to-sync cases plus foundation regressions. It must not run two ORM versions in a single process or implicitly downgrade the foundation. Review a unified application ORM version only after real evidence. If this revision is declined or fails, revisit the already-approved Authlib OIDC fallback with an explicitly approved provider; no provider deployed or alternative adopted here.
+
+FastAPI Users remains in maintenance mode with security/dependency maintenance promised; 15.0.5 was published 2026-03-27. Its pwdlib pin is 0.3.0 despite a newer 0.4.2 release. Official adapter commits internally, and manager password work is synchronous inside async authentication: future cleanup/transaction ownership, bounded CPU scheduling, latency/RAM and cancellation need explicit proof. Current source inspection is not runtime compatibility or production authentication assurance. All requested authentication security cases are NOT RUN. Full findings, primary sources and reproduction: [P1.A report](docs/reports/P1.A-authentication-feasibility-report.md).
+
 ## P1.1 — foundation boundaries (2026-11-13)
 
 Keep the Phase 0.1 modular monolith and approved preferred stack. Add only `api`, `core` and `persistence` backend modules actually needed for health/configuration/connectivity. No authentication, identity pool, worker, full tenant schema or ML dependencies. Historical Phase 0 documents remain design/review snapshots; current authorization is recorded in PROJECT_STATE.md and AGENTS.md.
