@@ -1,0 +1,101 @@
+{
+  "backend": {
+    "failed": 0,
+    "passed": 179,
+    "real_postgresql": 134,
+    "skipped": 0,
+    "unit": 45
+  },
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "DECISIONS.md",
+    "PROJECT_STATE.md",
+    "README.md",
+    "docs/decisions/P1.3b-source-review.md",
+    "docs/frontend-authentication.md",
+    "docs/reports/P1.3b-validation.json",
+    "docs/reports/P1.3b-workspace-frontend-report.md",
+    "docs/setup.md",
+    "docs/tenant-isolation.md",
+    "docs/workspace-frontend.md",
+    "frontend/e2e/run.mjs",
+    "frontend/e2e/workspaces.spec.ts",
+    "frontend/package.json",
+    "frontend/playwright.config.ts",
+    "frontend/src/App.tsx",
+    "frontend/src/Workspaces.test.tsx",
+    "frontend/src/Workspaces.tsx",
+    "frontend/src/api/session.ts",
+    "frontend/src/api/workspaces.ts",
+    "frontend/src/styles.css",
+    "scripts/check_secrets.py",
+    "scripts/prepare_workspace_browser.py",
+    "scripts/workspace_browser_control.py"
+  ],
+  "cleanup": {
+    "main_memberships": 0,
+    "main_users": 0,
+    "main_workspaces": 0,
+    "private_primary_secondary_credentials_removed": true,
+    "test_databases_remaining": 0
+  },
+  "date": "2026-12-01",
+  "dependency_changes": false,
+  "frontend_mock_http": {
+    "failed": 0,
+    "new": 23,
+    "original": 28,
+    "passed": 51,
+    "skipped": 0
+  },
+  "main_http": {
+    "anonymous_workspace": 401,
+    "live": 200,
+    "proxy_ready": 200,
+    "ready": 200
+  },
+  "milestone": "P1.3b",
+  "not_run": [
+    "GitHub Actions",
+    "human/assistive-technology acceptance",
+    "real TLS/reverse-proxy/public deployment",
+    "future document isolation/inference",
+    "new operational backup/restore"
+  ],
+  "postgresql_gates": {
+    "auth": 60,
+    "foundation": 9,
+    "skipped": 0,
+    "tenant": 65
+  },
+  "production_backend_changed": false,
+  "quality": {
+    "format_files": 122,
+    "markdown_files": 33,
+    "mypy_sources": 73,
+    "production_build_exit": 0,
+    "relative_links": 134,
+    "ruff_exit": 0,
+    "secret_scan_exit": 0,
+    "typecheck_exit": 0
+  },
+  "real_chrome": {
+    "auth": {
+      "duration_ms": 6696.359,
+      "failed": 0,
+      "flaky": 0,
+      "passed": 6,
+      "skipped": 0
+    },
+    "workspaces": {
+      "duration_ms": 11508.075,
+      "failed": 0,
+      "flaky": 0,
+      "passed": 4,
+      "skipped": 0
+    }
+  },
+  "starting_commit": "5107d85129987f4729160026aa46cbafcf4a63f3"
+}

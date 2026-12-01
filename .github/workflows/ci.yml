@@ -80,6 +80,7 @@ jobs:
         run: |
           command -v google-chrome
           uv run --no-sync python scripts/prepare_browser_identity.py
+          uv run --no-sync python scripts/prepare_workspace_browser.py
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix frontend run test:browser
       - name: Check live API and frontend proxy
         run: |

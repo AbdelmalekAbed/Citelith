@@ -7,7 +7,7 @@ export type SessionView = Readonly<{
   notice: string;
   error: boolean;
 }>;
-class HttpFailure extends Error {
+export class HttpFailure extends Error {
   constructor(readonly status: number) { super('Authentication request failed'); }
 }
 const initial: SessionView = { phase: 'checking', identity: null, busy: false, notice: '', error: false };
@@ -24,6 +24,12 @@ export class SessionClient {
   private interval: ReturnType<typeof setInterval> | undefined;
   private checking = false;
   private pendingRestore: RestoreReason | null = null;
+  private workspaceListeners = new Set<() => void>();
+  subscribeWorkspaceChanges = (listener: () => void): (() => void) => {
+    this.workspaceListeners.add(listener);
+    return () => this.workspaceListeners.delete(listener);
+  };
+  announceWorkspaceChange(): void { this.announce('workspaces'); }
   getSnapshot = (): SessionView => this.view;
   subscribe = (listener: () => void): (() => void) => {
     this.listeners.add(listener);
@@ -33,9 +39,10 @@ export class SessionClient {
     this.view = view;
     for (const listener of this.listeners) listener();
   }
-  private announce(type: 'session' | 'csrf'): void { this.channel?.postMessage({ type }); }
+  private announce(type: 'session' | 'csrf' | 'workspaces'): void { this.channel?.postMessage({ type }); }
   private receive = (event: MessageEvent<unknown>): void => {
     if (!event.data || typeof event.data !== 'object' || !('type' in event.data)) return;
+    if (event.data.type === 'workspaces') { for (const listener of this.workspaceListeners) listener(); return; }
     if (event.data.type === 'csrf') { this.csrf = null; return; }
     if (event.data.type !== 'session') return;
     ++this.epoch;
@@ -76,14 +83,17 @@ export class SessionClient {
     try { return await navigator.locks.request('evidoc-auth', { signal: controller.signal }, action); }
     finally { clearTimeout(timeout); }
   }
-  private async request(path: string, options: RequestInit = {}): Promise<Response> {
+  private request(path: string, options: RequestInit = {}): Promise<Response> {
+    return this.boundedRequest(`/api/v1/auth/${path}`, options);
+  }
+  private async boundedRequest(url: string, options: RequestInit = {}): Promise<Response> {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
     try {
-      const response = await fetch(`/api/v1/auth/${path}`, {
+      const response = await fetch(url, {
         ...options, credentials: 'same-origin', cache: 'no-store', signal: controller.signal,
       });
-      if ((path === 'me' || path === 'csrf') && response.ok) {
+      if (response.ok && response.status !== 204) {
         // Keep the deadline active through body delivery, not just response headers.
         return new Response(await response.text(), { status: response.status, headers: response.headers });
       }
@@ -121,6 +131,32 @@ export class SessionClient {
       if (response.status !== 204) throw new HttpFailure(response.status);
       return;
     }
+  }
+  async workspaceRequest(path: string, options: RequestInit = {}): Promise<Response> {
+    if (!/^\/api\/v1\/workspaces(?:\?[a-zA-Z0-9=&%-]+|\/[0-9a-f-]{36})?$/.test(path)) throw new Error('Invalid resource selector');
+    const epoch = this.epoch, owner = this.view.identity?.id;
+    const valid = () => Boolean(owner) && this.running && this.epoch === epoch && this.view.phase === 'authenticated' && !this.view.busy && this.view.identity?.id === owner;
+    if (!valid()) throw new Error('Session changed');
+    return this.locked(async () => {
+      if (!valid()) throw new Error('Session changed');
+      let response: Response;
+      for (let attempt = 0; ; ++attempt) {
+        let headers = options.headers;
+        if (options.method === 'POST') headers = { ...headers, 'X-CSRF-Token': await this.bootstrap() };
+        if (!valid()) throw new Error('Session changed');
+        response = await this.boundedRequest(path, { ...options, headers });
+        if (response.status !== 403 || options.method !== 'POST' || attempt === 1) break;
+        this.csrf = null;
+      }
+      if (!valid()) throw new Error('Session changed');
+      if (response.status === 401) {
+        this.csrf = null;
+        ++this.epoch;
+        this.set({ phase: 'anonymous', identity: null, busy: false, notice: 'Your session has ended. Sign in to continue.', error: false });
+        this.announce('session');
+      }
+      return response;
+    });
   }
   async restore(reason: RestoreReason = 'retry'): Promise<void> {
     if (this.checking) {

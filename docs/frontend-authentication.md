@@ -1,6 +1,6 @@
 # Frontend authentication and browser verification
 
-P1.2a backend is approved for local development. P1.2b is approved for local development. P1.3a adds API-only [tenant isolation](tenant-isolation.md), awaiting review; frontend auth contracts stay unchanged. The [report](reports/P1.2b-frontend-authentication-report.md) separates mocked component, actual database and actual browser evidence. No full tenant/workspace, document/RAG or deployment authorization.
+P1.2a backend is approved for local development. P1.2b is approved for local development. P1.3a is approved locally. P1.3b adds the [workspace frontend](workspace-frontend.md), awaiting review; auth contracts stay unchanged. The [report](reports/P1.2b-frontend-authentication-report.md) separates mocked component, actual database and actual browser evidence. No full tenant/workspace, document/RAG or deployment authorization.
 
 ## Client contract
 
@@ -44,6 +44,7 @@ EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 uv run --no-sync pytest
 uv run --no-sync python scripts/check_auth_integration.py
 uv run --no-sync python scripts/check_integration.py
 uv run --no-sync python scripts/prepare_browser_identity.py
+uv run --no-sync python scripts/prepare_workspace_browser.py
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix frontend run test:browser
 python3 scripts/check_secrets.py
 # After successful inspection, remove only recorded test DB and private browser state:
@@ -52,7 +53,7 @@ uv run --no-sync python scripts/auth_test_database.py drop
 
 Do not run backend auth tests concurrently with browser tests: both intentionally share the recorded disposable database, and backend fixtures reseed only that database. Run prepare_browser_identity after backend tests. It drives the actual CLI through a private PTY using a generated password, then verifies a non-admin row. CLI test mode permits only the exact recorded disposable database; arbitrary test names, absent/mismatched state, public HTTPS and missing confirmation are rejected. Private `.cache/p1.2b/browser-identity.json` is exclusive, owner-readable only, never a committed account. On failure it is retained for diagnosis; do not overwrite or reset main. Guarded database drop verifies owner and matching browser state, then removes both fixture files.
 
-Playwright starts/stops only its own loopback backend and Vite servers, refuses already occupied servers, uses actual production app/migrations/restricted identities and no raw-token fixtures. Six tests run serially without retries/skip. Browser logs/results/screenshots remain ignored under .cache/p1.2b; traces/video are disabled to avoid credential-bearing captures. The lost-logout test actually commits through the server before dropping its response. Selected network/503 routes are deliberately fault-injected; normal login, cookies, refresh, expiry and CSRF rejection still hit real PostgreSQL. Results are not attributed to mocked component fetch tests.
+Playwright starts/stops only its own loopback backend and Vite servers, refuses already occupied servers, uses actual production app/migrations/restricted identities and no raw-token fixtures. The runner executes six existing auth and four workspace tests in separate fresh server lifetimes, without retries/skip, preserving backend throttles. Browser logs/results/screenshots remain ignored under .cache/p1.2b; traces/video are disabled to avoid credential-bearing captures. The lost-logout test actually commits through the server before dropping its response. Selected network/503 routes are deliberately fault-injected; normal login, cookies, refresh, expiry and CSRF rejection still hit real PostgreSQL. Results are not attributed to mocked component fetch tests.
 
 ## Manual browser checklist
 

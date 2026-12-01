@@ -1,5 +1,17 @@
 # Engineering decisions
 
+## P1.3b — server-verified workspace state and recoverable creation (2026-12-01)
+
+User accepted reported P1.3a locally and required actual source review before frontend code. [Stage A review](docs/decisions/P1.3b-source-review.md) records RLS/grants/helper/atomicity/idempotency/revocation/reset/disclosure trust findings with line references and tests. No critical defect found; approved backend/migrations/contracts unchanged.
+
+Use a small WorkspacesClient external store subscribed to the existing SessionClient. Extend its bounded same-origin transport/Web Lock/CSRF and credential-free BroadcastChannel hints, rather than a second auth coordinator. Every selected detail comes from fresh authorization; known session uncertainty/account changes conceal names/roles and discard stale in-flight results. Focus/poll/channel refreshes revalidate; missing notifications cannot promise instant revocation. Client roles are display data, never authorization claims.
+
+No local/sessionStorage preference. Use only account/workspace/request UUIDs in a URL fragment; they are selectors/noncredential actor-scoped creation keys, not names/roles/passwords/CSRF/bearer. Account mismatch clears the preference; server independently authorizes detail before display. Same-document hash changes revalidate too. Fragment preference survives refresh, while names stay in memory: after unresolved creation refresh, ask for original name and reuse the original request key. A different already-used payload409 remains a conflict, not a fresh POST. Explicit logout/account change clears preference; deliberate URL removal/navigation can discard it, so user must inspect available workspaces before an intentional new creation.
+
+Each intentional new creation generates one crypto UUID. Duplicate submits blocked synchronously; confirmed200/201 reauthorizes detail/list. Only definite403 permits one same-key/body retry; network/timeout/5xx/malformed responses remain uncertain. Safe explicit actions: GET list, retry original key, or knowingly start a separate intent with acknowledgement and no automatic POST. Names cannot establish result identity; never infer successful creation from a matching list name.
+
+Reuse installed Chrome/Playwright; no dependency/browser download. Run original6 auth and new4 workspace tests in two fresh server lifetimes to preserve unchanged backend throttles. The runner checks exact counts/zero skips/flaky, CI invokes it after guarded primary/secondary fixture preparation. Privileged setup changes only recorded test resources; no production admin endpoint. Evidence: [workspace guide](docs/workspace-frontend.md), [report](docs/reports/P1.3b-workspace-frontend-report.md). No next scope authorized.
+
 ## P1.3a — restricted bootstrap and explicit tenant context (2026-12-01)
 
 New user authorization approves P1.2b and prioritizes workspace/membership isolation before documents. Its P1.3a name/scope supersedes the historical backlog's P1.3 inference label and seeded-demo prohibition on workspace creation. Preserve me UUID-only, current auth session policy, frontend and locked dependencies. Creation/list/detail API only; no admin UI or member-management workflow.

@@ -1,6 +1,6 @@
 # Workspace API and tenant isolation — P1.3a
 
-Local implementation awaiting independent review. Read the [report](reports/P1.3a-tenant-isolation-report.md), [decisions](../DECISIONS.md) and [pre-migration permission plan](decisions/P1.3a-tenant-plan.md). P1.2b is approved; current scope is P1.3a only. No documents, inference/RAG, member administration or deployment.
+P1.3a is approved for local development; P1.3b adds a [workspace frontend](workspace-frontend.md), awaiting review. Read the [report](reports/P1.3a-tenant-isolation-report.md), [decisions](../DECISIONS.md) and [pre-migration permission plan](decisions/P1.3a-tenant-plan.md). P1.2b is approved; current scope is P1.3a only. No documents, inference/RAG, member administration or deployment.
 
 ## API
 
@@ -14,7 +14,7 @@ Authenticated same-origin endpoints under `/api/v1`:
 
 `/auth/me` remains the approved UUID-only contract. Actor/role/user fields from clients never establish authorization; create extra fields rejected. Responses use no-store/request IDs and generic problem errors. POST uses the existing HttpOnly-cookie/source/session-CSRF model, not a new token/identity scheme. Backend stays synchronous psycopg for business transactions; async identity dependency yields only frozen Actor UUIDs.
 
-A caller must generate and retain one UUID idempotency key for a creation intent, including uncertain outcomes. It is unique per creator, persists with the workspace and is not a bearer credential. Same key/normalized name returns a fresh currently authorized result; different name409. Archived/inaccessible replay gives generic409 rather than replaying private cached JSON. Concurrent requests yield one workspace and owner. Different keys express different authorized intents, even with the same display name. No automatic POST retry after ambiguous transport/5xx; explicitly recheck/reuse the original key. No workspace frontend creation workflow has been added.
+A caller must generate and retain one UUID idempotency key for a creation intent, including uncertain outcomes. It is unique per creator, persists with the workspace and is not a bearer credential. Same key/normalized name returns a fresh currently authorized result; different name409. Archived/inaccessible replay gives generic409 rather than replaying private cached JSON. Concurrent requests yield one workspace and owner. Different keys express different authorized intents, even with the same display name. No automatic POST retry after ambiguous transport/5xx; explicitly recheck/reuse the original key. P1.3b now implements the explicit creation/recovery workflow; backend contracts remain unchanged.
 
 ## Entities and lifecycle
 
@@ -63,12 +63,13 @@ uv run --no-sync python scripts/check_tenant_integration.py
 uv run --no-sync python scripts/check_auth_integration.py
 uv run --no-sync python scripts/check_integration.py
 uv run --no-sync python scripts/prepare_browser_identity.py
+uv run --no-sync python scripts/prepare_workspace_browser.py
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix frontend run test:browser
 python3 scripts/check_secrets.py
 uv run --no-sync python scripts/auth_test_database.py drop
 ```
 
-Expected179 total backend (134 real PostgreSQL/45 unit), tenant65/auth60/foundation9 gate counts and no skips; unchanged28 frontend cases and six existing auth Chrome journeys. Gates force opt-in and reject skipped/missing/error/malformed results. New gate's six synthetic XML tests prove report validation only, not PostgreSQL. CI wiring is inspected/locally executed; GitHub Actions NOT RUN. Do not run suites concurrently against their shared recorded DB; backend fixtures reseed only it. Browser identity preparation runs last. Admin/migrator are used only for disposable setup/mutations/inspection; isolation statements execute actual restricted-role credentials. Cleanup verifies recorded DB ownership/matching private browser state; never FORCE/drop/reset main/volumes.
+Expected179 total backend (134 real PostgreSQL/45 unit), tenant65/auth60/foundation9 gate counts and no skips; 51 frontend cases and ten Chrome journeys (six existing auth/four workspace). Gates force opt-in and reject skipped/missing/error/malformed results. New gate's six synthetic XML tests prove report validation only, not PostgreSQL. CI wiring is inspected/locally executed; GitHub Actions NOT RUN. Do not run suites concurrently against their shared recorded DB; backend fixtures reseed only it. Browser identity preparation runs last. Admin/migrator are used only for disposable setup/mutations/inspection; isolation statements execute actual restricted-role credentials. Cleanup verifies recorded DB ownership/matching private browser state; never FORCE/drop/reset main/volumes.
 
 ## Future boundaries
 

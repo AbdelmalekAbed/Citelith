@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { checkReadiness, type Connection } from './api/health';
 import { SessionClient } from './api/session';
+import { WorkspacesClient } from './api/workspaces';
+import { Workspaces } from './Workspaces';
 
 const messages: Record<Connection | 'loading', { title: string; detail: string }> = {
   loading: { title: 'Checking connection', detail: 'Contacting the application service…' },
@@ -83,12 +85,15 @@ export function Authentication({ client }: { client: SessionClient }) {
 
 export function App() {
   const [client] = useState(() => new SessionClient());
+  const [workspaces] = useState(() => new WorkspacesClient(client));
+  const auth = useSyncExternalStore(client.subscribe, client.getSnapshot);
+  useEffect(() => { workspaces.start(); return () => workspaces.stop(); }, [workspaces]);
   return (
     <div className="app">
-      <a className="skip-link" href="#main">Skip to content</a>
-      <header className="app-header"><a className="wordmark" href="/" aria-label="Evidoc home"><span className="brand-icon" aria-hidden="true">e</span>Evidoc</a><span className="environment-label">Local development</span></header>
+      <a className="skip-link" href="#main" onClick={event => { event.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
+      <header className="app-header"><a className="wordmark" href="/" onClick={event => { event.preventDefault(); location.reload(); }} aria-label="Evidoc home"><span className="brand-icon" aria-hidden="true">e</span>Evidoc</a><span className="environment-label">Local development</span></header>
       <main id="main" className="main-content" tabIndex={-1}>
-        <div className="introduction"><p className="eyebrow">Evidence-first document intelligence</p><h1>Good answers start<br />with clear evidence.</h1><p className="intro">A considered space for your documents and the knowledge inside them.</p><div className="principle"><span aria-hidden="true">01 /</span><p>Clarity at every step.<br /><span>From the source to the answer.</span></p></div></div>
+        <div className="introduction">{auth.phase === 'authenticated' && !auth.busy ? <Workspaces key={auth.identity?.id} client={workspaces} /> : <><p className="eyebrow">Evidence-first document intelligence</p><h1>Good answers start<br />with clear evidence.</h1><p className="intro">A considered space for your documents and the knowledge inside them.</p><div className="principle"><span aria-hidden="true">01 /</span><p>Clarity at every step.<br /><span>From the source to the answer.</span></p></div></>}</div>
         <div className="access-column"><Authentication client={client} /><ServiceConnection /></div>
       </main>
       <footer><span>Built around evidence, clarity and trust.</span><span>Evidoc · Development edition</span></footer>

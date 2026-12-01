@@ -22,6 +22,11 @@ def main() -> None:
         if not isinstance(fixture, dict) or not isinstance(fixture.get("password"), str):
             raise SystemExit("FAIL: invalid private browser credential state")
         values.append(fixture["password"])
+        secondary = fixture.get("secondary")
+        if secondary is not None:
+            if not isinstance(secondary, dict) or not isinstance(secondary.get("password"), str):
+                raise SystemExit("FAIL: invalid private secondary browser credential")
+            values.append(secondary["password"])
         if (
             browser_state.stat().st_uid != os.getuid()
             or stat.S_IMODE(browser_state.stat().st_mode) & 0o077

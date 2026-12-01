@@ -2,9 +2,9 @@
 
 Evidence-first document intelligence. Internal working name; public branding and licensing remain undecided.
 
-**P1.3a tenant foundation: PASS recommended, awaiting independent review.** P1.2b was approved for local development. The backend now provides atomic workspace/owner creation and authorized discovery/detail with forced PostgreSQL RLS. All 179 backend tests (134 real PostgreSQL), unchanged28 frontend tests and six Chrome auth journeys passed without skips. Documents, RAG and deployment have not started.
+**P1.3b workspace frontend: PASS recommended, awaiting independent review.** P1.3a was approved for local development. Users can now create, select and switch authorized workspaces with safe refresh/recovery. All179 backend tests,51 frontend cases and10 actual Chrome journeys passed without skips. No documents, inference/RAG, full membership administration or deployment.
 
-The existing login/session/logout UI is preserved. Tenant functionality is API-only, with restricted runtime permissions, transaction-local context, narrow read helpers, idempotency and explicit pool cleanup. No full workspace administration or future document-isolation claim. Local evidence does not establish production/TLS security.
+The existing cookie/session/CSRF model and forced PostgreSQL RLS are preserved. Workspace names/roles are fresh server data; UUID preferences never establish permission. Ambiguous creation reuses the original key. This is local evidence, not production/TLS or future document-isolation certification.
 
 - [Setup and verification](docs/setup.md)
 - [Current project state](PROJECT_STATE.md)
@@ -20,8 +20,10 @@ The existing login/session/logout UI is preserved. Tenant functionality is API-o
 - [Frontend and browser verification](docs/frontend-authentication.md)
 - [P1.3a tenant isolation report](docs/reports/P1.3a-tenant-isolation-report.md)
 - [Workspace API and tenant security](docs/tenant-isolation.md)
+- [P1.3b workspace frontend report](docs/reports/P1.3b-workspace-frontend-report.md)
+- [Workspace frontend and browser checks](docs/workspace-frontend.md)
 - [Product requirements](docs/phase-0/01-prd.md)
 - [Architecture](docs/phase-0/02-architecture.md)
 - [Milestone backlog](docs/phase-0/09-milestone-backlog.md)
 
-Current authorization: P1.3a only. Stop for independent review and explicit next-milestone authorization. No public deployment, remote creation or push is authorized.
+Current authorization: P1.3b only. Stop for independent review and explicit next-milestone authorization. No public deployment, remote creation or push is authorized.

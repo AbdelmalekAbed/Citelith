@@ -1,8 +1,8 @@
 # Local setup and verification
 
-## P1.3a local application baseline
+## P1.3b local application baseline
 
-P1.2b is approved for local development; P1.3a alone authorizes minimal workspace/membership APIs and PostgreSQL RLS. Root dependency locks/authentication/frontend contracts remain unchanged. Verification:179 backend (134 real PostgreSQL), unchanged28 frontend and six Chrome auth tests passed, no skips. See [tenant contract](tenant-isolation.md), [P1.3a report](reports/P1.3a-tenant-isolation-report.md) and [browser instructions](frontend-authentication.md). No documents/RAG/inference/deployment.
+P1.3a is approved locally; P1.3b authorizes workspace create/list/select/browser integration after source review. Backend security/contracts/dependency locks remain unchanged. Verification:179 backend (134 actual PostgreSQL),51 frontend unit/component and ten Chrome journeys passed, no skips. See [workspace frontend guide](workspace-frontend.md), [P1.3b report](reports/P1.3b-workspace-frontend-report.md) and [tenant contract](tenant-isolation.md). No member administration/documents/inference/RAG/deployment.
 
 ## Current verification status
 
@@ -75,7 +75,7 @@ npm --prefix frontend run dev
 
 Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic 0003_workspaces revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
 
-Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For an intentional development identity and isolated real-browser checks, follow the frontend/browser guide above. No document or tenant administration UI is exposed.
+Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For an intentional development identity and isolated real-browser checks, follow the frontend/browser guide above. P1.3b exposes only workspace list/create/select/switch and recovery, not document or member administration. Browser fixture preparation and split-suite instructions are in the workspace frontend guide.
 
 ## Checks
 

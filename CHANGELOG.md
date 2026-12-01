@@ -1,5 +1,13 @@
 # Changelog
 
+## P1.3b — workspace frontend/browser integration, awaiting review (2026-12-01)
+
+- Recorded P1.3a approval and completed mandatory source security review before UI changes; no backend contract, grant, migration or dependency changes.
+- Added responsive actual workspace list/pagination, empty/create/select/switch, verified refresh and generic revoked/network states. Reused session locks/CSRF/cross-tab invalidation; concealed stale protected snapshots.
+- Added identity-bound UUID-only fragment preferences and same-key creation recovery across explicit retries/refresh, duplicate guard and acknowledged separate intent. Fixed same-document selector revalidation; malformed response data fails generically.
+- Passed all179 backend,51 frontend and10 actual Chrome journeys (original6 +new4), zero skips/flaky/retries. Type/lint/build/audits and secret/docs checks pass. Added exact-count browser runner and guarded secondary-account/member/archive fixtures; no production admin endpoints.
+- Removed recorded test DB/private credentials, verified main data remains empty. Local checkpoint only; no browser downloads, paid services, Docker/volume changes, main reset/seed, documents/RAG/deployment or push.
+
 ## P1.3a — secure workspace foundation, awaiting review (2026-12-01)
 
 - Recorded P1.2b approval/P1.3a scope and pre-implementation permissions plan. Added migration0003 UUID workspaces/memberships, lifecycle/role/FK constraints, forced RLS, narrow non-owner NOLOGIN boolean helper and deferred atomic/last-owner invariants.
