@@ -97,7 +97,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(AuthFailure)
     async def auth_error(request: Request, error: AuthFailure) -> JSONResponse:
-        return problem(request, error.status, "Authentication request rejected", "auth_failure")
+        response = problem(request, error.status, "Authentication request rejected", "auth_failure")
+        if error.status == 401 and request.url.path in {
+            "/api/v1/auth/csrf",
+            "/api/v1/auth/me",
+            "/api/v1/auth/logout",
+        }:
+            policy = request.app.state.auth.policy
+            response.delete_cookie(
+                policy.session_cookie,
+                path="/",
+                secure=policy.secure,
+                httponly=True,
+                samesite="lax",
+            )
+        return response
 
     app.include_router(router, prefix="/api/v1")
     app.include_router(auth_router, prefix="/api/v1")

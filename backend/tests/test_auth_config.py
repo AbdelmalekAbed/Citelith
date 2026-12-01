@@ -1,5 +1,7 @@
 """Configuration/CLI guard unit tests, no database proof claimed."""
 
+from pathlib import Path
+
 import pytest
 from evidoc.auth.config import AuthPolicy
 from evidoc.auth.manage import create_identity, require_local_identity_creation
@@ -68,3 +70,35 @@ def test_development_identity_helper_itself_refuses_unconfirmed_call() -> None:
     )
     with pytest.raises(ValueError):
         anyio.run(create_identity, settings, "unit@example.com", "unused-test-value")
+
+
+def test_development_identity_test_scope_requires_exact_recorded_fixture(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import json
+
+    from evidoc.auth import manage
+
+    state = tmp_path / "fixture.json"
+    monkeypatch.setattr(manage, "AUTH_TEST_STATE", state)
+    settings = Settings(
+        _env_file=None,
+        environment="test",
+        db_name="evidoc_test_123456abcdef",
+        db_password=SecretStr("unit-only-value-" * 4),
+        auth_origin="http://127.0.0.1:5173",
+        auth_allow_http_loopback=True,
+    )
+    with pytest.raises(ValueError):
+        require_local_identity_creation(settings, True)
+    state.write_text(json.dumps({"database": "evidoc_test_abcdef123456"}))
+    with pytest.raises(ValueError):
+        require_local_identity_creation(settings, True)
+    state.write_text(json.dumps({"database": settings.db_name}))
+    require_local_identity_creation(settings, True)
+    with pytest.raises(ValueError):
+        require_local_identity_creation(settings, False)
+    with pytest.raises(ValueError):
+        require_local_identity_creation(
+            settings.model_copy(update={"auth_origin": "https://example.com"}), True
+        )

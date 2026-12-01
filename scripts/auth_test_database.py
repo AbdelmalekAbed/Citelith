@@ -51,12 +51,18 @@ def main() -> None:
 
     with connect("evidoc", autocommit=True) as connection:
         if args.action == "drop":
+            browser_state = Path(".cache/p1.2b/browser-identity.json")
+            if browser_state.exists():
+                browser: object = json.loads(browser_state.read_text())
+                if not isinstance(browser, dict) or browser.get("database") != name:
+                    raise RuntimeError("Browser fixture mismatch; no database/state removal")
             owner = connection.execute(
                 "SELECT pg_get_userbyid(datdba) FROM pg_database WHERE datname=%s", (name,)
             ).fetchone()
             if owner != ("evidoc_owner",):
                 raise RuntimeError("Fixture database ownership mismatch; no drop performed")
             connection.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))
+            browser_state.unlink(missing_ok=True)
             STATE.unlink()
             print("PASS: only recorded disposable auth test database removed")
             return

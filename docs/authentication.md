@@ -1,6 +1,6 @@
-# P1.2a authentication contract and security boundaries
+# Authentication contract and security boundaries
 
-Local integration only, awaiting independent review. No full tenant authorization or production certification. Architecture/maintenance decision: [DECISIONS](../DECISIONS.md); measured acceptance: [report](reports/P1.2a-authentication-integration-report.md).
+P1.2a is approved for local development; P1.2b frontend integration awaits independent review. No full tenant authorization or production certification. Architecture/maintenance decision: [DECISIONS](../DECISIONS.md); measured acceptance: [report](reports/P1.2a-authentication-integration-report.md).
 
 ## Routes and client sequence
 
@@ -21,7 +21,7 @@ HTTPS policy uses `__Host-evidoc_session`/`__Host-evidoc_preauth`, Secure, HttpO
 
 Origin matching uses the configured full origin, not forwarded headers. If Origin is present it must match exactly; only its absence permits an equally trusted parsed Referer. Mutation requests without either are rejected. No CORS allowance is installed. Cross-site bootstrap metadata is rejected; same-origin GET without Origin/Referer is allowed under the browser same-origin policy. Auth Host hostname must match the configured hostname; Vite API/backend ports differ intentionally. Query input is rejected. Declared POST Content-Length is limited to 4096; this is not a deployment-grade streaming body limit, which belongs at the reviewed proxy/server boundary.
 
-Bootstrap rotates the CSRF digest, invalidating earlier tokens for the same preauth/session, including another tab. Intended future client policy: keep tokens in memory, refresh after login and a CSRF rejection, coordinate refresh across tabs and permit at most one deliberate retry only if rejection proves the operation never ran. A lost response or arbitrary 401/500 must not trigger blind replay of non-idempotent work. Invalid session bootstrap requires clearing the local session cookie through a separately reviewed client recovery policy; no bypass is added. Cross-tab coordination and actual browser UX are not implemented in P1.2a.
+Bootstrap rotates the CSRF digest, invalidating earlier tokens for the same preauth/session, including another tab. Current client policy: keep tokens in memory, refresh after login and a CSRF rejection, coordinate refresh across tabs and permit at most one deliberate retry only if rejection proves the operation never ran. A lost response or arbitrary 401/500 must not trigger blind replay of non-idempotent work. A confirmed 401 on csrf/me/logout expires the invalid HttpOnly session cookie server-side; bootstrap can then safely repeat GET once. Invalid login does not clear a session. No browser script manipulates the cookie. P1.2b implements and verifies this client coordination; see the [frontend/browser guide](frontend-authentication.md).
 
 ## Database and transaction boundaries
 
@@ -41,7 +41,7 @@ After setup/provision/migrations, an ordinary interactive terminal may run:
 uv run --no-sync python -m evidoc.auth.manage create-development-user --email developer@example.com --confirm-local
 ```
 
-Enter a new password at the hidden prompts (12–1024 characters); do not put it in a command, environment variable, script or report. The command requires explicit confirmation, environment=local, database=evidoc, loopback DB host and explicit local HTTP policy. It rejects HTTPS/public configurations and noninteractive input, never seeds automatically, never overwrites an existing identity and creates no superuser. API startup never invokes this command. No development identity was created during acceptance. Positive interactive CLI creation remains a manual check; its policy guards and actual official adapter writes are separately tested.
+Enter a new password at the hidden prompts (12–1024 characters); do not put it in a command, environment variable, script or report. The command requires explicit confirmation, environment=local, database=evidoc, loopback DB host and explicit local HTTP policy. It rejects HTTPS/public configurations and noninteractive input, never seeds automatically, never overwrites an existing identity and creates no superuser. API startup never invokes this command. No main-database identity was created during acceptance. P1.2b verified the real positive interactive CLI through a private PTY only in the exact recorded disposable test database (environment=test); it retains all confirmation/loopback/interactive restrictions. Generated browser credentials remain owner-private and are removed with that database.
 
 Bounded maintenance, without removing active sessions:
 
@@ -52,4 +52,4 @@ uv run --no-sync python scripts/check_auth_database.py
 
 ## Future review gates
 
-P1.2b is proposed, not authorized: minimal client login/session/CSRF UX, two-tab tests and deployment-independent client recovery contracts. Explicitly schedule real browser/TLS/cookie/proxy trust/body-limit checks before any exposure, distributed abuse protection/credential policy, dependency advisory review and identity-secret rotation/backup/restore before deployment. Tenant authorization, forced RLS, business transaction serialization and cross-workspace denial tests require a separately authorized tenant milestone. No endpoint here authorizes a workspace or accesses documents.
+P1.2b implemented local client login/session/CSRF UX and real Chrome two-tab/recovery tests; see its [report](reports/P1.2b-frontend-authentication-report.md). Explicitly schedule real browser/TLS/cookie/proxy trust/body-limit checks before any exposure, distributed abuse protection/credential policy, dependency advisory review and identity-secret rotation/backup/restore before deployment. Tenant authorization, forced RLS, business transaction serialization and cross-workspace denial tests require a separately authorized tenant milestone. No endpoint here authorizes a workspace or accesses documents.

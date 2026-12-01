@@ -2,7 +2,20 @@
 
 Date: 2026-12-01 (Africa/Tunis). Codex is the sole implementation agent.
 
-## Current milestone — P1.2a integrated authentication foundation
+## Current milestone — P1.2b frontend authentication and browser validation
+
+- User explicitly approved P1.2a for local development and authorized P1.2b only. **PASS recommended — AWAITING INDEPENDENT CHATGPT REVIEW**. No tenant/RLS/workspace, document/RAG or deployment work started.
+- Starting checkpoint 77f0127a10e9bff216a3d8a6333b91260a1406b7; final local checkpoint is the commit containing the P1.2b report, full hash in completion response. No push/remote.
+- Targeted pre-frontend audit found no critical issue. Identified local recovery defect: invalid HttpOnly session cookie blocked fresh bootstrap. Narrow 401 cookie-expiration fix preserves JSON/security contracts; three real-PG recovery tests added. Local identity CLI now permits only the exact recorded disposable database in test mode with the original confirmation/loopback/interactive guards. Real positive PTY flow verified non-admin creation there.
+- Responsive accessible React authentication UI: labeled validated fields, loading/pending/errors, restored identity, logout/session expiry and explicit uncertain-state recovery. No dashboard/library/chat or placeholder actions. Original five service tests retained against extracted service component.
+- CSRF stays in memory; browser alone manages bearer cookies. Cross-tab Web Locks serialize full operations; BroadcastChannel carries only invalidation types, clears identity immediately on known changes and never shares credentials. Focus/visibility/30-second visible polling cover missed/unavailable notifications. Bootstrap before mutations, authenticated rotation after login, one definite-403 retry; no network/5xx POST replay or false logout success.
+- **108 backend passed, 0 failed/skipped** = all 104 baseline + three actual DB cookie-recovery cases + one CLI-guard unit. Real-DB gates 60 auth/9 foundation reject skips. **28 frontend unit/component passed** (original five +23). Strict mypy 56 sources, Ruff/99-file format, TypeScript/build, docs/source/index secret checks passed.
+- **Six real Chrome/Playwright journeys passed**, zero retries/flaky/skipped: actual Vite → FastAPI → isolated PostgreSQL, invalid/valid login, refresh, two tabs, forced stale CSRF, logout/peer re-login, real server-side expiry/re-login, lost logout response after actual commit, ambiguous login request and no-BroadcastChannel focus fallback; mobile keyboard/validation/recovery. Fault-injected routes distinguished from real backend behavior. System Chrome 158.0.8127.88, Playwright 1.65.1; ~19 MiB JS dependencies only, no browser/image download. Agent inspected generated screenshots.
+- Main PostgreSQL 18.7/vector 0.8.7/head0002 and restricted identities/helper ACL still pass audit. Browser/test identity, test database and private state cleaned; main users remain zero. Browser servers stop automatically. Real browser HTTP evidence does not prove TLS/proxy/public security.
+- NOT RUN: remote GitHub Actions, human/assistive-technology acceptance, TLS/reverse-proxy/deployment security and operational recovery. Distributed abuse protection, tenant authorization and dependency/operational hardening remain future gates. No model/service/paid resource, Docker/sudo/permission change or volume reset.
+- Full results, exact commands, changed-file inventory and next proposal: [P1.2b report](docs/reports/P1.2b-frontend-authentication-report.md), [frontend/browser guide](docs/frontend-authentication.md), [targeted audit](docs/decisions/P1.2b-targeted-audit.md). Stop for independent review and explicit next authorization.
+
+## Historical P1.2a integrated authentication foundation
 
 - Authorized by the user's 2026-12-01 P1.2a attachment, accepting P1.A.2 for controlled adoption. Recommendation **PASS — AWAITING INDEPENDENT CHATGPT REVIEW**. P1.2b and all later milestones remain unauthorized.
 - Starting checkpoint a7ad214594d3e38a10ef5dc0685de1e58a59f6b1; recoverable Stage A checkpoint 21bf993011835e2cfb9c5b898b946827c191e9a1. Final integration checkpoint is the commit containing the P1.2a report; exact hash supplied in the completion response. No push/remote created.

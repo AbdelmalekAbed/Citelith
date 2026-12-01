@@ -2,7 +2,9 @@
 
 import argparse
 import getpass
+import json
 import sys
+from pathlib import Path
 from uuid import UUID, uuid4
 
 import anyio
@@ -16,13 +18,27 @@ from evidoc.auth.service import AuthResources
 from evidoc.core.config import Settings, get_settings
 from evidoc.persistence.database import create_database_engine
 
+AUTH_TEST_STATE = Path(".cache/p1.2a/test-database.json")
+
+
+def recorded_test_database(settings: Settings) -> bool:
+    if settings.environment != "test" or not settings.db_name.startswith("evidoc_test_"):
+        return False
+    try:
+        state: object = json.loads(AUTH_TEST_STATE.read_text())
+        return isinstance(state, dict) and state.get("database") == settings.db_name
+    except (OSError, ValueError):
+        return False
+
 
 def require_local_identity_creation(settings: Settings, confirmed: bool) -> None:
     policy = AuthPolicy.from_settings(settings)
     if (
         not confirmed
-        or settings.environment != "local"
-        or settings.db_name != "evidoc"
+        or not (
+            (settings.environment == "local" and settings.db_name == "evidoc")
+            or recorded_test_database(settings)
+        )
         or (
             settings.db_host not in {"127.0.0.1", "localhost"}
             or policy.secure

@@ -1,5 +1,13 @@
 # Changelog
 
+## P1.2b — frontend authentication and real-browser proof (2026-12-01)
+
+- Recorded user approval of P1.2a and bounded P1.2b authorization; audited critical backend modules/grants before frontend changes.
+- Added responsive accessible login/session/logout UI, in-memory typed controller, Web Locks/BroadcastChannel invalidation, stale-CSRF recovery and explicit handling of ambiguous network results; no automatic replay or token persistence.
+- Fixed invalid HttpOnly-cookie recovery on confirmed 401 and added three real-DB cases. Guarded CLI accepts only the recorded disposable DB in test mode; positive interactive PTY creation tested without main accounts.
+- Passed 108 backend tests, 28 frontend unit/component tests and six real Chrome journeys against isolated PostgreSQL, zero skips. Typing/lint/format/build, main privilege/readiness and secret/docs checks pass. Added minimal exact Playwright package using installed Chrome, no browser download; updated fail-closed CI and guarded fixture cleanup.
+- Added current client/security/browser/setup/review documentation and sanitized evidence; inspected screenshots and fixed a StrictMode false-expiry notice. No TLS/deployment/remote CI certification, tenant/RAG, Docker/admin host operation, volume reset, paid service or push.
+
 ## P1.2a — integrated authentication, PASS recommended (2026-12-01)
 
 - Adopted the approved SQLAlchemy 2.0.58/FastAPI Users 15.0.5/adapter 7.0.0 baseline through normal locked resolution; preserved starting/Stage A checkpoints and passed the 31-case foundation gate before auth changes.

@@ -2,9 +2,9 @@
 
 Evidence-first document intelligence. Internal working name; public branding and licensing remain undecided.
 
-**P1.2a authentication integration: PASS recommended, awaiting independent ChatGPT review.** The application uses one SQLAlchemy 2.0.58 baseline with FastAPI Users 15.0.5 and official adapter 7.0.0. All 104 backend tests passed without skips, including 57 integrated authentication cases and the original nine real PostgreSQL cases. Five frontend tests, typing, lint/format and build passed. P1.2b remains unauthorized.
+**P1.2b authentication frontend: PASS recommended, awaiting independent review.** P1.2a was approved for local development. The application now has login, session restoration, logout and safe cross-tab/recovery behavior. All 108 backend tests, 28 frontend unit/component tests and six actual Chrome journeys passed without skips. P1.2b is the only authorized increment; tenant/RAG and deployment have not started.
 
-The local foundation includes health/readiness, a React service-status shell, PostgreSQL/pgvector and migrated private identity storage. Four backend authentication routes exercise digest-only sessions, CSRF and restricted identity/business persistence. No login UI, public registration, workspace/tenant policies, uploads, retrieval or inference. This is local acceptance evidence, not production security certification.
+The local application uses reviewed PostgreSQL/pgvector and separate restricted identity/business persistence. Browser credentials remain HttpOnly cookies; CSRF stays in memory. No public registration, full dashboard, workspace policies, documents or inference. Local browser evidence does not establish production/TLS security.
 
 - [Setup and verification](docs/setup.md)
 - [Current project state](PROJECT_STATE.md)
@@ -16,8 +16,10 @@ The local foundation includes health/readiness, a React service-status shell, Po
 - [P1.A.2 authentication compatibility report](docs/reports/P1.A.2-authentication-compatibility-report.md)
 - [P1.2a authentication integration report](docs/reports/P1.2a-authentication-integration-report.md)
 - [Authentication API and security boundaries](docs/authentication.md)
+- [P1.2b frontend authentication report](docs/reports/P1.2b-frontend-authentication-report.md)
+- [Frontend and browser verification](docs/frontend-authentication.md)
 - [Product requirements](docs/phase-0/01-prd.md)
 - [Architecture](docs/phase-0/02-architecture.md)
 - [Milestone backlog](docs/phase-0/09-milestone-backlog.md)
 
-Current authorization: P1.2a only. Stop for independent review and explicit next-milestone authorization. No public deployment, remote creation or push is authorized.
+Current authorization: P1.2b only. Stop for independent review and explicit next-milestone authorization. No public deployment, remote creation or push is authorized.

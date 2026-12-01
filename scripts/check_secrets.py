@@ -1,5 +1,6 @@
 """Local source/staged checks; credential values and private identity are never printed."""
 
+import json
 import os
 import re
 import stat
@@ -15,6 +16,17 @@ def git(*args: str) -> bytes:
 
 def main() -> None:
     values = [p.read_text().strip() for p in (ROOT / ".secrets").iterdir() if p.is_file()]
+    browser_state = ROOT / ".cache/p1.2b/browser-identity.json"
+    if browser_state.exists():
+        fixture: object = json.loads(browser_state.read_text())
+        if not isinstance(fixture, dict) or not isinstance(fixture.get("password"), str):
+            raise SystemExit("FAIL: invalid private browser credential state")
+        values.append(fixture["password"])
+        if (
+            browser_state.stat().st_uid != os.getuid()
+            or stat.S_IMODE(browser_state.stat().st_mode) & 0o077
+        ):
+            raise SystemExit("FAIL: browser credential is not owner-private")
     for key in ("user.name", "user.email"):
         result = subprocess.run(
             ["git", "config", "--get", key], cwd=ROOT, capture_output=True, text=True, check=False

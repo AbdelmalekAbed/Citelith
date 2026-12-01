@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 from xml.etree import ElementTree
 
-EXPECTED_AUTH_TESTS = 57
+EXPECTED_AUTH_TESTS = 60
 
 
 def auth_results_passed(report: Path) -> bool:

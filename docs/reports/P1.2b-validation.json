@@ -1,0 +1,103 @@
+{
+  "actual_browser": {
+    "browser_downloaded": false,
+    "chrome": "158.0.8127.88",
+    "duration_ms": 6599.134,
+    "failed": 0,
+    "flaky": 0,
+    "operating_system_browser_sandbox": true,
+    "passed": 6,
+    "playwright": "1.65.1",
+    "retries": 0,
+    "skipped": 0,
+    "unexpected_console_page_or_5xx_errors_normal_path": 0
+  },
+  "backend": {
+    "by_module": {
+      "backend.tests.auth.test_browser_recovery": 3,
+      "backend.tests.auth.test_concurrency": 9,
+      "backend.tests.auth.test_credential_races": 3,
+      "backend.tests.auth.test_lifecycle": 9,
+      "backend.tests.auth.test_privileges": 4,
+      "backend.tests.auth.test_security": 32,
+      "backend.tests.test_auth_config": 11,
+      "backend.tests.test_auth_integration_gate": 6,
+      "backend.tests.test_database": 9,
+      "backend.tests.test_foundation": 10,
+      "backend.tests.test_integration_gate": 6,
+      "backend.tests.test_local_setup.LocalSetupTests": 1,
+      "backend.tests.test_recovery_state": 5
+    },
+    "failed": 0,
+    "passed": 108,
+    "skipped": 0
+  },
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "DECISIONS.md",
+    "PROJECT_STATE.md",
+    "README.md",
+    "backend/src/evidoc/auth/manage.py",
+    "backend/src/evidoc/main.py",
+    "backend/tests/auth/test_browser_recovery.py",
+    "backend/tests/test_auth_config.py",
+    "docs/authentication.md",
+    "docs/decisions/P1.2b-targeted-audit.md",
+    "docs/frontend-authentication.md",
+    "docs/reports/P1.2b-frontend-authentication-report.md",
+    "docs/reports/P1.2b-validation.json",
+    "docs/setup.md",
+    "frontend/e2e/authentication.spec.ts",
+    "frontend/index.html",
+    "frontend/package-lock.json",
+    "frontend/package.json",
+    "frontend/playwright.config.ts",
+    "frontend/public/icon.svg",
+    "frontend/src/App.test.tsx",
+    "frontend/src/App.tsx",
+    "frontend/src/Authentication.test.tsx",
+    "frontend/src/api/session.ts",
+    "frontend/src/styles.css",
+    "frontend/tsconfig.json",
+    "frontend/vite.config.ts",
+    "scripts/auth_test_database.py",
+    "scripts/browser_fixture_control.py",
+    "scripts/check_auth_integration.py",
+    "scripts/check_secrets.py",
+    "scripts/prepare_browser_identity.py",
+    "scripts/run_browser_backend.py"
+  ],
+  "cleanup": {
+    "fixture_databases_remaining": 0,
+    "main_users": 0,
+    "private_database_and_browser_state_removed": true
+  },
+  "database_gates": {
+    "auth": 60,
+    "foundation": 9,
+    "skipped": 0
+  },
+  "date": "2026-12-01",
+  "frontend_mock_http": {
+    "failed": 0,
+    "passed": 28,
+    "skipped": 0
+  },
+  "main_http": {
+    "main_live": 200,
+    "main_proxy_ready": 200,
+    "main_ready": 200,
+    "main_unauthenticated": 401
+  },
+  "milestone": "P1.2b",
+  "not_run": [
+    "GitHub Actions",
+    "human accessibility/manual acceptance",
+    "real TLS/reverse-proxy/deployment tests",
+    "tenant/RLS authorization",
+    "production deployment"
+  ],
+  "starting_commit": "77f0127a10e9bff216a3d8a6333b91260a1406b7"
+}
