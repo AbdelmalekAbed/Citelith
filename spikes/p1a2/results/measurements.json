@@ -1,0 +1,42 @@
+{
+  "passwords": {
+    "algorithm": "Argon2id, m=65536 KiB, t=3, p=1; one warmup; seven samples each",
+    "hash": {
+      "n": 7,
+      "minimum_ms": 93.423,
+      "median_ms": 96.092,
+      "estimated_p95_ms": 101.308,
+      "maximum_ms": 103.245
+    },
+    "verify": {
+      "n": 7,
+      "minimum_ms": 92.736,
+      "median_ms": 95.441,
+      "estimated_p95_ms": 98.47,
+      "maximum_ms": 99.295
+    },
+    "baseline_process_peak_mib": 75.41,
+    "password_phase_peak_mib": 139.523,
+    "observed_peak_increase_mib": 64.113
+  },
+  "concurrent_logins": {
+    "conditions": "8 concurrent ASGI requests, real PostgreSQL, pools identity=2/business=1, password workers=2",
+    "login_post": {
+      "n": 8,
+      "minimum_ms": 235.992,
+      "median_ms": 451.478,
+      "estimated_p95_ms": 467.156,
+      "maximum_ms": 469.563
+    },
+    "loop_lag_5ms_sampler": {
+      "n": 95,
+      "minimum_ms": 0.047,
+      "median_ms": 0.122,
+      "estimated_p95_ms": 0.681,
+      "maximum_ms": 1.727
+    },
+    "maximum_password_workers_observed": 2,
+    "whole_process_peak_mib": 221.816,
+    "measurement_limit": "small single-machine samples; ASGI in process, no browser/TLS/network latency; RSS is Linux process high-water mark including imports/pools/native allocations"
+  }
+}

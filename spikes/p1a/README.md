@@ -1,5 +1,7 @@
 # P1.A compatibility assessment
 
+Historical snapshot. The separately authorized P1.A.2 experiment now has its own directory/environment and report at docs/reports/P1.A.2-authentication-compatibility-report.md. It does not change this negative current-foundation result or authorize a main-application downgrade.
+
 Assessment date: 2026-11-30. **OPTION B — REVISE DESIGN; authentication feasibility remains BLOCKED.**
 
 The authorized stop condition was reached before an executable authentication spike: FastAPI Users' current official SQLAlchemy adapter requires SQLAlchemy >=2.0,<2.1; the approved foundation uses 2.1.8. No authentication package was installed, no route added, and no identity role/schema or session table created. This directory contains diagnostic inputs/evidence only, outside the built application package.

@@ -1,8 +1,21 @@
 # Evidoc project state
 
-Date: 2026-11-30 (Africa/Tunis). Codex is the sole implementation agent.
+Date: 2026-12-01 (Africa/Tunis). Codex is the sole implementation agent.
 
-## Current milestone — P1.A assessment
+## Current milestone — P1.A.2 isolated experiment
+
+- P1.1 remains approved. User confirmed P1.A OPTION B and explicitly authorized the isolated SQLAlchemy 2.0.58 continuation. P1.2 remains unauthorized.
+- Recommendation **A — ADOPT CANDIDATE FOR REVIEW**, awaiting independent review. This permits no main-application downgrade or production authentication implementation.
+- Independent lock/environment: spikes/p1a2/uv.lock and ignored .cache/p1a2/venv; SQLAlchemy 2.0.58, FastAPI Users 15.0.5, official adapter 7.0.0, asyncpg 0.32.0, pwdlib 0.3.0/Argon2 25.1.0 with existing FastAPI/Starlette/Pydantic families. Root manifests/locks/API/configuration and installed SQLAlchemy 2.1.8 remain unchanged.
+- Stage A passed before Stage B: restricted real PostgreSQL connection, official adapter CRUD/rollback/cleanup, imports/framework and unchanged synchronous interface. Final isolated suite **57 passed, zero failed/skipped**: 3 compatibility, 42 security/lifecycle, 12 concurrency/credential-race cases, including cancellation after session insertion before commit.
+- Proven locally: Argon2id, raw-token absence/digest rejection, expiry/revocation/deactivation, cookie flags, preauth/session CSRF, replay/origin failures, async cleanup/cancellation, immutable handoff and synchronous revocation rechecks. Public credential helper override bounds hashing to two worker threads; a disposable credential-change trigger handles atomic session invalidation. This is not production or tenant/RLS security certification.
+- Final diagnostics: seven hash and seven verification samples after one warmup; medians 96.092/95.441 ms. Eight concurrent real-DB login POSTs median 451.478 ms, observed max two password workers; Linux process peak 221.816 MiB. Small-machine ASGI measurements exclude browser/TLS/network overhead; no throughput/resource guarantee.
+- Regressions: original environment 31 backend passes including nine real DB cases; same unchanged suite 31 passes in candidate environment; five frontend tests, TypeScript/build passed. Strict typing: 22 foundation sources in both environments, 14 spike sources in candidate; Ruff passed. GitHub Actions and production browser/TLS tests NOT RUN.
+- Fixture cleanup passed: catalog confirms zero remaining experiment schema/roles and private state removed; existing runtime readiness passed. No Docker/sudo, host permission/config change, volume reset, provider, paid infrastructure or remote/push.
+- Results and complete commands are in the [P1.A.2 report](docs/reports/P1.A.2-authentication-compatibility-report.md), with sanitized evidence under spikes/p1a2/results. Checkpoint hash is supplied in the final response after staged/secret checks.
+- Next action: ChatGPT independent review/user decision on candidate and maintenance cost. No automatic root dependency change or P1.2 work.
+
+## Historical P1.A assessment
 
 - User authorization on 2026-11-30 explicitly **APPROVED P1.1** and authorized the bounded P1.A feasibility assessment. P1.2 and later milestones remain unauthorized.
 - **P1.A feasibility BLOCKED / NOT PASSED; recommendation OPTION B — REVISE DESIGN.** Official FastAPI Users adapter 7.0.0 requires SQLAlchemy >=2.0,<2.1, incompatible with the approved 2.1.8 foundation. Isolated uv resolution failed, exit 1. Verified wheel metadata/source and recorded provenance. This is a dependency/architecture conflict, not a PostgreSQL or sandbox failure.

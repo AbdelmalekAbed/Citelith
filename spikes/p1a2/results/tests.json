@@ -1,0 +1,15 @@
+{
+  "executed": 57,
+  "passed": 57,
+  "failed": 0,
+  "skipped": 0,
+  "cases_by_module": {
+    "tests.test_concurrency": 10,
+    "tests.test_credential_races": 2,
+    "tests.test_lifecycle": 10,
+    "tests.test_security": 32,
+    "tests.test_stage_a": 3
+  },
+  "database": "real PostgreSQL 18.7 over TCP; no persistence substitutes",
+  "fault_injection": "one public strategy override forces a real PostgreSQL division-by-zero; public-method barriers schedule two credential races; no library internals patched"
+}

@@ -2,6 +2,8 @@
 
 ## P1.A compatibility gate
 
+Historical finding below remains true for the unchanged main environment. User authorized P1.A.2 on 2026-12-01: a separate 2.0.58 candidate has now passed its isolated runtime/security tests. Use only the independent [P1.A.2 instructions](../spikes/p1a2/README.md) and [report](reports/P1.A.2-authentication-compatibility-report.md); do not install its dependencies into the main environment or mount its routes. The candidate awaits review, and P1.2 remains unauthorized.
+
 P1.1 is approved. P1.A currently stops before executable authentication work: official FastAPI Users SQLAlchemy adapter 7.0.0 requires SQLAlchemy <2.1, while the installed/locked foundation uses 2.1.8. Do not install experimental packages into this environment, override metadata or downgrade the foundation automatically. Diagnostic inputs are under spikes/p1a; the [P1.A report](reports/P1.A-authentication-feasibility-report.md) provides exact resolver commands, findings and the proposed revision. The SQLAlchemy 2.0.58 control is metadata-only, not application setup or a tested authentication path.
 
 ## Current verification status

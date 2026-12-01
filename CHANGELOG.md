@@ -1,5 +1,12 @@
 # Changelog
 
+## P1.A.2 — isolated candidate passes; adoption awaits review (2026-12-01)
+
+- Added an independent pinned experimental project/environment with supported SQLAlchemy 2.0.58/FastAPI Users 15.0.5/adapter 7.0.0. Root dependencies, locks, routes and database configuration remain unchanged.
+- Documented/provisioned only disposable restricted-role fixtures. Stage A passed; implemented public Strategy/manager extensions, explicit CSRF/cookie boundaries, atomic credential invalidation and sync validity checks. No production authentication router/UI.
+- Final isolated suite: 57 passed, zero failures/skips; original 31 foundation tests and typing passed under both ORM versions. Five frontend tests, TypeScript/build and lint/format passed. Recorded actual seven-sample password and eight-request concurrent-login diagnostics with limits.
+- Cleaned and independently verified removal of experiment schema, roles and private state. Added sanitized evidence and P1.A.2 report; recommendation A for review only. No Docker/host access changes, remote/push, IdP, paid service or P1.2.
+
 ## P1.A — compatibility assessment stopped; revision required (2026-11-30)
 
 - Recorded P1.1 approval and bounded P1.A authorization. Verified real database readiness and current checkpoint/environment without Docker access.

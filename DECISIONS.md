@@ -1,5 +1,17 @@
 # Engineering decisions
 
+## P1.A.2 — isolated candidate recommended for review (2026-12-01)
+
+User confirmed the earlier OPTION B and authorized a separate environment/lock with SQLAlchemy 2.0.58, FastAPI Users 15.0.5 and official adapter 7.0.0. Keep the production environment on 2.1.8. Stage A succeeded before security work; the final 57-case real PostgreSQL/ASGI suite passed without skips, including cancellation after session insertion before commit. The original 31 foundation cases and strict typing also pass under both ORM versions. No private adapter methods or dependency bounds were overridden.
+
+Recommendation **A — ADOPT CANDIDATE FOR REVIEW**, not adoption authority. Tested custom boundaries are a 50-line digest Strategy and 33-line public UserManager.authenticate override (including spacing/docstrings), plus explicit CSRF/HTTP orchestration. The manager override uses the library password helper and official user adapter, offloading Argon2 to two workers. This extra hook is a documented departure from the original two-boundary estimate, and must be reviewed/maintained against the exact pin.
+
+Official adapter password-upgrade commits occur in a separate request-owned credential session before the atomic preauth-consumption/session-issuance transaction. A disposable SECURITY INVOKER trigger revokes sessions on deactivation/hash changes in the same transaction; a user-row lock and verified-hash recheck close issuance races. Sync business code receives only frozen UUIDs and uses a narrowly granted validity function within READ COMMITTED transactions, rechecking before completion. Independent pools confer no distributed atomicity; revocation after the final check or bytes already delivered cannot be recalled.
+
+Documented plans preceded privileged offline fixture provisioning. Neither test login role had DDL/ownership/escalation; no runtime admin credential. Fixture schema/roles/state were explicitly removed and catalog absence verified. Measured final local hash/verify medians 96.092/95.441 ms; eight concurrent login median 451.478 ms, whole-process Linux RSS peak 221.816 MiB. Small ASGI samples, not deployment benchmarks.
+
+Maintenance mode, current adapter's <2.1 bound, the public credential override and invalidation trigger create real owned work. A future 2.1 upgrade requires an officially supported adapter and rerunning this matrix; no permanent fork or metadata override is selected. Authlib OIDC remains a separately reviewed alternative with provider operations and local-session/CSRF/disable propagation still to prove; no IdP deployed. Full evidence, limitations and reproduction: [P1.A.2 report](docs/reports/P1.A.2-authentication-compatibility-report.md). P1.2 remains unauthorized.
+
 ## P1.A — proposed revision, not adopted (2026-11-30)
 
 P1.1 is approved and P1.A authorized by the user's new attachment. Its instruction to stop on serious architectural incompatibility governs this assessment. Current FastAPI Users 15.0.5 uses official SQLAlchemy adapter 7.0.0, whose published wheel requires sqlalchemy[asyncio]>=2.0.0,<2.1.0. The approved installed foundation is 2.1.8; uv independently reports no solution. Public Strategy read/write/destroy methods could support digest-only sessions, but this does not remove the persistence-adapter conflict. No dependency override, custom adapter, foundation downgrade or authentication implementation was adopted.
