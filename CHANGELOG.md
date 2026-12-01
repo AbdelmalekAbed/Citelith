@@ -1,5 +1,13 @@
 # Changelog
 
+## P1.2a — integrated authentication, PASS recommended (2026-12-01)
+
+- Adopted the approved SQLAlchemy 2.0.58/FastAPI Users 15.0.5/adapter 7.0.0 baseline through normal locked resolution; preserved starting/Stage A checkpoints and passed the 31-case foundation gate before auth changes.
+- Added private Alembic identity entities, restricted identity/NOLOGIN helper roles, narrow validity function and transactional credential invalidation. Existing PostgreSQL/pgvector and business runtime preserved; no tenant schema/RLS.
+- Added four auth routes, public manager/Strategy extensions, Argon2id worker bounds, digest-only sessions, preauth/authenticated CSRF, explicit HTTPS/loopback cookie policy, sync Actor revalidation and guarded manual local-user CLI. Fixed and tested the concurrent password-change/hash-upgrade race.
+- Passed 104 backend tests (57 integrated real-PostgreSQL auth, nine original DB cases, 38 unit), zero failures/skips; five frontend tests, Ruff, 52-source strict mypy, TypeScript/build and actual HTTP/proxy checks. Added fail-closed 57-case CI gate and six gate tests. Removed only the disposable auth database/private state; main database has zero users.
+- Added current API/security/setup/decision/review evidence. Browser/TLS, remote Actions and deployment/tenant readiness remain unproved. No Docker/host access change, volume reset, paid/provider/remote action or P1.2b work.
+
 ## P1.A.2 — isolated candidate passes; adoption awaits review (2026-12-01)
 
 - Added an independent pinned experimental project/environment with supported SQLAlchemy 2.0.58/FastAPI Users 15.0.5/adapter 7.0.0. Root dependencies, locks, routes and database configuration remain unchanged.

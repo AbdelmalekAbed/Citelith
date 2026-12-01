@@ -1,0 +1,75 @@
+{
+  "backend": {
+    "by_module": {
+      "backend.tests.auth.test_concurrency": 9,
+      "backend.tests.auth.test_credential_races": 3,
+      "backend.tests.auth.test_lifecycle": 9,
+      "backend.tests.auth.test_privileges": 4,
+      "backend.tests.auth.test_security": 32,
+      "backend.tests.test_auth_config": 10,
+      "backend.tests.test_auth_integration_gate": 6,
+      "backend.tests.test_database": 9,
+      "backend.tests.test_foundation": 10,
+      "backend.tests.test_integration_gate": 6,
+      "backend.tests.test_local_setup.LocalSetupTests": 1,
+      "backend.tests.test_recovery_state": 5
+    },
+    "failed": 0,
+    "passed": 104,
+    "skipped": 0
+  },
+  "cleanup": {
+    "application_users": 0,
+    "business_and_identity_readiness_after_cleanup": "PASS",
+    "disposable_test_databases_remaining": 0,
+    "private_fixture_state_removed": true
+  },
+  "date": "2026-12-01",
+  "dependencies": {
+    "SQLAlchemy": "2.0.58",
+    "alembic": "1.20.1",
+    "argon2-cffi": "25.1.0",
+    "asyncpg": "0.32.0",
+    "fastapi": "0.162.7",
+    "fastapi-users": "15.0.5",
+    "fastapi-users-db-sqlalchemy": "7.0.0",
+    "mypy": "1.20.2",
+    "psycopg": "3.3.9",
+    "pwdlib": "0.3.0",
+    "pydantic": "2.14.3",
+    "pydantic-settings": "2.16.3",
+    "pytest": "9.2.0",
+    "ruff": "0.17.5",
+    "starlette": "1.10.0",
+    "uvicorn": "0.54.0"
+  },
+  "evidence_kind": "actual integrated application and PostgreSQL, not the isolated spike",
+  "frontend": {
+    "build_exit": 0,
+    "typecheck_exit": 0,
+    "vitest_passed": 5
+  },
+  "gates": {
+    "foundation_postgresql_passed": 9,
+    "integrated_auth_postgresql_passed": 57,
+    "skipped": 0
+  },
+  "http": {
+    "explicit_loopback_cookie_flags": "PASS",
+    "foreign_origin": 403,
+    "liveness": 200,
+    "proxy_csrf": 200,
+    "proxy_readiness": 200,
+    "readiness": 200,
+    "unauthenticated_identity": 401
+  },
+  "milestone": "P1.2a",
+  "not_run": [
+    "GitHub Actions",
+    "real browser/TLS/proxy deployment security",
+    "production deployment",
+    "P1.2b",
+    "tenant/RLS checks"
+  ],
+  "python": "3.13.9"
+}

@@ -2,7 +2,20 @@
 
 Date: 2026-12-01 (Africa/Tunis). Codex is the sole implementation agent.
 
-## Current milestone — P1.A.2 isolated experiment
+## Current milestone — P1.2a integrated authentication foundation
+
+- Authorized by the user's 2026-12-01 P1.2a attachment, accepting P1.A.2 for controlled adoption. Recommendation **PASS — AWAITING INDEPENDENT CHATGPT REVIEW**. P1.2b and all later milestones remain unauthorized.
+- Starting checkpoint a7ad214594d3e38a10ef5dc0685de1e58a59f6b1; recoverable Stage A checkpoint 21bf993011835e2cfb9c5b898b946827c191e9a1. Final integration checkpoint is the commit containing the P1.2a report; exact hash supplied in the completion response. No push/remote created.
+- Unified root SQLAlchemy 2.0.58 / FastAPI Users 15.0.5 / official adapter 7.0.0; supporting pins match the tested candidate. Before auth integration all 31 foundation tests, nine actual database cases, mypy/Ruff, migration/runtime checks and real health/readiness passed. No forced resolution or private library patch.
+- Alembic 0002_identity applied to existing PostgreSQL 18.7/pgvector 0.8.7. Private identity schema/tables belong to NOLOGIN owner; identity role has CRUD only, business runtime cannot read hashes/session records. Boolean validity helper has a non-owner NOLOGIN role, fixed path, narrow column SELECT and no PUBLIC EXECUTE or final schema CREATE. No tenant tables/RLS.
+- Four actual routes: GET csrf, POST login, GET me, POST logout under /api/v1/auth. Argon2id, digest-only tokens, atomic preauth consumption/issuance, invalidation trigger, worker bound two, pools two each, immutable Actor and business transaction validity checks. Guarded interactive local-only dev-user CLI; no automatic account or login frontend.
+- Integrated evidence: **104 backend passed; 0 failed; 0 skipped** = original 31 + 57 new application authentication/real PostgreSQL cases + 16 configuration/CI-gate unit cases. Dedicated auth gate executed all 57, original DB gate all nine; both reject skips. Strict mypy 52 sources, Ruff lint/92-file format, five frontend tests, TypeScript/build, lock and docs checks passed. Final source/index/secret checks precede commit.
+- Review found and fixed hash-upgrade overwrite of a concurrent password change using a locked current-hash recheck; dedicated real PostgreSQL race test passes. Password-upgrade adapter commit remains isolated from issuance. No unresolved critical test failures.
+- Actual direct/proxy readiness and liveness HTTP 200; proxy CSRF 200, anonymous me 401, foreign Origin 403. Read-only main-database role/helper audit passed. Test database/owner-only state removed and catalog absence verified; application users remain zero and both runtimes remain ready.
+- Local API/ASGI evidence only. GitHub Actions, browser/TLS/reverse-proxy trust, distributed throttling, deployment recovery and full tenant authorization NOT RUN/NOT IMPLEMENTED. Multi-tab CSRF requires fresh bootstrap and deliberate retry; see authentication documentation. No inference or paid service run.
+- Full commands, file/test review targets, resolved failures, limitations and future gates: [P1.2a report](docs/reports/P1.2a-authentication-integration-report.md), [authentication contract](docs/authentication.md), [setup](docs/setup.md). Stop for independent review; proposed P1.2b is not implementation authority.
+
+## Historical P1.A.2 isolated experiment
 
 - P1.1 remains approved. User confirmed P1.A OPTION B and explicitly authorized the isolated SQLAlchemy 2.0.58 continuation. P1.2 remains unauthorized.
 - Recommendation **A — ADOPT CANDIDATE FOR REVIEW**, awaiting independent review. This permits no main-application downgrade or production authentication implementation.

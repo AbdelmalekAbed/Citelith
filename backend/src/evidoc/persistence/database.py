@@ -3,6 +3,8 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from evidoc.core.config import Settings
 
+SCHEMA_REVISION = "0002_identity"
+
 
 def create_database_engine(settings: Settings) -> Engine:
     return create_engine(
@@ -12,6 +14,7 @@ def create_database_engine(settings: Settings) -> Engine:
         pool_timeout=3,
         pool_pre_ping=True,
         hide_parameters=True,
+        isolation_level="READ COMMITTED",
         connect_args={"connect_timeout": 3, "options": "-c statement_timeout=3000"},
     )
 
@@ -30,6 +33,6 @@ def database_ready(engine: Engine) -> bool:
             revision: object = connection.execute(
                 text("SELECT version_num FROM evidoc.alembic_version")
             ).scalar_one()
-            return identity is True and revision == "0001_foundation"
+            return identity is True and revision == SCHEMA_REVISION
     except SQLAlchemyError:
         return False

@@ -10,7 +10,10 @@ from fastapi.responses import JSONResponse, Response
 from pydantic import ValidationError
 from starlette.exceptions import HTTPException
 
+from evidoc.api.auth import router as auth_router
 from evidoc.api.health import router
+from evidoc.auth.errors import AuthFailure
+from evidoc.auth.service import AuthResources
 from evidoc.core.config import Settings, get_settings
 from evidoc.core.logging import configure_logging
 from evidoc.persistence.database import create_database_engine
@@ -29,7 +32,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.database = create_database_engine(resolved)
         try:
-            yield
+            app.state.auth = await AuthResources.create(resolved, app.state.database)
+            try:
+                yield
+            finally:
+                await app.state.auth.close()
         finally:
             app.state.database.dispose()
 
@@ -88,5 +95,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def http_error(request: Request, error: HTTPException) -> JSONResponse:
         return problem(request, error.status_code, "Request could not be completed", "http_error")
 
+    @app.exception_handler(AuthFailure)
+    async def auth_error(request: Request, error: AuthFailure) -> JSONResponse:
+        return problem(request, error.status, "Authentication request rejected", "auth_failure")
+
     app.include_router(router, prefix="/api/v1")
+    app.include_router(auth_router, prefix="/api/v1")
     return app

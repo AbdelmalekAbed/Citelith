@@ -37,7 +37,10 @@ def test_liveness_does_not_connect_to_database(client: TestClient) -> None:
 @pytest.mark.parametrize("available, expected", [(True, 200), (False, 503)])
 def test_readiness_states(client: TestClient, available: bool, expected: int) -> None:
     # These are HTTP contract tests, not real database connectivity evidence.
-    with patch("evidoc.api.health.database_ready", return_value=available):
+    with (
+        patch("evidoc.api.health.database_ready", return_value=available),
+        patch("evidoc.api.health.identity_ready", return_value=available),
+    ):
         response = client.get("/api/v1/health/ready")
     assert response.status_code == expected
     assert response.json() == {"status": "ready" if available else "not_ready"}
@@ -58,9 +61,16 @@ def test_unexpected_error_does_not_disclose_details(client: TestClient) -> None:
     assert "private DSN" not in response.text
 
 
-def test_openapi_limits_scope_to_health(client: TestClient) -> None:
+def test_openapi_limits_scope_to_health_and_minimal_auth(client: TestClient) -> None:
     schema = client.get("/api/openapi.json").json()
-    assert set(schema["paths"]) == {"/api/v1/health/live", "/api/v1/health/ready"}
+    assert set(schema["paths"]) == {
+        "/api/v1/health/live",
+        "/api/v1/health/ready",
+        "/api/v1/auth/csrf",
+        "/api/v1/auth/login",
+        "/api/v1/auth/me",
+        "/api/v1/auth/logout",
+    }
 
 
 def test_config_rejects_privileged_identity_and_real_inference() -> None:

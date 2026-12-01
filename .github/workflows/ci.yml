@@ -32,6 +32,7 @@ jobs:
       - name: Check source and unit tests
         run: |
           python3 scripts/init_local.py
+          python3 scripts/init_auth_local.py
           uv run --no-sync ruff check .
           uv run --no-sync ruff format --check .
           uv run --no-sync mypy
@@ -40,6 +41,7 @@ jobs:
           npm --prefix frontend test
           npm --prefix frontend run build
           python3 scripts/check_docs.py
+          python3 scripts/check_secrets.py
   integration:
     needs: foundation
     runs-on: ubuntu-24.04
@@ -61,18 +63,28 @@ jobs:
           uv sync --locked
           npm --prefix frontend ci --ignore-scripts
           python3 scripts/init_local.py
+          python3 scripts/init_auth_local.py
       - name: Start real database and migrate
         run: |
           docker compose up -d --wait
+          uv run --no-sync python scripts/provision_identity_role.py
           uv run --no-sync alembic upgrade head
           uv run --no-sync python scripts/check_database.py
           uv run --no-sync python scripts/check_integration.py
+          uv run --no-sync python scripts/auth_test_database.py create
+          uv run --no-sync python scripts/check_auth_integration.py
           uv run --no-sync python scripts/check_recovery.py
       - name: Check live API and frontend proxy
         run: |
           uv run --no-sync uvicorn evidoc.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log > /tmp/evidoc-api.log 2>&1 &
           npm --prefix frontend run dev > /tmp/evidoc-web.log 2>&1 &
           python3 scripts/check_connectivity.py
+      - name: Remove only recorded disposable auth test database
+        if: always()
+        run: |
+          if test -f .cache/p1.2a/test-database.json; then
+            uv run --no-sync python scripts/auth_test_database.py drop
+          fi
       - name: Stop services without removing persistent data
         if: always()
         run: docker compose down

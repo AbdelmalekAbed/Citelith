@@ -34,7 +34,10 @@ packages = ["backend/src/evidoc"]
 
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]
-markers = ["integration: requires the real configured PostgreSQL instance"]
+markers = [
+  "integration: requires the real configured PostgreSQL instance",
+  "auth_integration: integrated auth against a dedicated real PostgreSQL database",
+]
 addopts = "-ra"
 
 [tool.ruff]

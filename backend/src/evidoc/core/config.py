@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -14,11 +14,19 @@ class Settings(BaseSettings):
     environment: Literal["local", "test"] = "local"
     db_host: str = Field(default="127.0.0.1", min_length=1)
     db_port: int = Field(default=55432, ge=1, le=65535)
-    db_name: Literal["evidoc"] = "evidoc"
+    db_name: str = Field(default="evidoc", pattern=r"^evidoc(?:_test_[0-9a-f]{12})?$")
     db_user: Literal["evidoc_runtime"] = "evidoc_runtime"
     db_password: SecretStr
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     inference_mode: Literal["mock"] = "mock"
+    auth_origin: str = "https://localhost"
+    auth_allow_http_loopback: bool = False
+
+    @model_validator(mode="after")
+    def restrict_test_database(self) -> "Settings":
+        if self.db_name != "evidoc" and self.environment != "test":
+            raise ValueError("Disposable database names require test environment")
+        return self
 
     @field_validator("db_password")
     @classmethod
