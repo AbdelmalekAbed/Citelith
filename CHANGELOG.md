@@ -1,5 +1,13 @@
 # Changelog
 
+## P1.3a — secure workspace foundation, awaiting review (2026-12-01)
+
+- Recorded P1.2b approval/P1.3a scope and pre-implementation permissions plan. Added migration0003 UUID workspaces/memberships, lifecycle/role/FK constraints, forced RLS, narrow non-owner NOLOGIN boolean helper and deferred atomic/last-owner invariants.
+- Added create/list/detail APIs with validated Actor, CSRF, actor-scoped idempotency, cursor pagination, fresh membership authorization and generic errors. No tenant administration UI, documents or inference.
+- Added transaction-local app context and explicit business pool cleanup/invalidation, with actual cancellation, committed contamination and pool-size-one evidence. Documented controlled arbitrary-SQL GUC forgery limit rather than claiming unforgeable context.
+- Passed 179 backend tests (all108 baseline +65 actual tenant +6 gate-unit), unchanged28 frontend and six actual Chrome auth cases, zero skips; strict typing/lint/build and real main role/RLS/HTTP checks. Fixed archived discovery filtering before main migration; no policy weakening.
+- Added fail-closed tenant CI, current security/API/setup/review docs and sanitized results. Removed only recorded disposable DB/private state; no main users/workspaces seeded, Docker/permission/volume operation, paid service, deployment, remote/push or later milestone.
+
 ## P1.2b — frontend authentication and real-browser proof (2026-12-01)
 
 - Recorded user approval of P1.2a and bounded P1.2b authorization; audited critical backend modules/grants before frontend changes.

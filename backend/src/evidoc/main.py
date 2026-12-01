@@ -12,11 +12,13 @@ from starlette.exceptions import HTTPException
 
 from evidoc.api.auth import router as auth_router
 from evidoc.api.health import router
+from evidoc.api.workspaces import router as workspace_router
 from evidoc.auth.errors import AuthFailure
 from evidoc.auth.service import AuthResources
 from evidoc.core.config import Settings, get_settings
 from evidoc.core.logging import configure_logging
 from evidoc.persistence.database import create_database_engine
+from evidoc.workspaces.context import WorkspaceFailure
 
 logger = logging.getLogger("evidoc")
 
@@ -113,6 +115,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             )
         return response
 
+    @app.exception_handler(WorkspaceFailure)
+    async def workspace_error(request: Request, error: WorkspaceFailure) -> JSONResponse:
+        return problem(
+            request,
+            error.status,
+            "Workspace request could not be completed",
+            "workspace_unavailable",
+        )
+
+    app.include_router(workspace_router, prefix="/api/v1")
     app.include_router(router, prefix="/api/v1")
     app.include_router(auth_router, prefix="/api/v1")
     return app

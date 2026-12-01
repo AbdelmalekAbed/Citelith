@@ -1,15 +1,19 @@
-from sqlalchemy import Engine, create_engine, text
+from typing import cast
+
+import psycopg
+from sqlalchemy import Engine, create_engine, event, text
 from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.pool import ConnectionPoolEntry, PoolResetState
 
 from evidoc.core.config import Settings
 
-SCHEMA_REVISION = "0002_identity"
+SCHEMA_REVISION = "0003_workspaces"
 
 
-def create_database_engine(settings: Settings) -> Engine:
-    return create_engine(
+def create_database_engine(settings: Settings, *, pool_size: int = 2) -> Engine:
+    engine = create_engine(
         settings.database_url,
-        pool_size=2,
+        pool_size=pool_size,
         max_overflow=0,
         pool_timeout=3,
         pool_pre_ping=True,
@@ -17,6 +21,35 @@ def create_database_engine(settings: Settings) -> Engine:
         isolation_level="READ COMMITTED",
         connect_args={"connect_timeout": 3, "options": "-c statement_timeout=3000"},
     )
+
+    event.listen(engine, "reset", reset_business_connection)
+    return engine
+
+
+def clear_session_context(connection: psycopg.Connection[tuple[object, ...]]) -> None:
+    connection.rollback()
+    previous = connection.autocommit
+    connection.autocommit = True
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("RESET ROLE")
+            cursor.execute("RESET ALL")
+            cursor.execute("SET statement_timeout='3000'")
+            cursor.execute("SET default_transaction_isolation='read committed'")
+    finally:
+        connection.autocommit = previous
+
+
+def reset_business_connection(
+    raw: object, record: ConnectionPoolEntry, state: PoolResetState
+) -> None:
+    if state.terminate_only:
+        return
+    try:
+        clear_session_context(cast(psycopg.Connection[tuple[object, ...]], raw))
+    except Exception:
+        record.invalidate()
+        raise RuntimeError("Business connection context reset failed") from None
 
 
 def database_ready(engine: Engine) -> bool:

@@ -1,6 +1,6 @@
 # Authentication contract and security boundaries
 
-P1.2a is approved for local development; P1.2b frontend integration awaits independent review. No full tenant authorization or production certification. Architecture/maintenance decision: [DECISIONS](../DECISIONS.md); measured acceptance: [report](reports/P1.2a-authentication-integration-report.md).
+P1.2a is approved for local development; P1.2b frontend is approved for local development. P1.3a adds separately reviewed [workspace APIs/RLS](tenant-isolation.md); me remains UUID-only. No full tenant authorization or production certification. Architecture/maintenance decision: [DECISIONS](../DECISIONS.md); measured acceptance: [report](reports/P1.2a-authentication-integration-report.md).
 
 ## Routes and client sequence
 
@@ -52,4 +52,4 @@ uv run --no-sync python scripts/check_auth_database.py
 
 ## Future review gates
 
-P1.2b implemented local client login/session/CSRF UX and real Chrome two-tab/recovery tests; see its [report](reports/P1.2b-frontend-authentication-report.md). Explicitly schedule real browser/TLS/cookie/proxy trust/body-limit checks before any exposure, distributed abuse protection/credential policy, dependency advisory review and identity-secret rotation/backup/restore before deployment. Tenant authorization, forced RLS, business transaction serialization and cross-workspace denial tests require a separately authorized tenant milestone. No endpoint here authorizes a workspace or accesses documents.
+P1.2b implemented local client login/session/CSRF UX and real Chrome two-tab/recovery tests; see its [report](reports/P1.2b-frontend-authentication-report.md). Explicitly schedule real browser/TLS/cookie/proxy trust/body-limit checks before any exposure, distributed abuse protection/credential policy, dependency advisory review and identity-secret rotation/backup/restore before deployment. P1.3a verifies workspace/membership RLS and cross-workspace denial only; future document authorization and stronger business transaction serialization require separate scope. No endpoint here authorizes a workspace or accesses documents.

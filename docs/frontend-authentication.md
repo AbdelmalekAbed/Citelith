@@ -1,6 +1,6 @@
 # Frontend authentication and browser verification
 
-P1.2a backend is approved for local development. P1.2b is implemented, awaiting independent review. The [report](reports/P1.2b-frontend-authentication-report.md) separates mocked component, actual database and actual browser evidence. No full tenant/workspace, document/RAG or deployment authorization.
+P1.2a backend is approved for local development. P1.2b is approved for local development. P1.3a adds API-only [tenant isolation](tenant-isolation.md), awaiting review; frontend auth contracts stay unchanged. The [report](reports/P1.2b-frontend-authentication-report.md) separates mocked component, actual database and actual browser evidence. No full tenant/workspace, document/RAG or deployment authorization.
 
 ## Client contract
 

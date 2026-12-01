@@ -5,7 +5,7 @@ import json
 import anyio
 from evidoc.auth.service import AuthResources
 from evidoc.core.config import get_settings
-from evidoc.persistence.database import create_database_engine, database_ready
+from evidoc.persistence.database import SCHEMA_REVISION, create_database_engine, database_ready
 from sqlalchemy import text
 
 
@@ -121,7 +121,7 @@ async def main() -> None:
                 {
                     "postgresql": postgres,
                     "pgvector": vector,
-                    "revision": "0002_identity",
+                    "revision": SCHEMA_REVISION,
                     "business_runtime": "PASS",
                     "identity_runtime": "PASS",
                     "schema_database_owner": owner,

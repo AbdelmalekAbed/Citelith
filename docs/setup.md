@@ -1,8 +1,8 @@
 # Local setup and verification
 
-## P1.2b local application baseline
+## P1.3a local application baseline
 
-P1.2a was approved for local development and P1.2b alone authorized. The application retains SQLAlchemy 2.0.58/FastAPI Users 15.0.5/adapter 7.0.0, now with actual login/session/logout UI and cross-tab recovery. P1.2b verification: 108 backend, 28 frontend unit/component and six real Chrome tests passed, no skips. Read the [P1.2b report](reports/P1.2b-frontend-authentication-report.md) and [browser/identity instructions](frontend-authentication.md). Tenant/RAG and deployment remain unauthorized.
+P1.2b is approved for local development; P1.3a alone authorizes minimal workspace/membership APIs and PostgreSQL RLS. Root dependency locks/authentication/frontend contracts remain unchanged. Verification:179 backend (134 real PostgreSQL), unchanged28 frontend and six Chrome auth tests passed, no skips. See [tenant contract](tenant-isolation.md), [P1.3a report](reports/P1.3a-tenant-isolation-report.md) and [browser instructions](frontend-authentication.md). No documents/RAG/inference/deployment.
 
 ## Current verification status
 
@@ -45,17 +45,19 @@ docker compose config --quiet
 docker compose up -d --wait
 docker compose ps
 uv run --no-sync python scripts/provision_identity_role.py
+uv run --no-sync python scripts/provision_tenant_role.py
 uv run --no-sync alembic upgrade head
 uv run --no-sync alembic current
 uv run --no-sync python scripts/check_database.py
 uv run --no-sync python scripts/check_auth_database.py
+uv run --no-sync python scripts/check_tenant_database.py
 ```
 
-Postgres publishes only to `127.0.0.1:55432`; local applications use that address. Database name is `evidoc`. The PostgreSQL 18 volume mounts the parent `/var/lib/postgresql` path. Container initialization creates the original owner/migrator/runtime roles, schemas and vector extension. The explicit offline provisioner adds restricted identity/NOLOGIN helper roles using the existing private bootstrap credential. Alembic applies 0001_foundation and 0002_identity, creating the private identity entities/trigger and narrow session-validity helper. Initialization is one-time on an empty volume: restarting does not rotate passwords or rerun SQL. Do not delete a volume to repair a credential mismatch. Keep original credentials, or perform a separately reviewed rotation with the database administrator.
+Postgres publishes only to `127.0.0.1:55432`; local applications use that address. Database name is `evidoc`. The PostgreSQL 18 volume mounts the parent `/var/lib/postgresql` path. Container initialization creates the original owner/migrator/runtime roles, schemas and vector extension. The explicit offline provisioner adds restricted identity/NOLOGIN helper roles using the existing private bootstrap credential. Alembic applies 0001_foundation, 0002_identity and 0003_workspaces, creating reviewed identity and forced-RLS workspace/membership entities/helpers. Initialization is one-time on an empty volume: restarting does not rotate passwords or rerun SQL. Do not delete a volume to repair a credential mismatch. Keep original credentials, or perform a separately reviewed rotation with the database administrator.
 
 The official container entrypoint starts with root bootstrap and drops to postgres. Our small wrapper reads owner-only role-secret files before that drop, since local Compose bind-backed secrets do not portably remap ownership. The sourced init script clears those transient variables after role provisioning. The running database now has the expected roles, schemas and extension; Codex verified them over TCP after user-operated startup. Do not set executable mode on `infra/postgres/init.sh`; it must remain sourced by the official entrypoint. Do not enable shell tracing or SQL statement logging during secret provisioning.
 
-`evidoc_owner` is NOLOGIN and owns the database/application schema. `evidoc_migrator` is NOINHERIT and explicitly switches to owner only in the migration command. `evidoc_runtime` has CONNECT, schema USAGE and SELECT on Alembic metadata, with no ownership, CREATE, TEMP, TRUNCATE, superuser/BYPASSRLS or privileged role membership. The backend accepts only this runtime username. P1.2a adds a separate restricted `evidoc_identity` role with identity-table CRUD and a NOLOGIN `evidoc_session_fn` role with minimal column SELECT; the business runtime receives only EXECUTE on the validity helper. Neither login owns the database/schema or can assume privileged roles. Future worker roles, tenant tables and RLS require later authorization. This bootstrap is local-only and does not prove tenant isolation.
+`evidoc_owner` is NOLOGIN and owns the database/application schema. `evidoc_migrator` is NOINHERIT and explicitly switches to owner only in the migration command. `evidoc_runtime` has CONNECT, schema USAGE and SELECT on Alembic metadata, with no ownership, CREATE, TEMP, TRUNCATE, superuser/BYPASSRLS or privileged role membership. The backend accepts only this runtime username. P1.2a adds a separate restricted `evidoc_identity` role with identity-table CRUD and a NOLOGIN `evidoc_session_fn` role with minimal column SELECT; the business runtime receives only EXECUTE on the validity helper. Neither login owns the database/schema or can assume privileged roles. P1.3a adds forced-RLS workspaces/memberships and a NOLOGIN policy helper with selected-column reads only. Runtime creation uses column INSERT grants and scoped policies, never a privileged write connection. Worker roles and future document RLS require later authorization. This bootstrap is local-only and does not prove tenant isolation.
 
 ## Start the application
 
@@ -71,9 +73,9 @@ Terminal 2, repository root:
 npm --prefix frontend run dev
 ```
 
-Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic 0002_identity revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
+Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic 0003_workspaces revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
 
-Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For an intentional development identity and isolated real-browser checks, follow the frontend/browser guide above. No document or tenant workflow is exposed.
+Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For an intentional development identity and isolated real-browser checks, follow the frontend/browser guide above. No document or tenant administration UI is exposed.
 
 ## Checks
 
@@ -84,8 +86,9 @@ uv run --no-sync mypy
 uv run --no-sync pytest -m 'not integration'
 # Exclusively create/migrate an isolated auth test database; refuses pending state:
 uv run --no-sync python scripts/auth_test_database.py create
-EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 uv run --no-sync pytest
+EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 uv run --no-sync pytest
 uv run --no-sync python scripts/check_auth_integration.py
+uv run --no-sync python scripts/check_tenant_integration.py
 # Drop ONLY the recorded disposable DB after successful verification:
 uv run --no-sync python scripts/auth_test_database.py drop
 uv run --no-sync python scripts/check_integration.py
@@ -99,7 +102,7 @@ python3 scripts/check_docs.py
 python3 scripts/check_secrets.py
 ```
 
-Without the opt-in flags, ordinary pytest explicitly skips database suites. Use `-m 'not integration'` for 39 unit cases; it deselects rather than claims integration coverage. Acceptance requires both gates and, for the complete 108-case suite, both opt-in flags plus the recorded disposable auth database. Once enabled, unavailable PostgreSQL is a failure, never a mock/SQLite fallback. The dedicated CI job uses `check_integration.py`, which forces opt-in and also fails on skipped/missing/unsuccessful results or a case count other than nine. Use that wrapper for acceptance; update its expected count deliberately when the database suite changes. Its six unit tests use synthetic reports and provide no database proof. The separate `check_auth_integration.py` forces both flags and requires exactly 60 successful auth cases with zero skips; six new synthetic-report cases test that gate. CI runs actual Alembic upgrade/downgrade/re-upgrade in the empty disposable database before auth tests, then guarded cleanup; no app data is reset. Workflow inspection and local wrapper execution are not remote GitHub Actions evidence. HTTP unit tests and frontend fetch fixtures are mocked and cannot establish end-to-end connectivity. The connectivity script needs both live servers. The recovery script creates a unique temporary probe schema as the migrator, verifies data through a container restart, checks runtime readiness and removes only its own probe. Run it only on the local development database; it restarts that service. It tests restart persistence, not backup/restore or tenant isolation.
+Without the opt-in flags, ordinary pytest explicitly skips database suites. Use `-m 'not integration'` for 45 unit cases; it deselects rather than claims integration coverage. Acceptance requires all three gates and, for the complete 179-case suite, all three opt-in flags plus the recorded disposable auth database. Once enabled, unavailable PostgreSQL is a failure, never a mock/SQLite fallback. The dedicated CI job uses `check_integration.py`, which forces opt-in and also fails on skipped/missing/unsuccessful results or a case count other than nine. Use that wrapper for acceptance; update its expected count deliberately when the database suite changes. Its six unit tests use synthetic reports and provide no database proof. The separate `check_auth_integration.py` requires exactly60 auth cases; `check_tenant_integration.py` forces tenant opt-in and requires exactly65 real tenant cases with zero skips. The full179-case command needs all three flags and the recorded disposable DB; six new synthetic-report cases test that gate. CI runs actual Alembic upgrade/downgrade/re-upgrade in the empty disposable database before auth tests, then guarded cleanup; no app data is reset. Workflow inspection and local wrapper execution are not remote GitHub Actions evidence. HTTP unit tests and frontend fetch fixtures are mocked and cannot establish end-to-end connectivity. The connectivity script needs both live servers. The recovery script creates a unique temporary probe schema as the migrator, verifies data through a container restart, checks runtime readiness and removes only its own probe. Run it only on the local development database; it restarts that service. It tests restart persistence, not backup/restore or tenant isolation.
 
 ### Persistence when Docker requires user-operated sudo
 

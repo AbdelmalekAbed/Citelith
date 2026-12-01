@@ -1,0 +1,119 @@
+{
+  "backend": {
+    "by_module": {
+      "backend.tests.auth.test_browser_recovery": 3,
+      "backend.tests.auth.test_concurrency": 9,
+      "backend.tests.auth.test_credential_races": 3,
+      "backend.tests.auth.test_lifecycle": 9,
+      "backend.tests.auth.test_privileges": 4,
+      "backend.tests.auth.test_security": 32,
+      "backend.tests.tenant.test_api": 11,
+      "backend.tests.tenant.test_isolation": 33,
+      "backend.tests.tenant.test_privileges": 12,
+      "backend.tests.tenant.test_transactions": 9,
+      "backend.tests.test_auth_config": 11,
+      "backend.tests.test_auth_integration_gate": 6,
+      "backend.tests.test_database": 9,
+      "backend.tests.test_foundation": 10,
+      "backend.tests.test_integration_gate": 6,
+      "backend.tests.test_local_setup.LocalSetupTests": 1,
+      "backend.tests.test_recovery_state": 5,
+      "backend.tests.test_tenant_integration_gate": 6
+    },
+    "failed": 0,
+    "passed": 179,
+    "real_postgresql": 134,
+    "skipped": 0,
+    "unit": 45
+  },
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "DECISIONS.md",
+    "PROJECT_STATE.md",
+    "README.md",
+    "backend/migrations/versions/0003_workspaces.py",
+    "backend/src/evidoc/api/workspaces.py",
+    "backend/src/evidoc/main.py",
+    "backend/src/evidoc/persistence/database.py",
+    "backend/src/evidoc/workspaces/__init__.py",
+    "backend/src/evidoc/workspaces/context.py",
+    "backend/src/evidoc/workspaces/service.py",
+    "backend/tests/tenant/__init__.py",
+    "backend/tests/tenant/conftest.py",
+    "backend/tests/tenant/test_api.py",
+    "backend/tests/tenant/test_isolation.py",
+    "backend/tests/tenant/test_privileges.py",
+    "backend/tests/tenant/test_transactions.py",
+    "backend/tests/test_foundation.py",
+    "backend/tests/test_tenant_integration_gate.py",
+    "docs/authentication.md",
+    "docs/decisions/P1.3a-tenant-plan.md",
+    "docs/frontend-authentication.md",
+    "docs/reports/P1.3a-tenant-isolation-report.md",
+    "docs/reports/P1.3a-validation.json",
+    "docs/setup.md",
+    "docs/tenant-isolation.md",
+    "pyproject.toml",
+    "scripts/check_auth_database.py",
+    "scripts/check_tenant_database.py",
+    "scripts/check_tenant_integration.py",
+    "scripts/provision_tenant_role.py"
+  ],
+  "cleanup": {
+    "disposable_databases_remaining": 0,
+    "main_memberships": 0,
+    "main_users": 0,
+    "main_workspaces": 0,
+    "private_fixture_state_removed": true
+  },
+  "date": "2026-12-01",
+  "frontend_unit": {
+    "failed": 0,
+    "passed": 28,
+    "skipped": 0
+  },
+  "gates": {
+    "auth": 60,
+    "foundation": 9,
+    "skipped": 0,
+    "tenant": 65
+  },
+  "main_http": {
+    "anonymous_workspaces": 401,
+    "live": 200,
+    "proxy_ready": 200,
+    "ready": 200
+  },
+  "migration": "0003_workspaces",
+  "milestone": "P1.3a",
+  "not_run": [
+    "GitHub Actions",
+    "real TLS/reverse-proxy/public deployment",
+    "human accessibility acceptance",
+    "new backup/restore/persistence restart",
+    "future document RLS/inference"
+  ],
+  "quality": {
+    "frontend_build_exit": 0,
+    "markdown_documents": 30,
+    "mypy_sources": 71,
+    "relative_links": 118,
+    "ruff_exit": 0,
+    "ruff_format_files": 117,
+    "secret_scan_exit": 0,
+    "typescript_exit": 0
+  },
+  "real_chrome_auth": {
+    "browser": "Chrome 158.0.8127.88",
+    "downloaded": false,
+    "duration_ms": 7011.032,
+    "failed": 0,
+    "flaky": 0,
+    "passed": 6,
+    "playwright": "1.65.1",
+    "skipped": 0
+  },
+  "starting_commit": "13df42c07b0c5ccffdcc56365dfc8230e0880529"
+}

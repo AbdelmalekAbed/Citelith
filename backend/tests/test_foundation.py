@@ -70,6 +70,8 @@ def test_openapi_limits_scope_to_health_and_minimal_auth(client: TestClient) -> 
         "/api/v1/auth/login",
         "/api/v1/auth/me",
         "/api/v1/auth/logout",
+        "/api/v1/workspaces",
+        "/api/v1/workspaces/{workspace_id}",
     }
 
 

@@ -68,11 +68,13 @@ jobs:
         run: |
           docker compose up -d --wait
           uv run --no-sync python scripts/provision_identity_role.py
+          uv run --no-sync python scripts/provision_tenant_role.py
           uv run --no-sync alembic upgrade head
           uv run --no-sync python scripts/check_database.py
           uv run --no-sync python scripts/check_integration.py
           uv run --no-sync python scripts/auth_test_database.py create
           uv run --no-sync python scripts/check_auth_integration.py
+          uv run --no-sync python scripts/check_tenant_integration.py
           uv run --no-sync python scripts/check_recovery.py
       - name: Real Chrome authentication against isolated PostgreSQL
         run: |
