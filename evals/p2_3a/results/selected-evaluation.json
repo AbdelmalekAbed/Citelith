@@ -1,0 +1,1519 @@
+{
+  "dataset": {
+    "stage": "authored before retrieval",
+    "query_count": 40,
+    "no_answer_count": 8,
+    "document_count": 16,
+    "families": 8,
+    "files": {
+      "corpus.json": "a778906142e35a1ab36ae24dea111452225e38576cd4b1ffacb700b36623e049",
+      "queries.json": "46447413342221decd0fedfd140d57eb0747c5bed84acdf8d9bd87adbb460626",
+      "README.md": "c608b3822ad75d22625074fbf581c5ed9276dff6c33782ce42fb7173ab48d1b6"
+    }
+  },
+  "selected_profile": {
+    "strategy": "fixed",
+    "configuration": "english",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank_cd",
+    "size": 1000,
+    "overlap": 150,
+    "normalization": 32,
+    "top_k": 10,
+    "selected_using": "development only",
+    "frozen_inputs": {
+      "corpus.json": "a778906142e35a1ab36ae24dea111452225e38576cd4b1ffacb700b36623e049",
+      "queries.json": "46447413342221decd0fedfd140d57eb0747c5bed84acdf8d9bd87adbb460626",
+      "README.md": "c608b3822ad75d22625074fbf581c5ed9276dff6c33782ce42fb7173ab48d1b6"
+    }
+  },
+  "profile_sha256": "715c629254447ff246c656a013ee027c8b0f8507d20264291754466e0fe16fd9",
+  "splits": [
+    {
+      "split": "development",
+      "answerable": 16,
+      "unanswerable": 4,
+      "family_count": 4,
+      "metrics": {
+        "recall@1": 0.75,
+        "recall@3": 0.75,
+        "recall@5": 0.75,
+        "recall@10": 0.75,
+        "mrr@10": 0.75,
+        "ndcg@10": 0.75
+      },
+      "language_metrics": {
+        "en": {
+          "recall@1": 0.75,
+          "recall@3": 0.75,
+          "recall@5": 0.75,
+          "recall@10": 0.75,
+          "mrr@10": 0.75,
+          "ndcg@10": 0.75
+        },
+        "fr": {
+          "recall@1": 0.75,
+          "recall@3": 0.75,
+          "recall@5": 0.75,
+          "recall@10": 0.75,
+          "mrr@10": 0.75,
+          "ndcg@10": 0.75
+        }
+      },
+      "no_answer_empty": 4,
+      "latency_ms": {
+        "p50": 118.0468,
+        "p95": 133.7187,
+        "min": 98.4071,
+        "max": 143.5973
+      },
+      "cases": [
+        {
+          "id": "harbor-q1",
+          "language": "en",
+          "category": "exact",
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "results": [],
+          "latency_ms": 107.2293
+        },
+        {
+          "id": "harbor-q2",
+          "language": "en",
+          "category": "paraphrase",
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "results": [],
+          "latency_ms": 103.5258
+        },
+        {
+          "id": "harbor-q3",
+          "language": "en",
+          "category": "identifier",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "harbor-2",
+              "ordinal": 1,
+              "start": 0,
+              "end": 1000,
+              "score": 0.04761905,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 126.3993
+        },
+        {
+          "id": "harbor-q4",
+          "language": "en",
+          "category": "multi-term",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "harbor-2",
+              "ordinal": 2,
+              "start": 850,
+              "end": 1850,
+              "score": 0.014084508,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 121.8404
+        },
+        {
+          "id": "harbor-q5",
+          "language": "en",
+          "category": "no_answer",
+          "metrics": null,
+          "results": [],
+          "latency_ms": 101.2488
+        },
+        {
+          "id": "logistique-q1",
+          "language": "fr",
+          "category": "exact",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "logistique-1",
+              "ordinal": 1,
+              "start": 0,
+              "end": 1000,
+              "score": 0.024390245,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 120.5643
+        },
+        {
+          "id": "logistique-q2",
+          "language": "fr",
+          "category": "paraphrase",
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "results": [],
+          "latency_ms": 105.1981
+        },
+        {
+          "id": "logistique-q3",
+          "language": "fr",
+          "category": "identifier",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "logistique-2",
+              "ordinal": 1,
+              "start": 0,
+              "end": 1000,
+              "score": 0.032258064,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 122.5432
+        },
+        {
+          "id": "logistique-q4",
+          "language": "fr",
+          "category": "multi-term",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "logistique-2",
+              "ordinal": 2,
+              "start": 850,
+              "end": 1850,
+              "score": 0.016393444,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 128.8105
+        },
+        {
+          "id": "logistique-q5",
+          "language": "fr",
+          "category": "no_answer",
+          "metrics": null,
+          "results": [],
+          "latency_ms": 115.5293
+        },
+        {
+          "id": "components-q1",
+          "language": "en",
+          "category": "identifier",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "components-1",
+              "ordinal": 1,
+              "start": 0,
+              "end": 1000,
+              "score": 0.019607844,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 143.5973
+        },
+        {
+          "id": "components-q2",
+          "language": "en",
+          "category": "exact",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "components-1",
+              "ordinal": 2,
+              "start": 850,
+              "end": 1850,
+              "score": 0.016393444,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 132.1515
+        },
+        {
+          "id": "components-q3",
+          "language": "en",
+          "category": "paraphrase",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "components-2",
+              "ordinal": 1,
+              "start": 0,
+              "end": 1000,
+              "score": 0.016393444,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 133.7187
+        },
+        {
+          "id": "components-q4",
+          "language": "en",
+          "category": "multi-term",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "components-2",
+              "ordinal": 2,
+              "start": 850,
+              "end": 1850,
+              "score": 0.019607844,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 130.0463
+        },
+        {
+          "id": "components-q5",
+          "language": "en",
+          "category": "no_answer",
+          "metrics": null,
+          "results": [],
+          "latency_ms": 98.4071
+        },
+        {
+          "id": "finance-q1",
+          "language": "fr",
+          "category": "paraphrase",
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "results": [],
+          "latency_ms": 99.831
+        },
+        {
+          "id": "finance-q2",
+          "language": "fr",
+          "category": "identifier",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "finance-1",
+              "ordinal": 2,
+              "start": 850,
+              "end": 1850,
+              "score": 0.019607844,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 132.6803
+        },
+        {
+          "id": "finance-q3",
+          "language": "fr",
+          "category": "multi-term",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "finance-2",
+              "ordinal": 1,
+              "start": 0,
+              "end": 1000,
+              "score": 0.014084508,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 112.1771
+        },
+        {
+          "id": "finance-q4",
+          "language": "fr",
+          "category": "exact",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "finance-2",
+              "ordinal": 2,
+              "start": 850,
+              "end": 1850,
+              "score": 0.032258064,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 112.309
+        },
+        {
+          "id": "finance-q5",
+          "language": "fr",
+          "category": "no_answer",
+          "metrics": null,
+          "results": [],
+          "latency_ms": 99.9003
+        }
+      ]
+    },
+    {
+      "split": "held_out",
+      "answerable": 16,
+      "unanswerable": 4,
+      "family_count": 4,
+      "metrics": {
+        "recall@1": 0.75,
+        "recall@3": 0.75,
+        "recall@5": 0.75,
+        "recall@10": 0.75,
+        "mrr@10": 0.75,
+        "ndcg@10": 0.75
+      },
+      "language_metrics": {
+        "en": {
+          "recall@1": 0.75,
+          "recall@3": 0.75,
+          "recall@5": 0.75,
+          "recall@10": 0.75,
+          "mrr@10": 0.75,
+          "ndcg@10": 0.75
+        },
+        "fr": {
+          "recall@1": 0.75,
+          "recall@3": 0.75,
+          "recall@5": 0.75,
+          "recall@10": 0.75,
+          "mrr@10": 0.75,
+          "ndcg@10": 0.75
+        }
+      },
+      "no_answer_empty": 4,
+      "latency_ms": {
+        "p50": 113.31735,
+        "p95": 135.796,
+        "min": 96.4213,
+        "max": 136.0541
+      },
+      "cases": [
+        {
+          "id": "workplace-q1",
+          "language": "en",
+          "category": "exact",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "workplace-1",
+              "ordinal": 1,
+              "start": 0,
+              "end": 1000,
+              "score": 0.04761905,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 108.856
+        },
+        {
+          "id": "workplace-q2",
+          "language": "en",
+          "category": "paraphrase",
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "results": [],
+          "latency_ms": 96.4213
+        },
+        {
+          "id": "workplace-q3",
+          "language": "en",
+          "category": "identifier",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "workplace-2",
+              "ordinal": 1,
+              "start": 0,
+              "end": 1000,
+              "score": 0.019607844,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 114.476
+        },
+        {
+          "id": "workplace-q4",
+          "language": "en",
+          "category": "multi-term",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "workplace-2",
+              "ordinal": 2,
+              "start": 850,
+              "end": 1850,
+              "score": 0.032258064,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 112.1587
+        },
+        {
+          "id": "workplace-q5",
+          "language": "en",
+          "category": "no_answer",
+          "metrics": null,
+          "results": [],
+          "latency_ms": 100.8302
+        },
+        {
+          "id": "services-q1",
+          "language": "fr",
+          "category": "exact",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "services-1",
+              "ordinal": 1,
+              "start": 0,
+              "end": 1000,
+              "score": 0.032258064,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 119.8464
+        },
+        {
+          "id": "services-q2",
+          "language": "fr",
+          "category": "paraphrase",
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "results": [],
+          "latency_ms": 102.3962
+        },
+        {
+          "id": "services-q3",
+          "language": "fr",
+          "category": "identifier",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "services-2",
+              "ordinal": 1,
+              "start": 0,
+              "end": 1000,
+              "score": 0.024390245,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 119.0075
+        },
+        {
+          "id": "services-q4",
+          "language": "fr",
+          "category": "multi-term",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "services-2",
+              "ordinal": 2,
+              "start": 850,
+              "end": 1850,
+              "score": 0.024390245,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 120.4911
+        },
+        {
+          "id": "services-q5",
+          "language": "fr",
+          "category": "no_answer",
+          "metrics": null,
+          "results": [],
+          "latency_ms": 106.7539
+        },
+        {
+          "id": "maintenance-q1",
+          "language": "en",
+          "category": "identifier",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "maintenance-1",
+              "ordinal": 1,
+              "start": 0,
+              "end": 1000,
+              "score": 0.032258064,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 126.0524
+        },
+        {
+          "id": "maintenance-q2",
+          "language": "en",
+          "category": "exact",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "maintenance-1",
+              "ordinal": 2,
+              "start": 850,
+              "end": 1850,
+              "score": 0.04761905,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 126.0163
+        },
+        {
+          "id": "maintenance-q3",
+          "language": "en",
+          "category": "paraphrase",
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "results": [],
+          "latency_ms": 101.2736
+        },
+        {
+          "id": "maintenance-q4",
+          "language": "en",
+          "category": "multi-term",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "maintenance-2",
+              "ordinal": 2,
+              "start": 850,
+              "end": 1850,
+              "score": 0.014084508,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 133.9165
+        },
+        {
+          "id": "maintenance-q5",
+          "language": "en",
+          "category": "no_answer",
+          "metrics": null,
+          "results": [],
+          "latency_ms": 99.3451
+        },
+        {
+          "id": "records-q1",
+          "language": "fr",
+          "category": "paraphrase",
+          "metrics": {
+            "recall@1": 0.0,
+            "recall@3": 0.0,
+            "recall@5": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          },
+          "results": [],
+          "latency_ms": 100.1713
+        },
+        {
+          "id": "records-q2",
+          "language": "fr",
+          "category": "identifier",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "records-1",
+              "ordinal": 2,
+              "start": 850,
+              "end": 1850,
+              "score": 0.024390245,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 131.5017
+        },
+        {
+          "id": "records-q3",
+          "language": "fr",
+          "category": "multi-term",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "records-2",
+              "ordinal": 1,
+              "start": 0,
+              "end": 1000,
+              "score": 0.024390245,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 135.796
+        },
+        {
+          "id": "records-q4",
+          "language": "fr",
+          "category": "exact",
+          "metrics": {
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          },
+          "results": [
+            {
+              "document": "records-2",
+              "ordinal": 2,
+              "start": 850,
+              "end": 1850,
+              "score": 0.024390245,
+              "gold_groups": [
+                "support"
+              ]
+            }
+          ],
+          "latency_ms": 136.0541
+        },
+        {
+          "id": "records-q5",
+          "language": "fr",
+          "category": "no_answer",
+          "metrics": null,
+          "results": [],
+          "latency_ms": 102.0636
+        }
+      ]
+    }
+  ],
+  "index_counts": {
+    "harbor-1": 3,
+    "harbor-2": 3,
+    "logistique-1": 3,
+    "logistique-2": 3,
+    "components-1": 3,
+    "components-2": 3,
+    "finance-1": 3,
+    "finance-2": 3,
+    "workplace-1": 3,
+    "workplace-2": 3,
+    "services-1": 3,
+    "services-2": 3,
+    "maintenance-1": 3,
+    "maintenance-2": 3,
+    "records-1": 3,
+    "records-2": 3
+  },
+  "relation_sizes": {
+    "chunks": {
+      "table_bytes": 114688,
+      "index_bytes": 114688,
+      "total_bytes": 229376
+    },
+    "index_runs": {
+      "table_bytes": 32768,
+      "index_bytes": 65536,
+      "total_bytes": 98304
+    }
+  },
+  "query_plans": {
+    "normal": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 49.25,
+          "Total Cost": 49.25,
+          "Plan Rows": 1,
+          "Plan Width": 682,
+          "Disabled": false,
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 49.25,
+              "Total Cost": 49.25,
+              "Plan Rows": 1,
+              "Plan Width": 682,
+              "Disabled": false,
+              "Sort Key": [
+                "(ts_rank_cd(ch.terms, '''fiction'''::tsquery, 32)) DESC",
+                "ch.document_id",
+                "ch.ordinal",
+                "ch.id"
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Result",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 0.67,
+                  "Total Cost": 49.24,
+                  "Plan Rows": 1,
+                  "Plan Width": 682,
+                  "Disabled": false,
+                  "One-Time Filter": "((current_setting('app.access_mode'::text, true) = 'workspace'::text) AND (evidoc.context_uuid('app.workspace_id'::text) = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid))",
+                  "Plans": [
+                    {
+                      "Node Type": "Nested Loop",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Join Type": "Inner",
+                      "Startup Cost": 0.67,
+                      "Total Cost": 49.23,
+                      "Plan Rows": 1,
+                      "Plan Width": 710,
+                      "Disabled": false,
+                      "Inner Unique": true,
+                      "Join Filter": "((v.id = d.current_version_id) AND (d.id = ch.document_id) AND (ch.source_generation = d.generation))",
+                      "Plans": [
+                        {
+                          "Node Type": "Nested Loop",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Join Type": "Inner",
+                          "Startup Cost": 0.27,
+                          "Total Cost": 40.55,
+                          "Plan Rows": 1,
+                          "Plan Width": 742,
+                          "Disabled": false,
+                          "Inner Unique": true,
+                          "Join Filter": "(ch.version_id = v.id)",
+                          "Plans": [
+                            {
+                              "Node Type": "Nested Loop",
+                              "Parent Relationship": "Outer",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Join Type": "Inner",
+                              "Startup Cost": 0.15,
+                              "Total Cost": 23.72,
+                              "Plan Rows": 1,
+                              "Plan Width": 356,
+                              "Disabled": false,
+                              "Inner Unique": true,
+                              "Join Filter": "(ir.id = ch.extraction_id)",
+                              "Plans": [
+                                {
+                                  "Node Type": "Nested Loop",
+                                  "Parent Relationship": "Outer",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Join Type": "Inner",
+                                  "Startup Cost": 0.15,
+                                  "Total Cost": 22.71,
+                                  "Plan Rows": 1,
+                                  "Plan Width": 352,
+                                  "Disabled": false,
+                                  "Inner Unique": true,
+                                  "Join Filter": "(sp.id = ch.span_id)",
+                                  "Plans": [
+                                    {
+                                      "Node Type": "Nested Loop",
+                                      "Parent Relationship": "Outer",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Join Type": "Inner",
+                                      "Startup Cost": 0.15,
+                                      "Total Cost": 20.69,
+                                      "Plan Rows": 1,
+                                      "Plan Width": 224,
+                                      "Disabled": false,
+                                      "Inner Unique": true,
+                                      "Join Filter": "(ch.index_id = idx.id)",
+                                      "Plans": [
+                                        {
+                                          "Node Type": "Index Scan",
+                                          "Parent Relationship": "Outer",
+                                          "Parallel Aware": false,
+                                          "Async Capable": false,
+                                          "Scan Direction": "Forward",
+                                          "Index Name": "ix_chunks_workspace",
+                                          "Relation Name": "chunks",
+                                          "Alias": "ch",
+                                          "Startup Cost": 0.15,
+                                          "Total Cost": 14.55,
+                                          "Plan Rows": 1,
+                                          "Plan Width": 224,
+                                          "Disabled": false,
+                                          "Index Cond": "(workspace_id = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid)",
+                                          "Filter": "((status = 'published'::text) AND evidoc.index_source_live(workspace_id, document_id, version_id, extraction_id, source_generation, span_id) AND (ANY ((workspace_id = (hashed SubPlan 2).col1) AND (index_id = (hashed SubPlan 2).col2))) AND (terms @@ '''fiction'''::tsquery))",
+                                          "Plans": [
+                                            {
+                                              "Node Type": "Seq Scan",
+                                              "Parent Relationship": "SubPlan",
+                                              "Subplan Name": "SubPlan 2",
+                                              "Parallel Aware": false,
+                                              "Async Capable": false,
+                                              "Relation Name": "index_runs",
+                                              "Alias": "ir_1",
+                                              "Startup Cost": 0.0,
+                                              "Total Cost": 6.04,
+                                              "Plan Rows": 1,
+                                              "Plan Width": 32,
+                                              "Disabled": false,
+                                              "Filter": "((status <> 'purged'::text) AND (status = 'succeeded'::text) AND evidoc.index_source_live(workspace_id, document_id, version_id, extraction_id, source_generation, span_id))"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "Node Type": "Seq Scan",
+                                          "Parent Relationship": "Inner",
+                                          "Parallel Aware": false,
+                                          "Async Capable": false,
+                                          "Relation Name": "index_runs",
+                                          "Alias": "idx",
+                                          "Startup Cost": 0.0,
+                                          "Total Cost": 6.13,
+                                          "Plan Rows": 1,
+                                          "Plan Width": 32,
+                                          "Disabled": false,
+                                          "Filter": "((status <> 'purged'::text) AND (workspace_id = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid) AND (status = 'succeeded'::text) AND (config_sha = '715c629254447ff246c656a013ee027c8b0f8507d20264291754466e0fe16fd9'::text) AND evidoc.index_source_live(workspace_id, document_id, version_id, extraction_id, source_generation, span_id))"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "Node Type": "Seq Scan",
+                                      "Parent Relationship": "Inner",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Relation Name": "source_spans",
+                                      "Alias": "sp",
+                                      "Startup Cost": 0.0,
+                                      "Total Cost": 2.0,
+                                      "Plan Rows": 1,
+                                      "Plan Width": 160,
+                                      "Disabled": false,
+                                      "Filter": "((status = 'published'::text) AND (workspace_id = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid) AND evidoc.extraction_source_live(workspace_id, document_id, version_id, source_generation) AND (ANY ((run_id = (hashed SubPlan 4).col1) AND (workspace_id = (hashed SubPlan 4).col2))))",
+                                      "Plans": [
+                                        {
+                                          "Node Type": "Seq Scan",
+                                          "Parent Relationship": "SubPlan",
+                                          "Subplan Name": "SubPlan 4",
+                                          "Parallel Aware": false,
+                                          "Async Capable": false,
+                                          "Relation Name": "ingestion_runs",
+                                          "Alias": "r",
+                                          "Startup Cost": 0.0,
+                                          "Total Cost": 1.0,
+                                          "Plan Rows": 1,
+                                          "Plan Width": 32,
+                                          "Disabled": false,
+                                          "Filter": "((status <> 'purged'::text) AND (status = 'succeeded'::text) AND evidoc.extraction_source_live(workspace_id, document_id, version_id, source_generation))"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "Node Type": "Seq Scan",
+                                  "Parent Relationship": "Inner",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Relation Name": "ingestion_runs",
+                                  "Alias": "ir",
+                                  "Startup Cost": 0.0,
+                                  "Total Cost": 1.0,
+                                  "Plan Rows": 1,
+                                  "Plan Width": 36,
+                                  "Disabled": false,
+                                  "Filter": "((status <> 'purged'::text) AND (workspace_id = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid) AND (status = 'succeeded'::text) AND evidoc.extraction_source_live(workspace_id, document_id, version_id, source_generation))"
+                                }
+                              ]
+                            },
+                            {
+                              "Node Type": "Index Scan",
+                              "Parent Relationship": "Inner",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Scan Direction": "Forward",
+                              "Index Name": "uq_live_workspace_hash",
+                              "Relation Name": "document_versions",
+                              "Alias": "v",
+                              "Startup Cost": 0.12,
+                              "Total Cost": 16.82,
+                              "Plan Rows": 1,
+                              "Plan Width": 402,
+                              "Disabled": false,
+                              "Index Cond": "(workspace_id = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid)",
+                              "Filter": "((status = 'stored'::text) AND evidoc.membership_ok(workspace_id) AND (ANY ((workspace_id = (hashed SubPlan 6).col1) AND (document_id = (hashed SubPlan 6).col2))))",
+                              "Plans": [
+                                {
+                                  "Node Type": "Index Only Scan",
+                                  "Parent Relationship": "SubPlan",
+                                  "Subplan Name": "SubPlan 6",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Scan Direction": "Forward",
+                                  "Index Name": "ix_documents_workspace",
+                                  "Relation Name": "documents",
+                                  "Alias": "d_1",
+                                  "Startup Cost": 0.39,
+                                  "Total Cost": 8.67,
+                                  "Plan Rows": 1,
+                                  "Plan Width": 32,
+                                  "Disabled": false,
+                                  "Index Cond": "((workspace_id = evidoc.context_uuid('app.workspace_id'::text)) AND (status = ANY ('{receiving,active}'::text[])) AND (status = ANY ('{receiving,active}'::text[])))",
+                                  "Filter": "((current_setting('app.access_mode'::text, true) = 'workspace'::text) AND evidoc.membership_ok(workspace_id))"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "Node Type": "Index Scan",
+                          "Parent Relationship": "Inner",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Scan Direction": "Forward",
+                          "Index Name": "ix_documents_workspace",
+                          "Relation Name": "documents",
+                          "Alias": "d",
+                          "Startup Cost": 0.14,
+                          "Total Cost": 8.41,
+                          "Plan Rows": 1,
+                          "Plan Width": 52,
+                          "Disabled": false,
+                          "Index Cond": "((workspace_id = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid) AND (status = ANY ('{receiving,active}'::text[])) AND (status = 'active'::text))",
+                          "Filter": "evidoc.membership_ok(workspace_id)"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "discourage_seqscan": [
+      {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 76.0,
+          "Total Cost": 76.01,
+          "Plan Rows": 1,
+          "Plan Width": 682,
+          "Disabled": false,
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 76.0,
+              "Total Cost": 76.01,
+              "Plan Rows": 1,
+              "Plan Width": 682,
+              "Disabled": false,
+              "Sort Key": [
+                "(ts_rank_cd(ch.terms, '''fiction'''::tsquery, 32)) DESC",
+                "ch.document_id",
+                "ch.ordinal",
+                "ch.id"
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Result",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 1.06,
+                  "Total Cost": 75.99,
+                  "Plan Rows": 1,
+                  "Plan Width": 682,
+                  "Disabled": false,
+                  "One-Time Filter": "((current_setting('app.access_mode'::text, true) = 'workspace'::text) AND (evidoc.context_uuid('app.workspace_id'::text) = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid))",
+                  "Plans": [
+                    {
+                      "Node Type": "Nested Loop",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Join Type": "Inner",
+                      "Startup Cost": 1.06,
+                      "Total Cost": 75.99,
+                      "Plan Rows": 1,
+                      "Plan Width": 710,
+                      "Disabled": false,
+                      "Inner Unique": true,
+                      "Join Filter": "((v.id = d.current_version_id) AND (d.id = ch.document_id) AND (ch.source_generation = d.generation))",
+                      "Plans": [
+                        {
+                          "Node Type": "Nested Loop",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Join Type": "Inner",
+                          "Startup Cost": 0.66,
+                          "Total Cost": 67.3,
+                          "Plan Rows": 1,
+                          "Plan Width": 742,
+                          "Disabled": false,
+                          "Inner Unique": true,
+                          "Join Filter": "(ch.version_id = v.id)",
+                          "Plans": [
+                            {
+                              "Node Type": "Nested Loop",
+                              "Parent Relationship": "Outer",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Join Type": "Inner",
+                              "Startup Cost": 0.54,
+                              "Total Cost": 50.48,
+                              "Plan Rows": 1,
+                              "Plan Width": 356,
+                              "Disabled": false,
+                              "Inner Unique": true,
+                              "Join Filter": "(ir.id = ch.extraction_id)",
+                              "Plans": [
+                                {
+                                  "Node Type": "Nested Loop",
+                                  "Parent Relationship": "Outer",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Join Type": "Inner",
+                                  "Startup Cost": 0.41,
+                                  "Total Cost": 42.06,
+                                  "Plan Rows": 1,
+                                  "Plan Width": 352,
+                                  "Disabled": false,
+                                  "Inner Unique": true,
+                                  "Join Filter": "(sp.id = ch.span_id)",
+                                  "Plans": [
+                                    {
+                                      "Node Type": "Nested Loop",
+                                      "Parent Relationship": "Outer",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Join Type": "Inner",
+                                      "Startup Cost": 0.29,
+                                      "Total Cost": 25.26,
+                                      "Plan Rows": 1,
+                                      "Plan Width": 224,
+                                      "Disabled": false,
+                                      "Inner Unique": true,
+                                      "Join Filter": "(ch.index_id = idx.id)",
+                                      "Plans": [
+                                        {
+                                          "Node Type": "Index Scan",
+                                          "Parent Relationship": "Outer",
+                                          "Parallel Aware": false,
+                                          "Async Capable": false,
+                                          "Scan Direction": "Forward",
+                                          "Index Name": "ix_chunks_workspace",
+                                          "Relation Name": "chunks",
+                                          "Alias": "ch",
+                                          "Startup Cost": 0.15,
+                                          "Total Cost": 16.83,
+                                          "Plan Rows": 1,
+                                          "Plan Width": 224,
+                                          "Disabled": false,
+                                          "Index Cond": "(workspace_id = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid)",
+                                          "Filter": "((status = 'published'::text) AND evidoc.index_source_live(workspace_id, document_id, version_id, extraction_id, source_generation, span_id) AND (ANY ((workspace_id = (hashed SubPlan 2).col1) AND (index_id = (hashed SubPlan 2).col2))) AND (terms @@ '''fiction'''::tsquery))",
+                                          "Plans": [
+                                            {
+                                              "Node Type": "Seq Scan",
+                                              "Parent Relationship": "SubPlan",
+                                              "Subplan Name": "SubPlan 2",
+                                              "Parallel Aware": false,
+                                              "Async Capable": false,
+                                              "Relation Name": "index_runs",
+                                              "Alias": "ir_1",
+                                              "Startup Cost": 0.0,
+                                              "Total Cost": 6.04,
+                                              "Plan Rows": 1,
+                                              "Plan Width": 32,
+                                              "Disabled": true,
+                                              "Filter": "((status <> 'purged'::text) AND (status = 'succeeded'::text) AND evidoc.index_source_live(workspace_id, document_id, version_id, extraction_id, source_generation, span_id))"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "Node Type": "Index Scan",
+                                          "Parent Relationship": "Inner",
+                                          "Parallel Aware": false,
+                                          "Async Capable": false,
+                                          "Scan Direction": "Forward",
+                                          "Index Name": "ix_index_source",
+                                          "Relation Name": "index_runs",
+                                          "Alias": "idx",
+                                          "Startup Cost": 0.14,
+                                          "Total Cost": 8.41,
+                                          "Plan Rows": 1,
+                                          "Plan Width": 32,
+                                          "Disabled": false,
+                                          "Index Cond": "(workspace_id = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid)",
+                                          "Filter": "((status <> 'purged'::text) AND (status = 'succeeded'::text) AND (config_sha = '715c629254447ff246c656a013ee027c8b0f8507d20264291754466e0fe16fd9'::text) AND evidoc.index_source_live(workspace_id, document_id, version_id, extraction_id, source_generation, span_id))"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "Node Type": "Index Scan",
+                                      "Parent Relationship": "Inner",
+                                      "Parallel Aware": false,
+                                      "Async Capable": false,
+                                      "Scan Direction": "Forward",
+                                      "Index Name": "source_spans_pkey",
+                                      "Relation Name": "source_spans",
+                                      "Alias": "sp",
+                                      "Startup Cost": 0.12,
+                                      "Total Cost": 16.79,
+                                      "Plan Rows": 1,
+                                      "Plan Width": 160,
+                                      "Disabled": false,
+                                      "Filter": "((status = 'published'::text) AND (workspace_id = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid) AND evidoc.extraction_source_live(workspace_id, document_id, version_id, source_generation) AND (ANY ((run_id = (hashed SubPlan 4).col1) AND (workspace_id = (hashed SubPlan 4).col2))))",
+                                      "Plans": [
+                                        {
+                                          "Node Type": "Seq Scan",
+                                          "Parent Relationship": "SubPlan",
+                                          "Subplan Name": "SubPlan 4",
+                                          "Parallel Aware": false,
+                                          "Async Capable": false,
+                                          "Relation Name": "ingestion_runs",
+                                          "Alias": "r",
+                                          "Startup Cost": 0.0,
+                                          "Total Cost": 1.0,
+                                          "Plan Rows": 1,
+                                          "Plan Width": 32,
+                                          "Disabled": true,
+                                          "Filter": "((status <> 'purged'::text) AND (status = 'succeeded'::text) AND evidoc.extraction_source_live(workspace_id, document_id, version_id, source_generation))"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "Node Type": "Index Scan",
+                                  "Parent Relationship": "Inner",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Scan Direction": "Forward",
+                                  "Index Name": "ingestion_runs_pkey",
+                                  "Relation Name": "ingestion_runs",
+                                  "Alias": "ir",
+                                  "Startup Cost": 0.12,
+                                  "Total Cost": 8.4,
+                                  "Plan Rows": 1,
+                                  "Plan Width": 36,
+                                  "Disabled": false,
+                                  "Filter": "((status <> 'purged'::text) AND (workspace_id = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid) AND (status = 'succeeded'::text) AND evidoc.extraction_source_live(workspace_id, document_id, version_id, source_generation))"
+                                }
+                              ]
+                            },
+                            {
+                              "Node Type": "Index Scan",
+                              "Parent Relationship": "Inner",
+                              "Parallel Aware": false,
+                              "Async Capable": false,
+                              "Scan Direction": "Forward",
+                              "Index Name": "uq_live_workspace_hash",
+                              "Relation Name": "document_versions",
+                              "Alias": "v",
+                              "Startup Cost": 0.12,
+                              "Total Cost": 16.82,
+                              "Plan Rows": 1,
+                              "Plan Width": 402,
+                              "Disabled": false,
+                              "Index Cond": "(workspace_id = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid)",
+                              "Filter": "((status = 'stored'::text) AND evidoc.membership_ok(workspace_id) AND (ANY ((workspace_id = (hashed SubPlan 6).col1) AND (document_id = (hashed SubPlan 6).col2))))",
+                              "Plans": [
+                                {
+                                  "Node Type": "Index Only Scan",
+                                  "Parent Relationship": "SubPlan",
+                                  "Subplan Name": "SubPlan 6",
+                                  "Parallel Aware": false,
+                                  "Async Capable": false,
+                                  "Scan Direction": "Forward",
+                                  "Index Name": "ix_documents_workspace",
+                                  "Relation Name": "documents",
+                                  "Alias": "d_1",
+                                  "Startup Cost": 0.39,
+                                  "Total Cost": 8.67,
+                                  "Plan Rows": 1,
+                                  "Plan Width": 32,
+                                  "Disabled": false,
+                                  "Index Cond": "((workspace_id = evidoc.context_uuid('app.workspace_id'::text)) AND (status = ANY ('{receiving,active}'::text[])) AND (status = ANY ('{receiving,active}'::text[])))",
+                                  "Filter": "((current_setting('app.access_mode'::text, true) = 'workspace'::text) AND evidoc.membership_ok(workspace_id))"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "Node Type": "Index Scan",
+                          "Parent Relationship": "Inner",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Scan Direction": "Forward",
+                          "Index Name": "ix_documents_workspace",
+                          "Relation Name": "documents",
+                          "Alias": "d",
+                          "Startup Cost": 0.14,
+                          "Total Cost": 8.41,
+                          "Plan Rows": 1,
+                          "Plan Width": 52,
+                          "Disabled": false,
+                          "Index Cond": "((workspace_id = '16df83fa-cf9d-4177-be0f-ff2ffa03c810'::uuid) AND (status = ANY ('{receiving,active}'::text[])) AND (status = 'active'::text))",
+                          "Filter": "evidoc.membership_ok(workspace_id)"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "notes": [
+    "Fictional engineering corpus; human relevance review pending.",
+    "Single local sample per query; no stable confidence interval.",
+    "Held-out families become exposed regression data after this run."
+  ]
+}

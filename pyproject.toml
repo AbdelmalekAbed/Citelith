@@ -36,6 +36,7 @@ packages = ["backend/src/evidoc"]
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]
 markers = [
+  "index_integration: actual PostgreSQL lexical ranking, provenance and deletion",
   "extraction_integration: actual PostgreSQL/private-file extraction provenance and deletion",
   "binary_integration: real PostgreSQL and isolated PDF/DOCX parser",
   "document_integration: real PostgreSQL and private filesystem document security",

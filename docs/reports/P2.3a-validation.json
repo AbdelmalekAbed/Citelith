@@ -1,0 +1,1047 @@
+{
+  "phase": "P2.3a",
+  "date": "2026-12-11",
+  "timezone": "Africa/Tunis",
+  "recommendation": "PASS for local development; awaiting independent review",
+  "starting_checkpoint": "22b767247cc13b245ac2822cb1e971bfbd0f85dc",
+  "checkpoint": "Local commit containing this report; full hash in completion response.",
+  "revision": "0007_lexical_index",
+  "profile": {
+    "strategy": "fixed",
+    "configuration": "english",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank_cd",
+    "size": 1000,
+    "overlap": 150,
+    "normalization": 32,
+    "top_k": 10,
+    "selected_using": "development only",
+    "frozen_inputs": {
+      "corpus.json": "a778906142e35a1ab36ae24dea111452225e38576cd4b1ffacb700b36623e049",
+      "queries.json": "46447413342221decd0fedfd140d57eb0747c5bed84acdf8d9bd87adbb460626",
+      "README.md": "c608b3822ad75d22625074fbf581c5ed9276dff6c33782ce42fb7173ab48d1b6"
+    }
+  },
+  "profile_sha256": "715c629254447ff246c656a013ee027c8b0f8507d20264291754466e0fe16fd9",
+  "backend": {
+    "passed": 495,
+    "skipped": 0,
+    "error": 0,
+    "failure": 0,
+    "real_postgresql": 355,
+    "unit": 140,
+    "groups": {
+      "auth.": 60,
+      "tenant.": 65,
+      "documents.": 80,
+      "extraction.": 54,
+      "binary_integration.": 21,
+      "indexing.": 66,
+      "test_database": 9
+    },
+    "baseline_preserved": 398,
+    "exact_case_set_sha256": "2bb3f1ddbf01776eb7a19147cb304b533c5a639c1f94886da2693ce7a6a165c9",
+    "modules": {
+      "backend.tests.auth.test_browser_recovery": 3,
+      "backend.tests.auth.test_concurrency": 9,
+      "backend.tests.auth.test_credential_races": 3,
+      "backend.tests.auth.test_lifecycle": 9,
+      "backend.tests.auth.test_privileges": 4,
+      "backend.tests.auth.test_security": 32,
+      "backend.tests.binary_integration.test_binary": 21,
+      "backend.tests.documents.test_api": 10,
+      "backend.tests.documents.test_boundaries": 10,
+      "backend.tests.documents.test_recovery": 9,
+      "backend.tests.documents.test_rls": 21,
+      "backend.tests.documents.test_validation": 30,
+      "backend.tests.extraction.test_lifecycle": 11,
+      "backend.tests.extraction.test_limits": 11,
+      "backend.tests.extraction.test_pipeline": 7,
+      "backend.tests.extraction.test_security": 25,
+      "backend.tests.indexing.test_lifecycle": 10,
+      "backend.tests.indexing.test_limits": 14,
+      "backend.tests.indexing.test_pipeline": 7,
+      "backend.tests.indexing.test_security": 35,
+      "backend.tests.tenant.test_api": 11,
+      "backend.tests.tenant.test_isolation": 33,
+      "backend.tests.tenant.test_privileges": 12,
+      "backend.tests.tenant.test_transactions": 9,
+      "backend.tests.test_auth_config": 11,
+      "backend.tests.test_auth_integration_gate": 6,
+      "backend.tests.test_binary_integration_gate": 8,
+      "backend.tests.test_binary_parser": 14,
+      "backend.tests.test_database": 9,
+      "backend.tests.test_document_config": 4,
+      "backend.tests.test_document_integration_gate": 7,
+      "backend.tests.test_extraction_canonical": 18,
+      "backend.tests.test_extraction_integration_gate": 7,
+      "backend.tests.test_foundation": 10,
+      "backend.tests.test_index_chunking": 23,
+      "backend.tests.test_index_integration_gate": 8,
+      "backend.tests.test_integration_gate": 6,
+      "backend.tests.test_local_setup.LocalSetupTests": 1,
+      "backend.tests.test_parser_isolation": 6,
+      "backend.tests.test_recovery_state": 5,
+      "backend.tests.test_tenant_integration_gate": 6
+    }
+  },
+  "index_gate": {
+    "expected_exact_cases": [
+      "backend.tests.indexing.test_lifecycle.test_actual_request_cancellation_releases_lock_and_publishes_nothing",
+      "backend.tests.indexing.test_lifecycle.test_concurrent_index_requests_expose_pending_and_one_immutable_result",
+      "backend.tests.indexing.test_lifecycle.test_deadline_and_bounded_attempts_leave_no_partial_index",
+      "backend.tests.indexing.test_lifecycle.test_final_authority_change_denies_index_publication[delete]",
+      "backend.tests.indexing.test_lifecycle.test_final_authority_change_denies_index_publication[membership]",
+      "backend.tests.indexing.test_lifecycle.test_final_authority_change_denies_index_publication[role]",
+      "backend.tests.indexing.test_lifecycle.test_final_authority_change_denies_index_publication[session]",
+      "backend.tests.indexing.test_lifecycle.test_interrupted_physical_cleanup_can_retry_after_actor_revocation",
+      "backend.tests.indexing.test_lifecycle.test_mid_publication_rollback_has_no_chunks_and_explicit_retry_keeps_run_identity",
+      "backend.tests.indexing.test_lifecycle.test_real_process_exit_claim_is_recovered_offline_and_retry_preserves_identity",
+      "backend.tests.indexing.test_limits.test_composite_chunk_parent_rejects_foreign_version",
+      "backend.tests.indexing.test_limits.test_database_rejects_incomplete_or_forged_chunk_publication[body]",
+      "backend.tests.indexing.test_limits.test_database_rejects_incomplete_or_forged_chunk_publication[count]",
+      "backend.tests.indexing.test_limits.test_database_rejects_incomplete_or_forged_chunk_publication[digest]",
+      "backend.tests.indexing.test_limits.test_database_rejects_incomplete_or_forged_chunk_publication[ordinal]",
+      "backend.tests.indexing.test_limits.test_database_rejects_incomplete_or_forged_chunk_publication[sha]",
+      "backend.tests.indexing.test_limits.test_global_payload_capacity_uses_real_generated_accounting_and_rejects_claim",
+      "backend.tests.indexing.test_limits.test_global_run_limit_rejects_257th_claim_without_partial_index",
+      "backend.tests.indexing.test_limits.test_multilingual_profile_behavior_is_explicit_and_no_language_inferred",
+      "backend.tests.indexing.test_limits.test_near_maximum_canonical_input_is_bounded_and_immutable",
+      "backend.tests.indexing.test_limits.test_real_format_locations_bind_every_overlapping_original_source[docx]",
+      "backend.tests.indexing.test_limits.test_real_format_locations_bind_every_overlapping_original_source[md]",
+      "backend.tests.indexing.test_limits.test_real_format_locations_bind_every_overlapping_original_source[pdf]",
+      "backend.tests.indexing.test_limits.test_real_format_locations_bind_every_overlapping_original_source[txt]",
+      "backend.tests.indexing.test_pipeline.test_delete_denies_index_and_lexemes_then_cleanup_preserves_other_source",
+      "backend.tests.indexing.test_pipeline.test_exact_chunks_lexical_search_provenance_and_idempotency",
+      "backend.tests.indexing.test_pipeline.test_foreign_index_selectors_deny[document]",
+      "backend.tests.indexing.test_pipeline.test_foreign_index_selectors_deny[version]",
+      "backend.tests.indexing.test_pipeline.test_foreign_index_selectors_deny[workspace]",
+      "backend.tests.indexing.test_pipeline.test_index_request_key_cannot_change_target_even_after_successful_replay",
+      "backend.tests.indexing.test_pipeline.test_member_searches_but_cannot_publish_index",
+      "backend.tests.indexing.test_security.test_actual_new_relation_ownership_helpers_and_no_cleanup_payload_read",
+      "backend.tests.indexing.test_security.test_empty_stopwords_no_match_and_sql_text_return_no_fabricated_results[  ]",
+      "backend.tests.indexing.test_security.test_empty_stopwords_no_match_and_sql_text_return_no_fabricated_results['; SELECT body FROM evidoc.chunks --]",
+      "backend.tests.indexing.test_security.test_empty_stopwords_no_match_and_sql_text_return_no_fabricated_results[the and or]",
+      "backend.tests.indexing.test_security.test_empty_stopwords_no_match_and_sql_text_return_no_fabricated_results[unknownword]",
+      "backend.tests.indexing.test_security.test_foreign_candidates_cannot_change_authorized_top_k_or_counts",
+      "backend.tests.indexing.test_security.test_new_tables_fail_closed_for_untrusted_context[discovery]",
+      "backend.tests.indexing.test_security.test_new_tables_fail_closed_for_untrusted_context[empty]",
+      "backend.tests.indexing.test_security.test_new_tables_fail_closed_for_untrusted_context[malformed]",
+      "backend.tests.indexing.test_security.test_new_tables_fail_closed_for_untrusted_context[missing]",
+      "backend.tests.indexing.test_security.test_new_tables_fail_closed_for_untrusted_context[wrong_actor]",
+      "backend.tests.indexing.test_security.test_new_tables_fail_closed_for_untrusted_context[wrong_session]",
+      "backend.tests.indexing.test_security.test_new_tables_fail_closed_for_untrusted_context[wrong_workspace]",
+      "backend.tests.indexing.test_security.test_published_chunks_and_run_cannot_be_rewritten",
+      "backend.tests.indexing.test_security.test_query_body_limits_and_extra_fields[payload0]",
+      "backend.tests.indexing.test_security.test_query_body_limits_and_extra_fields[payload1]",
+      "backend.tests.indexing.test_security.test_query_body_limits_and_extra_fields[payload2]",
+      "backend.tests.indexing.test_security.test_query_body_limits_and_extra_fields[payload3]",
+      "backend.tests.indexing.test_security.test_query_body_limits_and_extra_fields[payload4]",
+      "backend.tests.indexing.test_security.test_query_body_limits_and_extra_fields[payload5]",
+      "backend.tests.indexing.test_security.test_query_body_limits_and_extra_fields[payload6]",
+      "backend.tests.indexing.test_security.test_query_body_limits_and_extra_fields[payload7]",
+      "backend.tests.indexing.test_security.test_real_query_deadline_cancels_postgresql_and_pool_can_be_reused",
+      "backend.tests.indexing.test_security.test_runtime_denies_privileged_commands[ALTER TABLE evidoc.chunks ADD COLUMN bad integer]",
+      "backend.tests.indexing.test_security.test_runtime_denies_privileged_commands[DELETE FROM evidoc.chunks]",
+      "backend.tests.indexing.test_security.test_runtime_denies_privileged_commands[DELETE FROM evidoc.index_runs]",
+      "backend.tests.indexing.test_security.test_runtime_denies_privileged_commands[SET ROLE evidoc_cleanup_fn]",
+      "backend.tests.indexing.test_security.test_runtime_denies_privileged_commands[SET ROLE evidoc_owner]",
+      "backend.tests.indexing.test_security.test_runtime_denies_privileged_commands[TRUNCATE evidoc.chunks]",
+      "backend.tests.indexing.test_security.test_runtime_denies_privileged_commands[TRUNCATE evidoc.index_runs]",
+      "backend.tests.indexing.test_security.test_search_and_index_csrf_origin_body_and_query_url_guards",
+      "backend.tests.indexing.test_security.test_search_final_eligibility_denies_rows_changed_after_ranking[delete]",
+      "backend.tests.indexing.test_security.test_search_final_eligibility_denies_rows_changed_after_ranking[membership]",
+      "backend.tests.indexing.test_security.test_search_final_eligibility_denies_rows_changed_after_ranking[session]",
+      "backend.tests.indexing.test_security.test_stable_tie_ranking_and_pool_context_reset"
+    ],
+    "passed": 66,
+    "failed": 0,
+    "skipped": 0,
+    "malformed_structures_rejected": true
+  },
+  "dedicated_gates": {
+    "foundation": 9,
+    "auth": 60,
+    "tenant": 65,
+    "documents": 80,
+    "extraction": 54,
+    "binary": 21,
+    "indexing": 66
+  },
+  "frontend": {
+    "passed": 103,
+    "failed": 0,
+    "skipped": 0,
+    "baseline_preserved": 90,
+    "mock_http": true,
+    "case_names": [
+      "authentication components (mock HTTP) bootstraps, signs in, reads identity and rotates CSRF with cookies only",
+      "authentication components (mock HTTP) bounds duplicate submissions while login is pending",
+      "authentication components (mock HTTP) conceals expired identity and returns to login after a real 401 contract",
+      "authentication components (mock HTTP) does not announce expiration on an initial StrictMode mount",
+      "authentication components (mock HTTP) does not claim logout after network failure and rechecks before retry",
+      "authentication components (mock HTTP) does not expose internal malformed identity data",
+      "authentication components (mock HTTP) does not replay login after an ambiguous network failure",
+      "authentication components (mock HTTP) does not retry a 5xx mutation automatically",
+      "authentication components (mock HTTP) gives generic invalid-credential feedback and erases the submitted password",
+      "authentication components (mock HTTP) handles initial failure and explicit session retry",
+      "authentication components (mock HTTP) never persists credentials or CSRF in browser storage",
+      "authentication components (mock HTTP) recovers a confirmed invalid cookie with one safe bootstrap GET retry",
+      "authentication components (mock HTTP) renders labeled native required fields and does not submit empty input",
+      "authentication components (mock HTTP) restores an identity without rotating CSRF on page refresh",
+      "authentication components (mock HTTP) retries a confirmed CSRF rejection once with a fresh bootstrap",
+      "authentication components (mock HTTP) signs out only after a confirmed server success",
+      "authentication components (mock HTTP) stops after a second CSRF rejection without an infinite loop",
+      "authentication components (mock HTTP) supports a keyboard-focusable password visibility control",
+      "documents UI and shared session (mock HTTP) blocks duplicate submits and preserves original key after an ambiguous upload",
+      "documents UI and shared session (mock HTTP) conceals all names on denied refresh and never reuses a stale list",
+      "documents UI and shared session (mock HTTP) discards late document responses after workspace component unmount",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 403 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 409 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 413 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 415 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 422 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 500 document mutation",
+      "documents UI and shared session (mock HTTP) hides protected metadata immediately while logout is pending",
+      "documents UI and shared session (mock HTTP) loads cursor pages and de-duplicates visible document IDs",
+      "documents UI and shared session (mock HTTP) offers members only read controls",
+      "documents UI and shared session (mock HTTP) refuses foreign metadata and renders uploaded names as text",
+      "documents UI and shared session (mock HTTP) rejects unsupported and oversized selections before sending an upload",
+      "documents UI and shared session (mock HTTP) requires explicit confirmation before delete, clears content and queues cleanup",
+      "documents UI and shared session (mock HTTP) restores a pending UUID after reload and requires reselection instead of automatic upload",
+      "documents UI and shared session (mock HTTP) retains same delete key and target after transport uncertainty and explicit retry",
+      "documents UI and shared session (mock HTTP) shows only a verified empty state and an accessible file chooser",
+      "documents UI and shared session (mock HTTP) uploads through existing CSRF, sends File bytes and refreshes authorized metadata",
+      "explicit extraction UI (mock HTTP) discards preview on loss of authorization and signals the parent to conceal",
+      "explicit extraction UI (mock HTTP) does not restore a late preview after unmount",
+      "explicit extraction UI (mock HTTP) immediately conceals text while logout is pending",
+      "explicit extraction UI (mock HTTP) never auto-replays a 403 mutation response",
+      "explicit extraction UI (mock HTTP) never auto-replays a 409 mutation response",
+      "explicit extraction UI (mock HTTP) never auto-replays a 429 mutation response",
+      "explicit extraction UI (mock HTTP) never auto-replays a 500 mutation response",
+      "explicit extraction UI (mock HTTP) rejects foreign or malformed extraction metadata without displaying content",
+      "explicit extraction UI (mock HTTP) renders Markdown/HTML source as inert text nodes with line numbers",
+      "explicit extraction UI (mock HTTP) requires intentional extraction and uses shared CSRF/key without file content",
+      "explicit extraction UI (mock HTTP) restores UUID-only pending intent and performs GETs until explicit retry",
+      "explicit extraction UI (mock HTTP) retains a lost extraction key and explicitly retries it without duplicate submit",
+      "explicit extraction UI (mock HTTP) shows members the preview without an extraction mutation control",
+      "explicit extraction UI (mock HTTP) uses the server code-point cursor and replaces bounded pages",
+      "format-aware source preview (mock HTTP) labels physical PDF pages and renders text inertly",
+      "format-aware source preview (mock HTTP) renders Word table coordinates without physical page labels",
+      "format-aware source preview (mock HTTP) shows unsupported PDF coverage and keeps the original available",
+      "foundation connectivity announces pending state while a request is unresolved",
+      "foundation connectivity connects through the same-origin API and can retry after disconnection",
+      "foundation connectivity distinguishes a reachable but unready service from a network failure",
+      "foundation connectivity reports an unexpected response without claiming readiness",
+      "foundation connectivity treats malformed service data as an error, not a disconnected network",
+      "intentional indexing (mock HTTP) requires eligible extracted text before offering indexing",
+      "intentional indexing (mock HTTP) requires explicit action and retains the same key after an ambiguous response",
+      "intentional indexing (mock HTTP) restores pending UUID intent with GET-only status until explicit retry",
+      "intentional indexing (mock HTTP) shows read-only status to Members",
+      "response delivery deadline times out a stalled identity body instead of holding the tab lock indefinitely",
+      "selected file survives a background session recheck (mock HTTP) keeps the chosen file when focus returns from the native file picker",
+      "selected file survives a background session recheck (mock HTTP) still conceals workspace documents when the focus recheck finds the session ended",
+      "selected file survives a background session recheck (mock HTTP) still removes a workspace whose access was revoked when focus returns",
+      "tab coordination and transport boundaries (unit) conceals identity on a session notification before pending revalidation finishes",
+      "tab coordination and transport boundaries (unit) rejects malformed CSRF data without sending a password request",
+      "tab coordination and transport boundaries (unit) sends only invalidation types across tabs, never credential material",
+      "tab coordination and transport boundaries (unit) uses the origin-wide Web Lock for a complete auth operation",
+      "workspace client/UI (mock HTTP) checks available workspaces after ambiguity without replaying POST",
+      "workspace client/UI (mock HTTP) clears revoked detail, refreshes list, and conceals previous names",
+      "workspace client/UI (mock HTTP) clears workspace information immediately on logout then identity change",
+      "workspace client/UI (mock HTTP) conceals malformed workspace/role data behind a generic error",
+      "workspace client/UI (mock HTTP) creates a new key only after an explicit separate-intent confirmation",
+      "workspace client/UI (mock HTTP) creates with UUID/key/CSRF and verifies selection from the server",
+      "workspace client/UI (mock HTTP) does not publish a stale selection response after the session has changed",
+      "workspace client/UI (mock HTTP) handles creation HTTP 403 without a fresh-key replay",
+      "workspace client/UI (mock HTTP) handles creation HTTP 409 without a fresh-key replay",
+      "workspace client/UI (mock HTTP) handles creation HTTP 422 without a fresh-key replay",
+      "workspace client/UI (mock HTTP) handles creation HTTP 500 without a fresh-key replay",
+      "workspace client/UI (mock HTTP) handles selection network failure without claiming selection succeeded",
+      "workspace client/UI (mock HTTP) keeps the original key/body across a lost response and an explicit retry",
+      "workspace client/UI (mock HTTP) loads cursor pages without losing or inventing authorized entries",
+      "workspace client/UI (mock HTTP) prevents duplicate submissions while a creation is unresolved",
+      "workspace client/UI (mock HTTP) reauthorizes same-document URL selectors and never trusts their account/role claims",
+      "workspace client/UI (mock HTTP) refreshes a rejected CSRF once while preserving the creation key and body",
+      "workspace client/UI (mock HTTP) rejects another identity preference without requesting its details",
+      "workspace client/UI (mock HTTP) renders multiple workspaces and verifies selection and switching",
+      "workspace client/UI (mock HTTP) retains the same key over refresh without storing a name or role",
+      "workspace client/UI (mock HTTP) shows a verified empty list without inventing workspaces",
+      "workspace client/UI (mock HTTP) uses server detail before restoring a matching-identity URL preference",
+      "workspace client/UI (mock HTTP) validates native required name and client whitespace before creating",
+      "workspace lexical search (mock HTTP) clears protected results while logout is pending",
+      "workspace lexical search (mock HTTP) discards a late result after source invalidation and allows a fresh search",
+      "workspace lexical search (mock HTTP) does not automatically replay a 403 search response",
+      "workspace lexical search (mock HTTP) does not automatically replay a 422 search response",
+      "workspace lexical search (mock HTTP) does not automatically replay a 500 search response",
+      "workspace lexical search (mock HTTP) does not restore a late query result after unmount",
+      "workspace lexical search (mock HTTP) rejects foreign result metadata without revealing its text",
+      "workspace lexical search (mock HTTP) represents no matches with an empty result list",
+      "workspace lexical search (mock HTTP) submits confidential query in a CSRF POST and renders actual inert passages"
+    ]
+  },
+  "browser": {
+    "runs": {
+      "auth": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retries": 0,
+        "cases": [
+          "real login, invalid credentials, refresh, two-tab rotation/logout/login and cookie policy",
+          "lost logout response never claims revocation and does not replay the POST",
+          "server-side expiry clears HttpOnly cookie and permits a fresh sign-in",
+          "keyboard/mobile validation, temporary failure and explicit recovery",
+          "login transport failure is not replayed; an explicit check precedes a fresh attempt",
+          "focus revalidation recovers another tab logout when BroadcastChannel is unavailable"
+        ],
+        "duration_ms": 8165.042
+      },
+      "workspaces": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retries": 0,
+        "cases": [
+          "empty list, create/select A, refresh, switch B, mobile keyboard and no sensitive storage",
+          "User B denied A, fixture membership grant/revoke enforced, cross-tab logout and identity change",
+          "archived workspace disappears after fresh backend authorization",
+          "lost committed creation response preserves key through refresh and explicit retry without duplicates"
+        ],
+        "duration_ms": 15291.831
+      },
+      "documents": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retries": 0,
+        "cases": [
+          "real TXT/Markdown originals preserve bytes, download as safe attachment, delete and refresh",
+          "foreign user denied document APIs, member read only, revocation and workspace switching conceal names",
+          "lost real committed upload response retains key over reload and explicit same-file retry",
+          "invalid text rejected and lost committed deletion explicitly retries the original target"
+        ],
+        "duration_ms": 10438.508
+      },
+      "extraction": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retries": 0,
+        "cases": [
+          "explicit TXT/Markdown extraction gives immutable canonical line provenance and deletion conceals preview",
+          "foreign source denied, Member preview read-only, revocation and logout remove derived text",
+          "lost committed extraction response survives refresh and same-key retry without another run"
+        ],
+        "duration_ms": 9960.871
+      },
+      "binary": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retries": 0,
+        "cases": [
+          "PDF upload shows physical page provenance and deletion denies preview",
+          "DOCX upload shows headings and ordered table cells as inert text",
+          "PDF with mixed text coverage keeps the original and reports extraction failure"
+        ],
+        "duration_ms": 7896.634
+      },
+      "search": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retries": 0,
+        "cases": [
+          "upload extract index search resolves inert source lines and deletion removes results",
+          "foreign search denied, Member can search but cannot index, revocation and logout conceal results",
+          "lost committed indexing response retains the key across refresh and explicit retry"
+        ],
+        "duration_ms": 10783.392000000002
+      }
+    },
+    "total_passed": 23,
+    "previous20_exact_names_preserved": true,
+    "real_postgresql": true,
+    "installed_chrome": true,
+    "screenshot_inspected": true,
+    "ports": {
+      "backend": 18000,
+      "frontend": 15173
+    }
+  },
+  "evaluation": {
+    "frozen_inputs": {
+      "stage": "authored before retrieval",
+      "query_count": 40,
+      "no_answer_count": 8,
+      "document_count": 16,
+      "families": 8,
+      "files": {
+        "corpus.json": "a778906142e35a1ab36ae24dea111452225e38576cd4b1ffacb700b36623e049",
+        "queries.json": "46447413342221decd0fedfd140d57eb0747c5bed84acdf8d9bd87adbb460626",
+        "README.md": "c608b3822ad75d22625074fbf581c5ed9276dff6c33782ce42fb7173ab48d1b6"
+      }
+    },
+    "development_configurations": 32,
+    "development_reproduction_matches": true,
+    "splits": [
+      {
+        "split": "development",
+        "answerable": 16,
+        "unanswerable": 4,
+        "family_count": 4,
+        "metrics": {
+          "recall@1": 0.75,
+          "recall@3": 0.75,
+          "recall@5": 0.75,
+          "recall@10": 0.75,
+          "mrr@10": 0.75,
+          "ndcg@10": 0.75
+        },
+        "language_metrics": {
+          "en": {
+            "recall@1": 0.75,
+            "recall@3": 0.75,
+            "recall@5": 0.75,
+            "recall@10": 0.75,
+            "mrr@10": 0.75,
+            "ndcg@10": 0.75
+          },
+          "fr": {
+            "recall@1": 0.75,
+            "recall@3": 0.75,
+            "recall@5": 0.75,
+            "recall@10": 0.75,
+            "mrr@10": 0.75,
+            "ndcg@10": 0.75
+          }
+        },
+        "no_answer_empty": 4,
+        "latency_ms": {
+          "p50": 118.0468,
+          "p95": 133.7187,
+          "min": 98.4071,
+          "max": 143.5973
+        }
+      },
+      {
+        "split": "held_out",
+        "answerable": 16,
+        "unanswerable": 4,
+        "family_count": 4,
+        "metrics": {
+          "recall@1": 0.75,
+          "recall@3": 0.75,
+          "recall@5": 0.75,
+          "recall@10": 0.75,
+          "mrr@10": 0.75,
+          "ndcg@10": 0.75
+        },
+        "language_metrics": {
+          "en": {
+            "recall@1": 0.75,
+            "recall@3": 0.75,
+            "recall@5": 0.75,
+            "recall@10": 0.75,
+            "mrr@10": 0.75,
+            "ndcg@10": 0.75
+          },
+          "fr": {
+            "recall@1": 0.75,
+            "recall@3": 0.75,
+            "recall@5": 0.75,
+            "recall@10": 0.75,
+            "mrr@10": 0.75,
+            "ndcg@10": 0.75
+          }
+        },
+        "no_answer_empty": 4,
+        "latency_ms": {
+          "p50": 113.31735,
+          "p95": 135.796,
+          "min": 96.4213,
+          "max": 136.0541
+        }
+      }
+    ],
+    "relation_sizes": {
+      "chunks": {
+        "table_bytes": 114688,
+        "index_bytes": 114688,
+        "total_bytes": 229376
+      },
+      "index_runs": {
+        "table_bytes": 32768,
+        "index_bytes": 65536,
+        "total_bytes": 98304
+      }
+    },
+    "chunks": 48,
+    "documents": 16,
+    "actual_plan_indexes": [
+      "ix_chunks_workspace"
+    ],
+    "gin_available": true,
+    "gin_used_in_observed_plans": false,
+    "labels": "Codex-authored canonical evidence ranges; independent human review NOT RUN",
+    "held_out_tuned": false,
+    "exposed_after_first_run": true,
+    "allocated_sizes_include_prior_fixture_churn": true
+  },
+  "resources": {
+    "samples": [
+      {
+        "case": "small",
+        "canonical_codepoints": 155,
+        "input_bytes": 155,
+        "chunks": 1,
+        "max_chunk_codepoints": 155,
+        "repeated_body_bytes": 155,
+        "logical_payload_bytes": 368,
+        "indexing_ms": 21.734
+      },
+      {
+        "case": "medium",
+        "canonical_codepoints": 108500,
+        "input_bytes": 108500,
+        "chunks": 128,
+        "max_chunk_codepoints": 1000,
+        "repeated_body_bytes": 127550,
+        "logical_payload_bytes": 201732,
+        "indexing_ms": 474.118
+      },
+      {
+        "case": "near_canonical_limit",
+        "canonical_codepoints": 962500,
+        "input_bytes": 962500,
+        "chunks": 1133,
+        "max_chunk_codepoints": 1000,
+        "repeated_body_bytes": 1132300,
+        "logical_payload_bytes": 2425264,
+        "indexing_ms": 5917.582
+      }
+    ],
+    "cumulative_relation_sizes": {
+      "chunks": {
+        "table_bytes": 1818624,
+        "index_bytes": 6995968,
+        "total_bytes": 8814592
+      },
+      "index_runs": {
+        "table_bytes": 32768,
+        "index_bytes": 491520,
+        "total_bytes": 524288
+      }
+    },
+    "process_peak_rss_kib": 172664,
+    "missing_original": {
+      "raw_chunks_visible_before_committed_health_check": true,
+      "raw_chunks_denied_after_health_commit": true,
+      "index_status_http": 404,
+      "search_excludes_missing_and_preserves_other_sources": true
+    },
+    "notes": [
+      "One local sample per fictional case; no throughput guarantee.",
+      "Timing: claim/compute/SQL; excludes upload/extraction.",
+      "Peak RSS: cumulative application/fixture memory.",
+      "TOAST/index sizes include three cases; logical cap excludes WAL/disk.",
+      "Reused fixture allocation can include prior test churn/dead tuples."
+    ]
+  },
+  "commands": [
+    {
+      "command": ".venv/bin/python -m alembic upgrade head",
+      "log": "migration.log",
+      "exit_code": 0,
+      "seconds": 0.379
+    },
+    {
+      "command": ".venv/bin/python scripts/check_database.py",
+      "log": "check_database.log",
+      "exit_code": 0,
+      "seconds": 0.229
+    },
+    {
+      "command": ".venv/bin/python scripts/check_auth_database.py",
+      "log": "check_auth_database.log",
+      "exit_code": 0,
+      "seconds": 0.537
+    },
+    {
+      "command": ".venv/bin/python scripts/check_tenant_database.py",
+      "log": "check_tenant_database.log",
+      "exit_code": 0,
+      "seconds": 0.225
+    },
+    {
+      "command": ".venv/bin/python scripts/check_document_database.py",
+      "log": "check_document_database.log",
+      "exit_code": 0,
+      "seconds": 0.228
+    },
+    {
+      "command": ".venv/bin/python scripts/check_extraction_database.py",
+      "log": "check_extraction_database.log",
+      "exit_code": 0,
+      "seconds": 0.237
+    },
+    {
+      "command": ".venv/bin/python scripts/check_index_database.py",
+      "log": "check_index_database.log",
+      "exit_code": 0,
+      "seconds": 0.248
+    },
+    {
+      "command": "EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_EXTRACTION_TESTS=1 EVIDOC_RUN_BINARY_TESTS=1 EVIDOC_RUN_INDEX_TESTS=1 .venv/bin/python -m pytest --tb=short --junitxml=.cache/p2.3a/backend.xml",
+      "log": "backend.log",
+      "exit_code": 0,
+      "seconds": 192.486
+    },
+    {
+      "command": ".venv/bin/python scripts/check_integration.py",
+      "log": "check_integration.log",
+      "exit_code": 0,
+      "seconds": 0.519
+    },
+    {
+      "command": ".venv/bin/python scripts/check_auth_integration.py",
+      "log": "check_auth_integration.log",
+      "exit_code": 0,
+      "seconds": 27.62
+    },
+    {
+      "command": ".venv/bin/python scripts/check_tenant_integration.py",
+      "log": "check_tenant_integration.log",
+      "exit_code": 0,
+      "seconds": 15.535
+    },
+    {
+      "command": ".venv/bin/python scripts/check_document_integration.py",
+      "log": "check_document_integration.log",
+      "exit_code": 0,
+      "seconds": 41.865
+    },
+    {
+      "command": ".venv/bin/python scripts/check_extraction_integration.py",
+      "log": "check_extraction_integration.log",
+      "exit_code": 0,
+      "seconds": 32.284
+    },
+    {
+      "command": ".venv/bin/python scripts/check_binary_integration.py",
+      "log": "check_binary_integration.log",
+      "exit_code": 0,
+      "seconds": 15.165
+    },
+    {
+      "command": ".venv/bin/python scripts/check_index_integration.py",
+      "log": "check_index_integration.log",
+      "exit_code": 0,
+      "seconds": 49.727
+    },
+    {
+      "command": ".venv/bin/pytest -m 'not integration' --tb=short --junitxml=.cache/p2.3a/unit.xml",
+      "log": "unit.log",
+      "exit_code": 0,
+      "seconds": 6.889
+    },
+    {
+      "command": "npm --prefix frontend test -- --reporter=json --outputFile=../.cache/p2.3a/frontend.json",
+      "log": "frontend.log",
+      "exit_code": 0,
+      "seconds": 2.455
+    },
+    {
+      "command": ".venv/bin/ruff format .",
+      "log": "ruff-format.log",
+      "exit_code": 0,
+      "seconds": 0.018
+    },
+    {
+      "command": ".venv/bin/ruff check .",
+      "log": "ruff.log",
+      "exit_code": 0,
+      "seconds": 0.01
+    },
+    {
+      "command": ".venv/bin/ruff format --check .",
+      "log": "ruff-format-check.log",
+      "exit_code": 0,
+      "seconds": 0.011
+    },
+    {
+      "command": ".venv/bin/mypy",
+      "log": "mypy.log",
+      "exit_code": 0,
+      "seconds": 0.176
+    },
+    {
+      "command": "npm --prefix frontend run typecheck",
+      "log": "typescript.log",
+      "exit_code": 0,
+      "seconds": 0.248
+    },
+    {
+      "command": "npm --prefix frontend run build",
+      "log": "build.log",
+      "exit_code": 0,
+      "seconds": 0.59
+    },
+    {
+      "command": "UV_CACHE_DIR=$PWD/.cache/uv .cache/bin/uv lock --offline --check",
+      "log": "lock.log",
+      "exit_code": 0,
+      "seconds": 0.011
+    },
+    {
+      "command": ".venv/bin/python scripts/measure_index_resources.py",
+      "log": "resources.log",
+      "exit_code": 0,
+      "seconds": 9.896
+    },
+    {
+      "command": ".venv/bin/python scripts/prepare_browser_identity.py",
+      "log": "prepare_browser_identity.log",
+      "exit_code": 0,
+      "seconds": 0.853
+    },
+    {
+      "command": ".venv/bin/python scripts/prepare_workspace_browser.py",
+      "log": "prepare_workspace_browser.log",
+      "exit_code": 0,
+      "seconds": 0.494
+    },
+    {
+      "command": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix frontend run test:browser",
+      "log": "browser.log",
+      "exit_code": 0,
+      "seconds": 65.109
+    },
+    {
+      "command": "EVIDOC_BROWSER_SUITE=search PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 node frontend/node_modules/@playwright/test/cli.js test --config frontend/playwright.config.ts search.spec.ts",
+      "log": "search-browser-final.log",
+      "exit_code": 0,
+      "seconds": 11.074
+    },
+    {
+      "command": ".venv/bin/python scripts/workspace_browser_control.py reset",
+      "log": "browser-reset.log",
+      "exit_code": 0,
+      "seconds": 0.229
+    },
+    {
+      "command": ".venv/bin/python scripts/cleanup_document_browser.py",
+      "log": "browser-cleanup.log",
+      "exit_code": 0,
+      "seconds": 0.049
+    },
+    {
+      "command": ".venv/bin/python scripts/auth_test_database.py drop",
+      "log": "fixture-drop.log",
+      "exit_code": 0,
+      "seconds": 0.239
+    }
+  ],
+  "evaluation_commands": [
+    {
+      "command": ".venv/bin/python scripts/compare_lexical_profiles.py",
+      "exit_code": 0,
+      "context": "First development output creation before selected held-out evaluation; outputs now protected against overwrite."
+    },
+    {
+      "command": ".venv/bin/python scripts/evaluate_lexical.py",
+      "exit_code": 0,
+      "context": "First selected evaluation; held-out families now exposed."
+    },
+    {
+      "command": ".venv/bin/python scripts/compare_lexical_profiles.py --output-directory .cache/p2.3a/dev-reproduction",
+      "exit_code": 0,
+      "context": "Development-only reproducibility check, no held-out tuning."
+    }
+  ],
+  "readonly_probe_commands": [
+    {
+      "command": ".venv/bin/python /tmp/evidoc-p23-http.py",
+      "exit_code": 0,
+      "context": "Ephemeral driver starts only owned loopback services; equivalent curl instructions in report23."
+    },
+    {
+      "command": ".venv/bin/python /tmp/evidoc-p23-preserve.py",
+      "exit_code": 0,
+      "context": "Read-only private table snapshots/counts and original/canonical integrity; raw data excluded."
+    }
+  ],
+  "main_audits": [
+    {
+      "command": ".venv/bin/python scripts/check_database.py",
+      "log": "check_database.log",
+      "exit_code": 0,
+      "seconds": 0.229,
+      "output": "PASS: restricted runtime identity and migrated database are ready"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_auth_database.py",
+      "log": "check_auth_database.log",
+      "exit_code": 0,
+      "seconds": 0.537,
+      "output": "{\"business_runtime\": \"PASS\", \"helper_owner_acl_search_path\": \"PASS\", \"identity_runtime\": \"PASS\", \"pgvector\": \"0.8.7\", \"postgresql\": \"18.7 (Debian 18.7-1.pgdg12+2)\", \"revision\": \"0007_lexical_index\", \"schema_database_owner\": \"evidoc_owner\", \"sensitive_column_restrictions\": \"PASS\"}"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_tenant_database.py",
+      "log": "check_tenant_database.log",
+      "exit_code": 0,
+      "seconds": 0.225,
+      "output": "{\"forced_rls_owner\": \"PASS\", \"no_context_denial\": \"PASS\", \"policy_helper_flags_acl_path\": \"PASS\", \"revision\": \"0007_lexical_index\", \"runtime_dml_restrictions\": \"PASS\"}"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_document_database.py",
+      "log": "check_document_database.log",
+      "exit_code": 0,
+      "seconds": 0.228,
+      "output": "PASS: main document schema0007_lexical_index, restricted role, FORCE RLS, helper ACLs, no-context denial"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_extraction_database.py",
+      "log": "check_extraction_database.log",
+      "exit_code": 0,
+      "seconds": 0.237,
+      "output": "PASS: extraction 0007_lexical_index; actual runtime, FORCE RLS, fixed-path helper ACLs, no cleanup text SELECT or role membership, no-context denial"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_index_database.py",
+      "log": "check_index_database.log",
+      "exit_code": 0,
+      "seconds": 0.248,
+      "output": "PASS: indexing 0007_lexical_index; actual runtime, FORCE RLS, fixed-path helper ACLs, GIN and generated terms/accounting, no cleanup payload SELECT or role membership, no-context denial"
+    }
+  ],
+  "http": {
+    "http://127.0.0.1:18000/api/v1/health/live": 200,
+    "http://127.0.0.1:18000/api/v1/health/ready": 200,
+    "http://127.0.0.1:15173/api/v1/health/ready": 200,
+    "http://127.0.0.1:15173/api/v1/workspaces": 401
+  },
+  "main_data_preservation": {
+    "identity.users": {
+      "count": 1,
+      "count_unchanged": true,
+      "snapshot_matches": true
+    },
+    "evidoc.workspaces": {
+      "count": 1,
+      "count_unchanged": true,
+      "snapshot_matches": true
+    },
+    "evidoc.memberships": {
+      "count": 1,
+      "count_unchanged": true,
+      "snapshot_matches": true
+    },
+    "evidoc.documents": {
+      "count": 1,
+      "count_unchanged": true,
+      "snapshot_matches": true
+    },
+    "evidoc.document_versions": {
+      "count": 1,
+      "count_unchanged": true,
+      "snapshot_matches": true
+    },
+    "evidoc.ingestion_runs": {
+      "count": 1,
+      "count_unchanged": true,
+      "snapshot_matches": true
+    },
+    "evidoc.source_spans": {
+      "count": 1,
+      "count_unchanged": true,
+      "snapshot_matches": true
+    },
+    "originals": {
+      "stored_count": 1,
+      "all_size_sha256_valid": true
+    },
+    "canonical_integrity": true,
+    "revision": "0007_lexical_index",
+    "new_main_index_rows": 0
+  },
+  "fixture_cleanup": {
+    "remaining_disposable_databases": 0,
+    "fixture_state_absent": true,
+    "browser_credentials_absent": true,
+    "browser_storage_absent": true,
+    "ports_listening": {
+      "15173": false,
+      "18000": false,
+      "8000": true,
+      "5173": true
+    },
+    "browser_cleanup_output": "PASS: 25 generated browser-fixture blobs removed; main storage untouched"
+  },
+  "not_run": [
+    "Remote GitHub Actions",
+    "historical Docker restart probe",
+    "public deployment/TLS/load",
+    "independent human annotation/accessibility audit",
+    "backup restore/deletion replay",
+    "embeddings/vector/hybrid/reranking/LLM/RAG"
+  ],
+  "deployment_blocker": "Python3.13.9/Expat2.6.3 patch review remains unresolved; no public deployment authorized.",
+  "diagnostics": [
+    {
+      "issue": "frozen fictional PDF/text sources contain format-required or intentional trailing whitespace",
+      "resolution": "Narrow Git exact-byte/binary/fixture whitespace attributes; frozen source hashes unchanged and staged whitespace check0."
+    },
+    {
+      "issue": "cleanup-role coalesce needed finished_at SELECT",
+      "resolution": "Narrow lifecycle-column grant added in new migration; real cleanup/retry passes."
+    },
+    {
+      "issue": "claim success replay initially returned before durable new-key binding",
+      "resolution": "Record intent before successful reuse; changed-target test rejects409."
+    },
+    {
+      "issue": "privileged resource fixtures hit existing original-hash/extraction-count guards and pending trigger events",
+      "resolution": "Corrected fixture-only unique hashes/bounded setup/constraint flush; all real66 pass without weakening production guards."
+    },
+    {
+      "issue": "new sibling panels reused identical React keys; historical deletion Chrome journey failed1/3",
+      "resolution": "Distinct panel keys; unchanged historical20 and new3 pass. Final standalone search3 also pass."
+    },
+    {
+      "issue": "unit TestClient stalled under restricted sandbox",
+      "resolution": "Interrupted130; same final140 unit cases pass with sanctioned host execution."
+    },
+    {
+      "issue": "standalone npm exec omitted project Playwright config and tried unavailable bundled browser",
+      "resolution": "Explicit project config uses installed sandboxed Chrome and owned fixture servers;3/3 pass, no browser downloaded."
+    }
+  ],
+  "changed_files": [
+    ".gitattributes",
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "DECISIONS.md",
+    "PROJECT_STATE.md",
+    "README.md",
+    "backend/migrations/versions/0007_lexical_index.py",
+    "backend/src/evidoc/api/indexing.py",
+    "backend/src/evidoc/documents/recovery.py",
+    "backend/src/evidoc/indexing/__init__.py",
+    "backend/src/evidoc/indexing/chunking.py",
+    "backend/src/evidoc/indexing/locators.py",
+    "backend/src/evidoc/indexing/metrics.py",
+    "backend/src/evidoc/indexing/profile.py",
+    "backend/src/evidoc/indexing/recovery.py",
+    "backend/src/evidoc/indexing/search.py",
+    "backend/src/evidoc/indexing/service.py",
+    "backend/src/evidoc/main.py",
+    "backend/src/evidoc/persistence/database.py",
+    "backend/tests/indexing/__init__.py",
+    "backend/tests/indexing/conftest.py",
+    "backend/tests/indexing/support.py",
+    "backend/tests/indexing/test_lifecycle.py",
+    "backend/tests/indexing/test_limits.py",
+    "backend/tests/indexing/test_pipeline.py",
+    "backend/tests/indexing/test_security.py",
+    "backend/tests/test_foundation.py",
+    "backend/tests/test_index_chunking.py",
+    "backend/tests/test_index_integration_gate.py",
+    "docs/decisions/P2.3a-indexing-plan.md",
+    "docs/documents.md",
+    "docs/extraction.md",
+    "docs/indexing.md",
+    "docs/phase-0/02-architecture.md",
+    "docs/phase-0/04-data-model.md",
+    "docs/phase-0/05-api-design.md",
+    "docs/phase-0/06-rag-design.md",
+    "docs/phase-0/07-security-and-privacy.md",
+    "docs/phase-0/08-evaluation-plan.md",
+    "docs/phase-0/09-milestone-backlog.md",
+    "docs/reports/P2.3a-chunking-lexical-report.md",
+    "docs/reports/P2.3a-validation.json",
+    "docs/setup.md",
+    "evals/p2_3a/README.md",
+    "evals/p2_3a/REPRODUCING.md",
+    "evals/p2_3a/corpus.json",
+    "evals/p2_3a/corpus/components-1.pdf",
+    "evals/p2_3a/corpus/components-2.pdf",
+    "evals/p2_3a/corpus/finance-1.docx",
+    "evals/p2_3a/corpus/finance-2.docx",
+    "evals/p2_3a/corpus/harbor-1.txt",
+    "evals/p2_3a/corpus/harbor-2.txt",
+    "evals/p2_3a/corpus/logistique-1.md",
+    "evals/p2_3a/corpus/logistique-2.md",
+    "evals/p2_3a/corpus/maintenance-1.pdf",
+    "evals/p2_3a/corpus/maintenance-2.pdf",
+    "evals/p2_3a/corpus/records-1.docx",
+    "evals/p2_3a/corpus/records-2.docx",
+    "evals/p2_3a/corpus/services-1.md",
+    "evals/p2_3a/corpus/services-2.md",
+    "evals/p2_3a/corpus/workplace-1.txt",
+    "evals/p2_3a/corpus/workplace-2.txt",
+    "evals/p2_3a/freeze.json",
+    "evals/p2_3a/queries.json",
+    "evals/p2_3a/results/development.json",
+    "evals/p2_3a/results/selected-evaluation.json",
+    "evals/p2_3a/selected.json",
+    "frontend/e2e/run.mjs",
+    "frontend/e2e/search.spec.ts",
+    "frontend/playwright.config.ts",
+    "frontend/src/Documents.tsx",
+    "frontend/src/Extraction.tsx",
+    "frontend/src/Indexing.tsx",
+    "frontend/src/Search.test.tsx",
+    "frontend/src/Search.tsx",
+    "frontend/src/api/session.ts",
+    "frontend/src/api/workspaces.ts",
+    "frontend/src/styles.css",
+    "pyproject.toml",
+    "scripts/check_index_database.py",
+    "scripts/check_index_integration.py",
+    "scripts/check_secrets.py",
+    "scripts/compare_lexical_profiles.py",
+    "scripts/evaluate_lexical.py",
+    "scripts/index_cases.json",
+    "scripts/measure_index_resources.py"
+  ],
+  "quality_checks": [
+    {
+      "command": "python3 scripts/check_secrets.py",
+      "exit_code": 0,
+      "output": "PASS: 304 source candidates; 87 staged blobs; actual local secrets/identity and key/URL scan"
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "python3 scripts/check_docs.py",
+      "exit_code": 0,
+      "output": "PASS: 45 Markdown documents; 318 relative links; balanced fences"
+    }
+  ],
+  "staged_review": {
+    "status": "PASS",
+    "staged_files": 87,
+    "manifest_matches": true,
+    "source_and_staged_scan_exit_code": 0,
+    "private_browser_credentials_checked_before_removal": true,
+    "staged_whitespace_exit_code": 0,
+    "generated_or_private_files": 0
+  }
+}

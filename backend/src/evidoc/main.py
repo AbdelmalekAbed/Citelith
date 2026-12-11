@@ -14,6 +14,7 @@ from evidoc.api.auth import router as auth_router
 from evidoc.api.documents import router as document_router
 from evidoc.api.extraction import router as extraction_router
 from evidoc.api.health import router
+from evidoc.api.indexing import router as index_router
 from evidoc.api.workspaces import router as workspace_router
 from evidoc.auth.errors import AuthFailure
 from evidoc.auth.service import AuthResources
@@ -21,6 +22,7 @@ from evidoc.core.config import Settings, get_settings
 from evidoc.core.logging import configure_logging
 from evidoc.documents.errors import DocumentFailure
 from evidoc.extraction.canonical import ExtractionFailure
+from evidoc.indexing.chunking import IndexFailure
 from evidoc.persistence.database import create_database_engine
 from evidoc.workspaces.context import WorkspaceFailure
 
@@ -143,6 +145,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "extraction_unavailable",
         )
 
+    @app.exception_handler(IndexFailure)
+    async def index_error(request: Request, error: IndexFailure) -> JSONResponse:
+        return problem(request, error.status, "Index request could not be completed", error.code)
+
+    app.include_router(index_router, prefix="/api/v1")
     app.include_router(extraction_router, prefix="/api/v1")
     app.include_router(document_router, prefix="/api/v1")
     app.include_router(workspace_router, prefix="/api/v1")

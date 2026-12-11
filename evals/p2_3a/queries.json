@@ -1,0 +1,618 @@
+[
+  {
+    "id": "harbor-q1",
+    "family": "harbor",
+    "split": "development",
+    "language": "en",
+    "category": "exact",
+    "query": "ZR47 controller warranty months",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "harbor-1",
+        "start": 692,
+        "end": 752,
+        "quote": "Harbor support covers the ZR47 controller for thirty months."
+      }
+    ]
+  },
+  {
+    "id": "harbor-q2",
+    "family": "harbor",
+    "split": "development",
+    "language": "en",
+    "category": "paraphrase",
+    "query": "damaged controller return deadline",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "harbor-1",
+        "start": 1418,
+        "end": 1483,
+        "quote": "A damaged controller must be returned within twelve working days."
+      }
+    ]
+  },
+  {
+    "id": "harbor-q3",
+    "family": "harbor",
+    "split": "development",
+    "language": "en",
+    "category": "identifier",
+    "query": "HBR replacement shipments",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "harbor-2",
+        "start": 692,
+        "end": 761,
+        "quote": "The dispatch desk assigns ticket prefix HBR to replacement shipments."
+      }
+    ]
+  },
+  {
+    "id": "harbor-q4",
+    "family": "harbor",
+    "split": "development",
+    "language": "en",
+    "category": "multi-term",
+    "query": "Harbor exchanges receipt serial",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "harbor-2",
+        "start": 1427,
+        "end": 1500,
+        "quote": "Harbor exchanges require a printed receipt and the original serial label."
+      }
+    ]
+  },
+  {
+    "id": "harbor-q5",
+    "family": "harbor",
+    "split": "development",
+    "language": "en",
+    "category": "no_answer",
+    "query": "Harbor lunar insurance premium",
+    "evidence": []
+  },
+  {
+    "id": "logistique-q1",
+    "family": "logistique",
+    "split": "development",
+    "language": "fr",
+    "category": "exact",
+    "query": "remboursement transport facture",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "logistique-1",
+        "start": 696,
+        "end": 754,
+        "quote": "Le remboursement du transport exige une facture acquittée."
+      }
+    ]
+  },
+  {
+    "id": "logistique-q2",
+    "family": "logistique",
+    "split": "development",
+    "language": "fr",
+    "category": "paraphrase",
+    "query": "signaler colis endommagé délai",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "logistique-1",
+        "start": 1420,
+        "end": 1487,
+        "quote": "Les colis endommagés doivent être signalés sous trois jours ouvrés."
+      }
+    ]
+  },
+  {
+    "id": "logistique-q3",
+    "family": "logistique",
+    "split": "development",
+    "language": "fr",
+    "category": "identifier",
+    "query": "LGT82 expéditions prioritaires",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "logistique-2",
+        "start": 696,
+        "end": 755,
+        "quote": "Le code suivi LGT82 identifie les expéditions prioritaires."
+      }
+    ]
+  },
+  {
+    "id": "logistique-q4",
+    "family": "logistique",
+    "split": "development",
+    "language": "fr",
+    "category": "multi-term",
+    "query": "demandes urgentes bureau Nantes",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "logistique-2",
+        "start": 1421,
+        "end": 1484,
+        "quote": "Les demandes urgentes passent par le bureau régional de Nantes."
+      }
+    ]
+  },
+  {
+    "id": "logistique-q5",
+    "family": "logistique",
+    "split": "development",
+    "language": "fr",
+    "category": "no_answer",
+    "query": "logistique assurance satellite martien",
+    "evidence": []
+  },
+  {
+    "id": "components-q1",
+    "family": "components",
+    "split": "development",
+    "language": "en",
+    "category": "identifier",
+    "query": "CXP19 pump inspection",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "components-1",
+        "start": 696,
+        "end": 749,
+        "quote": "The CXP19 pump requires a quarterly inlet inspection."
+      }
+    ]
+  },
+  {
+    "id": "components-q2",
+    "family": "components",
+    "split": "development",
+    "language": "en",
+    "category": "exact",
+    "query": "replace inlet seal hours",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "components-1",
+        "start": 1415,
+        "end": 1482,
+        "quote": "Operators replace the inlet seal after six hundred operating hours."
+      }
+    ]
+  },
+  {
+    "id": "components-q3",
+    "family": "components",
+    "split": "development",
+    "language": "en",
+    "category": "paraphrase",
+    "query": "isolating electrical power maintenance",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "components-2",
+        "start": 696,
+        "end": 763,
+        "quote": "Isolation of electrical power is mandatory before pump maintenance."
+      }
+    ]
+  },
+  {
+    "id": "components-q4",
+    "family": "components",
+    "split": "development",
+    "language": "en",
+    "category": "multi-term",
+    "query": "repair log vibration pressure",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "components-2",
+        "start": 1429,
+        "end": 1492,
+        "quote": "The repair log records vibration readings and cooling pressure."
+      }
+    ]
+  },
+  {
+    "id": "components-q5",
+    "family": "components",
+    "split": "development",
+    "language": "en",
+    "category": "no_answer",
+    "query": "CXP19 radioactive coolant subsidy",
+    "evidence": []
+  },
+  {
+    "id": "finance-q1",
+    "family": "finance",
+    "split": "development",
+    "language": "fr",
+    "category": "paraphrase",
+    "query": "avance mission plafond",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "finance-1",
+        "start": 693,
+        "end": 750,
+        "quote": "Une avance de mission est plafonnée à quatre cents euros."
+      }
+    ]
+  },
+  {
+    "id": "finance-q2",
+    "family": "finance",
+    "split": "development",
+    "language": "fr",
+    "category": "identifier",
+    "query": "FIN36 remboursement",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "finance-1",
+        "start": 1416,
+        "end": 1478,
+        "quote": "Le formulaire FIN36 accompagne toute demande de remboursement."
+      }
+    ]
+  },
+  {
+    "id": "finance-q3",
+    "family": "finance",
+    "split": "development",
+    "language": "fr",
+    "category": "multi-term",
+    "query": "reçus taxi date trajet",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "finance-2",
+        "start": 693,
+        "end": 751,
+        "quote": "Les reçus de taxi doivent mentionner la date et le trajet."
+      }
+    ]
+  },
+  {
+    "id": "finance-q4",
+    "family": "finance",
+    "split": "development",
+    "language": "fr",
+    "category": "exact",
+    "query": "virements fournisseurs approuvés mercredi",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "finance-2",
+        "start": 1417,
+        "end": 1475,
+        "quote": "Les virements fournisseurs sont approuvés chaque mercredi."
+      }
+    ]
+  },
+  {
+    "id": "finance-q5",
+    "family": "finance",
+    "split": "development",
+    "language": "fr",
+    "category": "no_answer",
+    "query": "finance budget station sous-marine",
+    "evidence": []
+  },
+  {
+    "id": "workplace-q1",
+    "family": "workplace",
+    "split": "held_out",
+    "language": "en",
+    "category": "exact",
+    "query": "Alder meeting room reservation",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "workplace-1",
+        "start": 695,
+        "end": 754,
+        "quote": "Remote staff reserve the Alder meeting room two days ahead."
+      }
+    ]
+  },
+  {
+    "id": "workplace-q2",
+    "family": "workplace",
+    "split": "held_out",
+    "language": "en",
+    "category": "paraphrase",
+    "query": "visitor badge collection location",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "workplace-1",
+        "start": 1420,
+        "end": 1483,
+        "quote": "Visitors collect temporary badges from the east reception desk."
+      }
+    ]
+  },
+  {
+    "id": "workplace-q3",
+    "family": "workplace",
+    "split": "held_out",
+    "language": "en",
+    "category": "identifier",
+    "query": "WSP63 safety incident",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "workplace-2",
+        "start": 695,
+        "end": 743,
+        "quote": "Safety incident forms carry the reference WSP63."
+      }
+    ]
+  },
+  {
+    "id": "workplace-q4",
+    "family": "workplace",
+    "split": "held_out",
+    "language": "en",
+    "category": "multi-term",
+    "query": "report broken lighting facilities",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "workplace-2",
+        "start": 1409,
+        "end": 1476,
+        "quote": "Staff report broken lighting through the facilities telephone line."
+      }
+    ]
+  },
+  {
+    "id": "workplace-q5",
+    "family": "workplace",
+    "split": "held_out",
+    "language": "en",
+    "category": "no_answer",
+    "query": "workplace polar expedition stipend",
+    "evidence": []
+  },
+  {
+    "id": "services-q1",
+    "family": "services",
+    "split": "held_out",
+    "language": "fr",
+    "category": "exact",
+    "query": "réclamations validation écrite clôture",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "services-1",
+        "start": 694,
+        "end": 761,
+        "quote": "Le service client clôture les réclamations après validation écrite."
+      }
+    ]
+  },
+  {
+    "id": "services-q2",
+    "family": "services",
+    "split": "held_out",
+    "language": "fr",
+    "category": "paraphrase",
+    "query": "réexaminer contrats suspendus trimestre",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "services-1",
+        "start": 1427,
+        "end": 1488,
+        "quote": "Les contrats suspendus sont réexaminés au début du trimestre."
+      }
+    ]
+  },
+  {
+    "id": "services-q3",
+    "family": "services",
+    "split": "held_out",
+    "language": "fr",
+    "category": "identifier",
+    "query": "SRV54 intervention site",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "services-2",
+        "start": 694,
+        "end": 747,
+        "quote": "La référence SRV54 désigne une intervention sur site."
+      }
+    ]
+  },
+  {
+    "id": "services-q4",
+    "family": "services",
+    "split": "held_out",
+    "language": "fr",
+    "category": "multi-term",
+    "query": "devis adresse livraison complète",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "services-2",
+        "start": 1413,
+        "end": 1481,
+        "quote": "Les demandes de devis nécessitent une adresse de livraison complète."
+      }
+    ]
+  },
+  {
+    "id": "services-q5",
+    "family": "services",
+    "split": "held_out",
+    "language": "fr",
+    "category": "no_answer",
+    "query": "services remboursement volcan lunaire",
+    "evidence": []
+  },
+  {
+    "id": "maintenance-q1",
+    "family": "maintenance",
+    "split": "held_out",
+    "language": "en",
+    "category": "identifier",
+    "query": "MNT28 generator fuel filter",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "maintenance-1",
+        "start": 697,
+        "end": 759,
+        "quote": "The MNT28 generator receives a fuel filter check every Friday."
+      }
+    ]
+  },
+  {
+    "id": "maintenance-q2",
+    "family": "maintenance",
+    "split": "held_out",
+    "language": "en",
+    "category": "exact",
+    "query": "battery voltage before starting",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "maintenance-1",
+        "start": 1425,
+        "end": 1490,
+        "quote": "Technicians record battery voltage before starting the generator."
+      }
+    ]
+  },
+  {
+    "id": "maintenance-q3",
+    "family": "maintenance",
+    "split": "held_out",
+    "language": "en",
+    "category": "paraphrase",
+    "query": "red alarm stop supervisor",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "maintenance-2",
+        "start": 697,
+        "end": 762,
+        "quote": "A red alarm requires an immediate shutdown and supervisor review."
+      }
+    ]
+  },
+  {
+    "id": "maintenance-q4",
+    "family": "maintenance",
+    "split": "held_out",
+    "language": "en",
+    "category": "multi-term",
+    "query": "replacement belts cabinet loading bay",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "maintenance-2",
+        "start": 1428,
+        "end": 1497,
+        "quote": "Replacement belts are stored in cabinet seven beside the loading bay."
+      }
+    ]
+  },
+  {
+    "id": "maintenance-q5",
+    "family": "maintenance",
+    "split": "held_out",
+    "language": "en",
+    "category": "no_answer",
+    "query": "MNT28 deep ocean nuclear warranty",
+    "evidence": []
+  },
+  {
+    "id": "records-q1",
+    "family": "records",
+    "split": "held_out",
+    "language": "fr",
+    "category": "paraphrase",
+    "query": "archives signées conservation",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "records-1",
+        "start": 693,
+        "end": 750,
+        "quote": "Les archives signées sont conservées pendant sept années."
+      }
+    ]
+  },
+  {
+    "id": "records-q2",
+    "family": "records",
+    "split": "held_out",
+    "language": "fr",
+    "category": "identifier",
+    "query": "ARC91 registre accès",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "records-1",
+        "start": 1416,
+        "end": 1474,
+        "quote": "Le dossier ARC91 contient le registre des accès autorisés."
+      }
+    ]
+  },
+  {
+    "id": "records-q3",
+    "family": "records",
+    "split": "held_out",
+    "language": "fr",
+    "category": "multi-term",
+    "query": "consultation externe accord écrit responsable",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "records-2",
+        "start": 693,
+        "end": 758,
+        "quote": "Chaque consultation externe exige un accord écrit du responsable."
+      }
+    ]
+  },
+  {
+    "id": "records-q4",
+    "family": "records",
+    "split": "held_out",
+    "language": "fr",
+    "category": "exact",
+    "query": "inventaires numériques vérifiés lundi",
+    "evidence": [
+      {
+        "group": "support",
+        "document": "records-2",
+        "start": 1424,
+        "end": 1490,
+        "quote": "Les inventaires numériques sont vérifiés le dernier lundi du mois."
+      }
+    ]
+  },
+  {
+    "id": "records-q5",
+    "family": "records",
+    "split": "held_out",
+    "language": "fr",
+    "category": "no_answer",
+    "query": "archives calendrier exploration galactique",
+    "evidence": []
+  }
+]

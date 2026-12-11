@@ -5,7 +5,9 @@ import os
 import re
 import stat
 import subprocess
+from io import BytesIO
 from pathlib import Path
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -54,15 +56,28 @@ def main() -> None:
             raise SystemExit("FAIL: private/generated file is tracked")
         if name == ".env" or (name.startswith(".env.") and name != ".env.example"):
             raise SystemExit("FAIL: private environment file is tracked")
-        contents = [path.read_text()] if path.is_file() else []
+        contents = [path.read_bytes()] if path.is_file() else []
         if name in staged:
-            contents.append(git("show", ":" + name).decode())
+            contents.append(git("show", ":" + name))
+        if path.suffix.lower() == ".docx":
+            for raw in tuple(contents):
+                expanded = 0
+                with ZipFile(BytesIO(raw)) as archive:
+                    if len(archive.infolist()) > 128:
+                        raise SystemExit("FAIL: oversized source fixture archive")
+                    for member in archive.infolist():
+                        with archive.open(member) as handle:
+                            payload = handle.read(4 * 1024 * 1024 + 1)
+                        expanded += len(payload)
+                        if len(payload) > 4 * 1024 * 1024 or expanded > 8 * 1024 * 1024:
+                            raise SystemExit("FAIL: oversized source fixture expansion")
+                        contents.append(payload)
         for content in contents:
-            if any(value and value in content for value in values):
+            if any(value and value.encode() in content for value in values):
                 raise SystemExit("FAIL: sensitive value detected; content withheld")
-            if re.search(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----", content):
+            if re.search(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----", content):
                 raise SystemExit("FAIL: private key detected")
-            if re.search(r"(?:postgres(?:ql)?(?:\+\w+)?|https?)://[^\s/:]+:[^\s/@]+@", content):
+            if re.search(rb"(?:postgres(?:ql)?(?:\+\w+)?|https?)://[^\s/:]+:[^\s/@]+@", content):
                 raise SystemExit("FAIL: credential-bearing URL detected")
     for path in [ROOT / ".env", ROOT / ".secrets", *(ROOT / ".secrets").iterdir()]:
         if path.stat().st_uid != os.getuid() or stat.S_IMODE(path.stat().st_mode) & 0o077:

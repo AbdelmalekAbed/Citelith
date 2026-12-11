@@ -1,5 +1,15 @@
 # Evidoc project state
 
+## P2.3a — deterministic chunks and lexical retrieval (2026-12-11)
+
+P2.2b approved locally by the user; P2.3a implemented, awaiting independent ChatGPT review. [Report](docs/reports/P2.3a-chunking-lexical-report.md), [machine-derived validation](docs/reports/P2.3a-validation.json), [contract](docs/indexing.md), [source review](docs/decisions/P2.3a-indexing-plan.md) and [frozen evaluation](evals/p2_3a/README.md).
+
+- Exact canonical fixed1000-code-point windows/150 overlap, stable extraction-bound identities and derived line/byte/page/structure intersections. No original reparsing. Additive Alembic0007_lexical_index, forced RLS, restricted roles and atomic complete publication. Explicit Owner/Admin indexing, Member read/search, bounded English native FTS POST and inert source inspection UI. This is not BM25, vector retrieval or answer generation.
+- Final checks:495 backend passed (355 actual PostgreSQL/140 unit),103 frontend and23 actual Chrome; zero failed/skipped. Seven gates9/60/65/80/54/21/66 pass. Command evidence is in the report/validation JSON. All previously approved test identities are retained. The dedicated indexing gate freezes66 actual PostgreSQL case identities and rejects incomplete or nonpassing evidence. Remote Actions NOT RUN.
+- Two strategies and32 development configurations compared; fixed/English/plain/ts_rank_cd32 frozen before held-out execution.40 manually authored fictional queries,8 no-answer, source-family split. Held-out16 answerable queries score0.75 Recall@1/3/5/10,MRR10,nDCG10;4/4 no-answer return empty. Labels are independently authored canonical ranges, not retrieved chunk IDs; independent human label review remains NOT RUN. Small synthetic results do not prove production quality. Actual plans use the workspace B-tree; GIN exists but use/scalability is not established.
+- Deletion immediately denies chunk/vector access; offline reconciliation redacts chunk payload before extraction/original purge and handles interrupted attempts. Manual24h target, trusted-runtime SQL/GUC limitations, final delivery race, committed-health/actual-filesystem distinction and backup/media erasure limits remain.
+- Main data and user-owned8000/5173 services are retained. Test data lives only in guarded disposable fixtures; no Docker restart probe or sudo. Python3.13.9/Expat2.6.3 patch review remains an explicit public-deployment blocker. No subsequent milestone is authorized or started.
+
 Date: 2026-12-11 (Africa/Tunis). Codex is the sole implementation agent.
 
 ## Current milestone — P2.2b secure PDF/DOCX sources

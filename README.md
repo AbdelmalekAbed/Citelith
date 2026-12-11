@@ -2,7 +2,11 @@
 
 Evidence-first document intelligence. Internal working name; public branding and licensing remain undecided.
 
-**P2.2b secure PDF/DOCX extraction.** The user approved P2.2a locally. Owners/Admins can upload and extract supported PDF/DOCX using the isolated local parser. Members can inspect published text with physical-page or Word structural coordinates. TXT/Markdown retain their line and byte locations. Deletion immediately denies derived access, and offline reconciliation redacts text and source locations.
+**P2.3a deterministic chunks and lexical search.** P2.2b was approved locally. Owners/Admins can intentionally index eligible immutable TXT/Markdown/PDF/DOCX extraction results. Members can search actual ranked passages within their selected workspace, inspect exact source locations and open the existing preview. Deletion immediately closes derived access. This native PostgreSQL FTS baseline has no generated answers or semantic retrieval.
+
+- [Chunking, lexical API and deletion contract](docs/indexing.md)
+- [P2.3a report and limitations](docs/reports/P2.3a-chunking-lexical-report.md)
+- [Frozen fictional retrieval evaluation](evals/p2_3a/README.md)
 
 - [PDF/DOCX formats, provenance and isolation](docs/binary-sources.md)
 - [P2.2b verification report](docs/reports/P2.2b-secure-pdf-docx-report.md)

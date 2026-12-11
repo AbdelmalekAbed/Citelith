@@ -1,0 +1,8066 @@
+[
+  {
+    "strategy": "fixed",
+    "configuration": "simple",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.9296
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2625
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.8673
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3487
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.2095
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2043
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0897
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0831
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1025
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0765
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0966
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0899
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0789
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0825
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0702
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0671
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0707
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0744
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0768
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0752
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "simple",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1406
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1011
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.102
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.094
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0917
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1165
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0813
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0745
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0755
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.075
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0836
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0773
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0767
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0737
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0716
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0721
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.07
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0721
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.075
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0736
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "simple",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1327
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.099
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0969
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1102
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0893
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1267
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0782
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3008
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.5068
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.4121
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.4504
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3882
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2997
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3541
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.2624
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2467
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.28
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2938
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2828
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.2965
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "simple",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.4335
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.3848
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.4606
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2581
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1752
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3798
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1836
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1403
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1403
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1283
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1673
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1283
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1278
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1237
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1192
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1264
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1321
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.15
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1534
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1837
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "english",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2611
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2169
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1986
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2299
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1924
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2622
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1779
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1713
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1832
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1627
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1917
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1889
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1876
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1795
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.272
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1585
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1662
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1752
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1741
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1678
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "english",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2768
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2243
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2045
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.218
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1924
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2526
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1684
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1535
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1622
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.149
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1754
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1556
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1577
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1472
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1487
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1419
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1446
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1586
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1553
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1562
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "english",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2415
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.204
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1998
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2423
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1956
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2528
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1858
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1635
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.177
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1567
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1737
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1869
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1821
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1783
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1659
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1524
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2116
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2706
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3291
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.2004
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "english",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.3141
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.211
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1996
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1987
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1934
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2481
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1616
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1581
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1574
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1609
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1796
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1573
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1638
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1559
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1527
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1502
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1466
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1586
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1601
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1587
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "french",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2571
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.209
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2038
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2322
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.2016
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2532
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1714
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1666
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.215
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1739
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1844
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1772
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1552
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1644
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1544
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1512
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1524
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.175
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1656
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1656
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "french",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2769
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.201
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1914
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1933
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1834
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3306
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2394
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1844
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1857
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1841
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.183
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1613
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.157
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1559
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1543
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1463
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1445
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1549
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1715
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1646
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "french",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.3013
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2095
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2096
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2296
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.2029
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2611
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1696
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1724
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1699
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1665
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1848
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1794
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.161
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1626
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1583
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1478
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1527
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1648
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1708
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1724
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "french",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2611
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.212
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2026
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2016
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1907
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2449
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1747
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1617
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1628
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1596
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1818
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1615
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1581
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1603
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1566
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1527
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1568
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1629
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1624
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1637
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "multilingual",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.4116
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.3181
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3171
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.364
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.2997
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3696
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2631
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2647
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.4117
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.3342
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2998
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.4238
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.4689
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.6193
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.5456
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.4814
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3038
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2883
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2931
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.3744
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "multilingual",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.5871
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.456
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.363
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3386
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.3124
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.412
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2724
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2595
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2766
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.3807
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3962
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.4242
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.4297
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2995
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.2717
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.3215
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3231
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3377
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2952
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.2992
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "multilingual",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.3782
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.3441
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3319
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.3508
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.3095
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2902
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.2404
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2584
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2522
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.2025
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2073
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1668
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1568
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1482
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1409
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1275
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1191
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1312
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1383
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1281
+      }
+    ]
+  },
+  {
+    "strategy": "fixed",
+    "configuration": "multilingual",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1901
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1986
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1603
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1492
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1626
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1712
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1252
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1175
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1184
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1179
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1263
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1178
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1189
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1153
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1118
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1128
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1058
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1159
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1193
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1243
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "simple",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0851
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.074
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0763
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0809
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0841
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0732
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0712
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0767
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0774
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0711
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.071
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0747
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0722
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0728
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0688
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0663
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0696
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0775
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0755
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0728
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "simple",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0789
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0716
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0729
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.072
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.07
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0705
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.071
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0733
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0724
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0734
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0698
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0703
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0717
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0705
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0691
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0671
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0683
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0695
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0706
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0712
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "simple",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0745
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0703
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0778
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0777
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0759
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0735
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0719
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0726
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.077
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0696
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0714
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0738
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0724
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0747
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.072
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0755
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.071
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0764
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0769
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0722
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "simple",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0728
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0709
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0723
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0737
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0697
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0702
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0709
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0927
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2878
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.2275
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1775
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0868
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0777
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0767
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1919
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0818
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0811
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0742
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.075
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0754
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "english",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.088
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0761
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0797
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0855
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0761
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0766
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0777
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0778
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0813
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.075
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.076
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.083
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0838
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.08
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0839
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0826
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0809
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0868
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0882
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0862
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "english",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0865
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0819
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0808
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0833
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0797
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0799
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0947
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.097
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0925
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0888
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0864
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0878
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0907
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0911
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.0872
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0881
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.0857
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1194
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1043
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1052
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "english",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1082
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.0999
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1038
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1096
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1022
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1057
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1068
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.117
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1198
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1155
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1179
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1244
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1291
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1381
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1265
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1146
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1208
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1354
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1404
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1387
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "english",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1442
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1326
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1326
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1374
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1334
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1265
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1284
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.138
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1318
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.126
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1281
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1314
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1314
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1276
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1312
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1227
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.121
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1371
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1335
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1312
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "french",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1393
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1343
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1421
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1427
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1282
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1364
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.127
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1272
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1374
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1289
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1255
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1331
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1245
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1346
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1256
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1225
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1239
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1328
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1362
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1327
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "french",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1321
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1258
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1354
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1292
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1269
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1198
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1191
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1197
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1223
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1194
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1212
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1263
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1192
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1227
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1234
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1129
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1146
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1221
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1326
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1245
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "french",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1287
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1212
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1283
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1309
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1194
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1308
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1221
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1294
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1292
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1219
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1168
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1233
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1205
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1231
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1184
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1122
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1134
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1244
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1259
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.126
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "french",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.6875,
+      "recall@3": 0.6875,
+      "recall@5": 0.6875,
+      "recall@10": 0.6875,
+      "mrr@10": 0.6875,
+      "ndcg@10": 0.6875
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1257
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1177
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.121
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1176
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1146
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1142
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1168
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1152
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1207
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1148
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1136
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1162
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1161
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1154
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1134
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.133
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1193
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1216
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1247
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1266
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "multilingual",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1902
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1853
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1866
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2028
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1742
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1815
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1762
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1818
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1926
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1765
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1719
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1882
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.2004
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1898
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1731
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1647
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1691
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1852
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1998
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1945
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "multilingual",
+    "grammar": "plainto_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1752
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1668
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1626
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1736
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.165
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.16
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1689
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1646
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1702
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1748
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1589
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1759
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1767
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1693
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1737
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1567
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1569
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1758
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1674
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1722
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "multilingual",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank_cd",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1811
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1658
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1733
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1836
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1627
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1717
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1728
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.174
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1835
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1718
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.167
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1856
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1849
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1786
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1644
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1544
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.156
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1797
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1883
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1806
+      }
+    ]
+  },
+  {
+    "strategy": "source",
+    "configuration": "multilingual",
+    "grammar": "websearch_to_tsquery",
+    "ranker": "ts_rank",
+    "metrics": {
+      "recall@1": 0.75,
+      "recall@3": 0.75,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "mrr@10": 0.75,
+      "ndcg@10": 0.75
+    },
+    "empty_no_answer": 4,
+    "answerable": 16,
+    "unanswerable": 4,
+    "chunk_count": 24,
+    "per_query": [
+      {
+        "id": "harbor-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1611
+      },
+      {
+        "id": "harbor-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1569
+      },
+      {
+        "id": "harbor-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1676
+      },
+      {
+        "id": "harbor-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1631
+      },
+      {
+        "id": "harbor-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1548
+      },
+      {
+        "id": "logistique-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1539
+      },
+      {
+        "id": "logistique-q2",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1597
+      },
+      {
+        "id": "logistique-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1566
+      },
+      {
+        "id": "logistique-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1699
+      },
+      {
+        "id": "logistique-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1638
+      },
+      {
+        "id": "components-q1",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1512
+      },
+      {
+        "id": "components-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1596
+      },
+      {
+        "id": "components-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1669
+      },
+      {
+        "id": "components-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1583
+      },
+      {
+        "id": "components-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1656
+      },
+      {
+        "id": "finance-q1",
+        "metrics": {
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "mrr@10": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hit_count": 0,
+        "latency_ms": 0.1499
+      },
+      {
+        "id": "finance-q2",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1502
+      },
+      {
+        "id": "finance-q3",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1528
+      },
+      {
+        "id": "finance-q4",
+        "metrics": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 1.0,
+          "ndcg@10": 1.0
+        },
+        "hit_count": 1,
+        "latency_ms": 0.1586
+      },
+      {
+        "id": "finance-q5",
+        "metrics": null,
+        "hit_count": 0,
+        "latency_ms": 0.1625
+      }
+    ]
+  }
+]

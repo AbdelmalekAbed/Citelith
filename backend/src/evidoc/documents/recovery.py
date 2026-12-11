@@ -8,6 +8,7 @@ from sqlalchemy import Engine, text
 
 from evidoc.documents.errors import DocumentFailure
 from evidoc.extraction.recovery import recover_runs
+from evidoc.indexing.recovery import recover as recover_index
 from evidoc.storage.local import CHUNK, PrivateStorage
 
 
@@ -20,6 +21,8 @@ class RecoveryResult:
     missing: int = 0
     overdue: int = 0
     next_cursor: UUID | None = None
+    indexes_recovered: int = 0
+    indexes_purged: int = 0
     extractions_recovered: int = 0
     extractions_purged: int = 0
 
@@ -79,6 +82,7 @@ def reconcile(
                     params,
                 ).scalar_one()
                 result.overdue += int(overdue)
+                result.indexes_purged += recover_index(c, row["workspace_id"], row["id"], True)
                 result.extractions_purged += recover_runs(c, row["workspace_id"], row["id"], True)
                 # Unlink only this version's private key; dedup never shares a blob.
                 for area in ("staging", "objects"):
@@ -108,6 +112,7 @@ def reconcile(
                 )
                 result.purged += 1
             elif status in ("stored", "missing"):
+                result.indexes_recovered += recover_index(c, row["workspace_id"], row["id"], False)
                 result.extractions_recovered += recover_runs(
                     c, row["workspace_id"], row["id"], False
                 )

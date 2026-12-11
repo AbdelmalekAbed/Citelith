@@ -1,5 +1,9 @@
 # Private document originals — P2.1
 
+## P2.3a derived indexing extension
+
+The [indexing contract](indexing.md) adds exact canonical chunks and native lexical vectors under the same source-generation, session and parent eligibility rules. Original/extraction provenance remains immutable. Logical deletion denies all new derived reads immediately; the existing offline reconciliation now redacts chunk text, terms, offsets and hashes before span redaction and original purge. Committed source health is not an instantaneous filesystem oracle. Existing manual24h purge and backup/media limits remain. No original reparsing, model calls, embeddings or generated answers are introduced.
+
 Completed2026-12-11; authorization2026-12-10. Local development only. The original P2.1 contract below remains; P2.1 is now approved locally and [P2.2a extraction](extraction.md) adds deterministic TXT/Markdown provenance. No embeddings, search or RAG. [Pre-implementation plan](decisions/P2.1-document-plan.md) and [implementation report](reports/P2.1-secure-document-foundation-report.md) distinguish specification, implementation and evidence.
 
 [P2.2b binary sources](binary-sources.md) extend this workflow to supported PDF/DOCX with an isolated validation child before publication. The text upload behavior and exact-byte attachment flow remain applicable.

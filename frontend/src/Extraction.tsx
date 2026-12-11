@@ -92,7 +92,7 @@ function preview(value:unknown,doc:Original):Preview {
   });return {lines,next_offset:row.next_offset as number|null,run_id:row.run_id};
 }
 
-export function ExtractionPanel({session,workspace,document:doc,onUnavailable}:{session:SessionClient;workspace:Workspace;document:Original;onUnavailable:()=>void}) {
+export function ExtractionPanel({session,workspace,document:doc,onUnavailable,onExtracted,initialOffset=0}:{session:SessionClient;workspace:Workspace;document:Original;onUnavailable:()=>void;onExtracted?:()=>void;initialOffset?:number}) {
   const auth=useSyncExternalStore(session.subscribe,session.getSnapshot),account=auth.identity?.id ?? '';
   const [state,setState]=useState<Run>(blank),[view,setView]=useState<Preview|null>(null),[notice,setNotice]=useState('Checking extraction…'),[busy,setBusy]=useState(false);
   const [pending,setPending]=useState<string|null>(()=>extractionIntent(account,workspace.id,doc)),[ack,setAck]=useState(false);
@@ -108,16 +108,16 @@ export function ExtractionPanel({session,workspace,document:doc,onUnavailable}:{
   async function check() {
     if(working.current)return;const g=active.current;working.current=true;setBusy(true);setView(null);
     try{const response=await session.workspaceRequest(url);if(!response.ok)throw new HttpFailure(response.status);const data=run(await response.json(),doc);if(!valid(g))return;setState(data);
-      if(data.status==='succeeded')await read(0,g);else setNotice(data.status==='not_requested'?'Text has not been extracted.':data.status==='running'?'Extraction is pending. Check its status before retrying.':failedMessage(data.error_code));
+      if(data.status==='succeeded')await read(initialOffset,g);else setNotice(data.status==='not_requested'?'Text has not been extracted.':data.status==='running'?'Extraction is pending. Check its status before retrying.':failedMessage(data.error_code));
     }catch(error){fail(error,g);}finally{if(valid(g)){working.current=false;setBusy(false);}}
   }
-  useEffect(()=>{boundAccount.current=account;setView(null);setState(blank);setPending(extractionIntent(account,workspace.id,doc));void check();return()=>{++active.current;working.current=false;};},[session,doc.id,doc.version_id,account]);
+  useEffect(()=>{boundAccount.current=account;setView(null);setState(blank);setPending(extractionIntent(account,workspace.id,doc));void check();return()=>{++active.current;working.current=false;};},[session,doc.id,doc.version_id,account,initialOffset]);
   async function request() {
     if(working.current||!writer)return;
     const params=new URLSearchParams(location.hash.slice(1));
     if(validID(params.get('extraction_request'))&&!pending){setNotice('Review the other pending extraction before starting another.');return;}
     const key=pending??crypto.randomUUID();setPending(key);remember(account,workspace.id,doc,key);const g=active.current;working.current=true;setBusy(true);setView(null);setNotice('Extracting and checking source locations…');
-    try{const response=await session.workspaceRequest(url,{method:'POST',headers:{'Idempotency-Key':key}});if(!response.ok)throw new HttpFailure(response.status);const result=run(await response.json(),doc);if(!valid(g))return;setState(result);setPending(null);remember(account,workspace.id,doc,null);await read(0,g);
+    try{const response=await session.workspaceRequest(url,{method:'POST',headers:{'Idempotency-Key':key}});if(!response.ok)throw new HttpFailure(response.status);const result=run(await response.json(),doc);if(!valid(g))return;setState(result);setPending(null);remember(account,workspace.id,doc,null);await read(initialOffset,g);onExtracted?.();
     }catch(error){if(valid(g)){setView(null);setNotice('Extraction could not be confirmed. Check its status or explicitly retry the same extraction.');if(error instanceof HttpFailure&&[401,404].includes(error.status))onUnavailable();}}
     finally{if(valid(g)){working.current=false;setBusy(false);}}
   }

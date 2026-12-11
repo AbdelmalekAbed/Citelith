@@ -3,6 +3,8 @@ import { HttpFailure, SessionClient } from './api/session';
 import { type Workspace } from './api/workspaces';
 import { original, page, pendingDocument, rememberDocument, uploadContentType, type Original, type PendingDocument } from './api/documents';
 import { ExtractionPanel } from './Extraction';
+import { IndexPanel } from './Indexing';
+import { WorkspaceSearch } from './Search';
 
 export function Documents({ session, workspace }: { session: SessionClient; workspace: Workspace }) {
   const auth = useSyncExternalStore(session.subscribe, session.getSnapshot);
@@ -11,6 +13,8 @@ export function Documents({ session, workspace }: { session: SessionClient; work
   const [phase,setPhase] = useState<'loading'|'ready'|'uncertain'>('loading');
   const [busy,setBusy] = useState(false), [notice,setNotice] = useState('');
   const [file,setFile] = useState<File | null>(null), [confirm,setConfirm] = useState<Original | null>(null);
+  const [indexRevision,setIndexRevision] = useState(0), [sourceOffset,setSourceOffset] = useState(0);
+  const [searchRevision,setSearchRevision] = useState(0);
   const [inspection,setInspection] = useState<Original | null>(null);
   const [pending,setPending] = useState<PendingDocument | null>(() => pendingDocument(account,workspace.id));
   const [ack,setAck] = useState(false);
@@ -19,6 +23,19 @@ export function Documents({ session, workspace }: { session: SessionClient; work
   const writer = workspace.role === 'owner' || workspace.role === 'admin';
   const valid = (g: number) => generation.current === g && session.getSnapshot().phase === 'authenticated' && !session.getSnapshot().busy && session.getSnapshot().identity?.id === account;
   const remember = (value: PendingDocument | null) => { setPending(value); rememberDocument(account,workspace.id,value); };
+  async function inspectHit(document: string, version: string, offset: number) {
+    const ticket = generation.current;
+    setInspection(null);
+    try {
+      const response = await session.workspaceRequest(`${base}/${document}`);
+      if (!response.ok) throw new HttpFailure(response.status);
+      const result = original(await response.json(), workspace.id);
+      if (result.version_id !== version) throw new Error('Source changed');
+      if (valid(ticket)) { setSourceOffset(offset); setInspection(result); }
+    } catch {
+      if (valid(ticket)) { setSearchRevision(value => value + 1); setNotice('Source access could not be verified. Refresh before continuing.'); }
+    }
+  }
   async function refresh(more = false) {
     if (working.current) return;
     const g = ++generation.current; working.current = true; setBusy(true); setConfirm(null); setInspection(null);
@@ -35,6 +52,8 @@ export function Documents({ session, workspace }: { session: SessionClient; work
       if(params.get('account')===account&&params.get('workspace')===workspace.id){
         const recovered=result.items.find(item=>item.id===params.get('extraction_document')&&item.version_id===params.get('extraction_version'));
         if(recovered)setInspection(recovered);
+        const indexed=result.items.find(item=>item.id===params.get('index_document')&&item.version_id===params.get('index_version'));
+        if(indexed)setInspection(indexed);
       }
     } catch {
       if (valid(g)) { setItems([]); setNext(null); setPhase('uncertain'); setNotice('Document access could not be verified. Refresh before continuing.'); }
@@ -77,7 +96,7 @@ export function Documents({ session, workspace }: { session: SessionClient; work
   async function remove(target: string) {
     if (working.current || !writer || (pending && pending.target !== target)) return;
     const intent = pending ?? { key:crypto.randomUUID(),target };
-    remember(intent); working.current = true; setBusy(true); setConfirm(null); setInspection(null); setItems([]);
+    remember(intent); working.current = true; setBusy(true); setConfirm(null); setInspection(null); setItems([]); setSearchRevision(value=>value+1);
     const g = generation.current;
     try {
       const response = await session.workspaceRequest(`${base}/${target}`,{ method:'DELETE',headers:{'Idempotency-Key':intent.key} });
@@ -116,8 +135,10 @@ export function Documents({ session, workspace }: { session: SessionClient; work
       {pending.target && writer && <button type="button" disabled={busy} onClick={()=>void remove(pending.target!)}>Retry same deletion</button>}
       <details><summary>Finish reviewing this request</summary><p>Check the list first. Stored originals may already exist. Starting another request can create another document.</p><label className="check-label"><input type="checkbox" checked={ack} onChange={e=>setAck(e.target.checked)} />I have reviewed the outcome</label><button type="button" disabled={busy || !ack} onClick={()=>{remember(null);setAck(false);setFile(null);if(input.current)input.current.value='';}}>Clear reviewed request</button></details></div>}
     {phase === 'loading' && <p>Loading documents…</p>}
-    {phase === 'ready' && <>{items.length === 0 && <p>No accessible documents yet.</p>}<ul className="document-list">{items.map(item=><li key={item.id}><div><strong>{item.original_filename}</strong><p>{item.content_type} · {item.byte_size.toLocaleString()} bytes · {item.status === 'stored' ? 'Original stored' : 'Original unavailable'}</p></div><div className="document-actions"><button type="button" className="secondary-button" disabled={busy || item.status !== 'stored'} onClick={()=>setInspection(item)} aria-label={`Inspect text ${item.original_filename}`}>Inspect text</button><button type="button" className="secondary-button" disabled={busy || item.status !== 'stored'} onClick={()=>void download(item)} aria-label={`Download ${item.original_filename}`}>Download original</button>{writer && <button type="button" className="text-button" disabled={busy || pending !== null} onClick={()=>setConfirm(item)} aria-label={`Delete ${item.original_filename}`}>Delete</button>}</div></li>)}</ul>{next && <button type="button" disabled={busy} onClick={()=>void refresh(true)}>Load more documents</button>}</>}
-    {inspection && phase==='ready' && <ExtractionPanel key={inspection.id+inspection.version_id} session={session} workspace={workspace} document={inspection} onUnavailable={()=>{setInspection(null);setItems([]);setPhase('uncertain');setNotice('Document access is no longer available. Refresh before continuing.');}} />}
+    {phase === 'ready' && <>{items.length === 0 && <p>No accessible documents yet.</p>}<ul className="document-list">{items.map(item=><li key={item.id}><div><strong>{item.original_filename}</strong><p>{item.content_type} · {item.byte_size.toLocaleString()} bytes · {item.status === 'stored' ? 'Original stored' : 'Original unavailable'}</p></div><div className="document-actions"><button type="button" className="secondary-button" disabled={busy || item.status !== 'stored'} onClick={()=>{setSourceOffset(0);setInspection(item);}} aria-label={`Inspect text ${item.original_filename}`}>Inspect text</button><button type="button" className="secondary-button" disabled={busy || item.status !== 'stored'} onClick={()=>void download(item)} aria-label={`Download ${item.original_filename}`}>Download original</button>{writer && <button type="button" className="text-button" disabled={busy || pending !== null} onClick={()=>setConfirm(item)} aria-label={`Delete ${item.original_filename}`}>Delete</button>}</div></li>)}</ul>{next && <button type="button" disabled={busy} onClick={()=>void refresh(true)}>Load more documents</button>}</>}
+    {inspection && phase==='ready' && <ExtractionPanel key={'extraction:'+inspection.id+inspection.version_id} session={session} workspace={workspace} document={inspection} initialOffset={sourceOffset} onExtracted={()=>setIndexRevision(value=>value+1)} onUnavailable={()=>{setInspection(null);setItems([]);setPhase('uncertain');setNotice('Document access is no longer available. Refresh before continuing.');}} />}
+    {inspection && phase==='ready' && <IndexPanel key={'index:'+inspection.id+inspection.version_id} session={session} workspace={workspace} document={inspection} revision={indexRevision} />}
+    {phase==='ready' && <WorkspaceSearch session={session} workspace={workspace} onInspect={(doc,ver,offset)=>void inspectHit(doc,ver,offset)} revision={searchRevision} />}
     {confirm && <div role="group" aria-label="Confirm document deletion" className="workspace-recovery"><p>Remove access to {confirm.original_filename}? Original bytes will be queued for physical cleanup.</p><button type="button" disabled={busy} onClick={()=>void remove(confirm.id)}>Confirm deletion</button><button type="button" onClick={()=>setConfirm(null)}>Cancel deletion</button></div>}
     {writer && !pending?.target && <form aria-label="Upload original" onSubmit={event=>void upload(event)}><fieldset disabled={busy}><label htmlFor="document-file">Text document</label><input ref={input} id="document-file" type="file" accept=".txt,.md,.pdf,.docx,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required onChange={event=>setFile(event.target.files?.[0] ?? null)} /><button type="submit" className="primary-button" disabled={!file}>{busy ? 'Checking upload…' : pending ? 'Retry original upload' : 'Upload original'}</button></fieldset></form>}
     {!writer && <p>Members can read originals. An owner or admin can upload or delete.</p>}

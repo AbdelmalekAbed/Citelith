@@ -1,8 +1,8 @@
 # Local setup and verification
 
-## P2.2b local application baseline
+## P2.3a local lexical baseline
 
-P2.2a was approved locally. P2.2b extends the original and extraction routes to supported PDF and DOCX on Linux. The [format and isolation contract](binary-sources.md) specifies supported coverage, seccomp, deadlines and safe inspection. [TXT/Markdown provenance](extraction.md) and the [original storage workflow](documents.md) also apply. The approved backend and Chrome baselines remain 349 and 17, with 87 frontend cases after the separately recorded focus fix.
+P2.2b was approved locally. P2.3a adds exact deterministic chunks and bounded workspace-native lexical search. Read the [indexing contract](indexing.md), [report](reports/P2.3a-chunking-lexical-report.md) and [evaluation reproduction](../evals/p2_3a/README.md). Existing [binary isolation](binary-sources.md), [TXT/Markdown provenance](extraction.md) and [private originals](documents.md) remain unchanged. Python3.13.9/Expat2.6.3 patch review is an explicit **public-deployment blocker**; no deployment is authorized.
 
 ## Current verification status
 
@@ -56,7 +56,7 @@ uv run --no-sync python scripts/check_document_database.py
 uv run --no-sync python scripts/check_extraction_database.py
 ```
 
-Postgres publishes only to `127.0.0.1:55432`; local applications use that address. Database name is `evidoc`. The PostgreSQL 18 volume mounts the parent `/var/lib/postgresql` path. Container initialization creates the original owner/migrator/runtime roles, schemas and vector extension. The explicit offline provisioner adds restricted identity/NOLOGIN helper roles using the existing private bootstrap credential. Alembic applies0001_foundation through0006_binary_sources, creating reviewed identity, workspace/membership and document entities/helpers. P2.1 adds the offline restricted NOLOGIN cleanup role, without a new runtime credential. Initialization is one-time on an empty volume: restarting does not rotate passwords or rerun SQL. Do not delete a volume to repair a credential mismatch. Keep original credentials, or perform a separately reviewed rotation with the database administrator.
+Postgres publishes only to `127.0.0.1:55432`; local applications use that address. Database name is `evidoc`. The PostgreSQL 18 volume mounts the parent `/var/lib/postgresql` path. Container initialization creates the original owner/migrator/runtime roles, schemas and vector extension. The explicit offline provisioner adds restricted identity/NOLOGIN helper roles using the existing private bootstrap credential. Alembic applies0001_foundation through0007_lexical_index, creating reviewed identity, workspace/membership and document entities/helpers. P2.1 adds the offline restricted NOLOGIN cleanup role, without a new runtime credential. Initialization is one-time on an empty volume: restarting does not rotate passwords or rerun SQL. Do not delete a volume to repair a credential mismatch. Keep original credentials, or perform a separately reviewed rotation with the database administrator.
 
 The official container entrypoint starts with root bootstrap and drops to postgres. Our small wrapper reads owner-only role-secret files before that drop, since local Compose bind-backed secrets do not portably remap ownership. The sourced init script clears those transient variables after role provisioning. The running database now has the expected roles, schemas and extension; Codex verified them over TCP after user-operated startup. Do not set executable mode on `infra/postgres/init.sh`; it must remain sourced by the official entrypoint. Do not enable shell tracing or SQL statement logging during secret provisioning.
 
@@ -76,7 +76,7 @@ Terminal 2, repository root:
 npm --prefix frontend run dev
 ```
 
-Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic0006_binary_sources revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
+Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic0007_lexical_index revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
 
 Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For an intentional development identity and isolated real-browser checks, follow the frontend/browser guide above. The selected-workspace UI retains originals and adds intentional extraction/line preview. Browser fixtures and five fresh-server suites (auth/workspaces/documents/extraction/binary) use real PostgreSQL and isolated private storage; details are in the extraction guide. No member administration or RAG.
 
@@ -89,14 +89,16 @@ uv run --no-sync mypy
 uv run --no-sync pytest -m 'not integration'
 # Exclusively create/migrate an isolated auth test database; refuses pending state:
 uv run --no-sync python scripts/auth_test_database.py create
-EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_EXTRACTION_TESTS=1 EVIDOC_RUN_BINARY_TESTS=1 uv run --no-sync pytest
+EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_EXTRACTION_TESTS=1 EVIDOC_RUN_BINARY_TESTS=1 EVIDOC_RUN_INDEX_TESTS=1 uv run --no-sync pytest
 uv run --no-sync python scripts/check_auth_integration.py
 uv run --no-sync python scripts/check_tenant_integration.py
 uv run --no-sync python scripts/check_document_integration.py
 uv run --no-sync python scripts/check_extraction_integration.py
 uv run --no-sync python scripts/check_binary_integration.py
+uv run --no-sync python scripts/check_index_integration.py
 uv run --no-sync python scripts/check_integration.py
 uv run --no-sync python scripts/check_database.py
+uv run --no-sync python scripts/check_index_database.py
 npm --prefix frontend run typecheck
 npm --prefix frontend test
 npm --prefix frontend run build
@@ -105,7 +107,7 @@ python3 scripts/check_docs.py
 python3 scripts/check_secrets.py
 ```
 
-Without opt-in flags pytest skips integration suites. The unit-only selector deliberately deselects them. Use the complete opt-in command and the six dedicated gates for local acceptance. Each real test failure stops acceptance, including missing PostgreSQL or an invalid recorded fixture. The checks use genuine PostgreSQL and private test storage. Frontend unit/component tests use synthetic HTTP responses. The Chrome runner uses actual servers, and the local gates are separate from remote GitHub Actions. Continue to the browser workflow below before removing the recorded fixture. The historical P1.1 persistence probe is separate from P2.2b verification.
+Without opt-in flags pytest skips integration suites. The unit-only selector deliberately deselects them. Use the complete opt-in command and the seven dedicated gates for local acceptance. Each real test failure stops acceptance, including missing PostgreSQL or an invalid recorded fixture. The checks use genuine PostgreSQL and private test storage. Frontend unit/component tests use synthetic HTTP responses. The Chrome runner uses actual servers, and the local gates are separate from remote GitHub Actions. Continue to the browser workflow below before removing the recorded fixture. The historical P1.1 persistence probe is separate from P2.3a verification; do not run the optional restart probe for this milestone.
 
 ### Persistence when Docker requires user-operated sudo
 
@@ -189,6 +191,19 @@ Local binary parsing requires Linux with kernel seccomp filters and the installe
 uv run --no-sync pytest backend/tests/test_parser_isolation.py backend/tests/test_binary_parser.py
 # Use the guarded disposable DB prepared above.
 uv run --no-sync python scripts/check_binary_integration.py
+uv run --no-sync python scripts/check_index_integration.py
 ```
 
 The binary gate requires every exact reviewed case identity with no substitutions or skips. Run the original five gates as well. Migration0006 must pass on the disposable DB before main upgrade. The physical reconciliation command also redacts PDF/DOCX format locators. The 24-hour target remains manual.
+
+## Lexical evaluation and maintenance
+
+Before applying0007 to existing main data, create only the recorded disposable fixture, run the66-case `scripts/check_index_integration.py` gate and its migration round trip. Then `uv run --no-sync alembic upgrade head` is additive; never reset/seed main. Run the seven gates sequentially because fixture test identities/storage are shared. `scripts/check_index_database.py` is a read-only actual runtime/owner/helper/RLS/generated-vector/GIN audit. Tests require a real already-running PostgreSQL; Docker access is unnecessary.
+
+For repeatable evaluation, follow [frozen corpus instructions](../evals/p2_3a/README.md). A subsequent evaluation is a regression rerun of exposed held-out data, not a fresh unseen test. Do not overwrite first-run results or select parameters using held-out scores. Comparison uses PostgreSQL temporary tables; selected evaluation uses the actual upload/extract/index/search flow exclusively in the recorded fixture.
+
+The browser runner preserves the20 approved journeys and adds3 real lexical journeys (23 total) on private15173/18000 ports. Do not stop user-owned8000/5173 servers. It resets only recorded fixture identities/workspaces, uses installed Chrome, and rejects skipped/flaky/failed/missing counts. Prepare browser identities **after** pytest/gates, which replace fixture actors. Do not run fixture suites concurrently.
+
+Existing offline `scripts/reconcile_documents.py --limit 100` additionally reports indexes_recovered/indexes_purged and redacts chunks/lexemes before extraction payload/original purge. It must be run intentionally by the operator, not by the API or a scheduler. No immediate WAL/backup/media erasure is claimed. Keep fixture credentials private through source/staged secret scans, then use the guarded browser-storage cleanup/database drop commands above. Do not remove unrelated main originals or volumes.
+
+Manual browser check: sign in, select/create a workspace, upload a fictional supported file, explicitly extract and index it, search for an actual term, inspect source coordinates/preview, delete it and verify empty results. Verify a Member can search but cannot index, a foreign identity gets no content, and switching workspace/signing out conceals prior results. Queries/content must stay out of URL and browser storage. No chatbot or generated answers are present.

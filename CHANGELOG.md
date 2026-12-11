@@ -1,5 +1,11 @@
 # Changelog
 
+## P2.3a — deterministic chunking and lexical retrieval (2026-12-11)
+
+- Added exact immutable extraction-bound chunk publication, migration0007, forced RLS, restricted-role enforcement, resource limits, explicit retry/recovery and chunk/vector redaction in existing offline maintenance.
+- Added bounded CSRF workspace search using PostgreSQL English/plain/ts_rank_cd32, intentional indexing and inert ranked-source UI with existing source inspection and authority-loss concealment.
+- Compared two strategies on frozen development families and evaluated40 independently labeled fictional queries across four formats. Held-out answerable metrics0.75, no-answer empty4/4; small synthetic quality and unreviewed labels remain limits. No dependency changes, embeddings, hybrid, inference or RAG. Evidence and final regression counts: [report](docs/reports/P2.3a-chunking-lexical-report.md).
+
 ## P2.2b — secure PDF/DOCX extraction (2026-12-11)
 
 - Approved local P2.2a baseline retained, including the subsequently authorized upload-picker fix.

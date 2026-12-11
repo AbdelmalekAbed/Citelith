@@ -1,5 +1,10 @@
 # Evidoc — Evaluation plan
 
+## P2.3a implementation note (2026-12-11)
+
+The user approved P2.2b locally and authorized only deterministic chunks and PostgreSQL native lexical retrieval/evaluation next. The [current indexing contract](../indexing.md) and [source review plan](../decisions/P2.3a-indexing-plan.md) resolve historical requirements for this slice. Exact fixed1000-code-point windows/150 overlap, immutable composite source parents, FORCE RLS, authorized SQL before rank/limit, source health/deletion propagation and numeric-only cleanup are implemented. Native English/plain/ts_rank_cd32 is a lexical baseline, not BM25, token-based model chunking, semantic/vector/hybrid retrieval or RAG. The [fictional evaluation](../../evals/p2_3a/README.md) freezes family-separated labels before retrieval and reports imperfect quality without a production claim. Embeddings, future model representations and backup-deletion journal remain unimplemented and require separate authorization. Public deployment is blocked on Python/Expat patch review. Older proposals below are historical and do not expand current authorization.
+
+
 Status: experimental protocol and provisional decision rules. No corpus, baseline, scores, latency measurements or tests have been produced in Phase 0. Final numeric quality gates will be proposed after inspecting reviewed examples and baseline results, then frozen before evaluating a held-out set.
 
 ## Dataset and one-person review workflow

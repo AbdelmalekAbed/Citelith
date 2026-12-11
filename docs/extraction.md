@@ -1,5 +1,9 @@
 # Deterministic text extraction and source provenance — P2.2a
 
+## P2.3a derived indexing extension
+
+The [indexing contract](indexing.md) adds exact canonical chunks and native lexical vectors under the same source-generation, session and parent eligibility rules. Original/extraction provenance remains immutable. Logical deletion denies all new derived reads immediately; the existing offline reconciliation now redacts chunk text, terms, offsets and hashes before span redaction and original purge. Committed source health is not an instantaneous filesystem oracle. Existing manual24h purge and backup/media limits remain. No original reparsing, model calls, embeddings or generated answers are introduced.
+
 2026-12-11, local development. The user approved P2.1 and authorized only bounded TXT/Markdown extraction, source provenance and derived-content deletion. [Stage A review and plan](decisions/P2.2a-extraction-plan.md) precedes implementation. [Original-document contract](documents.md) still governs uploads/downloads/deletion. This contract covers the approved P2.2a text profile.
 
 [P2.2b format-aware extraction](binary-sources.md) extends this route and lifecycle to PDF and DOCX. The text profile below retains its original line, byte and code-point coordinates.

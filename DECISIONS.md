@@ -1,5 +1,13 @@
 # Engineering decisions
 
+## P2.3a — fixed canonical chunks and native FTS baseline (2026-12-11)
+
+Explicit user authorization overrides historical token/model/BM25 scope for this bounded milestone. After the [source review](docs/decisions/P2.3a-indexing-plan.md), compare fixed and source-boundary strategies plus native FTS configurations only on frozen development families. Both strategies tie; choose simpler fixed1000/150 with explicit English/plain/ts_rank_cd32. Preserve canonical source slices, derive all overlapping locators and separate stable chunk identity from future model representations. No dependency or lock change.
+
+Persist only index_runs/chunks under composite source parents and FORCE RLS. Durable claim and one final transaction reuse existing Actor/session/source revalidation, root flock and document lock; unique extraction/profile prevents duplicates. Index mutations are explicit same-key retries. Workspace/native FTS SQL filters authorized eligible parents before ranking/limit and revalidates selected sources; no global statistics. A CSRF POST keeps confidential queries out of URLs; render only inert actual source text and lexical scores, with no history or generated answer.
+
+Numeric-only cleanup-owned capacity checks enforce256 nonpurged runs and64MiB logical indexed payload, plus1536 chunks/run,1000 code points/chunk and bounded query/deadline/attempt limits. This is not total disk/WAL accounting. Offline cleanup redacts chunks/lexemes/offsets/hashes before spans; immediate RLS denial precedes physical cleanup. Committed health, manual24h purge, trusted SQL/GUC and backup/media limits remain explicit. Held-out metrics and B-tree plans are reported honestly; synthetic labels need human review, GIN use is not proven, and no held-out tuning is permitted. See [contract](docs/indexing.md) and [evaluation](evals/p2_3a/README.md).
+
 ## P2.2b — bounded binary parsers and typed source locations (2026-12-11)
 
 User approved P2.2a locally. Clean actual starting HEAD retained the separate user-authorized focus fix on top of the named checkpoint. The [Stage A plan](docs/decisions/P2.2b-parser-plan.md) identifies why UTF-8 validation, fixed extraction profiles and line/byte arrays cannot represent PDF/DOCX unchanged.

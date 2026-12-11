@@ -1,0 +1,7 @@
+# Evaluation checksums and canonical provenance depend on exact source bytes.
+evals/p2_3a/** -text
+evals/p2_3a/corpus/*.pdf binary
+evals/p2_3a/corpus/*.docx binary
+# Authored source boilerplate intentionally retains trailing spaces.
+evals/p2_3a/corpus/*.txt whitespace=-blank-at-eol
+evals/p2_3a/corpus/*.md whitespace=-blank-at-eol

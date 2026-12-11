@@ -1,5 +1,13 @@
 # Evidoc — Proposed data model
 
+## P2.3a implementation note (2026-12-11)
+
+Implemented0007 relations: `index_runs` binds workspace/document/version/extraction/generation/source span with fixed profile/version/config, actor/attempt/token, lifecycle and input/output hashes/count. Unique(workspace,span,config) prevents duplicate success. `chunks` binds the exact composite index parent, stable UUID/ordinal, end-exclusive Unicode range, exact body/hash, generated English tsvector and generated logical payload bytes. Ordinal uniqueness, immutable transitions, deferred completeness, per-chunk/run and aggregate bounds apply. Locators remain in the immutable source span and are derived by intersection, without a duplicated chunk_spans table. Both new relations ENABLE/FORCE RLS and have narrow runtime/cleanup grants. Future chunk_embeddings must reference these stable source-bound chunks; no model-specific representation exists.
+
+
+The user approved P2.2b locally and authorized only deterministic chunks and PostgreSQL native lexical retrieval/evaluation next. The [current indexing contract](../indexing.md) and [source review plan](../decisions/P2.3a-indexing-plan.md) resolve historical requirements for this slice. Exact fixed1000-code-point windows/150 overlap, immutable composite source parents, FORCE RLS, authorized SQL before rank/limit, source health/deletion propagation and numeric-only cleanup are implemented. Native English/plain/ts_rank_cd32 is a lexical baseline, not BM25, token-based model chunking, semantic/vector/hybrid retrieval or RAG. The [fictional evaluation](../../evals/p2_3a/README.md) freezes family-separated labels before retrieval and reports imperfect quality without a production claim. Embeddings, future model representations and backup-deletion journal remain unimplemented and require separate authorization. Public deployment is blocked on Python/Expat patch review. Older proposals below are historical and do not expand current authorization.
+
+
 P2.2b implementation status (2026-12-11). The user approved P2.2a locally and authorized the bounded PDF/DOCX source profile. [Current format and provenance contract](../binary-sources.md) defines enforced Linux parser isolation, version-bound text/page/structure coordinates, source coverage and derived lifecycle. [Current extraction contract](../extraction.md) retains the approved TXT/Markdown profile. The historical proposals below remain future requirements where they cover durable workers, OCR, version replacement, chunks, indexing, retrieval, answers or backup replay.
 
 

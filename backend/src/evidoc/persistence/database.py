@@ -7,7 +7,7 @@ from sqlalchemy.pool import ConnectionPoolEntry, PoolResetState
 
 from evidoc.core.config import Settings
 
-SCHEMA_REVISION = "0006_binary_sources"
+SCHEMA_REVISION = "0007_lexical_index"
 
 
 def create_database_engine(settings: Settings, *, pool_size: int = 2) -> Engine:

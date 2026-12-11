@@ -1,0 +1,16 @@
+{
+  "strategy": "fixed",
+  "configuration": "english",
+  "grammar": "plainto_tsquery",
+  "ranker": "ts_rank_cd",
+  "size": 1000,
+  "overlap": 150,
+  "normalization": 32,
+  "top_k": 10,
+  "selected_using": "development only",
+  "frozen_inputs": {
+    "corpus.json": "a778906142e35a1ab36ae24dea111452225e38576cd4b1ffacb700b36623e049",
+    "queries.json": "46447413342221decd0fedfd140d57eb0747c5bed84acdf8d9bd87adbb460626",
+    "README.md": "c608b3822ad75d22625074fbf581c5ed9276dff6c33782ce42fb7173ab48d1b6"
+  }
+}
