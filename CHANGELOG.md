@@ -1,5 +1,11 @@
 # Changelog
 
+## Post-P2.2a local fix — upload file selection lost on focus recheck (2026-12-11)
+
+- Fixed: choosing a TXT/Markdown file did nothing because the native file picker returning focus triggered a session recheck that reset the session view; App then unmounted Documents and the selected file was lost (the 30-second poll also remounted it via an unconditional workspace refresh).
+- SessionClient focus rechecks now run in the background like poll, an unchanged state is not republished, and successful focus/poll rechecks signal a new quiet workspace reauthorization that fetches fresh list/detail and republishes only on actual change. 401/failure concealment, cross-tab session hints, revocation/archive/role-change detection and server authorization are unchanged.
+- Added 3 mock-HTTP App tests (file kept across focus recheck while workspace detail is still re-requested; ended session still conceals; revoked workspace still removed). First test confirmed failing against the previous code. Results: 87 frontend passed (84 + 3), typecheck/build PASS, 17 actual Chrome passed (6 auth/4 workspace/4 documents/3 extraction, including focus-driven grant/revoke/archive and cross-tab logout journeys) with zero skips, secrets/docs checks PASS; disposable test DB and 8 fixture blobs removed. Backend unchanged and not rerun. No dependency, backend, migration or authorization-scope change.
+
 ## P2.2a — deterministic TXT/Markdown provenance and derived lifecycle (2026-12-11)
 
 - Recorded P2.1 local approval and completed mandatory actual-source review before production changes. Added explicit bounded extraction with a fixed strict UTF-8/BOM/newline/Unicode contract, exact-buffer checksum verification and distinct code-point/byte/line provenance.

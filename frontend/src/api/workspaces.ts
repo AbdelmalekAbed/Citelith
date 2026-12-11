@@ -46,6 +46,7 @@ export class WorkspacesClient {
   };
   private unsubscribe: (() => void) | undefined;
   private unsubscribeChanges: (() => void) | undefined;
+  private unsubscribeRevalidation: (() => void) | undefined;
   constructor(private session: SessionClient) {}
   getSnapshot = (): WorkspaceView => this.view;
   subscribe = (listener: () => void): (() => void) => { this.listeners.add(listener); return () => this.listeners.delete(listener); };
@@ -83,10 +84,11 @@ export class WorkspacesClient {
     this.active = true;
     this.unsubscribe = this.session.subscribe(this.sessionChanged);
     this.unsubscribeChanges = this.session.subscribeWorkspaceChanges(() => { void this.refresh(); });
+    this.unsubscribeRevalidation = this.session.subscribeRevalidation(() => { void this.refresh(true); });
     window.addEventListener('hashchange', this.locationChanged);
     this.sessionChanged();
   }
-  stop(): void { this.active = false; ++this.generation; this.unsubscribe?.(); this.unsubscribeChanges?.(); window.removeEventListener('hashchange', this.locationChanged); }
+  stop(): void { this.active = false; ++this.generation; this.unsubscribe?.(); this.unsubscribeChanges?.(); this.unsubscribeRevalidation?.(); window.removeEventListener('hashchange', this.locationChanged); }
   private sessionChanged = (): void => {
     const auth = this.session.getSnapshot();
     if (auth.phase !== 'authenticated' || auth.busy || !auth.identity) {
@@ -112,10 +114,17 @@ export class WorkspacesClient {
     if (result.id !== id) throw new Error('Mismatched resource selector');
     return result;
   }
-  async refresh(): Promise<void> {
+  /**
+   * quiet: background reauthorization (focus/poll). Fetches the same fresh server data but keeps the
+   * verified view on screen meanwhile and republishes only if access actually changed, so dependants
+   * (e.g. a selected upload file) are not remounted. Failures still conceal exactly like a full refresh.
+   */
+  async refresh(quiet = false): Promise<void> {
     if (!this.active || this.session.getSnapshot().phase !== 'authenticated' || this.session.getSnapshot().busy) return;
+    if (quiet && this.view.busy) return; // an in-flight operation will publish fresh server data itself
+    if (quiet && this.view.phase !== 'ready') quiet = false;
     const generation = ++this.generation;
-    this.set({ ...empty, phase: 'loading', busy: true, pending: this.pending() });
+    if (!quiet) this.set({ ...empty, phase: 'loading', busy: true, pending: this.pending() });
     try {
       const page = await this.page();
       if (!this.current(generation)) return;
@@ -132,7 +141,9 @@ export class WorkspacesClient {
       }
       if (!this.current(generation)) return;
       this.selection = selected?.id ?? null; this.preference();
-      this.set({ phase: 'ready', items: page.items, next: page.next, selected, busy: false, notice, error: false, pending: this.pending() });
+      const fresh: WorkspaceView = { phase: 'ready', items: page.items, next: page.next, selected, busy: false, notice, error: false, pending: this.pending() };
+      if (quiet && JSON.stringify(fresh) === JSON.stringify(this.view)) return;
+      this.set(fresh);
     } catch {
       if (this.current(generation)) this.set({ ...empty, phase: 'uncertain', notice: 'We could not verify your workspaces. Check your connection and try again.', error: true, pending: this.pending() });
     }

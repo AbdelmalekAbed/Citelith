@@ -2,6 +2,11 @@
 
 Date: 2026-12-11 (Africa/Tunis). Codex is the sole implementation agent.
 
+## Post-P2.2a local fix — upload selection lost on focus (2026-12-11)
+
+- User-reported and user-authorized: choosing a file in Documents showed "No file chosen" because the file picker's return of focus triggered a session recheck that unmounted Documents. Fixed in `frontend/src/api/session.ts` and `frontend/src/api/workspaces.ts` (background focus recheck, no republish of unchanged state, quiet workspace reauthorization). User confirmed real upload works in Chrome.
+- Evidence: 87 frontend passed (84 + 3 new mock-HTTP App tests; the file-retention test was confirmed failing on the previous code), typecheck/build PASS, 17 actual Chrome passed with zero skips including focus-driven grant/revoke/archive, secrets/docs checks PASS, disposable DB and fixture blobs removed. Backend unchanged and not rerun; remote Actions NOT RUN. P2.2a review status below is unchanged; no later milestone started. See CHANGELOG and DECISIONS.
+
 ## Current milestone — P2.2a deterministic text extraction
 
 - User approved P2.1 locally and authorized P2.2a only, beginning clean at a45d0947508ae03b3772afe78c2d604147dc37f4. [Source review/plan](docs/decisions/P2.2a-extraction-plan.md) records actual starting line references before production changes; no unresolved critical preexisting defect.

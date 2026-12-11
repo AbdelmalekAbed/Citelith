@@ -30,12 +30,23 @@ export class SessionClient {
     return () => this.workspaceListeners.delete(listener);
   };
   announceWorkspaceChange(): void { this.announce('workspaces'); }
+  private revalidationListeners = new Set<() => void>();
+  /** Fires after a successful background (focus/poll) recheck, so dependants can reauthorize without blanking. */
+  subscribeRevalidation = (listener: () => void): (() => void) => {
+    this.revalidationListeners.add(listener);
+    return () => this.revalidationListeners.delete(listener);
+  };
   getSnapshot = (): SessionView => this.view;
   subscribe = (listener: () => void): (() => void) => {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);
   };
   private set(view: SessionView): void {
+    const current = this.view;
+    // A recheck that confirms the same state is not a change: republishing it would make
+    // dependants reload and remount, discarding in-progress input such as a selected file.
+    if (view.phase === current.phase && view.identity?.id === current.identity?.id && view.busy === current.busy
+      && view.notice === current.notice && view.error === current.error) return;
     this.view = view;
     for (const listener of this.listeners) listener();
   }
@@ -169,13 +180,18 @@ export class SessionClient {
     this.checking = true;
     const epoch = this.epoch;
     const hadIdentity = this.view.identity !== null;
-    if (reason !== 'poll') this.set({ ...initial, notice: reason === 'change' ? changed : '' });
+    // Focus (including returning from a native file picker) rechecks in the background like poll;
+    // a 401/failure still conceals the identity below, and cross-tab 'change' still conceals immediately.
+    if (reason !== 'poll' && reason !== 'focus') this.set({ ...initial, notice: reason === 'change' ? changed : '' });
     try {
       await this.locked(async () => {
         if (!this.running || epoch !== this.epoch) return;
         try {
           const identity = await this.identity();
-          if (this.running && epoch === this.epoch) this.set({ phase: 'authenticated', identity, busy: false, notice: '', error: false });
+          if (this.running && epoch === this.epoch) {
+            this.set({ phase: 'authenticated', identity, busy: false, notice: '', error: false });
+            if (reason === 'focus' || reason === 'poll') for (const listener of this.revalidationListeners) listener();
+          }
         } catch (error) {
           if (!this.running || epoch !== this.epoch) return;
           if (error instanceof HttpFailure && error.status === 401) {
