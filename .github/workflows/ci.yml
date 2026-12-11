@@ -73,13 +73,15 @@ jobs:
           uv run --no-sync alembic upgrade head
           uv run --no-sync python scripts/check_database.py
           uv run --no-sync python scripts/check_document_database.py
+          uv run --no-sync python scripts/check_extraction_database.py
           uv run --no-sync python scripts/check_integration.py
           uv run --no-sync python scripts/auth_test_database.py create
           uv run --no-sync python scripts/check_auth_integration.py
           uv run --no-sync python scripts/check_tenant_integration.py
           uv run --no-sync python scripts/check_document_integration.py
+          uv run --no-sync python scripts/check_extraction_integration.py
           uv run --no-sync python scripts/check_recovery.py
-      - name: Real Chrome authentication, workspaces and documents against isolated PostgreSQL
+      - name: Real Chrome authentication, workspaces, documents and extraction against isolated PostgreSQL
         run: |
           command -v google-chrome
           uv run --no-sync python scripts/prepare_browser_identity.py

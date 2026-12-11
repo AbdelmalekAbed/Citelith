@@ -35,7 +35,7 @@ export function Workspaces({ client }: { client: WorkspacesClient }) {
       </div>}
       {view.phase === 'ready' && <>
         {view.selected && <article className="selected-workspace" aria-labelledby="selected-heading">
-          <p className="card-kicker">Selected workspace</p><h2 id="selected-heading">{view.selected.name}</h2><p className="role-badge">Your role: <strong>{view.selected.role}</strong></p><p>Private originals are available below. Extraction and assistant features are not available yet.</p><button className="text-button" type="button" onClick={() => document.getElementById('workspace-list')?.focus()}>Switch workspace</button>
+          <p className="card-kicker">Selected workspace</p><h2 id="selected-heading">{view.selected.name}</h2><p className="role-badge">Your role: <strong>{view.selected.role}</strong></p><p>Private originals and text extraction are available below. Assistant features are not available yet.</p><button className="text-button" type="button" onClick={() => document.getElementById('workspace-list')?.focus()}>Switch workspace</button>
         </article>}
         <div role="group" id="workspace-list" className="workspace-list" tabIndex={-1} aria-label="Available workspaces">
           <h2>{view.items.length ? 'Available workspaces' : 'Your first workspace starts here.'}</h2>

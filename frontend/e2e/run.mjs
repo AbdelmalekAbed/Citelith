@@ -4,12 +4,12 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const frontend = fileURLToPath(new URL('..', import.meta.url));
 const cli = fileURLToPath(new URL('../node_modules/@playwright/test/cli.js', import.meta.url));
-for (const [suite, file, expected] of [['auth', 'authentication.spec.ts', 6], ['workspaces', 'workspaces.spec.ts', 4], ['documents', 'documents.spec.ts', 4]]) {
+for (const [suite, file, expected] of [['auth', 'authentication.spec.ts', 6], ['workspaces', 'workspaces.spec.ts', 4], ['documents', 'documents.spec.ts', 4], ['extraction', 'extraction.spec.ts', 3]]) {
   const result = spawnSync(process.execPath, [cli, 'test', file], {
     cwd: frontend, env: { ...process.env, EVIDOC_BROWSER_SUITE: suite }, stdio: 'inherit',
   });
   if (result.status !== 0) process.exit(result.status ?? 1);
-  const report = JSON.parse(readFileSync(new URL(`../../.cache/p2.1/${suite}-browser-results.json`, import.meta.url), 'utf8'));
+  const report = JSON.parse(readFileSync(new URL(`../../.cache/p2.2a/${suite}-browser-results.json`, import.meta.url), 'utf8'));
   const { stats } = report;
   if (stats.expected !== expected || stats.unexpected || stats.skipped || stats.flaky) {
     process.stderr.write('FAIL: missing, skipped, flaky or failed browser cases\n'); process.exit(1);

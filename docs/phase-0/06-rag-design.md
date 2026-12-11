@@ -1,5 +1,7 @@
 # Evidoc — Evidence-first RAG design
 
+P2.2a implementation status (2026-12-11): the user approved P2.1 for local development and authorized deterministic TXT/Markdown extraction/provenance/derived lifecycle only. Existing private immutable originals remain. Migration0005 adds forced-RLS runs and one compact line-indexed source span per run, bounded explicit synchronous processing, atomic publication and immediate parent-bound derived denial plus offline physical redaction. [Canonical extraction/provenance contract](../extraction.md), [Stage A review](../decisions/P2.2a-extraction-plan.md) and [P2.2a report](../reports/P2.2a-text-extraction-report.md) define the reviewed adaptation and actual evidence. Worker/subprocess PDF/DOCX/OCR, chunks, retrieval, embeddings, citations/answers, backup replay and RAG designs below remain future requirements, not completed behavior or authorization. New explicit authorization supersedes historical phase notices.
+
 Status: proposed pipeline and experimental settings, not measured results. [Evaluation plan](08-evaluation-plan.md) defines how to select the shipping configuration.
 
 ## Ingestion and source provenance

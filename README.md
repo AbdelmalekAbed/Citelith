@@ -2,10 +2,12 @@
 
 Evidence-first document intelligence. Internal working name; public branding and licensing remain undecided.
 
-**P2.1 secure document foundation: PASS recommended, awaiting independent review.** P1.3b was approved for local development. Workspace members can read private TXT/Markdown originals; Owner/Admin can upload and logically delete. Stored originals have immutable version identity, strict UTF-8/size validation, checksums, private local storage and document-specific forced RLS.
+**P2.2a deterministic text extraction: PASS recommended, awaiting independent review.** The user approved P2.1 for local development. Workspace members retain private TXT/Markdown originals; Owners/Admins can intentionally extract exact immutable versions. Canonical Unicode text and compact original-byte/line provenance publish atomically under forced RLS. A bounded inert preview preserves source markup; deletion immediately denies derived access and manual maintenance redacts it.
 
-The existing session/CSRF model is retained. DB/file publication and offline recovery are explicit separate steps; deletion denies immediately and queues manual physical cleanup. 270 backend tests (214 real PostgreSQL),70 frontend and14 actual Chrome journeys pass without skips, preserving all original179/51/10. No extraction, embeddings, inference/RAG, public deployment or production cleanup/backup guarantee.
+349 backend tests (268 real PostgreSQL),84 frontend and17 actual Chrome journeys pass without skips; all approved270/70/14 baseline cases are preserved. Existing session/CSRF/explicit-retry rules remain. No PDF/DOCX/OCR, workers, chunks, retrieval, embeddings, inference/RAG, public deployment or production cleanup/backup guarantee.
 
+- [Canonical text, provenance and derived lifecycle](docs/extraction.md)
+- [P2.2a implementation report](docs/reports/P2.2a-text-extraction-report.md)
 - [Private document API, storage and recovery](docs/documents.md)
 - [P2.1 implementation report](docs/reports/P2.1-secure-document-foundation-report.md)
 - [Setup and verification](docs/setup.md)
@@ -28,4 +30,4 @@ The existing session/CSRF model is retained. DB/file publication and offline rec
 - [Architecture](docs/phase-0/02-architecture.md)
 - [Milestone backlog](docs/phase-0/09-milestone-backlog.md)
 
-Current authorization: P2.1 only. Stop for independent review and explicit next-milestone authorization. No public deployment, remote creation or push is authorized.
+Current authorization: P2.2a only. Stop for independent review and explicit next-milestone authorization. No public deployment, remote creation or push is authorized.

@@ -133,7 +133,7 @@ export class SessionClient {
     }
   }
   async workspaceRequest(path: string, options: RequestInit = {}): Promise<Response> {
-    const documentPath = /^\/api\/v1\/workspaces\/[0-9a-f-]{36}\/documents(?:\?(?:limit|after)=[a-zA-Z0-9=&%-]+|\/[0-9a-f-]{36}(?:\/versions\/[0-9a-f-]{36}\/source)?)?$/.test(path);
+    const documentPath = /^\/api\/v1\/workspaces\/[0-9a-f-]{36}\/documents(?:\?(?:limit|after)=[a-zA-Z0-9=&%-]+|\/[0-9a-f-]{36}(?:\/versions\/[0-9a-f-]{36}\/(?:source|extraction(?:\/preview(?:\?(?:offset|limit)=[a-zA-Z0-9=&%-]+)?)?))?)?$/.test(path);
     if (!documentPath && !/^\/api\/v1\/workspaces(?:\?[a-zA-Z0-9=&%-]+|\/[0-9a-f-]{36})?$/.test(path)) throw new Error('Invalid resource selector');
     const mutation = options.method === 'POST' || options.method === 'DELETE';
     const epoch = this.epoch, owner = this.view.identity?.id;

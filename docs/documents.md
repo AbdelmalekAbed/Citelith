@@ -1,10 +1,10 @@
 # Private document originals — P2.1
 
-Completed2026-12-11; authorization2026-12-10. Local development only. TXT/Markdown originals, no extraction, embeddings, search or RAG. [Pre-implementation plan](decisions/P2.1-document-plan.md) and [implementation report](reports/P2.1-secure-document-foundation-report.md) distinguish specification, implementation and evidence.
+Completed2026-12-11; authorization2026-12-10. Local development only. The original P2.1 contract below remains; P2.1 is now approved locally and [P2.2a extraction](extraction.md) adds deterministic TXT/Markdown provenance. No embeddings, search or RAG. [Pre-implementation plan](decisions/P2.1-document-plan.md) and [implementation report](reports/P2.1-secure-document-foundation-report.md) distinguish specification, implementation and evidence.
 
 ## Model and permissions
 
-Alembic0004 follows0003. `documents` is a stable logical UUID with workspace/uploader, current-version composite FK, lifecycle generation and UTC creation/deletion/purge timestamps. `document_versions` has immutable version UUID, parent/workspace composite FK, ordinal, generated private key, original display filename, canonical type, byte size, SHA256 and storage lifecycle. First version only; replacement/reprocessing/publication runs remain deferred. Unique workspace/hash over receiving/stored/missing prevents accidental live duplicates within one workspace. Distinct workspaces have independent objects; no shared byte deletion or global hash oracle.
+Alembic0004 follows0003. `documents` is a stable logical UUID with workspace/uploader, current-version composite FK, lifecycle generation and UTC creation/deletion/purge timestamps. `document_versions` has immutable version UUID, parent/workspace composite FK, ordinal, generated private key, original display filename, canonical type, byte size, SHA256 and storage lifecycle. First version only; replacement/version supersession remain deferred; explicit TXT/MD extraction runs are now separately defined in P2.2a. Unique workspace/hash over receiving/stored/missing prevents accidental live duplicates within one workspace. Distinct workspaces have independent objects; no shared byte deletion or global hash oracle.
 
 `document_operations` stores actor/workspace/kind/key, request fingerprint, opaque document UUID and timestamp, no response JSON. Uploads and deletions require UUID Idempotency-Key. Same upload key/different normalized filename/type/actual bytes409; same valid currently accessible original200. New201; workspace-local hash duplicate200. Deleted/incomplete/missing resources never replay earlier private responses. Records retained at least24h, then bounded maintenance may expire them. Physical purge removes upload fingerprints while retaining the opaque request until expiry. Delete replay returns a content-free202 for the same actor/key/target; key reused for another target409. It still requires active membership and write role. A different key against an unavailable target404.
 
@@ -30,7 +30,7 @@ All routes under `/api/v1/workspaces/{w}/documents`, authenticated same-origin, 
 
 Descriptor: id/workspace_id/version_id/ordinal/original_filename/content_type/byte_size/sha256/uploaded_by/status/created_at. Never storage key or filesystem path. Generic problem+json errors, no raw validation input/SQL/credentials. Filename/MIME/UTF-8 invalid422 or unsupported415, oversized413, contention/quota429, storage faults503. Inaccessible workspace/object404. Members' prohibited mutation403. Upload limit counts received bytes independently of Content-Length, including chunked transfer.
 
-Raw body is an explicit P2.1 adaptation from historical multipart/title/language/job202 design. No multipart spool or parser dependency; no optional interpretation metadata/update API yet. Stored means original bytes retained, **not extracted/indexed knowledge**. Only approved fields exist; later job/run APIs need separate authorization.
+Raw body is an explicit P2.1 adaptation from historical multipart/title/language/job202 design. No multipart spool or parser dependency; no optional interpretation metadata/update API yet. Stored means original bytes retained, **not extracted/indexed knowledge**. Only approved fields exist; P2.2a now authorizes its separate explicit extraction/run/preview endpoints; durable jobs still need separate authorization.
 
 ## Storage boundaries
 
@@ -117,3 +117,10 @@ Manual human browser checklist (not an accessibility/TLS certification):
 Primary semantics checked against [PostgreSQL18 policies](https://www.postgresql.org/docs/18/sql-createpolicy.html), [function security](https://www.postgresql.org/docs/18/sql-createfunction.html) and [Python3.13 FD-relative filesystem operations](https://docs.python.org/3.13/library/os.html#files-and-directories), supplemented by actual local tests. No comprehensive current dependency/advisory or production security certification.
 
 Development server filesystem restrictions follow [Vite server.fs](https://vite.dev/config/server-options.html#server-fs-allow), verified locally; they are not a public deployment configuration.
+
+
+## P2.2a derived-content extension
+
+[Extraction contract](extraction.md) now binds one immutable run/compact span to the exact workspace/document/version/generation and extractor profile. Upload still stores only originals; extraction is an intentional separate POST. Existing originals APIs, storage limits and roles remain. The final extraction publication uses the same document advisory guard as logical deletion and revalidates authority/source eligibility.
+
+Deleting a document immediately closes status/preview/raw-runtime run/span access through forced parent-bound RLS. Offline reconciliation redacts canonical text/offset arrays/input-output hashes/counts/error metadata and retains only opaque lifecycle tombstones before original purge. It recovers stale attempts under its existing numeric/ID-only cleanup identity, never text SELECT. Failed cleanup can be repeated after revocation without touching unrelated content. The24h manual target and cross-resource/backup limits above remain; no future chunks/embeddings/citations/answers exist.

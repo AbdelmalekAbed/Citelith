@@ -176,7 +176,9 @@ async def test_database_failure_after_physical_unlink_can_retry_tombstone_purge(
     def stop(
         _c: object, _cursor: object, statement: str, _p: object, _ctx: object, _many: bool
     ) -> None:
-        if "SET status='purged'" in statement:
+        # Derived redaction now precedes unlink. Keep this fault at the original
+        # post-unlink version update, rather than at an earlier derived no-op.
+        if "UPDATE evidoc.document_versions SET status='purged'" in statement:
             raise RuntimeError("rollback after unlink")
 
     event.listen(documents.admin, "after_cursor_execute", stop)

@@ -63,7 +63,7 @@ export class WorkspacesClient {
       if (this.selection) params.set('workspace', this.selection);
       if (this.intent) params.set('request', this.intent.key);
       if (previous.get('account') === this.owner && previous.get('workspace') === this.selection) {
-        for (const name of ['document_request', 'delete_document']) {
+        for (const name of ['document_request', 'delete_document', 'extraction_request', 'extraction_document', 'extraction_version']) {
           const id = previous.get(name); if (validID(id)) params.set(name, id);
         }
       }

@@ -1,7 +1,7 @@
 """Read-only main-schema document role/RLS/ACL audit using restricted credentials."""
 
 from evidoc.core.config import get_settings
-from evidoc.persistence.database import create_database_engine, database_ready
+from evidoc.persistence.database import SCHEMA_REVISION, create_database_engine, database_ready
 from sqlalchemy import text
 
 
@@ -64,7 +64,7 @@ def main() -> None:
                 ).one()
                 assert row == (owner, True, ["search_path=pg_catalog, pg_temp"], True)
         print(
-            "PASS: main document schema0004, restricted role, FORCE RLS, "
+            f"PASS: main document schema{SCHEMA_REVISION}, restricted role, FORCE RLS, "
             "helper ACLs, no-context denial"
         )
     finally:

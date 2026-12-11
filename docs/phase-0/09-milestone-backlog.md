@@ -1,6 +1,6 @@
 # Evidoc — Milestone backlog and approval gates
 
-P2.1 implementation status (2026-12-10): the user's newer explicit authorization approves P1.3b locally and authorizes only secure TXT/Markdown originals. Logical documents/immutable version IDs, composite workspace FKs, document-specific forced RLS, private original storage, immediate logical deletion and bounded offline recovery are implemented; final evidence is in the [P2.1 report](../reports/P2.1-secure-document-foundation-report.md). [Current document contract](../documents.md) records raw-body/201 adaptation,2MiB limit and manual24h cleanup target. Historical worker/job/parser/derived-content/backup designs below remain future requirements, not completed behavior. No extraction/embeddings/RAG/public deployment or subsequent phase is authorized. Historical phase approval notices do not override the latest explicit authorization.
+P2.2a implementation status (2026-12-11): the user approved P2.1 for local development and authorized deterministic TXT/Markdown extraction/provenance/derived lifecycle only. Existing private immutable originals remain. Migration0005 adds forced-RLS runs and one compact line-indexed source span per run, bounded explicit synchronous processing, atomic publication and immediate parent-bound derived denial plus offline physical redaction. [Canonical extraction/provenance contract](../extraction.md), [Stage A review](../decisions/P2.2a-extraction-plan.md) and [P2.2a report](../reports/P2.2a-text-extraction-report.md) define the reviewed adaptation and actual evidence. Worker/subprocess PDF/DOCX/OCR, chunks, retrieval, embeddings, citations/answers, backup replay and RAG designs below remain future requirements, not completed behavior or authorization. New explicit authorization supersedes historical phase notices.
 
 
 Status: Phase 0 APPROVED WITH CONDITIONS as communicated by the user; Phase 0.1 corrections awaiting independent review. Codex is the sole implementation agent; ChatGPT provides independent review. Sizes are relative: S is a narrow coherent change, M spans several components, L needs coordinated integration and review. They are not calendar commitments. Dependencies denote technical prerequisites; they never grant permission to start a later milestone. P1.1 is not authorized by this correction request.
@@ -70,3 +70,8 @@ Use this exact structure for every implementation milestone:
 12. Approval status: AWAITING REVIEW.
 
 Report passing, failing, skipped and not-run tests separately. Provide a concise pasteable independent-review summary with the proposed decision and material limitations. A draft design or mocked test is never a real-model benchmark. A Phase 0 documentation report is included in [risks and decisions](10-risks-and-decisions.md); it does not claim implementation completion.
+
+
+## Explicit authorized extraction increment
+
+P2.1 locally approved by the user. P2.2a is the authorized TXT/Markdown-only deterministic run/span/lifecycle increment described in the current extraction contract/report. Historical P2.2/P2.3 bundling is not authority to start PDF/DOCX, chunking, models or retrieval. A proposed next PDF/DOCX scope must first obtain independent review and explicit user authorization.

@@ -1,5 +1,13 @@
 # Changelog
 
+## P2.2a — deterministic TXT/Markdown provenance and derived lifecycle (2026-12-11)
+
+- Recorded P2.1 local approval and completed mandatory actual-source review before production changes. Added explicit bounded extraction with a fixed strict UTF-8/BOM/newline/Unicode contract, exact-buffer checksum verification and distinct code-point/byte/line provenance.
+- Added migration0005 immutable profile runs/compact text spans, composite tenant-parent-generation FKs, forced RLS/column grants, numeric-only capacity guard and scoped writer source-health invalidation. No new dependency, role login, worker or runtime maintenance credential.
+- Added claim-before-CPU/final authorized atomic publication, explicit max3 same-intent retries, interrupted-process/request-cancellation recovery and derived resource limits. Extended immediate parent deletion denial and offline text/array/hash redaction before original purge, with safe retry after revocation/faults.
+- Added minimal intent/status/bounded text-node preview, source line numbers/server cursors and scoped UUID-only recovery with existing SessionClient/CSRF. Passed349 backend (268 actual PostgreSQL),84 frontend and17 actual Chrome, zero skips; retained all original270/70 identities and unchanged14 Chrome source cases. Dedicated9/60/65/80/54 gates, strict quality checks, main0005/roles/HTTP and guarded fixture cleanup pass. One anonymous main preauth row retained. Optional legacy restart probe was denied Docker access and cleaned; no new restart proof claimed. PASS recommended, awaiting review.
+- Preserved original deletion-recovery test semantics by narrowing its fault injection to the original post-unlink version update; exact OpenAPI expectation includes the two newly authorized route patterns. Original browser journeys remain unchanged. PDF/DOCX/OCR/chunks/embeddings/retrieval/RAG/deployment/push remain outside scope.
+
 ## P2.1 — secure private document foundation, awaiting review (2026-12-11)
 
 - Recorded P1.3b local approval, reviewed canonical specifications and actual tenant security source before production changes.
@@ -7,7 +15,7 @@
 - Added bounded strict UTF-8 TXT/Markdown upload, original metadata/list/detail/attachment/delete APIs, private generated-key0700/0600 storage, incremental checksum/quota/symlink defenses and explicit receiving/publication crash boundaries.
 - Added immediate tombstones and bounded offline purge/orphan/missing-blob reconciliation with safe repeated cleanup after revocation; manual24h target, no scheduler/production SLA/backup guarantee.
 - Integrated small selected-workspace documents UI, safe original download and confirmed deletion; existing session/CSRF/lock owner reused, original bytes preserved, ambiguous document writes retry only explicitly under retained keys.
-- Passed270 backend (214 actual PostgreSQL),70 mock-HTTP frontend cases and14 actual Chrome journeys, preserving original179/51/10, zero skips. Dedicated78 essential-name gate and quality/audits PASS. Removed disposable DB/private browser credentials/five blobs; main tables/storage empty. Manual operational limits and unexecuted production gates remain explicit in the P2.1 report.
+- Passed270 backend (214 actual PostgreSQL),70 mock-HTTP frontend cases and14 actual Chrome journeys, preserving original179/51/10, zero skips. Dedicated80 essential-name gate and quality/audits PASS. Removed disposable DB/private browser credentials/five blobs; main tables/storage empty. Manual operational limits and unexecuted production gates remain explicit in the P2.1 report.
 - No extraction/PDF/DOCX/worker/model/embedding/RAG, dependency upgrade, main seed/reset, host permission/Docker/volume operation, deployment or push.
 
 

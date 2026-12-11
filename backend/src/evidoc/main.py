@@ -12,6 +12,7 @@ from starlette.exceptions import HTTPException
 
 from evidoc.api.auth import router as auth_router
 from evidoc.api.documents import router as document_router
+from evidoc.api.extraction import router as extraction_router
 from evidoc.api.health import router
 from evidoc.api.workspaces import router as workspace_router
 from evidoc.auth.errors import AuthFailure
@@ -19,6 +20,7 @@ from evidoc.auth.service import AuthResources
 from evidoc.core.config import Settings, get_settings
 from evidoc.core.logging import configure_logging
 from evidoc.documents.errors import DocumentFailure
+from evidoc.extraction.canonical import ExtractionFailure
 from evidoc.persistence.database import create_database_engine
 from evidoc.workspaces.context import WorkspaceFailure
 
@@ -134,6 +136,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             request, error.status, "Document request could not be completed", "document_unavailable"
         )
 
+    @app.exception_handler(ExtractionFailure)
+    async def extraction_error(request: Request, error: ExtractionFailure) -> JSONResponse:
+        return problem(
+            request,
+            error.status,
+            "Text extraction could not be completed",
+            "extraction_unavailable",
+        )
+
+    app.include_router(extraction_router, prefix="/api/v1")
     app.include_router(document_router, prefix="/api/v1")
     app.include_router(workspace_router, prefix="/api/v1")
     app.include_router(router, prefix="/api/v1")

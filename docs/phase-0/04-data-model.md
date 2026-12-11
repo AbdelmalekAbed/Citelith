@@ -1,9 +1,13 @@
 # Evidoc — Proposed data model
 
-P2.1 implementation status (2026-12-10): the user's newer explicit authorization approves P1.3b locally and authorizes only secure TXT/Markdown originals. Logical documents/immutable version IDs, composite workspace FKs, document-specific forced RLS, private original storage, immediate logical deletion and bounded offline recovery are implemented; final evidence is in the [P2.1 report](../reports/P2.1-secure-document-foundation-report.md). [Current document contract](../documents.md) records raw-body/201 adaptation,2MiB limit and manual24h cleanup target. Historical worker/job/parser/derived-content/backup designs below remain future requirements, not completed behavior. No extraction/embeddings/RAG/public deployment or subsequent phase is authorized. Historical phase approval notices do not override the latest explicit authorization.
+P2.2a implementation status (2026-12-11): the user approved P2.1 for local development and authorized deterministic TXT/Markdown extraction/provenance/derived lifecycle only. Existing private immutable originals remain. Migration0005 adds forced-RLS runs and one compact line-indexed source span per run, bounded explicit synchronous processing, atomic publication and immediate parent-bound derived denial plus offline physical redaction. [Canonical extraction/provenance contract](../extraction.md), [Stage A review](../decisions/P2.2a-extraction-plan.md) and [P2.2a report](../reports/P2.2a-text-extraction-report.md) define the reviewed adaptation and actual evidence. Worker/subprocess PDF/DOCX/OCR, chunks, retrieval, embeddings, citations/answers, backup replay and RAG designs below remain future requirements, not completed behavior or authorization. New explicit authorization supersedes historical phase notices.
 
 
 Status: conceptual schema for review, not migration code. Cross-references: [architecture](02-architecture.md), [API](05-api-design.md), [RAG](06-rag-design.md).
+
+## Implemented P2.2a extraction slice
+
+`ingestion_runs`: exact source generation/input hash, fixed extractor/version/configuration, initiated/last-attempt actor, running/succeeded/failed/purged, bounded attempt token and safe error/output checksums/counts. `source_spans`: one complete canonical text plus three bounded integer line-offset arrays, composite workspace/document/version/run/generation FK, published/purged and generated logical payload size. Run profile uniqueness and deferred completeness enforce atomic immutable publication. No chunks/jobs/vectors/citation rows are created. See the current extraction contract for exact grants and byte/code-point units.
 
 ## Entities
 
