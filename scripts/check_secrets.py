@@ -47,7 +47,8 @@ def main() -> None:
     for name in sorted(names):
         path = ROOT / name
         if any(
-            part in {".secrets", ".cache", ".venv", "node_modules", "dist", "__pycache__"}
+            part
+            in {".storage", ".secrets", ".cache", ".venv", "node_modules", "dist", "__pycache__"}
             for part in path.relative_to(ROOT).parts
         ):
             raise SystemExit("FAIL: private/generated file is tracked")

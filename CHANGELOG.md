@@ -1,5 +1,16 @@
 # Changelog
 
+## P2.1 — secure private document foundation, awaiting review (2026-12-11)
+
+- Recorded P1.3b local approval, reviewed canonical specifications and actual tenant security source before production changes.
+- Added migration0004 logical documents/immutable version identities/operation keys, composite workspace-parent FKs, forced RLS, column grants and scoped non-owner deletion/cleanup helper boundaries.
+- Added bounded strict UTF-8 TXT/Markdown upload, original metadata/list/detail/attachment/delete APIs, private generated-key0700/0600 storage, incremental checksum/quota/symlink defenses and explicit receiving/publication crash boundaries.
+- Added immediate tombstones and bounded offline purge/orphan/missing-blob reconciliation with safe repeated cleanup after revocation; manual24h target, no scheduler/production SLA/backup guarantee.
+- Integrated small selected-workspace documents UI, safe original download and confirmed deletion; existing session/CSRF/lock owner reused, original bytes preserved, ambiguous document writes retry only explicitly under retained keys.
+- Passed270 backend (214 actual PostgreSQL),70 mock-HTTP frontend cases and14 actual Chrome journeys, preserving original179/51/10, zero skips. Dedicated78 essential-name gate and quality/audits PASS. Removed disposable DB/private browser credentials/five blobs; main tables/storage empty. Manual operational limits and unexecuted production gates remain explicit in the P2.1 report.
+- No extraction/PDF/DOCX/worker/model/embedding/RAG, dependency upgrade, main seed/reset, host permission/Docker/volume operation, deployment or push.
+
+
 ## P1.3b — workspace frontend/browser integration, awaiting review (2026-12-01)
 
 - Recorded P1.3a approval and completed mandatory source security review before UI changes; no backend contract, grant, migration or dependency changes.

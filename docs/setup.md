@@ -1,8 +1,8 @@
 # Local setup and verification
 
-## P1.3b local application baseline
+## P2.1 local application baseline
 
-P1.3a is approved locally; P1.3b authorizes workspace create/list/select/browser integration after source review. Backend security/contracts/dependency locks remain unchanged. Verification:179 backend (134 actual PostgreSQL),51 frontend unit/component and ten Chrome journeys passed, no skips. See [workspace frontend guide](workspace-frontend.md), [P1.3b report](reports/P1.3b-workspace-frontend-report.md) and [tenant contract](tenant-isolation.md). No member administration/documents/inference/RAG/deployment.
+P1.3b is approved locally; P2.1 authorizes secure TXT/Markdown originals only. See [document/storage/recovery guide](documents.md), [P2.1 report](reports/P2.1-secure-document-foundation-report.md) and [tenant contract](tenant-isolation.md). Existing authentication/session contracts remain; new document tables have their own forced RLS, role policy and private storage. No extraction/PDF/DOCX/worker/embedding/RAG/deployment. Original179 backend/51 frontend/10 Chrome regressions remain mandatory; new cases and actual final counts are in the report.
 
 ## Current verification status
 
@@ -46,18 +46,20 @@ docker compose up -d --wait
 docker compose ps
 uv run --no-sync python scripts/provision_identity_role.py
 uv run --no-sync python scripts/provision_tenant_role.py
+uv run --no-sync python scripts/provision_document_role.py
 uv run --no-sync alembic upgrade head
 uv run --no-sync alembic current
 uv run --no-sync python scripts/check_database.py
 uv run --no-sync python scripts/check_auth_database.py
 uv run --no-sync python scripts/check_tenant_database.py
+uv run --no-sync python scripts/check_document_database.py
 ```
 
-Postgres publishes only to `127.0.0.1:55432`; local applications use that address. Database name is `evidoc`. The PostgreSQL 18 volume mounts the parent `/var/lib/postgresql` path. Container initialization creates the original owner/migrator/runtime roles, schemas and vector extension. The explicit offline provisioner adds restricted identity/NOLOGIN helper roles using the existing private bootstrap credential. Alembic applies 0001_foundation, 0002_identity and 0003_workspaces, creating reviewed identity and forced-RLS workspace/membership entities/helpers. Initialization is one-time on an empty volume: restarting does not rotate passwords or rerun SQL. Do not delete a volume to repair a credential mismatch. Keep original credentials, or perform a separately reviewed rotation with the database administrator.
+Postgres publishes only to `127.0.0.1:55432`; local applications use that address. Database name is `evidoc`. The PostgreSQL 18 volume mounts the parent `/var/lib/postgresql` path. Container initialization creates the original owner/migrator/runtime roles, schemas and vector extension. The explicit offline provisioner adds restricted identity/NOLOGIN helper roles using the existing private bootstrap credential. Alembic applies0001_foundation through0004_documents, creating reviewed identity, workspace/membership and document entities/helpers. P2.1 adds the offline restricted NOLOGIN cleanup role, without a new runtime credential. Initialization is one-time on an empty volume: restarting does not rotate passwords or rerun SQL. Do not delete a volume to repair a credential mismatch. Keep original credentials, or perform a separately reviewed rotation with the database administrator.
 
 The official container entrypoint starts with root bootstrap and drops to postgres. Our small wrapper reads owner-only role-secret files before that drop, since local Compose bind-backed secrets do not portably remap ownership. The sourced init script clears those transient variables after role provisioning. The running database now has the expected roles, schemas and extension; Codex verified them over TCP after user-operated startup. Do not set executable mode on `infra/postgres/init.sh`; it must remain sourced by the official entrypoint. Do not enable shell tracing or SQL statement logging during secret provisioning.
 
-`evidoc_owner` is NOLOGIN and owns the database/application schema. `evidoc_migrator` is NOINHERIT and explicitly switches to owner only in the migration command. `evidoc_runtime` has CONNECT, schema USAGE and SELECT on Alembic metadata, with no ownership, CREATE, TEMP, TRUNCATE, superuser/BYPASSRLS or privileged role membership. The backend accepts only this runtime username. P1.2a adds a separate restricted `evidoc_identity` role with identity-table CRUD and a NOLOGIN `evidoc_session_fn` role with minimal column SELECT; the business runtime receives only EXECUTE on the validity helper. Neither login owns the database/schema or can assume privileged roles. P1.3a adds forced-RLS workspaces/memberships and a NOLOGIN policy helper with selected-column reads only. Runtime creation uses column INSERT grants and scoped policies, never a privileged write connection. Worker roles and future document RLS require later authorization. This bootstrap is local-only and does not prove tenant isolation.
+`evidoc_owner` is NOLOGIN and owns the database/application schema. `evidoc_migrator` is NOINHERIT and explicitly switches to owner only in the migration command. `evidoc_runtime` has CONNECT, schema USAGE and SELECT on Alembic metadata, with no ownership, CREATE, TEMP, TRUNCATE, superuser/BYPASSRLS or privileged role membership. The backend accepts only this runtime username. P1.2a adds a separate restricted `evidoc_identity` role with identity-table CRUD and a NOLOGIN `evidoc_session_fn` role with minimal column SELECT; the business runtime receives only EXECUTE on the validity helper. Neither login owns the database/schema or can assume privileged roles. P1.3a adds forced-RLS workspaces/memberships and a NOLOGIN policy helper with selected-column reads only. Runtime creation uses column INSERT grants and scoped policies, never a privileged write connection. P2.1 additionally protects documents/versions/operations with forced RLS and composite tenant-parent FKs; scoped deletion and offline reconciliation follow the document guide. Worker/derived-content tables require later authorization. This bootstrap is local-only and does not prove tenant isolation.
 
 ## Start the application
 
@@ -73,9 +75,9 @@ Terminal 2, repository root:
 npm --prefix frontend run dev
 ```
 
-Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic 0003_workspaces revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
+Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic0004_documents revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
 
-Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For an intentional development identity and isolated real-browser checks, follow the frontend/browser guide above. P1.3b exposes only workspace list/create/select/switch and recovery, not document or member administration. Browser fixture preparation and split-suite instructions are in the workspace frontend guide.
+Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For an intentional development identity and isolated real-browser checks, follow the frontend/browser guide above. P2.1 adds only the selected-workspace TXT/Markdown originals workflow. Browser fixtures and the three fresh-server suites (auth/workspaces/documents) use real PostgreSQL and isolated private storage; details are in the document guide. No member administration or extraction/RAG.
 
 ## Checks
 
@@ -86,10 +88,12 @@ uv run --no-sync mypy
 uv run --no-sync pytest -m 'not integration'
 # Exclusively create/migrate an isolated auth test database; refuses pending state:
 uv run --no-sync python scripts/auth_test_database.py create
-EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 uv run --no-sync pytest
+EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 uv run --no-sync pytest
 uv run --no-sync python scripts/check_auth_integration.py
 uv run --no-sync python scripts/check_tenant_integration.py
-# Drop ONLY the recorded disposable DB after successful verification:
+uv run --no-sync python scripts/check_document_integration.py
+# After browser checks, remove only its guarded blobs, then the recorded DB:
+uv run --no-sync python scripts/cleanup_document_browser.py
 uv run --no-sync python scripts/auth_test_database.py drop
 uv run --no-sync python scripts/check_integration.py
 uv run --no-sync python scripts/check_database.py
@@ -146,3 +150,11 @@ Do not use `down -v`, prune volumes or remove existing data without explicit aut
 - Port conflict: check local ports 55432/8000/5173; Vite uses strictPort to prevent an unnoticed proxy mismatch. Coordinate port changes across Compose/settings/proxy.
 - Readiness 503: verify Compose health, secrets match the persistent volume, offline identity provisioning and migrations completed, and both restricted-role grants exist. Health intentionally omits diagnostic details/secrets; inspect only safe local status.
 - Protected `.git`: the sandbox shows a synthetic read-only placeholder. Sanctioned host execution sees the actual writable checkout and permits normal local Git initialization/checkpointing. Do not delete/replace the sandbox mount, redirect metadata or change ownership. If the approved host path is unavailable, use an ordinary user terminal for the local checkpoint; do not create a remote or push.
+
+## Private document storage and manual recovery
+
+Defaults are documented in .env.example: `.storage/documents`, private0700/0600,2MiB per UTF-8 TXT/Markdown original,64MiB aggregate original/staging budget. Existing .env files need no rewrite; settings supply defaults. Never place storage in frontend/public or change permissions to bypass refusal. Storage is database-bound; browser fixtures use a separate ignored root. No file bytes/names/credentials in browser storage, URL or logs.
+
+After a crash or logical deletion, use the bounded offline workflow in [documents](documents.md#cross-resource-consistency-and-recovery): `.venv/bin/python scripts/reconcile_documents.py --limit 100`, repeat with its opaque next_cursor when needed. Existing private migrator assumes only the restricted cleanup role; API never loads that credential. Exit1 means a fault/missing blob/observed overdue obligation requiring investigation. Do not delete directories/volumes to repair it. Physical purge target24h requires the local operator; no scheduler, production deadline or backed-up restore guarantee exists. Immediate tombstone denial remains active throughout.
+
+Real PostgreSQL, Chrome, loopback servers, Starlette TestClient and Git metadata changes may require sanctioned host execution because the Codex sandbox can restrict sockets/event-loop wakeups or Git writes. Use the exact same commands in an ordinary terminal if that execution path is unavailable; do not weaken a test or policy. Remote GitHub Actions and human accessibility/TLS/restore verification remain separately reported NOT RUN.

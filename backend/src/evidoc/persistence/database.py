@@ -7,7 +7,7 @@ from sqlalchemy.pool import ConnectionPoolEntry, PoolResetState
 
 from evidoc.core.config import Settings
 
-SCHEMA_REVISION = "0003_workspaces"
+SCHEMA_REVISION = "0004_documents"
 
 
 def create_database_engine(settings: Settings, *, pool_size: int = 2) -> Engine:

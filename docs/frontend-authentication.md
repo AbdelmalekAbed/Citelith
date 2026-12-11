@@ -1,5 +1,8 @@
 # Frontend authentication and browser verification
 
+Current P2.1 status (2026-12-11): P1.3b was approved locally; secure TXT/Markdown originals are implemented, PASS recommended awaiting independent review. The historical contracts/evidence below remain valid for their original scope; [documents](documents.md) and the [P2.1 report](reports/P2.1-secure-document-foundation-report.md) describe new document RLS/storage/UI and current270/70/14 regressions. No extraction/RAG/member administration/deployment.
+
+
 P1.2a backend is approved for local development. P1.2b is approved for local development. P1.3a is approved locally. P1.3b adds the [workspace frontend](workspace-frontend.md), awaiting review; auth contracts stay unchanged. The [report](reports/P1.2b-frontend-authentication-report.md) separates mocked component, actual database and actual browser evidence. No full tenant/workspace, document/RAG or deployment authorization.
 
 ## Client contract

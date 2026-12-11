@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, SecretStr, field_validator, model_validator
@@ -21,11 +22,25 @@ class Settings(BaseSettings):
     inference_mode: Literal["mock"] = "mock"
     auth_origin: str = "https://localhost"
     auth_allow_http_loopback: bool = False
+    document_storage_root: Path = Path(".storage/documents")
+    document_max_bytes: int = Field(default=2 * 1024 * 1024, ge=1, le=2 * 1024 * 1024)
+    document_storage_budget: int = Field(
+        default=64 * 1024 * 1024, ge=2 * 1024 * 1024, le=256 * 1024 * 1024
+    )
 
     @model_validator(mode="after")
     def restrict_test_database(self) -> "Settings":
         if self.db_name != "evidoc" and self.environment != "test":
             raise ValueError("Disposable database names require test environment")
+        root = self.document_storage_root.absolute()
+        project = Path(__file__).resolve().parents[4]
+        if ".." in root.parts or any(
+            root.is_relative_to(project / directory)
+            for directory in ("frontend", ".git", ".secrets", "backend")
+        ):
+            raise ValueError(
+                "Document storage must be separate from source, public and secret paths"
+            )
         return self
 
     @field_validator("db_password")

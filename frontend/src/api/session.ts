@@ -95,7 +95,7 @@ export class SessionClient {
       });
       if (response.ok && response.status !== 204) {
         // Keep the deadline active through body delivery, not just response headers.
-        return new Response(await response.text(), { status: response.status, headers: response.headers });
+        return new Response(await response.arrayBuffer(), { status: response.status, headers: response.headers });
       }
       return response;
     } finally { clearTimeout(timeout); }
@@ -133,7 +133,9 @@ export class SessionClient {
     }
   }
   async workspaceRequest(path: string, options: RequestInit = {}): Promise<Response> {
-    if (!/^\/api\/v1\/workspaces(?:\?[a-zA-Z0-9=&%-]+|\/[0-9a-f-]{36})?$/.test(path)) throw new Error('Invalid resource selector');
+    const documentPath = /^\/api\/v1\/workspaces\/[0-9a-f-]{36}\/documents(?:\?(?:limit|after)=[a-zA-Z0-9=&%-]+|\/[0-9a-f-]{36}(?:\/versions\/[0-9a-f-]{36}\/source)?)?$/.test(path);
+    if (!documentPath && !/^\/api\/v1\/workspaces(?:\?[a-zA-Z0-9=&%-]+|\/[0-9a-f-]{36})?$/.test(path)) throw new Error('Invalid resource selector');
+    const mutation = options.method === 'POST' || options.method === 'DELETE';
     const epoch = this.epoch, owner = this.view.identity?.id;
     const valid = () => Boolean(owner) && this.running && this.epoch === epoch && this.view.phase === 'authenticated' && !this.view.busy && this.view.identity?.id === owner;
     if (!valid()) throw new Error('Session changed');
@@ -142,10 +144,10 @@ export class SessionClient {
       let response: Response;
       for (let attempt = 0; ; ++attempt) {
         let headers = options.headers;
-        if (options.method === 'POST') headers = { ...headers, 'X-CSRF-Token': await this.bootstrap() };
+        if (mutation) headers = { ...headers, 'X-CSRF-Token': await this.bootstrap() };
         if (!valid()) throw new Error('Session changed');
         response = await this.boundedRequest(path, { ...options, headers });
-        if (response.status !== 403 || options.method !== 'POST' || attempt === 1) break;
+        if (response.status !== 403 || options.method !== 'POST' || documentPath || attempt === 1) break;
         this.csrf = null;
       }
       if (!valid()) throw new Error('Session changed');

@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
@@ -6,6 +7,11 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    fs: {
+      strict: true,
+      allow: [fileURLToPath(new URL('.', import.meta.url))],
+      deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.storage/**', '**/.cache/**', '**/.secrets/**'],
+    },
     proxy: { '/api': { target: 'http://127.0.0.1:8000', changeOrigin: false } },
   },
   test: {

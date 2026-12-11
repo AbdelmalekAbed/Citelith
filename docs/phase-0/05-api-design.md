@@ -1,5 +1,8 @@
 # Evidoc — Proposed API contracts
 
+P2.1 implementation status (2026-12-10): the user's newer explicit authorization approves P1.3b locally and authorizes only secure TXT/Markdown originals. Logical documents/immutable version IDs, composite workspace FKs, document-specific forced RLS, private original storage, immediate logical deletion and bounded offline recovery are implemented; final evidence is in the [P2.1 report](../reports/P2.1-secure-document-foundation-report.md). [Current document contract](../documents.md) records raw-body/201 adaptation,2MiB limit and manual24h cleanup target. Historical worker/job/parser/derived-content/backup designs below remain future requirements, not completed behavior. No extraction/embeddings/RAG/public deployment or subsequent phase is authorized. Historical phase approval notices do not override the latest explicit authorization.
+
+
 Status: design, not implemented OpenAPI. Base path `/api/v1`; JSON uses snake_case, UUIDs and RFC 3339 UTC timestamps. All workspace routes verify membership; conversation routes also verify creator. Role policy: [architecture](02-architecture.md).
 
 ## Main routes

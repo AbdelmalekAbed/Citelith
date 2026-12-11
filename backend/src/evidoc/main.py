@@ -11,12 +11,14 @@ from pydantic import ValidationError
 from starlette.exceptions import HTTPException
 
 from evidoc.api.auth import router as auth_router
+from evidoc.api.documents import router as document_router
 from evidoc.api.health import router
 from evidoc.api.workspaces import router as workspace_router
 from evidoc.auth.errors import AuthFailure
 from evidoc.auth.service import AuthResources
 from evidoc.core.config import Settings, get_settings
 from evidoc.core.logging import configure_logging
+from evidoc.documents.errors import DocumentFailure
 from evidoc.persistence.database import create_database_engine
 from evidoc.workspaces.context import WorkspaceFailure
 
@@ -50,6 +52,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url="/api/openapi.json",
         redoc_url=None,
     )
+
+    app.state.settings = resolved
 
     def problem(request: Request, status: int, title: str, code: str) -> JSONResponse:
         return JSONResponse(
@@ -124,6 +128,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "workspace_unavailable",
         )
 
+    @app.exception_handler(DocumentFailure)
+    async def document_error(request: Request, error: DocumentFailure) -> JSONResponse:
+        return problem(
+            request, error.status, "Document request could not be completed", "document_unavailable"
+        )
+
+    app.include_router(document_router, prefix="/api/v1")
     app.include_router(workspace_router, prefix="/api/v1")
     app.include_router(router, prefix="/api/v1")
     app.include_router(auth_router, prefix="/api/v1")

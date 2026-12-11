@@ -56,11 +56,17 @@ export class WorkspacesClient {
     return this.active && generation === this.generation && auth.phase === 'authenticated' && !auth.busy && auth.identity?.id === this.owner;
   }
   private preference(): void {
+    const previous = new URLSearchParams(location.hash.slice(1));
     const params = new URLSearchParams();
     if (this.owner && (this.selection || this.intent)) {
       params.set('account', this.owner);
       if (this.selection) params.set('workspace', this.selection);
       if (this.intent) params.set('request', this.intent.key);
+      if (previous.get('account') === this.owner && previous.get('workspace') === this.selection) {
+        for (const name of ['document_request', 'delete_document']) {
+          const id = previous.get(name); if (validID(id)) params.set(name, id);
+        }
+      }
     }
     const fragment = params.size ? '#' + params.toString() : '';
     history.replaceState(null, '', location.pathname + location.search + fragment);

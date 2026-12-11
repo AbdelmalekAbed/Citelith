@@ -1,5 +1,8 @@
 # Workspace API and tenant isolation — P1.3a
 
+Current P2.1 status (2026-12-11): P1.3b was approved locally; secure TXT/Markdown originals are implemented, PASS recommended awaiting independent review. The historical contracts/evidence below remain valid for their original scope; [documents](documents.md) and the [P2.1 report](reports/P2.1-secure-document-foundation-report.md) describe new document RLS/storage/UI and current270/70/14 regressions. No extraction/RAG/member administration/deployment.
+
+
 P1.3a is approved for local development; P1.3b adds a [workspace frontend](workspace-frontend.md), awaiting review. Read the [report](reports/P1.3a-tenant-isolation-report.md), [decisions](../DECISIONS.md) and [pre-migration permission plan](decisions/P1.3a-tenant-plan.md). P1.2b is approved; current scope is P1.3a only. No documents, inference/RAG, member administration or deployment.
 
 ## API

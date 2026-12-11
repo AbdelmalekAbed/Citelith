@@ -36,6 +36,14 @@ def main() -> None:
     try:
         with engine.begin() as c:
             if args.action == "reset":
+                for table in ("document_operations", "document_versions", "documents"):
+                    c.execute(
+                        text(
+                            "DELETE FROM evidoc." + table + " WHERE workspace_id IN "
+                            "(SELECT id FROM evidoc.workspaces WHERE created_by IN (:a,:b))"
+                        ),
+                        {"a": primary, "b": secondary},
+                    )
                 c.execute(
                     text("DELETE FROM evidoc.workspaces WHERE created_by IN (:a,:b)"),
                     {"a": primary, "b": secondary},

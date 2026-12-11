@@ -11,6 +11,7 @@ if __name__ == "__main__":
     state = json.loads(Path(".cache/p1.2a/test-database.json").read_text())
     identity = json.loads(Path(".cache/p1.2b/browser-identity.json").read_text())
     settings = Settings(
+        document_storage_root=Path(".cache/p2.1/browser-storage"),
         environment="test",
         db_name=state["database"],
         auth_origin="http://127.0.0.1:5173",

@@ -1,5 +1,8 @@
 # Workspace frontend — P1.3b
 
+Current P2.1 status (2026-12-11): P1.3b was approved locally; secure TXT/Markdown originals are implemented, PASS recommended awaiting independent review. The historical contracts/evidence below remain valid for their original scope; [documents](documents.md) and the [P2.1 report](reports/P2.1-secure-document-foundation-report.md) describe new document RLS/storage/UI and current270/70/14 regressions. No extraction/RAG/member administration/deployment.
+
+
 P1.3a was approved for local development; P1.3b implementation awaits independent review. Read the [Stage A source review](decisions/P1.3b-source-review.md), [report](reports/P1.3b-workspace-frontend-report.md) and [backend tenant contract](tenant-isolation.md). No membership administration, documents, inference/RAG or deployment.
 
 ## Screens and server authority

@@ -1,5 +1,8 @@
 # Evidoc — Product requirements
 
+P2.1 implementation status (2026-12-10): the user's newer explicit authorization approves P1.3b locally and authorizes only secure TXT/Markdown originals. Logical documents/immutable version IDs, composite workspace FKs, document-specific forced RLS, private original storage, immediate logical deletion and bounded offline recovery are implemented; final evidence is in the [P2.1 report](../reports/P2.1-secure-document-foundation-report.md). [Current document contract](../documents.md) records raw-body/201 adaptation,2MiB limit and manual24h cleanup target. Historical worker/job/parser/derived-content/backup designs below remain future requirements, not completed behavior. No extraction/embeddings/RAG/public deployment or subsequent phase is authorized. Historical phase approval notices do not override the latest explicit authorization.
+
+
 Status: Phase 0 APPROVED WITH CONDITIONS, as communicated by the user; Phase 0.1 corrections awaiting independent review. Date: 2026-11-13 (Africa/Tunis). Codex is the sole implementation agent; ChatGPT is the independent reviewer.
 
 ## Starting state and authority

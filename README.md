@@ -2,10 +2,12 @@
 
 Evidence-first document intelligence. Internal working name; public branding and licensing remain undecided.
 
-**P1.3b workspace frontend: PASS recommended, awaiting independent review.** P1.3a was approved for local development. Users can now create, select and switch authorized workspaces with safe refresh/recovery. All179 backend tests,51 frontend cases and10 actual Chrome journeys passed without skips. No documents, inference/RAG, full membership administration or deployment.
+**P2.1 secure document foundation: PASS recommended, awaiting independent review.** P1.3b was approved for local development. Workspace members can read private TXT/Markdown originals; Owner/Admin can upload and logically delete. Stored originals have immutable version identity, strict UTF-8/size validation, checksums, private local storage and document-specific forced RLS.
 
-The existing cookie/session/CSRF model and forced PostgreSQL RLS are preserved. Workspace names/roles are fresh server data; UUID preferences never establish permission. Ambiguous creation reuses the original key. This is local evidence, not production/TLS or future document-isolation certification.
+The existing session/CSRF model is retained. DB/file publication and offline recovery are explicit separate steps; deletion denies immediately and queues manual physical cleanup. 270 backend tests (214 real PostgreSQL),70 frontend and14 actual Chrome journeys pass without skips, preserving all original179/51/10. No extraction, embeddings, inference/RAG, public deployment or production cleanup/backup guarantee.
 
+- [Private document API, storage and recovery](docs/documents.md)
+- [P2.1 implementation report](docs/reports/P2.1-secure-document-foundation-report.md)
 - [Setup and verification](docs/setup.md)
 - [Current project state](PROJECT_STATE.md)
 - [Engineering decisions](DECISIONS.md)
@@ -26,4 +28,4 @@ The existing cookie/session/CSRF model and forced PostgreSQL RLS are preserved. 
 - [Architecture](docs/phase-0/02-architecture.md)
 - [Milestone backlog](docs/phase-0/09-milestone-backlog.md)
 
-Current authorization: P1.3b only. Stop for independent review and explicit next-milestone authorization. No public deployment, remote creation or push is authorized.
+Current authorization: P2.1 only. Stop for independent review and explicit next-milestone authorization. No public deployment, remote creation or push is authorized.

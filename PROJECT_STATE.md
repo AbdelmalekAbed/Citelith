@@ -1,8 +1,18 @@
 # Evidoc project state
 
-Date: 2026-12-01 (Africa/Tunis). Codex is the sole implementation agent.
+Date: 2026-12-11 (Africa/Tunis). Codex is the sole implementation agent.
 
-## Current milestone — P1.3b workspace frontend integration
+## Current milestone — P2.1 secure document originals
+
+- User communicated P1.3b local approval and authorized P2.1 only, starting clean at ebadcdea61d3376231d0a2e70ddef3def8012d5e. Stage A specifications/actual security boundaries and bounded adaptations recorded before production edits in [plan](docs/decisions/P2.1-document-plan.md).
+- Implemented logical documents/immutable version UUIDs, composite workspace-parent/current-version FKs, workspace-local dedup and actor-scoped operation keys; main Alembic0004 applied after the disposable security gate. ENABLE/FORCE RLS/column grants and non-owner fixed-path helpers; Member reads, Owner/Admin writes. No runtime cleanup/owner/BYPASSRLS/DDL.
+- Private ignored FD-relative0700/0600 storage, generated keys, database binding, strict streamed UTF-8/2MiB validation, checksum,64MiB budget/exclusive partial reservation. Receiving metadata→fsync/rename→freshly authorized publication; no cross-resource atomicity. Tombstones deny immediately, manual bounded reconciliation purges/redacts, handles orphans/crashes/missing bytes after actor revocation.24h physical target remains operational, no scheduler.
+- Raw-body upload/list/detail/authorized attachment/delete API and selected-workspace UI. No content preview/extraction/RAG. Existing SessionClient retains auth/CSRF/locks and exact byte transport; explicit same-key mutation recovery survives refresh with original file reselection; late/session/switch data concealed.
+- **PASS recommended — AWAITING INDEPENDENT CHATGPT REVIEW**. Final270 backend passed/0 failed/errors/skipped:214 actual PostgreSQL (original134 +80),56 unit. Original179 test identities preserved. Dedicated80 document gate checks essential names/no skips; seven parser cases include equal-count missing-case rejection.70 frontend (original51 +19),14 actual Chrome (original6 auth+4 workspace+4 documents),0 skipped/flaky/retries. Original51 result names preserved; legacy Chrome tests unchanged. Ruff148 files/strict mypy96 sources/TS/build/offline lock and docs/secrets checks pass. Remote Actions NOT RUN.
+- Main0004/PG18.7/vector0.8.7 and actual identity/tenant/document RLS/helper audits PASS. Actual main live/direct-ready/proxy200, anonymous workspace/documents401; offline migrator→cleanup no-op PASS. Recorded fixture DB/private browser credentials/root removed; five generated browser blobs removed, catalog test DB count0, all main users/workspaces/memberships/document tables and object/staging files0. Local servers stopped. Screenshot inspected; human accessibility/TLS/backup/restore/performance NOT RUN. [Full report](docs/reports/P2.1-secure-document-foundation-report.md) and [sanitized evidence](docs/reports/P2.1-validation.json).
+- Report complete; stop for independent review. [Document guide](docs/documents.md) contains reproduction/security/recovery and manual checklist. No main users/workspaces/documents seeded or reset, Docker/sudo/volume/permission change, provider/deployment/remote/push. No subsequent milestone started.
+
+## Historical P1.3b workspace frontend integration
 
 - User approved P1.3a for local development based on reported evidence and explicitly authorized P1.3b with mandatory initial source review. **PASS recommended — AWAITING INDEPENDENT CHATGPT REVIEW**. No membership administration, documents/inference/RAG or deployment started.
 - Starting checkpoint5107d85129987f4729160026aa46cbafcf4a63f3, clean. Stage A actual SQL/code review is recorded with exact file/line references and supporting tests; no previously unidentified critical defect. Existing trusted-runtime/GUC and final-revocation-check limits retained. Production backend/migration/grants/locks unchanged.
