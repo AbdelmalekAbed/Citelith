@@ -13,10 +13,10 @@ const metadata=(status='not_requested')=>({id:status==='not_requested'?null:rid,
 const snippet=(text='Private text',next_offset:number|null=null)=>({workspace_id:workspace.id,document_id:doc.id,version_id:doc.version_id,run_id:rid,next_offset,lines:[{number:1,text,canonical_line_start:0,canonical_line_end:12,original_line_byte_start:0,original_line_byte_end:12,preview_start:0,preview_end:12}]});
 const me=()=>response(200,{id:account}),csrf=()=>response(200,{csrf_token:'c'.repeat(43)});
 const clients:SessionClient[]=[];
-async function setup(replies:(Response|Error|Promise<Response>)[],role:Workspace['role']='owner'){
+async function setup(replies:(Response|Error|Promise<Response>)[],role:Workspace['role']='owner',source:Original=doc){
  const fetch=vi.fn(async(_url:string,_opts?:RequestInit):Promise<Response>=>{const next=replies.shift();if(next instanceof Error)throw next;if(!next)throw new Error('Unexpected request');return next;});vi.stubGlobal('fetch',fetch);
  const session=new SessionClient();clients.push(session);session.start();await waitFor(()=>expect(session.getSnapshot().phase).toBe('authenticated'));
- const unavailable=vi.fn();const rendered=render(<ExtractionPanel session={session} workspace={{...workspace,role}} document={doc} onUnavailable={unavailable}/>);return{session,fetch,unavailable,...rendered};
+ const unavailable=vi.fn();const rendered=render(<ExtractionPanel session={session} workspace={{...workspace,role}} document={source} onUnavailable={unavailable}/>);return{session,fetch,unavailable,...rendered};
 }
 afterEach(()=>{cleanup();for(const client of clients.splice(0))client.stop();history.replaceState(null,'','/');});
 const posts=(fetch:ReturnType<typeof vi.fn>)=>fetch.mock.calls.filter(call=>(call[1] as RequestInit)?.method==='POST');
@@ -63,4 +63,42 @@ describe('explicit extraction UI (mock HTTP)',()=>{
  it('rejects foreign or malformed extraction metadata without displaying content',async()=>{
   await setup([me(),response(200,{...metadata('succeeded'),status:['succeeded']})]);await screen.findByText(/Extraction access could not be verified/);expect(screen.queryByText('Private text')).not.toBeInTheDocument();
  });
+});
+
+
+describe('format-aware source preview (mock HTTP)', () => {
+  const pdf: Original = { ...doc, content_type: 'application/pdf', original_filename: 'source.pdf' };
+  const docx: Original = {
+    ...doc, content_type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    original_filename: 'source.docx',
+  };
+  const located = (location: Record<string, unknown>) => ({
+    ...snippet(), lines: undefined, coverage: 'supported_profile_only',
+    offset_unit: 'unicode_code_points', locations: [location],
+  });
+
+  it('labels physical PDF pages and renders text inertly', async () => {
+    await setup([me(), response(200, metadata('succeeded')), response(200, located({
+      kind: 'page', page: 2, text: '<script>fictional</script>',
+    }))], 'owner', pdf);
+    expect(await screen.findByText('Physical page 2')).toBeVisible();
+    expect(screen.getByText('<script>fictional</script>')).toBeVisible();
+    expect(document.querySelector('.text-extraction script')).toBeNull();
+  });
+
+  it('renders Word table coordinates without physical page labels', async () => {
+    await setup([me(), response(200, metadata('succeeded')), response(200, located({
+      kind: 'cell', block: 3, table: 1, row: 2, cell: 3, paragraph: 1, text: 'セル',
+    }))], 'member', docx);
+    expect(await screen.findByText('Table 1 · Row 2 · Cell 3 · Paragraph 1')).toBeVisible();
+    expect(screen.getByText('セル')).toBeVisible();
+    expect(screen.queryByText(/Physical page/)).toBeNull();
+  });
+
+  it('shows unsupported PDF coverage and keeps the original available', async () => {
+    await setup([me(), response(200, { ...metadata('failed'), error_code: 'pdf_text_coverage' })],
+      'owner', pdf);
+    expect(await screen.findByText(/At least one PDF page has no supported text/)).toBeVisible();
+    expect(screen.queryByLabelText('Extracted plain text')).toBeNull();
+  });
 });

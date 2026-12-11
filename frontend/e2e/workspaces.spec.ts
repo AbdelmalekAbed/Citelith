@@ -57,7 +57,7 @@ test('User B denied A, fixture membership grant/revoke enforced, cross-tab logou
   const context = await browser.newContext(); const b = await context.newPage();
   try {
     await login(b, fixture.secondary);
-    expect((await context.request.get('http://127.0.0.1:5173/api/v1/workspaces/' + a)).status()).toBe(404);
+    expect((await context.request.get('http://127.0.0.1:15173/api/v1/workspaces/' + a)).status()).toBe(404);
     await b.goto(`/#account=${fixture.secondary.user_id}&workspace=${a}`);
     await expect(b.getByText(/no longer available/)).toBeVisible();
     await expect(b.getByText('Private Workspace A', { exact: true })).toHaveCount(0);
@@ -69,7 +69,7 @@ test('User B denied A, fixture membership grant/revoke enforced, cross-tab logou
     control('revoke-secondary', a!); await focus(b);
     await expect(b.getByText(/no longer available/)).toBeVisible();
     await expect(b.getByText('Private Workspace A', { exact: true })).toHaveCount(0);
-    expect((await context.request.get('http://127.0.0.1:5173/api/v1/workspaces/' + a)).status()).toBe(404);
+    expect((await context.request.get('http://127.0.0.1:15173/api/v1/workspaces/' + a)).status()).toBe(404);
     await b.getByRole('button', { name: 'Sign out', exact: true }).click();
     await expect(second.getByText('Private Workspace A', { exact: true })).toHaveCount(0);
     await expect(second.getByLabel('Email address')).toBeVisible();

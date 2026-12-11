@@ -132,9 +132,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(DocumentFailure)
     async def document_error(request: Request, error: DocumentFailure) -> JSONResponse:
-        return problem(
-            request, error.status, "Document request could not be completed", "document_unavailable"
-        )
+        return problem(request, error.status, "Document request could not be completed", error.code)
 
     @app.exception_handler(ExtractionFailure)
     async def extraction_error(request: Request, error: ExtractionFailure) -> JSONResponse:

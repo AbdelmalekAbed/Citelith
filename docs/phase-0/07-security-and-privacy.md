@@ -1,6 +1,8 @@
 # Evidoc — Security and privacy design
 
-P2.2a implementation status (2026-12-11): the user approved P2.1 for local development and authorized deterministic TXT/Markdown extraction/provenance/derived lifecycle only. Existing private immutable originals remain. Migration0005 adds forced-RLS runs and one compact line-indexed source span per run, bounded explicit synchronous processing, atomic publication and immediate parent-bound derived denial plus offline physical redaction. [Canonical extraction/provenance contract](../extraction.md), [Stage A review](../decisions/P2.2a-extraction-plan.md) and [P2.2a report](../reports/P2.2a-text-extraction-report.md) define the reviewed adaptation and actual evidence. Worker/subprocess PDF/DOCX/OCR, chunks, retrieval, embeddings, citations/answers, backup replay and RAG designs below remain future requirements, not completed behavior or authorization. New explicit authorization supersedes historical phase notices.
+The [P2.2b format and security contract](../binary-sources.md) documents the Linux seccomp parser boundary, limits and derived deletion for the authorized PDF/DOCX increment.
+
+P2.2b implementation status (2026-12-11). The user approved P2.2a locally and authorized the bounded PDF/DOCX source profile. [Current format and provenance contract](../binary-sources.md) defines enforced Linux parser isolation, version-bound text/page/structure coordinates, source coverage and derived lifecycle. [Current extraction contract](../extraction.md) retains the approved TXT/Markdown profile. The historical proposals below remain future requirements where they cover durable workers, OCR, version replacement, chunks, indexing, retrieval, answers or backup replay.
 
 
 Status: controls and tests proposed, none implemented. Security is required from Phase 1; Phase 5 expands coverage and adversarial testing. This is not a compliance attestation.

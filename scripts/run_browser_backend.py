@@ -14,11 +14,11 @@ if __name__ == "__main__":
         document_storage_root=Path(".cache/p2.1/browser-storage"),
         environment="test",
         db_name=state["database"],
-        auth_origin="http://127.0.0.1:5173",
+        auth_origin="http://127.0.0.1:15173",
         auth_allow_http_loopback=True,
     )
     if not settings.db_name.startswith("evidoc_test_") or identity["database"] != settings.db_name:
         raise SystemExit("Refusing non-fixture browser backend")
     uvicorn.run(
-        create_app(settings), host="127.0.0.1", port=8000, access_log=False, log_level="error"
+        create_app(settings), host="127.0.0.1", port=18000, access_log=False, log_level="error"
     )

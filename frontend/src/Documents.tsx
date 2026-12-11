@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { HttpFailure, SessionClient } from './api/session';
 import { type Workspace } from './api/workspaces';
-import { original, page, pendingDocument, rememberDocument, type Original, type PendingDocument } from './api/documents';
+import { original, page, pendingDocument, rememberDocument, uploadContentType, type Original, type PendingDocument } from './api/documents';
 import { ExtractionPanel } from './Extraction';
 
 export function Documents({ session, workspace }: { session: SessionClient; workspace: Workspace }) {
@@ -50,15 +50,16 @@ export function Documents({ session, workspace }: { session: SessionClient; work
   async function upload(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (working.current || !writer || !file || pending?.target) return;
-    if (!/\.(txt|md)$/i.test(file.name) || file.size < 1 || file.size > 2097152) {
-      setNotice('Choose a non-empty UTF-8 TXT or Markdown file, up to 2 MiB.'); return;
+    const contentType = uploadContentType(file);
+    if (!contentType || file.size < 1 || file.size > 2097152) {
+      setNotice('Choose a non-empty TXT, Markdown, PDF or DOCX file up to 2 MiB.'); return;
     }
     const intent = pending ?? { key: crypto.randomUUID(), target: null };
     remember(intent); working.current = true; setBusy(true); setNotice('Uploading and checking the original…');
     const g = generation.current;
     try {
       const response = await session.workspaceRequest(base, { method:'POST', body:file,
-        headers:{ 'Content-Type': /\.md$/i.test(file.name) ? 'text/markdown' : 'text/plain',
+        headers:{ 'Content-Type': contentType,
           'Upload-Filename':encodeURIComponent(file.name), 'Idempotency-Key':intent.key } });
       if (!response.ok) throw new HttpFailure(response.status);
       original(await response.json(),workspace.id);
@@ -68,7 +69,7 @@ export function Documents({ session, workspace }: { session: SessionClient; work
     } catch (error) {
       if (valid(g)) {
         setNotice(error instanceof HttpFailure && [413,415,422].includes(error.status)
-          ? 'File rejected. Use a non-empty UTF-8 TXT or Markdown file up to 2 MiB. Review this request before choosing another file.'
+          ? 'File rejected. Use a supported TXT, Markdown, PDF or DOCX file up to 2 MiB. Review this request before choosing another file.'
           : 'Upload could not be confirmed. Check the list or explicitly retry the original file with the same request.');
       }
     } finally { if (generation.current === g) { working.current = false; setBusy(false); } }
@@ -109,7 +110,7 @@ export function Documents({ session, workspace }: { session: SessionClient; work
   if (auth.phase !== 'authenticated' || auth.busy || !account) return null;
   return <section className="documents" aria-labelledby="documents-heading" aria-busy={busy}>
     <div className="workspace-title"><h2 id="documents-heading">Documents</h2><button type="button" className="secondary-button" disabled={busy} onClick={()=>void refresh()}>Refresh documents</button></div>
-    <p>Private originals for this workspace. TXT and Markdown, up to 2 MiB. Extract text explicitly to inspect source lines.</p>
+    <p>Private originals for this workspace. TXT, Markdown, PDF and DOCX, up to 2 MiB. Extract text explicitly to inspect source lines.</p>
     {notice && <p role="status" aria-live="polite" ref={alert} tabIndex={-1} className="notice">{notice}</p>}
     {pending && <div className="workspace-recovery"><h3>Review the previous document request</h3><p>{pending.target ? 'Retry the same deletion to confirm its outcome.' : 'Re-select the original file after a refresh. Retry uses the same request; it does not start a new upload.'}</p>
       {pending.target && writer && <button type="button" disabled={busy} onClick={()=>void remove(pending.target!)}>Retry same deletion</button>}
@@ -118,7 +119,7 @@ export function Documents({ session, workspace }: { session: SessionClient; work
     {phase === 'ready' && <>{items.length === 0 && <p>No accessible documents yet.</p>}<ul className="document-list">{items.map(item=><li key={item.id}><div><strong>{item.original_filename}</strong><p>{item.content_type} · {item.byte_size.toLocaleString()} bytes · {item.status === 'stored' ? 'Original stored' : 'Original unavailable'}</p></div><div className="document-actions"><button type="button" className="secondary-button" disabled={busy || item.status !== 'stored'} onClick={()=>setInspection(item)} aria-label={`Inspect text ${item.original_filename}`}>Inspect text</button><button type="button" className="secondary-button" disabled={busy || item.status !== 'stored'} onClick={()=>void download(item)} aria-label={`Download ${item.original_filename}`}>Download original</button>{writer && <button type="button" className="text-button" disabled={busy || pending !== null} onClick={()=>setConfirm(item)} aria-label={`Delete ${item.original_filename}`}>Delete</button>}</div></li>)}</ul>{next && <button type="button" disabled={busy} onClick={()=>void refresh(true)}>Load more documents</button>}</>}
     {inspection && phase==='ready' && <ExtractionPanel key={inspection.id+inspection.version_id} session={session} workspace={workspace} document={inspection} onUnavailable={()=>{setInspection(null);setItems([]);setPhase('uncertain');setNotice('Document access is no longer available. Refresh before continuing.');}} />}
     {confirm && <div role="group" aria-label="Confirm document deletion" className="workspace-recovery"><p>Remove access to {confirm.original_filename}? Original bytes will be queued for physical cleanup.</p><button type="button" disabled={busy} onClick={()=>void remove(confirm.id)}>Confirm deletion</button><button type="button" onClick={()=>setConfirm(null)}>Cancel deletion</button></div>}
-    {writer && !pending?.target && <form aria-label="Upload original" onSubmit={event=>void upload(event)}><fieldset disabled={busy}><label htmlFor="document-file">Text document</label><input ref={input} id="document-file" type="file" accept=".txt,.md,text/plain,text/markdown" required onChange={event=>setFile(event.target.files?.[0] ?? null)} /><button type="submit" className="primary-button" disabled={!file}>{busy ? 'Checking upload…' : pending ? 'Retry original upload' : 'Upload original'}</button></fieldset></form>}
+    {writer && !pending?.target && <form aria-label="Upload original" onSubmit={event=>void upload(event)}><fieldset disabled={busy}><label htmlFor="document-file">Text document</label><input ref={input} id="document-file" type="file" accept=".txt,.md,.pdf,.docx,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required onChange={event=>setFile(event.target.files?.[0] ?? null)} /><button type="submit" className="primary-button" disabled={!file}>{busy ? 'Checking upload…' : pending ? 'Retry original upload' : 'Upload original'}</button></fieldset></form>}
     {!writer && <p>Members can read originals. An owner or admin can upload or delete.</p>}
   </section>;
 }

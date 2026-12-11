@@ -1,8 +1,8 @@
 # Local setup and verification
 
-## P2.2a local application baseline
+## P2.2b local application baseline
 
-P2.1 is approved locally; P2.2a adds explicit deterministic TXT/Markdown extraction and bounded inert source preview. See [extraction/provenance](extraction.md), [P2.2a report](reports/P2.2a-text-extraction-report.md), [original storage/recovery](documents.md) and [tenant contract](tenant-isolation.md). Preserve the approved270 backend/70 frontend/14 Chrome baseline. No PDF/DOCX/OCR, workers, chunks, embeddings, retrieval, inference/RAG or deployment is authorized.
+P2.2a was approved locally. P2.2b extends the original and extraction routes to supported PDF and DOCX on Linux. The [format and isolation contract](binary-sources.md) specifies supported coverage, seccomp, deadlines and safe inspection. [TXT/Markdown provenance](extraction.md) and the [original storage workflow](documents.md) also apply. The approved backend and Chrome baselines remain 349 and 17, with 87 frontend cases after the separately recorded focus fix.
 
 ## Current verification status
 
@@ -56,7 +56,7 @@ uv run --no-sync python scripts/check_document_database.py
 uv run --no-sync python scripts/check_extraction_database.py
 ```
 
-Postgres publishes only to `127.0.0.1:55432`; local applications use that address. Database name is `evidoc`. The PostgreSQL 18 volume mounts the parent `/var/lib/postgresql` path. Container initialization creates the original owner/migrator/runtime roles, schemas and vector extension. The explicit offline provisioner adds restricted identity/NOLOGIN helper roles using the existing private bootstrap credential. Alembic applies0001_foundation through0005_extraction, creating reviewed identity, workspace/membership and document entities/helpers. P2.1 adds the offline restricted NOLOGIN cleanup role, without a new runtime credential. Initialization is one-time on an empty volume: restarting does not rotate passwords or rerun SQL. Do not delete a volume to repair a credential mismatch. Keep original credentials, or perform a separately reviewed rotation with the database administrator.
+Postgres publishes only to `127.0.0.1:55432`; local applications use that address. Database name is `evidoc`. The PostgreSQL 18 volume mounts the parent `/var/lib/postgresql` path. Container initialization creates the original owner/migrator/runtime roles, schemas and vector extension. The explicit offline provisioner adds restricted identity/NOLOGIN helper roles using the existing private bootstrap credential. Alembic applies0001_foundation through0006_binary_sources, creating reviewed identity, workspace/membership and document entities/helpers. P2.1 adds the offline restricted NOLOGIN cleanup role, without a new runtime credential. Initialization is one-time on an empty volume: restarting does not rotate passwords or rerun SQL. Do not delete a volume to repair a credential mismatch. Keep original credentials, or perform a separately reviewed rotation with the database administrator.
 
 The official container entrypoint starts with root bootstrap and drops to postgres. Our small wrapper reads owner-only role-secret files before that drop, since local Compose bind-backed secrets do not portably remap ownership. The sourced init script clears those transient variables after role provisioning. The running database now has the expected roles, schemas and extension; Codex verified them over TCP after user-operated startup. Do not set executable mode on `infra/postgres/init.sh`; it must remain sourced by the official entrypoint. Do not enable shell tracing or SQL statement logging during secret provisioning.
 
@@ -76,9 +76,9 @@ Terminal 2, repository root:
 npm --prefix frontend run dev
 ```
 
-Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic0005_extraction revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
+Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic0006_binary_sources revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
 
-Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For an intentional development identity and isolated real-browser checks, follow the frontend/browser guide above. The selected-workspace UI retains originals and adds intentional extraction/line preview. Browser fixtures and four fresh-server suites (auth/workspaces/documents/extraction) use real PostgreSQL and isolated private storage; details are in the extraction guide. No member administration or RAG.
+Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For an intentional development identity and isolated real-browser checks, follow the frontend/browser guide above. The selected-workspace UI retains originals and adds intentional extraction/line preview. Browser fixtures and five fresh-server suites (auth/workspaces/documents/extraction/binary) use real PostgreSQL and isolated private storage; details are in the extraction guide. No member administration or RAG.
 
 ## Checks
 
@@ -89,28 +89,23 @@ uv run --no-sync mypy
 uv run --no-sync pytest -m 'not integration'
 # Exclusively create/migrate an isolated auth test database; refuses pending state:
 uv run --no-sync python scripts/auth_test_database.py create
-EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_EXTRACTION_TESTS=1 uv run --no-sync pytest
+EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_EXTRACTION_TESTS=1 EVIDOC_RUN_BINARY_TESTS=1 uv run --no-sync pytest
 uv run --no-sync python scripts/check_auth_integration.py
 uv run --no-sync python scripts/check_tenant_integration.py
 uv run --no-sync python scripts/check_document_integration.py
 uv run --no-sync python scripts/check_extraction_integration.py
-# After browser checks, remove only its guarded blobs, then the recorded DB:
-uv run --no-sync python scripts/cleanup_document_browser.py
-uv run --no-sync python scripts/auth_test_database.py drop
+uv run --no-sync python scripts/check_binary_integration.py
 uv run --no-sync python scripts/check_integration.py
 uv run --no-sync python scripts/check_database.py
 npm --prefix frontend run typecheck
 npm --prefix frontend test
 npm --prefix frontend run build
 python3 scripts/check_connectivity.py
-# Optional baseline restart probe: run only with explicit restart authorization and Docker access.
-# Existing P1.1 persistence evidence is not rerun by ordinary P2.2a checks.
-# uv run --no-sync python scripts/check_recovery.py
 python3 scripts/check_docs.py
 python3 scripts/check_secrets.py
 ```
 
-Without the opt-in flags, ordinary pytest explicitly skips database suites. Use `-m 'not integration'` for 45 unit cases; it deselects rather than claims integration coverage. Acceptance requires all three gates and, for the complete 179-case suite, all three opt-in flags plus the recorded disposable auth database. Once enabled, unavailable PostgreSQL is a failure, never a mock/SQLite fallback. The dedicated CI job uses `check_integration.py`, which forces opt-in and also fails on skipped/missing/unsuccessful results or a case count other than nine. Use that wrapper for acceptance; update its expected count deliberately when the database suite changes. Its six unit tests use synthetic reports and provide no database proof. The separate `check_auth_integration.py` requires exactly60 auth cases; `check_tenant_integration.py` forces tenant opt-in and requires exactly65 real tenant cases with zero skips. The full179-case command needs all three flags and the recorded disposable DB; six new synthetic-report cases test that gate. CI runs actual Alembic upgrade/downgrade/re-upgrade in the empty disposable database before auth tests, then guarded cleanup; no app data is reset. Workflow inspection and local wrapper execution are not remote GitHub Actions evidence. HTTP unit tests and frontend fetch fixtures are mocked and cannot establish end-to-end connectivity. The connectivity script needs both live servers. The recovery script creates a unique temporary probe schema as the migrator, verifies data through a container restart, checks runtime readiness and removes only its own probe. Run it only on the local development database; it restarts that service. It tests restart persistence, not backup/restore or tenant isolation.
+Without opt-in flags pytest skips integration suites. The unit-only selector deliberately deselects them. Use the complete opt-in command and the six dedicated gates for local acceptance. Each real test failure stops acceptance, including missing PostgreSQL or an invalid recorded fixture. The checks use genuine PostgreSQL and private test storage. Frontend unit/component tests use synthetic HTTP responses. The Chrome runner uses actual servers, and the local gates are separate from remote GitHub Actions. Continue to the browser workflow below before removing the recorded fixture. The historical P1.1 persistence probe is separate from P2.2b verification.
 
 ### Persistence when Docker requires user-operated sudo
 
@@ -157,18 +152,18 @@ Do not use `down -v`, prune volumes or remove existing data without explicit aut
 
 ## Private document storage and manual recovery
 
-Defaults are documented in .env.example: `.storage/documents`, private0700/0600,2MiB per UTF-8 TXT/Markdown original,64MiB aggregate original/staging budget. Existing .env files need no rewrite; settings supply defaults. Never place storage in frontend/public or change permissions to bypass refusal. Storage is database-bound; browser fixtures use a separate ignored root. No file bytes/names/credentials in browser storage, URL or logs.
+Defaults are documented in .env.example: `.storage/documents`, private0700/0600,2 MiB per supported TXT/Markdown/PDF/DOCX original,64MiB aggregate original/staging budget. Existing .env files need no rewrite; settings supply defaults. Never place storage in frontend/public or change permissions to bypass refusal. Storage is database-bound; browser fixtures use a separate ignored root. No file bytes/names/credentials in browser storage, URL or logs.
 
 After a crash or logical deletion, use the bounded offline workflow in [documents](documents.md#cross-resource-consistency-and-recovery): `.venv/bin/python scripts/reconcile_documents.py --limit 100`, repeat with its opaque next_cursor when needed. Existing private migrator assumes only the restricted cleanup role; API never loads that credential. Exit1 means a fault/missing blob/observed overdue obligation requiring investigation. Do not delete directories/volumes to repair it. Physical purge target24h requires the local operator; no scheduler, production deadline or backed-up restore guarantee exists. Immediate tombstone denial remains active throughout.
 
 Real PostgreSQL, Chrome, loopback servers, Starlette TestClient and Git metadata changes may require sanctioned host execution because the Codex sandbox can restrict sockets/event-loop wakeups or Git writes. Use the exact same commands in an ordinary terminal if that execution path is unavailable; do not weaken a test or policy. Remote GitHub Actions and human accessibility/TLS/restore verification remain separately reported NOT RUN.
 
 
-## P2.2a extraction verification and maintenance
+## Extraction verification and maintenance
 
-No new role/password/package/system service is needed after the existing restricted document role is provisioned. First run the new migration in the recorded disposable fixture and all54 real extraction cases; only then apply `uv run --no-sync alembic upgrade head` to the main database and audit it. Never reset/seed main data. Keep `auth_test_database.py` private state until all regression/gate/browser checks and guarded cleanup finish; shared fixtures must be tested sequentially, not in concurrent pytest processes.
+Use the existing restricted document roles, pinned parser dependency and host libseccomp. First run the parser probes, fixture migration and all 21 real binary cases. After success, apply `uv run --no-sync alembic upgrade head` to the main database and audit it. Never reset/seed main data. Keep `auth_test_database.py` private state until all regression/gate/browser checks and guarded cleanup finish; shared fixtures must be tested sequentially, not in concurrent pytest processes.
 
-Dedicated gates require foundation9/auth60/tenant65/documents80/extraction54 real cases, with zero skipped. The extraction gate compares the complete reviewed classname/name manifest and rejects equal-count substitutions. The local full suite requires all five flags shown above. Unit-only runs intentionally exclude integration and are not database evidence. CI calls all gates, the extraction catalog audit and the four actual Chrome suites; remote GitHub Actions execution is separately NOT RUN.
+Dedicated gates require foundation 9, auth 60, tenant 65, documents 80, text extraction 54 and binary 21 real cases, with zero skipped. The two extraction gates compare the complete reviewed classname/name manifest and rejects equal-count substitutions. The local full suite requires all six flags shown above. Unit-only runs intentionally exclude integration and are not database evidence. CI calls all gates, the extraction catalog audit and the five actual Chrome suites; remote GitHub Actions execution is separately NOT RUN.
 
 After backend gates, prepare only the recorded browser identities and run installed system Chrome (no download):
 
@@ -181,6 +176,19 @@ uv run --no-sync python scripts/cleanup_document_browser.py
 uv run --no-sync python scripts/auth_test_database.py drop
 ```
 
-Browser storage intentionally remains `.cache/p2.1/browser-storage` so the original document security journeys retain their exact private-file probes. Reports for all four suites are under ignored `.cache/p2.2a`; they contain fictional fixture data and are not published. The committed validation JSON is sanitized and machine-derived.
+Browser fixtures bind only loopback ports 15173 (Vite) and 18000 (API), leaving the normal development ports available. Browser storage intentionally remains `.cache/p2.1/browser-storage` so the original document security journeys retain their exact private-file probes. Reports for all five suites are under ignored `.cache/p2.2b`; they contain fictional fixture data and are not published. The committed validation JSON is sanitized and machine-derived.
 
-The existing offline `uv run --no-sync python scripts/reconcile_documents.py --limit 100` now also returns `extractions_recovered/extractions_purged` counts, redacts deleted derived text before original purge and fails stale running attempts after60s. Existing migrator assumes only the non-owner cleanup role; no runtime maintenance credential. Continue with `--after <next_cursor>` as needed. The24h target still requires operator action. No scheduler, PDF/DOCX, chunk/embedding/citation/history/backup-deletion enforcement is included. Bounds and source-health limitations are in [extraction](extraction.md).
+The existing offline `uv run --no-sync python scripts/reconcile_documents.py --limit 100` now also returns `extractions_recovered/extractions_purged` counts, redacts deleted derived text before original purge and fails stale running attempts after60s. Existing migrator assumes only the non-owner cleanup role; no runtime maintenance credential. Continue with `--after <next_cursor>` as needed. The24h target still requires operator action. The same offline command redacts PDF/DOCX locators. Scheduler, chunk, embedding, citation, history and backup deletion remain future work. Bounds and source-health limitations are in [extraction](extraction.md).
+
+
+## PDF/DOCX parser prerequisite and gate
+
+Local binary parsing requires Linux with kernel seccomp filters and the installed system library `libseccomp.so.2` (Ubuntu package `libseccomp2`). Use the existing locked environment. The parser library pin is in `uv.lock`. There is no Docker operation for parser verification. On an unsupported or restricted host the filter fails closed and binary processing returns a safe service failure.
+
+```bash
+uv run --no-sync pytest backend/tests/test_parser_isolation.py backend/tests/test_binary_parser.py
+# Use the guarded disposable DB prepared above.
+uv run --no-sync python scripts/check_binary_integration.py
+```
+
+The binary gate requires every exact reviewed case identity with no substitutions or skips. Run the original five gates as well. Migration0006 must pass on the disposable DB before main upgrade. The physical reconciliation command also redacts PDF/DOCX format locators. The 24-hour target remains manual.

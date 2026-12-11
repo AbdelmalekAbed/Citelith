@@ -80,8 +80,8 @@ jobs:
           uv run --no-sync python scripts/check_tenant_integration.py
           uv run --no-sync python scripts/check_document_integration.py
           uv run --no-sync python scripts/check_extraction_integration.py
-          uv run --no-sync python scripts/check_recovery.py
-      - name: Real Chrome authentication, workspaces, documents and extraction against isolated PostgreSQL
+          uv run --no-sync python scripts/check_binary_integration.py
+      - name: Real Chrome authentication, workspaces, documents, text and binary extraction against isolated PostgreSQL
         run: |
           command -v google-chrome
           uv run --no-sync python scripts/prepare_browser_identity.py

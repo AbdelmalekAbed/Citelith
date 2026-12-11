@@ -37,11 +37,11 @@ test('real TXT/Markdown originals preserve bytes, download as safe attachment, d
     expect(Boolean(key)).toBe(true);
     const rawPath = `/@fs${root}/.cache/p2.1/browser-storage/objects/${key}`;
     for (const suffix of ['', '?raw', '?url']) {
-      const denied = await anonymous.request.get('http://127.0.0.1:5173'+rawPath+suffix);
+      const denied = await anonymous.request.get('http://127.0.0.1:15173'+rawPath+suffix);
       expect(denied.status()).toBe(403);
       expect(await denied.text()).not.toContain('Original Français');
     }
-    expect((await anonymous.request.get('http://127.0.0.1:5173'+base)).status()).toBe(401);
+    expect((await anonymous.request.get('http://127.0.0.1:15173'+base)).status()).toBe(401);
   } finally { await anonymous.close(); }
 
   expect((await context.request.get(`${base}/${doc.id}`)).status()).toBe(200);
@@ -70,12 +70,12 @@ test('foreign user denied document APIs, member read only, revocation and worksp
   try {
     await login(b,fixture.secondary);
     for(const path of [base,`${base}/${doc.id}`,`${base}/${doc.id}/versions/${doc.version_id}/source`]) {
-      const result=await foreign.request.get('http://127.0.0.1:5173'+path);expect(result.status()).toBe(404);expect(await result.text()).not.toContain('private-source');
+      const result=await foreign.request.get('http://127.0.0.1:15173'+path);expect(result.status()).toBe(404);expect(await result.text()).not.toContain('private-source');
     }
     control('grant-secondary',wid);await b.evaluate(()=>window.dispatchEvent(new Event('focus')));
     await expect(b.getByText('private-source.txt',{exact:true})).toBeVisible();expect(await b.getByLabel('Text document').count()).toBe(0);expect(await b.getByRole('button',{name:'Delete private-source.txt'}).count()).toBe(0);
     control('revoke-secondary',wid);await b.evaluate(()=>window.dispatchEvent(new Event('focus')));
-    await expect(b.getByText('private-source.txt',{exact:true})).toHaveCount(0);expect((await foreign.request.get('http://127.0.0.1:5173'+base)).status()).toBe(404);
+    await expect(b.getByText('private-source.txt',{exact:true})).toHaveCount(0);expect((await foreign.request.get('http://127.0.0.1:15173'+base)).status()).toBe(404);
     await create(page,'Another workspace');await expect(page.getByText('private-source.txt',{exact:true})).toHaveCount(0);
     await page.getByRole('button',{name:'Select workspace Document workspace'}).click();await expect(page.getByText('private-source.txt',{exact:true})).toBeVisible();
     await page.getByRole('button',{name:'Sign out',exact:true}).click();await expect(page.getByText('private-source.txt',{exact:true})).toHaveCount(0);

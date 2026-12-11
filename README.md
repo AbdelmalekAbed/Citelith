@@ -2,10 +2,10 @@
 
 Evidence-first document intelligence. Internal working name; public branding and licensing remain undecided.
 
-**P2.2a deterministic text extraction: PASS recommended, awaiting independent review.** The user approved P2.1 for local development. Workspace members retain private TXT/Markdown originals; Owners/Admins can intentionally extract exact immutable versions. Canonical Unicode text and compact original-byte/line provenance publish atomically under forced RLS. A bounded inert preview preserves source markup; deletion immediately denies derived access and manual maintenance redacts it.
+**P2.2b secure PDF/DOCX extraction.** The user approved P2.2a locally. Owners/Admins can upload and extract supported PDF/DOCX using the isolated local parser. Members can inspect published text with physical-page or Word structural coordinates. TXT/Markdown retain their line and byte locations. Deletion immediately denies derived access, and offline reconciliation redacts text and source locations.
 
-349 backend tests (268 real PostgreSQL),84 frontend and17 actual Chrome journeys pass without skips; all approved270/70/14 baseline cases are preserved. Existing session/CSRF/explicit-retry rules remain. No PDF/DOCX/OCR, workers, chunks, retrieval, embeddings, inference/RAG, public deployment or production cleanup/backup guarantee.
-
+- [PDF/DOCX formats, provenance and isolation](docs/binary-sources.md)
+- [P2.2b verification report](docs/reports/P2.2b-secure-pdf-docx-report.md)
 - [Canonical text, provenance and derived lifecycle](docs/extraction.md)
 - [P2.2a implementation report](docs/reports/P2.2a-text-extraction-report.md)
 - [Private document API, storage and recovery](docs/documents.md)
@@ -30,4 +30,4 @@ Evidence-first document intelligence. Internal working name; public branding and
 - [Architecture](docs/phase-0/02-architecture.md)
 - [Milestone backlog](docs/phase-0/09-milestone-backlog.md)
 
-Current authorization: P2.2a only. Stop for independent review and explicit next-milestone authorization. No public deployment, remote creation or push is authorized.
+Current authorization: P2.2b only. Stop for independent review and explicit next-milestone authorization. No public deployment, remote creation or push is authorized.

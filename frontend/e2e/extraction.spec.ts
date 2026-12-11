@@ -29,13 +29,13 @@ test('explicit TXT/Markdown extraction gives immutable canonical line provenance
 
 test('foreign source denied, Member preview read-only, revocation and logout remove derived text',async({page,context,browser})=>{
  const wid=await prepare(page,'private.md','Private extracted canary');await inspect(page,'private.md');await page.getByRole('button',{name:'Extract text',exact:true}).click();await expect(page.getByLabel('Extracted plain text')).toContainText('Private extracted canary');
- const doc=(await(await context.request.get(`/api/v1/workspaces/${wid}/documents`)).json()).items[0];const url=`http://127.0.0.1:5173/api/v1/workspaces/${wid}/documents/${doc.id}/versions/${doc.version_id}/extraction`;
+ const doc=(await(await context.request.get(`/api/v1/workspaces/${wid}/documents`)).json()).items[0];const url=`http://127.0.0.1:15173/api/v1/workspaces/${wid}/documents/${doc.id}/versions/${doc.version_id}/extraction`;
  const other=await browser.newContext();const b=await other.newPage();
  try{await login(b,fixture.secondary);expect((await other.request.get(url+'/preview')).status()).toBe(404);expect((await other.request.get(url)).status()).toBe(404);
   await b.goto(`/#account=${fixture.secondary.user_id}&workspace=${wid}`);await expect(b.getByText(/no longer available/)).toBeVisible();
   control('grant-secondary',wid);await b.evaluate(()=>window.dispatchEvent(new Event('focus')));await expect(b.getByText('private.md',{exact:true})).toBeVisible();await inspect(b,'private.md');await expect(b.getByLabel('Extracted plain text')).toContainText('Private extracted canary');expect(await b.getByRole('button',{name:'Extract text',exact:true}).count()).toBe(0);
-  const csrf=(await(await other.request.get('http://127.0.0.1:5173/api/v1/auth/csrf')).json()).csrf_token;
-  expect((await other.request.post(url,{headers:{Origin:'http://127.0.0.1:5173','X-CSRF-Token':csrf,'Idempotency-Key':'90000000-0000-4000-8000-000000000001'}})).status()).toBe(403);
+  const csrf=(await(await other.request.get('http://127.0.0.1:15173/api/v1/auth/csrf')).json()).csrf_token;
+  expect((await other.request.post(url,{headers:{Origin:'http://127.0.0.1:15173','X-CSRF-Token':csrf,'Idempotency-Key':'90000000-0000-4000-8000-000000000001'}})).status()).toBe(403);
   control('revoke-secondary',wid);await b.getByRole('button',{name:'Check extraction'}).click();await expect(b.getByText('Private extracted canary',{exact:true})).toHaveCount(0);expect((await other.request.get(url+'/preview')).status()).toBe(404);
   await page.getByRole('button',{name:'Sign out',exact:true}).click();await expect(page.getByText('Private extracted canary',{exact:true})).toHaveCount(0);
  }finally{await other.close();}

@@ -1,0 +1,630 @@
+{
+  "phase": "P2.2b",
+  "date": "2026-12-11",
+  "timezone": "Africa/Tunis",
+  "recommendation": "PASS for local development; awaiting independent review",
+  "authorized_checkpoint": "fd8941263fee4e20843b730d9e5d9bcba86e9556",
+  "actual_starting_checkpoint": "5072047376a1948631f4433643edde506c59a4e6",
+  "checkpoint": "Local commit containing this report. Full hash in completion response.",
+  "binary_configuration_sha256": {
+    "pdf": "2c89da8ee92a795a218c7acaf891046c70b4b9c0fa713b6b466a32ff6fcb0efa",
+    "docx": "58a7e52d2275c159bcf65b1a86d6bd346c8008dcab8ab530afcf767365ffbe2b"
+  },
+  "backend": {
+    "passed": 398,
+    "skipped": 0,
+    "error": 0,
+    "failure": 0,
+    "real_postgresql": 289,
+    "unit": 109,
+    "groups": {
+      "auth.": 60,
+      "tenant.": 65,
+      "documents.": 80,
+      "extraction.": 54,
+      "binary_integration.": 21,
+      "test_database": 9
+    },
+    "baseline_preserved": 349,
+    "exact_case_set_sha256": "88f81ccfa06990928ab483c92b5b8d369a9afb6d0ac576b5e8c8988edfa2955e",
+    "modules": {
+      "backend.tests.auth.test_browser_recovery": 3,
+      "backend.tests.auth.test_concurrency": 9,
+      "backend.tests.auth.test_credential_races": 3,
+      "backend.tests.auth.test_lifecycle": 9,
+      "backend.tests.auth.test_privileges": 4,
+      "backend.tests.auth.test_security": 32,
+      "backend.tests.binary_integration.test_binary": 21,
+      "backend.tests.documents.test_api": 10,
+      "backend.tests.documents.test_boundaries": 10,
+      "backend.tests.documents.test_recovery": 9,
+      "backend.tests.documents.test_rls": 21,
+      "backend.tests.documents.test_validation": 30,
+      "backend.tests.extraction.test_lifecycle": 11,
+      "backend.tests.extraction.test_limits": 11,
+      "backend.tests.extraction.test_pipeline": 7,
+      "backend.tests.extraction.test_security": 25,
+      "backend.tests.tenant.test_api": 11,
+      "backend.tests.tenant.test_isolation": 33,
+      "backend.tests.tenant.test_privileges": 12,
+      "backend.tests.tenant.test_transactions": 9,
+      "backend.tests.test_auth_config": 11,
+      "backend.tests.test_auth_integration_gate": 6,
+      "backend.tests.test_binary_integration_gate": 8,
+      "backend.tests.test_binary_parser": 14,
+      "backend.tests.test_database": 9,
+      "backend.tests.test_document_config": 4,
+      "backend.tests.test_document_integration_gate": 7,
+      "backend.tests.test_extraction_canonical": 18,
+      "backend.tests.test_extraction_integration_gate": 7,
+      "backend.tests.test_foundation": 10,
+      "backend.tests.test_integration_gate": 6,
+      "backend.tests.test_local_setup.LocalSetupTests": 1,
+      "backend.tests.test_parser_isolation": 6,
+      "backend.tests.test_recovery_state": 5,
+      "backend.tests.test_tenant_integration_gate": 6
+    }
+  },
+  "binary_gate": {
+    "expected_exact_cases": [
+      "backend.tests.binary_integration.test_binary.test_cancellation_kills_real_child_and_releases_source_lock",
+      "backend.tests.binary_integration.test_binary.test_deletion_denies_raw_binary_locators_and_purge_preserves_other_document",
+      "backend.tests.binary_integration.test_binary.test_member_reads_binary_locators_but_cannot_extract",
+      "backend.tests.binary_integration.test_binary.test_original_roundtrip_profile_preview_replay_and_tenant_denial[docx]",
+      "backend.tests.binary_integration.test_binary.test_original_roundtrip_profile_preview_replay_and_tenant_denial[pdf]",
+      "backend.tests.binary_integration.test_binary.test_real_child_failure_does_not_publish[probe-exit]",
+      "backend.tests.binary_integration.test_binary.test_real_child_failure_does_not_publish[probe-output]",
+      "backend.tests.binary_integration.test_binary.test_real_child_failure_does_not_publish[probe-spin]",
+      "backend.tests.binary_integration.test_binary.test_real_parser_result_cannot_publish_after_source_or_authority_change[delete]",
+      "backend.tests.binary_integration.test_binary.test_real_parser_result_cannot_publish_after_source_or_authority_change[membership]",
+      "backend.tests.binary_integration.test_binary.test_real_parser_result_cannot_publish_after_source_or_authority_change[role]",
+      "backend.tests.binary_integration.test_binary.test_real_parser_result_cannot_publish_after_source_or_authority_change[session]",
+      "backend.tests.binary_integration.test_binary.test_rejected_upload_does_not_publish_rows_or_files[archive]",
+      "backend.tests.binary_integration.test_binary.test_rejected_upload_does_not_publish_rows_or_files[dtd]",
+      "backend.tests.binary_integration.test_binary.test_rejected_upload_does_not_publish_rows_or_files[encrypted]",
+      "backend.tests.binary_integration.test_binary.test_rejected_upload_does_not_publish_rows_or_files[malformed]",
+      "backend.tests.binary_integration.test_binary.test_rejected_upload_does_not_publish_rows_or_files[mismatch]",
+      "backend.tests.binary_integration.test_binary.test_retained_unsupported_original_has_safe_failure_and_no_partial_content[docx]",
+      "backend.tests.binary_integration.test_binary.test_retained_unsupported_original_has_safe_failure_and_no_partial_content[pdf]",
+      "backend.tests.binary_integration.test_binary.test_text_provenance_retains_original_byte_ranges",
+      "backend.tests.binary_integration.test_binary.test_untrusted_invalid_binary_ipc_cannot_publish_a_span"
+    ],
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+  },
+  "parser_and_gate_unit_checks": {
+    "passed": 28,
+    "skipped": 0,
+    "error": 0,
+    "failure": 0
+  },
+  "frontend": {
+    "passed": 90,
+    "failed": 0,
+    "skipped": 0,
+    "approved_identity_baseline_preserved": 84,
+    "effective_start_count": 87,
+    "mock_http": true,
+    "case_names": [
+      "authentication components (mock HTTP) bootstraps, signs in, reads identity and rotates CSRF with cookies only",
+      "authentication components (mock HTTP) bounds duplicate submissions while login is pending",
+      "authentication components (mock HTTP) conceals expired identity and returns to login after a real 401 contract",
+      "authentication components (mock HTTP) does not announce expiration on an initial StrictMode mount",
+      "authentication components (mock HTTP) does not claim logout after network failure and rechecks before retry",
+      "authentication components (mock HTTP) does not expose internal malformed identity data",
+      "authentication components (mock HTTP) does not replay login after an ambiguous network failure",
+      "authentication components (mock HTTP) does not retry a 5xx mutation automatically",
+      "authentication components (mock HTTP) gives generic invalid-credential feedback and erases the submitted password",
+      "authentication components (mock HTTP) handles initial failure and explicit session retry",
+      "authentication components (mock HTTP) never persists credentials or CSRF in browser storage",
+      "authentication components (mock HTTP) recovers a confirmed invalid cookie with one safe bootstrap GET retry",
+      "authentication components (mock HTTP) renders labeled native required fields and does not submit empty input",
+      "authentication components (mock HTTP) restores an identity without rotating CSRF on page refresh",
+      "authentication components (mock HTTP) retries a confirmed CSRF rejection once with a fresh bootstrap",
+      "authentication components (mock HTTP) signs out only after a confirmed server success",
+      "authentication components (mock HTTP) stops after a second CSRF rejection without an infinite loop",
+      "authentication components (mock HTTP) supports a keyboard-focusable password visibility control",
+      "documents UI and shared session (mock HTTP) blocks duplicate submits and preserves original key after an ambiguous upload",
+      "documents UI and shared session (mock HTTP) conceals all names on denied refresh and never reuses a stale list",
+      "documents UI and shared session (mock HTTP) discards late document responses after workspace component unmount",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 403 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 409 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 413 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 415 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 422 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 500 document mutation",
+      "documents UI and shared session (mock HTTP) hides protected metadata immediately while logout is pending",
+      "documents UI and shared session (mock HTTP) loads cursor pages and de-duplicates visible document IDs",
+      "documents UI and shared session (mock HTTP) offers members only read controls",
+      "documents UI and shared session (mock HTTP) refuses foreign metadata and renders uploaded names as text",
+      "documents UI and shared session (mock HTTP) rejects unsupported and oversized selections before sending an upload",
+      "documents UI and shared session (mock HTTP) requires explicit confirmation before delete, clears content and queues cleanup",
+      "documents UI and shared session (mock HTTP) restores a pending UUID after reload and requires reselection instead of automatic upload",
+      "documents UI and shared session (mock HTTP) retains same delete key and target after transport uncertainty and explicit retry",
+      "documents UI and shared session (mock HTTP) shows only a verified empty state and an accessible file chooser",
+      "documents UI and shared session (mock HTTP) uploads through existing CSRF, sends File bytes and refreshes authorized metadata",
+      "explicit extraction UI (mock HTTP) discards preview on loss of authorization and signals the parent to conceal",
+      "explicit extraction UI (mock HTTP) does not restore a late preview after unmount",
+      "explicit extraction UI (mock HTTP) immediately conceals text while logout is pending",
+      "explicit extraction UI (mock HTTP) never auto-replays a 403 mutation response",
+      "explicit extraction UI (mock HTTP) never auto-replays a 409 mutation response",
+      "explicit extraction UI (mock HTTP) never auto-replays a 429 mutation response",
+      "explicit extraction UI (mock HTTP) never auto-replays a 500 mutation response",
+      "explicit extraction UI (mock HTTP) rejects foreign or malformed extraction metadata without displaying content",
+      "explicit extraction UI (mock HTTP) renders Markdown/HTML source as inert text nodes with line numbers",
+      "explicit extraction UI (mock HTTP) requires intentional extraction and uses shared CSRF/key without file content",
+      "explicit extraction UI (mock HTTP) restores UUID-only pending intent and performs GETs until explicit retry",
+      "explicit extraction UI (mock HTTP) retains a lost extraction key and explicitly retries it without duplicate submit",
+      "explicit extraction UI (mock HTTP) shows members the preview without an extraction mutation control",
+      "explicit extraction UI (mock HTTP) uses the server code-point cursor and replaces bounded pages",
+      "format-aware source preview (mock HTTP) labels physical PDF pages and renders text inertly",
+      "format-aware source preview (mock HTTP) renders Word table coordinates without physical page labels",
+      "format-aware source preview (mock HTTP) shows unsupported PDF coverage and keeps the original available",
+      "foundation connectivity announces pending state while a request is unresolved",
+      "foundation connectivity connects through the same-origin API and can retry after disconnection",
+      "foundation connectivity distinguishes a reachable but unready service from a network failure",
+      "foundation connectivity reports an unexpected response without claiming readiness",
+      "foundation connectivity treats malformed service data as an error, not a disconnected network",
+      "response delivery deadline times out a stalled identity body instead of holding the tab lock indefinitely",
+      "selected file survives a background session recheck (mock HTTP) keeps the chosen file when focus returns from the native file picker",
+      "selected file survives a background session recheck (mock HTTP) still conceals workspace documents when the focus recheck finds the session ended",
+      "selected file survives a background session recheck (mock HTTP) still removes a workspace whose access was revoked when focus returns",
+      "tab coordination and transport boundaries (unit) conceals identity on a session notification before pending revalidation finishes",
+      "tab coordination and transport boundaries (unit) rejects malformed CSRF data without sending a password request",
+      "tab coordination and transport boundaries (unit) sends only invalidation types across tabs, never credential material",
+      "tab coordination and transport boundaries (unit) uses the origin-wide Web Lock for a complete auth operation",
+      "workspace client/UI (mock HTTP) checks available workspaces after ambiguity without replaying POST",
+      "workspace client/UI (mock HTTP) clears revoked detail, refreshes list, and conceals previous names",
+      "workspace client/UI (mock HTTP) clears workspace information immediately on logout then identity change",
+      "workspace client/UI (mock HTTP) conceals malformed workspace/role data behind a generic error",
+      "workspace client/UI (mock HTTP) creates a new key only after an explicit separate-intent confirmation",
+      "workspace client/UI (mock HTTP) creates with UUID/key/CSRF and verifies selection from the server",
+      "workspace client/UI (mock HTTP) does not publish a stale selection response after the session has changed",
+      "workspace client/UI (mock HTTP) handles creation HTTP 403 without a fresh-key replay",
+      "workspace client/UI (mock HTTP) handles creation HTTP 409 without a fresh-key replay",
+      "workspace client/UI (mock HTTP) handles creation HTTP 422 without a fresh-key replay",
+      "workspace client/UI (mock HTTP) handles creation HTTP 500 without a fresh-key replay",
+      "workspace client/UI (mock HTTP) handles selection network failure without claiming selection succeeded",
+      "workspace client/UI (mock HTTP) keeps the original key/body across a lost response and an explicit retry",
+      "workspace client/UI (mock HTTP) loads cursor pages without losing or inventing authorized entries",
+      "workspace client/UI (mock HTTP) prevents duplicate submissions while a creation is unresolved",
+      "workspace client/UI (mock HTTP) reauthorizes same-document URL selectors and never trusts their account/role claims",
+      "workspace client/UI (mock HTTP) refreshes a rejected CSRF once while preserving the creation key and body",
+      "workspace client/UI (mock HTTP) rejects another identity preference without requesting its details",
+      "workspace client/UI (mock HTTP) renders multiple workspaces and verifies selection and switching",
+      "workspace client/UI (mock HTTP) retains the same key over refresh without storing a name or role",
+      "workspace client/UI (mock HTTP) shows a verified empty list without inventing workspaces",
+      "workspace client/UI (mock HTTP) uses server detail before restoring a matching-identity URL preference",
+      "workspace client/UI (mock HTTP) validates native required name and client whitespace before creating"
+    ]
+  },
+  "browser": {
+    "runs": {
+      "auth": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retries": 0,
+        "cases": [
+          "real login, invalid credentials, refresh, two-tab rotation/logout/login and cookie policy",
+          "lost logout response never claims revocation and does not replay the POST",
+          "server-side expiry clears HttpOnly cookie and permits a fresh sign-in",
+          "keyboard/mobile validation, temporary failure and explicit recovery",
+          "login transport failure is not replayed; an explicit check precedes a fresh attempt",
+          "focus revalidation recovers another tab logout when BroadcastChannel is unavailable"
+        ],
+        "duration_ms": 7473.201
+      },
+      "workspaces": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retries": 0,
+        "cases": [
+          "empty list, create/select A, refresh, switch B, mobile keyboard and no sensitive storage",
+          "User B denied A, fixture membership grant/revoke enforced, cross-tab logout and identity change",
+          "archived workspace disappears after fresh backend authorization",
+          "lost committed creation response preserves key through refresh and explicit retry without duplicates"
+        ],
+        "duration_ms": 12457.875
+      },
+      "documents": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retries": 0,
+        "cases": [
+          "real TXT/Markdown originals preserve bytes, download as safe attachment, delete and refresh",
+          "foreign user denied document APIs, member read only, revocation and workspace switching conceal names",
+          "lost real committed upload response retains key over reload and explicit same-file retry",
+          "invalid text rejected and lost committed deletion explicitly retries the original target"
+        ],
+        "duration_ms": 9696.291000000001
+      },
+      "extraction": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retries": 0,
+        "cases": [
+          "explicit TXT/Markdown extraction gives immutable canonical line provenance and deletion conceals preview",
+          "foreign source denied, Member preview read-only, revocation and logout remove derived text",
+          "lost committed extraction response survives refresh and same-key retry without another run"
+        ],
+        "duration_ms": 8371.582
+      },
+      "binary": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retries": 0,
+        "cases": [
+          "PDF upload shows physical page provenance and deletion denies preview",
+          "DOCX upload shows headings and ordered table cells as inert text",
+          "PDF with mixed text coverage keeps the original and reports extraction failure"
+        ],
+        "duration_ms": 7067.072
+      }
+    },
+    "previous17_exact_names_preserved": true,
+    "ports": {
+      "frontend": 15173,
+      "backend": 18000
+    },
+    "real_postgresql": true,
+    "installed_chrome": true
+  },
+  "commands": [
+    {
+      "command": "EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_EXTRACTION_TESTS=1 EVIDOC_RUN_BINARY_TESTS=1 .venv/bin/python -m pytest --tb=short --junitxml=.cache/p2.2b/backend.xml",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/check_integration.py",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/check_auth_integration.py",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/check_tenant_integration.py",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/check_document_integration.py",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/check_extraction_integration.py",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/check_binary_integration.py",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/prepare_browser_identity.py",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/prepare_workspace_browser.py",
+      "exit_code": 0
+    },
+    {
+      "command": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix frontend run test:browser",
+      "exit_code": 0
+    }
+  ],
+  "main_audits": [
+    {
+      "command": ".venv/bin/python scripts/check_database.py",
+      "exit_code": 0,
+      "output": "PASS: restricted runtime identity and migrated database are ready"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_auth_database.py",
+      "exit_code": 0,
+      "output": "{\"business_runtime\": \"PASS\", \"helper_owner_acl_search_path\": \"PASS\", \"identity_runtime\": \"PASS\", \"pgvector\": \"0.8.7\", \"postgresql\": \"18.7 (Debian 18.7-1.pgdg12+2)\", \"revision\": \"0006_binary_sources\", \"schema_database_owner\": \"evidoc_owner\", \"sensitive_column_restrictions\": \"PASS\"}"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_tenant_database.py",
+      "exit_code": 0,
+      "output": "{\"forced_rls_owner\": \"PASS\", \"no_context_denial\": \"PASS\", \"policy_helper_flags_acl_path\": \"PASS\", \"revision\": \"0006_binary_sources\", \"runtime_dml_restrictions\": \"PASS\"}"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_document_database.py",
+      "exit_code": 0,
+      "output": "PASS: main document schema0006_binary_sources, restricted role, FORCE RLS, helper ACLs, no-context denial"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_extraction_database.py",
+      "exit_code": 0,
+      "output": "PASS: extraction 0006_binary_sources; actual runtime, FORCE RLS, fixed-path helper ACLs, no cleanup text SELECT or role membership, no-context denial"
+    },
+    {
+      "command": ".venv/bin/python scripts/reconcile_documents.py",
+      "exit_code": 0,
+      "output": "One previously existing document examined. Zero purged, missing, overdue or derived runs changed. Cursor omitted."
+    }
+  ],
+  "http": {
+    "http://127.0.0.1:18000/api/v1/health/live": 200,
+    "http://127.0.0.1:18000/api/v1/health/ready": 200,
+    "http://127.0.0.1:15173/api/v1/health/ready": 200,
+    "http://127.0.0.1:15173/api/v1/workspaces": 401
+  },
+  "fixture_cleanup": {
+    "remaining_disposable_databases": 0,
+    "browser_blobs_removed": 11,
+    "fixture_state_absent": true,
+    "browser_credentials_absent": true,
+    "browser_storage_absent": true,
+    "owned_fixture_ports_closed": {
+      "15173": true,
+      "18000": true
+    },
+    "main_counts_observed": {
+      "identity.users": 1,
+      "evidoc.workspaces": 1,
+      "evidoc.memberships": 1,
+      "evidoc.documents": 1,
+      "evidoc.document_versions": 1,
+      "evidoc.ingestion_runs": 1,
+      "evidoc.source_spans": 1
+    },
+    "main_data_note": "Existing user data retained. No main seed or reset. No claim that the main application is empty."
+  },
+  "resources": [
+    {
+      "format": "pdf",
+      "case": "small",
+      "input_bytes": 849,
+      "ipc_bytes": 66,
+      "canonical_bytes": 22,
+      "locators": 2,
+      "wall_ms": 213.3
+    },
+    {
+      "format": "docx",
+      "case": "small",
+      "input_bytes": 854,
+      "ipc_bytes": 161,
+      "canonical_bytes": 47,
+      "locators": 4,
+      "wall_ms": 215.82
+    },
+    {
+      "format": "pdf",
+      "case": "medium",
+      "input_bytes": 9626,
+      "ipc_bytes": 1666,
+      "canonical_bytes": 1119,
+      "locators": 32,
+      "wall_ms": 224.49
+    },
+    {
+      "format": "docx",
+      "case": "medium",
+      "input_bytes": 817,
+      "ipc_bytes": 11295,
+      "canonical_bytes": 4499,
+      "locators": 250,
+      "wall_ms": 208.14
+    },
+    {
+      "format": "pdf",
+      "case": "near_page_limit",
+      "input_bytes": 37886,
+      "ipc_bytes": 6687,
+      "canonical_bytes": 4479,
+      "locators": 128,
+      "wall_ms": 239.22
+    },
+    {
+      "format": "docx",
+      "case": "near_locator_limit",
+      "input_bytes": 934,
+      "ipc_bytes": 46949,
+      "canonical_bytes": 18431,
+      "locators": 1024,
+      "wall_ms": 213.2
+    },
+    {
+      "max_child_rss_kib": 78136
+    },
+    {
+      "package": "pypdf",
+      "version": "7.3.1",
+      "license": "BSD-3-Clause",
+      "requires": [
+        "typing_extensions >= 4.0; python_version < '3.11'",
+        "brotli>=1.2.0 ; extra == \"brotli\"",
+        "cryptography>=43 ; extra == \"crypto\"",
+        "pycryptodome ; extra == \"cryptodome\"",
+        "flit ; extra == \"dev\"",
+        "pip-tools ; extra == \"dev\"",
+        "pre-commit ; extra == \"dev\"",
+        "pytest-cov ; extra == \"dev\"",
+        "pytest-socket ; extra == \"dev\"",
+        "pytest-timeout ; extra == \"dev\"",
+        "pytest-xdist ; extra == \"dev\"",
+        "wheel ; extra == \"dev\"",
+        "myst-parser ; extra == \"docs\"",
+        "sphinx ; extra == \"docs\"",
+        "sphinx-rtd-theme ; extra == \"docs\"",
+        "fonttools ; extra == \"fonts\"",
+        "arabic-reshaper ; extra == \"full\"",
+        "brotli>=1.2.0 ; extra == \"full\"",
+        "cryptography>=43 ; extra == \"full\"",
+        "fonttools ; extra == \"full\"",
+        "pillow>=8.0.0 ; extra == \"full\"",
+        "python-bidi ; extra == \"full\"",
+        "pillow>=8.0.0 ; extra == \"image\"",
+        "arabic-reshaper ; extra == \"rtl-text\"",
+        "python-bidi ; extra == \"rtl-text\""
+      ],
+      "installed_bytes": 1882148
+    }
+  ],
+  "not_run": [
+    "Remote GitHub Actions",
+    "historical Docker restart probe",
+    "production TLS/load",
+    "human accessibility audit",
+    "backup restore/deletion replay"
+  ],
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "DECISIONS.md",
+    "PROJECT_STATE.md",
+    "README.md",
+    "backend/migrations/versions/0006_binary_sources.py",
+    "backend/src/evidoc/api/documents.py",
+    "backend/src/evidoc/documents/errors.py",
+    "backend/src/evidoc/documents/service.py",
+    "backend/src/evidoc/extraction/recovery.py",
+    "backend/src/evidoc/extraction/service.py",
+    "backend/src/evidoc/main.py",
+    "backend/src/evidoc/parsing/__init__.py",
+    "backend/src/evidoc/parsing/child.py",
+    "backend/src/evidoc/parsing/contract.py",
+    "backend/src/evidoc/parsing/formats.py",
+    "backend/src/evidoc/parsing/limits.py",
+    "backend/src/evidoc/parsing/runner.py",
+    "backend/src/evidoc/parsing/sandbox.py",
+    "backend/src/evidoc/persistence/database.py",
+    "backend/src/evidoc/storage/local.py",
+    "backend/tests/binary_integration/__init__.py",
+    "backend/tests/binary_integration/conftest.py",
+    "backend/tests/binary_integration/test_binary.py",
+    "backend/tests/binary_samples.py",
+    "backend/tests/extraction/test_limits.py",
+    "backend/tests/test_binary_integration_gate.py",
+    "backend/tests/test_binary_parser.py",
+    "backend/tests/test_parser_isolation.py",
+    "docs/binary-sources.md",
+    "docs/decisions/P2.2b-parser-plan.md",
+    "docs/documents.md",
+    "docs/extraction.md",
+    "docs/phase-0/01-prd.md",
+    "docs/phase-0/02-architecture.md",
+    "docs/phase-0/04-data-model.md",
+    "docs/phase-0/05-api-design.md",
+    "docs/phase-0/06-rag-design.md",
+    "docs/phase-0/07-security-and-privacy.md",
+    "docs/phase-0/09-milestone-backlog.md",
+    "docs/reports/P2.2b-secure-pdf-docx-report.md",
+    "docs/reports/P2.2b-validation.json",
+    "docs/setup.md",
+    "frontend/e2e/authentication.spec.ts",
+    "frontend/e2e/binary.spec.ts",
+    "frontend/e2e/documents.spec.ts",
+    "frontend/e2e/extraction.spec.ts",
+    "frontend/e2e/run.mjs",
+    "frontend/e2e/workspaces.spec.ts",
+    "frontend/playwright.config.ts",
+    "frontend/src/Documents.test.tsx",
+    "frontend/src/Documents.tsx",
+    "frontend/src/Extraction.test.tsx",
+    "frontend/src/Extraction.tsx",
+    "frontend/src/api/documents.ts",
+    "frontend/vite.config.ts",
+    "pyproject.toml",
+    "scripts/binary_cases.json",
+    "scripts/check_binary_integration.py",
+    "scripts/check_extraction_database.py",
+    "scripts/prepare_browser_identity.py",
+    "scripts/run_browser_backend.py",
+    "uv.lock"
+  ],
+  "quality_checks": [
+    {
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/mypy",
+      "exit_code": 0
+    },
+    {
+      "command": "npm --prefix frontend run typecheck",
+      "exit_code": 0
+    },
+    {
+      "command": "npm --prefix frontend run build",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 scripts/check_docs.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 scripts/check_secrets.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "UV_CACHE_DIR=$PWD/.cache/uv .cache/bin/uv lock --offline --check",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 0
+    }
+  ],
+  "quality_details": {
+    "ruff_files": 186,
+    "mypy_sources": 128,
+    "markdown_files": 42,
+    "markdown_links": 231,
+    "source_candidates": 246,
+    "private_fixture_credential_scan_before_removal": true,
+    "screenshot_inspected": true
+  },
+  "diagnostics": [
+    {
+      "issue": "initial completeness trigger retained TXT array requirement",
+      "initial_cases_passed": 15,
+      "initial_cases_failed": 4,
+      "resolution": "corrected in empty disposable migration before main upgrade; all21 real binary cases passed"
+    },
+    {
+      "issue": "old chooser accept-list assertion",
+      "initial_cases_passed": 89,
+      "initial_cases_failed": 1,
+      "resolution": "authorized new MIME list retained and legacy DOC rejection exercised;90 passed"
+    },
+    {
+      "issue": "private PTY preparation timeout",
+      "resolution": "independent CLI process session routes getpass to the intended private terminal; actual CLI created fixture identities"
+    },
+    {
+      "issue": "normal development ports occupied",
+      "resolution": "test-only loopback ports15173/18000; existing services retained"
+    }
+  ],
+  "staged_review": {
+    "status": "PASS",
+    "staged_files": 64,
+    "manifest_matches": true,
+    "source_and_index_secret_scan_exit_code": 0,
+    "whitespace_check_exit_code": 0,
+    "generated_or_private_files": 0
+  }
+}

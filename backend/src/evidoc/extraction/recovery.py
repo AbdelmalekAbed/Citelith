@@ -11,7 +11,8 @@ def recover_runs(connection: Connection, workspace: UUID, version: UUID, deleted
         connection.execute(
             text(
                 "UPDATE evidoc.source_spans SET status='purged',canonical_text=NULL,"
-                "canonical_starts=NULL,byte_starts=NULL,byte_ends=NULL WHERE workspace_id=:w "
+                "canonical_starts=NULL,byte_starts=NULL,byte_ends=NULL,format_locators=NULL "
+                "WHERE workspace_id=:w "
                 "AND version_id=:v AND status<>'purged'"
             ),
             params,

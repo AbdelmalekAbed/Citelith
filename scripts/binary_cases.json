@@ -1,0 +1,23 @@
+[
+  "backend.tests.binary_integration.test_binary.test_cancellation_kills_real_child_and_releases_source_lock",
+  "backend.tests.binary_integration.test_binary.test_deletion_denies_raw_binary_locators_and_purge_preserves_other_document",
+  "backend.tests.binary_integration.test_binary.test_member_reads_binary_locators_but_cannot_extract",
+  "backend.tests.binary_integration.test_binary.test_original_roundtrip_profile_preview_replay_and_tenant_denial[docx]",
+  "backend.tests.binary_integration.test_binary.test_original_roundtrip_profile_preview_replay_and_tenant_denial[pdf]",
+  "backend.tests.binary_integration.test_binary.test_real_child_failure_does_not_publish[probe-exit]",
+  "backend.tests.binary_integration.test_binary.test_real_child_failure_does_not_publish[probe-output]",
+  "backend.tests.binary_integration.test_binary.test_real_child_failure_does_not_publish[probe-spin]",
+  "backend.tests.binary_integration.test_binary.test_real_parser_result_cannot_publish_after_source_or_authority_change[delete]",
+  "backend.tests.binary_integration.test_binary.test_real_parser_result_cannot_publish_after_source_or_authority_change[membership]",
+  "backend.tests.binary_integration.test_binary.test_real_parser_result_cannot_publish_after_source_or_authority_change[role]",
+  "backend.tests.binary_integration.test_binary.test_real_parser_result_cannot_publish_after_source_or_authority_change[session]",
+  "backend.tests.binary_integration.test_binary.test_rejected_upload_does_not_publish_rows_or_files[archive]",
+  "backend.tests.binary_integration.test_binary.test_rejected_upload_does_not_publish_rows_or_files[dtd]",
+  "backend.tests.binary_integration.test_binary.test_rejected_upload_does_not_publish_rows_or_files[encrypted]",
+  "backend.tests.binary_integration.test_binary.test_rejected_upload_does_not_publish_rows_or_files[malformed]",
+  "backend.tests.binary_integration.test_binary.test_rejected_upload_does_not_publish_rows_or_files[mismatch]",
+  "backend.tests.binary_integration.test_binary.test_retained_unsupported_original_has_safe_failure_and_no_partial_content[docx]",
+  "backend.tests.binary_integration.test_binary.test_retained_unsupported_original_has_safe_failure_and_no_partial_content[pdf]",
+  "backend.tests.binary_integration.test_binary.test_text_provenance_retains_original_byte_ranges",
+  "backend.tests.binary_integration.test_binary.test_untrusted_invalid_binary_ipc_cannot_publish_a_span"
+]

@@ -31,6 +31,7 @@ def main() -> None:
                 ("extraction_capacity", "evidoc_cleanup_fn", True, False),
                 ("extraction_transition", "evidoc_owner", False, False),
                 ("extraction_complete", "evidoc_owner", False, False),
+                ("valid_format_locations", "evidoc_owner", False, True),
             ):
                 assert c.execute(
                     text(
@@ -49,7 +50,13 @@ def main() -> None:
                     runtime,
                     True,
                 )
-            for column in ("canonical_text", "canonical_starts", "byte_starts", "byte_ends"):
+            for column in (
+                "canonical_text",
+                "canonical_starts",
+                "byte_starts",
+                "byte_ends",
+                "format_locators",
+            ):
                 assert not c.execute(
                     text(
                         "SELECT has_column_privilege('evidoc_cleanup_fn',"

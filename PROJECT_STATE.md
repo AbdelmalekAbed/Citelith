@@ -2,12 +2,20 @@
 
 Date: 2026-12-11 (Africa/Tunis). Codex is the sole implementation agent.
 
+## Current milestone — P2.2b secure PDF/DOCX sources
+
+- User approved P2.2a locally and authorized this increment subject to enforced parser isolation. Named checkpoint fd89412 is the parent of clean actual start 5072047, the authorized file picker focus correction. Preserve the effective 349 backend, 87 frontend and 17 Chrome case baseline.
+- Linux child uses mandatory default-deny seccomp, clean environment and bounded pipes, CPU, memory and wall clock. Real probes deny unrelated files, network and descendant creation. Pinned pypdf 7.3.1 and narrow standard-library DOCX ZIP/XML profile passed fictional compatibility cases before routes were enabled.
+- Migration0006 adds bounded PDF page and DOCX main-part structure locators to existing forced-RLS compact spans. TXT/Markdown byte/line provenance remains. Exact private originals, writer-only extraction, reader visibility, short publication, explicit same-key retry and offline deletion redaction use the existing flow. Incomplete binary coverage fails safely.
+- PASS recommended, awaiting independent review.398 backend (289 real PostgreSQL),90 frontend and20 actual Chrome cases pass with0 skipped. All six gates pass, main0006/roles/RLS and HTTP200 checks pass. Removed recorded fixture DB/private identity state and11 generated blobs; fixture ports closed. Existing main user content and normal development services retained. Linux/runtime patch and format coverage limits remain in the report.
+- See the [format contract](docs/binary-sources.md), [Stage A plan](docs/decisions/P2.2b-parser-plan.md) and [complete report](docs/reports/P2.2b-secure-pdf-docx-report.md). No automatic progression after review.
+
 ## Post-P2.2a local fix — upload selection lost on focus (2026-12-11)
 
 - User-reported and user-authorized: choosing a file in Documents showed "No file chosen" because the file picker's return of focus triggered a session recheck that unmounted Documents. Fixed in `frontend/src/api/session.ts` and `frontend/src/api/workspaces.ts` (background focus recheck, no republish of unchanged state, quiet workspace reauthorization). User confirmed real upload works in Chrome.
 - Evidence: 87 frontend passed (84 + 3 new mock-HTTP App tests; the file-retention test was confirmed failing on the previous code), typecheck/build PASS, 17 actual Chrome passed with zero skips including focus-driven grant/revoke/archive, secrets/docs checks PASS, disposable DB and fixture blobs removed. Backend unchanged and not rerun; remote Actions NOT RUN. P2.2a review status below is unchanged; no later milestone started. See CHANGELOG and DECISIONS.
 
-## Current milestone — P2.2a deterministic text extraction
+## Historical P2.2a deterministic text extraction
 
 - User approved P2.1 locally and authorized P2.2a only, beginning clean at a45d0947508ae03b3772afe78c2d604147dc37f4. [Source review/plan](docs/decisions/P2.2a-extraction-plan.md) records actual starting line references before production changes; no unresolved critical preexisting defect.
 - Explicit TXT/MD extraction now uses exact checked bytes, a fixed strict UTF-8/BOM/newline/Unicode contract, one immutable profile run and compact line-indexed span. Migration0005 adds composite tenant/parent/generation FKs, FORCE RLS, column grants and narrow fixed-path helpers. Member reads/Owner-Admin writes; no runtime maintenance credentials or cleanup text SELECT.

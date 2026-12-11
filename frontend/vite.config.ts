@@ -12,7 +12,7 @@ export default defineConfig({
       allow: [fileURLToPath(new URL('.', import.meta.url))],
       deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.storage/**', '**/.cache/**', '**/.secrets/**'],
     },
-    proxy: { '/api': { target: 'http://127.0.0.1:8000', changeOrigin: false } },
+    proxy: { '/api': { target: process.env.EVIDOC_BROWSER_FIXTURE === '1' ? 'http://127.0.0.1:18000' : 'http://127.0.0.1:8000', changeOrigin: false } },
   },
   test: {
     environment: 'jsdom',

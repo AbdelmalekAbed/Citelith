@@ -1,6 +1,6 @@
 # Evidoc — Proposed data model
 
-P2.2a implementation status (2026-12-11): the user approved P2.1 for local development and authorized deterministic TXT/Markdown extraction/provenance/derived lifecycle only. Existing private immutable originals remain. Migration0005 adds forced-RLS runs and one compact line-indexed source span per run, bounded explicit synchronous processing, atomic publication and immediate parent-bound derived denial plus offline physical redaction. [Canonical extraction/provenance contract](../extraction.md), [Stage A review](../decisions/P2.2a-extraction-plan.md) and [P2.2a report](../reports/P2.2a-text-extraction-report.md) define the reviewed adaptation and actual evidence. Worker/subprocess PDF/DOCX/OCR, chunks, retrieval, embeddings, citations/answers, backup replay and RAG designs below remain future requirements, not completed behavior or authorization. New explicit authorization supersedes historical phase notices.
+P2.2b implementation status (2026-12-11). The user approved P2.2a locally and authorized the bounded PDF/DOCX source profile. [Current format and provenance contract](../binary-sources.md) defines enforced Linux parser isolation, version-bound text/page/structure coordinates, source coverage and derived lifecycle. [Current extraction contract](../extraction.md) retains the approved TXT/Markdown profile. The historical proposals below remain future requirements where they cover durable workers, OCR, version replacement, chunks, indexing, retrieval, answers or backup replay.
 
 
 Status: conceptual schema for review, not migration code. Cross-references: [architecture](02-architecture.md), [API](05-api-design.md), [RAG](06-rag-design.md).
@@ -8,6 +8,10 @@ Status: conceptual schema for review, not migration code. Cross-references: [arc
 ## Implemented P2.2a extraction slice
 
 `ingestion_runs`: exact source generation/input hash, fixed extractor/version/configuration, initiated/last-attempt actor, running/succeeded/failed/purged, bounded attempt token and safe error/output checksums/counts. `source_spans`: one complete canonical text plus three bounded integer line-offset arrays, composite workspace/document/version/run/generation FK, published/purged and generated logical payload size. Run profile uniqueness and deferred completeness enforce atomic immutable publication. No chunks/jobs/vectors/citation rows are created. See the current extraction contract for exact grants and byte/code-point units.
+
+## P2.2b binary source locators
+
+Migration0006 adds bounded PDF physical-page and DOCX main-part structural locators to the existing compact span. The same original version, workspace, generation, run and checksum fields bind all source representations. The separate profiles preserve historical text provenance. Parent deletion gates both representations and offline reconciliation redacts the binary coordinates. See the [binary source contract](../binary-sources.md).
 
 ## Entities
 

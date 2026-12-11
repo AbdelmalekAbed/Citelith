@@ -1,5 +1,12 @@
 # Changelog
 
+## P2.2b — secure PDF/DOCX extraction (2026-12-11)
+
+- Approved local P2.2a baseline retained, including the subsequently authorized upload-picker fix.
+- Added mandatory Linux seccomp parser isolation with bounded CPU, memory, deadlines and pipe traffic. Added one reviewed pinned PDF dependency and a narrow bounded DOCX ZIP/XML profile.
+- Extended private 2 MiB originals, immutable format-aware runs and compact PDF/DOCX locators in migration0006. Existing RLS, atomic publication, explicit retries, immediate derived denial and offline redaction apply.
+- Added format-specific inert preview, safe coverage errors, real PostgreSQL/Chrome tests and an exact-case integration gate. PASS recommended, awaiting independent review.398 backend (289 real PostgreSQL),90 frontend and20 actual Chrome cases pass with0 skipped. All six gates pass, main0006/roles/RLS and HTTP200 checks pass. Removed recorded fixture DB/private identity state and11 generated blobs; fixture ports closed. Existing main user content and normal development services retained. Linux/runtime patch and format coverage limits remain in the report.
+
 ## Post-P2.2a local fix — upload file selection lost on focus recheck (2026-12-11)
 
 - Fixed: choosing a TXT/Markdown file did nothing because the native file picker returning focus triggered a session recheck that reset the session view; App then unmounted Documents and the selected file was lost (the 30-second poll also remounted it via an unconditional workspace refresh).

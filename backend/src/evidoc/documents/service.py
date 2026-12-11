@@ -14,6 +14,7 @@ from sqlalchemy import Connection, Engine, text
 
 from evidoc.auth.context import Actor
 from evidoc.documents.errors import DocumentFailure
+from evidoc.parsing.contract import DOCX, PDF
 from evidoc.storage.local import CHUNK, PrivateStorage, StoredBytes
 from evidoc.workspaces.context import tenant_transaction
 
@@ -25,7 +26,12 @@ class Document(BaseModel):
     version_id: UUID
     ordinal: int
     original_filename: str
-    content_type: Literal["text/plain", "text/markdown"]
+    content_type: Literal[
+        "text/plain",
+        "text/markdown",
+        "application/pdf",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ]
     byte_size: int
     sha256: str
     uploaded_by: UUID
@@ -68,6 +74,11 @@ def upload_name(encoded: str, declared: str) -> tuple[str, str]:
     except (UnicodeError, ValueError):
         raise DocumentFailure(422) from None
     extension = name.rsplit(".", 1)[-1].lower()
+    binary_type = {"pdf": PDF, "docx": DOCX}.get(extension)
+    if binary_type is not None:
+        if declared.strip().lower() != binary_type:
+            raise DocumentFailure(415)
+        return name, binary_type
     if extension not in {"txt", "md"}:
         raise DocumentFailure(415)
     pieces = [p.strip().lower() for p in declared.split(";")]

@@ -2,6 +2,8 @@
 
 Completed2026-12-11; authorization2026-12-10. Local development only. The original P2.1 contract below remains; P2.1 is now approved locally and [P2.2a extraction](extraction.md) adds deterministic TXT/Markdown provenance. No embeddings, search or RAG. [Pre-implementation plan](decisions/P2.1-document-plan.md) and [implementation report](reports/P2.1-secure-document-foundation-report.md) distinguish specification, implementation and evidence.
 
+[P2.2b binary sources](binary-sources.md) extend this workflow to supported PDF/DOCX with an isolated validation child before publication. The text upload behavior and exact-byte attachment flow remain applicable.
+
 ## Model and permissions
 
 Alembic0004 follows0003. `documents` is a stable logical UUID with workspace/uploader, current-version composite FK, lifecycle generation and UTC creation/deletion/purge timestamps. `document_versions` has immutable version UUID, parent/workspace composite FK, ordinal, generated private key, original display filename, canonical type, byte size, SHA256 and storage lifecycle. First version only; replacement/version supersession remain deferred; explicit TXT/MD extraction runs are now separately defined in P2.2a. Unique workspace/hash over receiving/stored/missing prevents accidental live duplicates within one workspace. Distinct workspaces have independent objects; no shared byte deletion or global hash oracle.

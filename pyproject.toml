@@ -19,6 +19,7 @@ dependencies = [
   "asyncpg==0.32.0",
   "pwdlib[argon2]==0.3.0",
   "argon2-cffi==25.1.0",
+  "pypdf==7.3.1",
 ]
 
 [dependency-groups]
@@ -36,6 +37,7 @@ packages = ["backend/src/evidoc"]
 testpaths = ["backend/tests"]
 markers = [
   "extraction_integration: actual PostgreSQL/private-file extraction provenance and deletion",
+  "binary_integration: real PostgreSQL and isolated PDF/DOCX parser",
   "document_integration: real PostgreSQL and private filesystem document security",
   "tenant_integration: actual restricted-role PostgreSQL tenant security",
   "integration: requires the real configured PostgreSQL instance",

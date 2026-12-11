@@ -63,12 +63,13 @@ class StoredBytes:
 
 
 class TextUpload:
-    def __init__(self, file: BinaryIO, key: UUID, limit: int) -> None:
+    def __init__(self, file: BinaryIO, key: UUID, limit: int, *, binary: bool = False) -> None:
         self.file, self.key, self.limit = file, key, limit
         self.size = 0
         self.digest = hashlib.sha256()
         self.decoder = codecs.getincrementaldecoder("utf-8")("strict")
         self.prefix = b""
+        self.binary = binary
 
     def write(self, data: bytes) -> None:
         for offset in range(0, len(data), CHUNK):
@@ -76,21 +77,25 @@ class TextUpload:
             self.size += len(part)
             if self.size > self.limit:
                 raise DocumentFailure(413)
-            try:
-                decoded = self.decoder.decode(part)
-            except UnicodeError:
-                raise DocumentFailure(422) from None
-            if any((ord(c) < 32 and c not in "\t\n\r") or ord(c) == 127 for c in decoded):
-                raise DocumentFailure(422)
-            self.prefix = (self.prefix + part)[:16]
-            if self.prefix.startswith((b"%PDF-", b"PK\x03\x04", b"\x89PNG", b"GIF87a", b"GIF89a")):
-                raise DocumentFailure(415)
+            if not self.binary:
+                try:
+                    decoded = self.decoder.decode(part)
+                except UnicodeError:
+                    raise DocumentFailure(422) from None
+                if any((ord(c) < 32 and c not in "\t\n\r") or ord(c) == 127 for c in decoded):
+                    raise DocumentFailure(422)
+                self.prefix = (self.prefix + part)[:16]
+                if self.prefix.startswith(
+                    (b"%PDF-", b"PK\x03\x04", b"\x89PNG", b"GIF87a", b"GIF89a")
+                ):
+                    raise DocumentFailure(415)
             self.digest.update(part)
             self.file.write(part)
 
     def finish(self) -> StoredBytes:
         try:
-            self.decoder.decode(b"", final=True)
+            if not self.binary:
+                self.decoder.decode(b"", final=True)
         except UnicodeError:
             raise DocumentFailure(422) from None
         if self.size == 0:
@@ -132,7 +137,7 @@ class PrivateStorage:
         try:
             fd = os.open(
                 ".database",
-                os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
                 0o600,
                 dir_fd=self.root,
             )
@@ -211,7 +216,7 @@ class PrivateStorage:
         return total
 
     @contextmanager
-    def staging(self) -> Iterator[TextUpload]:
+    def staging(self, *, binary: bool = False) -> Iterator[TextUpload]:
         # Reserve a whole file before accepting bytes; a single flock bounds total partials.
         if self.names("staging") or self.usage() + self.limit > self.budget:
             raise DocumentFailure(429)
@@ -221,13 +226,13 @@ class PrivateStorage:
         key = uuid4()
         fd = os.open(
             key.hex,
-            os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+            os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
             0o600,
             dir_fd=self.directories["staging"],
         )
         try:
-            with os.fdopen(fd, "wb") as handle:
-                yield TextUpload(handle, key, self.limit)
+            with os.fdopen(fd, "w+b") as handle:
+                yield TextUpload(handle, key, self.limit, binary=binary)
         finally:
             self.remove("staging", key)
 

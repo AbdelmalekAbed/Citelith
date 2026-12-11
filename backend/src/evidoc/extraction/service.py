@@ -1,6 +1,7 @@
 """Explicit bounded operations: durable claim, verified input, atomic scoped publication."""
 
 import hashlib
+import json
 from bisect import bisect_right
 from collections.abc import Callable
 from contextlib import suppress
@@ -25,6 +26,8 @@ from evidoc.extraction.canonical import (
     WorkBudget,
     extract_text,
 )
+from evidoc.parsing.contract import PROFILE_HASHES, StructuredText, format_for, parse
+from evidoc.parsing.limits import ParseFailure
 from evidoc.storage.local import CHUNK, PrivateStorage
 from evidoc.workspaces.context import tenant_transaction
 
@@ -44,15 +47,17 @@ class Extraction(BaseModel):
     output_sha: str | None = None
     char_count: int | None = None
     line_count: int | None = None
+    location_count: int | None = None
     attempt: int = 0
     error_code: str | None = None
     finished_at: datetime | None = None
 
 
-def source(c: Connection, wid: UUID, did: UUID, vid: UUID) -> tuple[int, str]:
+def source(c: Connection, wid: UUID, did: UUID, vid: UUID) -> tuple[int, str, str]:
     row = c.execute(
         text(
-            "SELECT d.generation,v.sha256 FROM evidoc.documents d JOIN evidoc.document_versions v "
+            "SELECT d.generation,v.sha256,v.content_type FROM evidoc.documents d "
+            "JOIN evidoc.document_versions v "
             "ON v.workspace_id=d.workspace_id AND v.document_id=d.id AND v.id=d.current_version_id "
             "WHERE d.workspace_id=:w AND d.id=:d AND v.id=:v AND d.status='active' "
             "AND v.status='stored'"
@@ -61,23 +66,28 @@ def source(c: Connection, wid: UUID, did: UUID, vid: UUID) -> tuple[int, str]:
     ).first()
     if row is None:
         raise ExtractionFailure(404)
-    return int(row[0]), str(row[1])
+    return int(row[0]), str(row[1]), str(row[2])
 
 
 def run_result(c: Connection, wid: UUID, did: UUID, vid: UUID) -> Extraction:
-    source(c, wid, did, vid)
+    generation, _, mime = source(c, wid, did, vid)
+    fmt = format_for(mime)
+    config = PROFILE_HASHES[fmt] if fmt else CONFIG
     row = (
         c.execute(
             text(
                 "SELECT id,workspace_id,document_id,version_id,status,extractor_name,"
                 "extractor_version,"
-                "config_sha,input_sha,output_sha,char_count,line_count,attempt,"
+                "config_sha,input_sha,output_sha,char_count,"
+                "CASE WHEN extractor_name='evidoc-text' THEN line_count END AS line_count,"
+                "CASE WHEN extractor_name<>'evidoc-text' THEN line_count END AS location_count,"
+                "attempt,source_generation AS generation,"
                 "error_code,finished_at "
                 "FROM evidoc.ingestion_runs WHERE workspace_id=:w AND document_id=:d "
                 "AND version_id=:v "
                 "AND config_sha=:config"
             ),
-            {"w": wid, "d": did, "v": vid, "config": CONFIG},
+            {"w": wid, "d": did, "v": vid, "config": config},
         )
         .mappings()
         .first()
@@ -85,7 +95,15 @@ def run_result(c: Connection, wid: UUID, did: UUID, vid: UUID) -> Extraction:
     return (
         Extraction.model_validate(dict(row))
         if row
-        else Extraction(workspace_id=wid, document_id=did, version_id=vid, status="not_requested")
+        else Extraction(
+            workspace_id=wid,
+            document_id=did,
+            version_id=vid,
+            status="not_requested",
+            generation=generation,
+            extractor_name=f"evidoc-{fmt}" if fmt else NAME,
+            config_sha=config,
+        )
     )
 
 
@@ -158,8 +176,10 @@ def _extract(
     with storage.locked():
         with tenant_transaction(engine, actor, wid) as c:
             require_writer(c, wid)
-            generation, sha = source(c, wid, did, vid)
-            fingerprint = hashlib.sha256(f"{did}:{vid}:{CONFIG}".encode()).hexdigest()
+            generation, sha, mime = source(c, wid, did, vid)
+            fmt = format_for(mime)
+            config = PROFILE_HASHES[fmt] if fmt else CONFIG
+            fingerprint = hashlib.sha256(f"{did}:{vid}:{config}".encode()).hexdigest()
             previous = c.execute(
                 text(
                     "SELECT request_hash FROM evidoc.document_operations "
@@ -193,7 +213,8 @@ def _extract(
                             "INSERT INTO evidoc.ingestion_runs(id,workspace_id,document_id,"
                             "version_id,source_generation,initiated_by,last_attempt_by,"
                             "attempt_token,"
-                            "input_sha) VALUES (:r,:w,:d,:v,:g,:u,:u,:token,:sha)"
+                            "input_sha,extractor_name,config_sha) "
+                            "VALUES (:r,:w,:d,:v,:g,:u,:u,:token,:sha,:name,:config)"
                         ),
                         {
                             "r": rid,
@@ -204,6 +225,8 @@ def _extract(
                             "u": actor.user_id,
                             "token": token,
                             "sha": sha,
+                            "name": f"evidoc-{fmt}" if fmt else NAME,
+                            "config": config,
                         },
                     )
                 else:
@@ -226,7 +249,13 @@ def _extract(
                 )
         try:
             raw = verified_bytes(engine, storage, actor, wid, did, vid, budget)
-            result = None if replay else extract_text(raw, budget)
+            result = None
+            if not replay:
+                try:
+                    result = parse(fmt, raw, budget.check) if fmt else extract_text(raw, budget)
+                except ParseFailure as failure:
+                    status_code = 503 if failure.code.startswith("parser_") else 422
+                    raise ExtractionFailure(status_code, failure.code) from None
             if result is not None and not result.text.strip():
                 raise ExtractionFailure(422, "empty_text")
             budget.check()
@@ -236,7 +265,7 @@ def _extract(
                     {"d": did},
                 )
                 require_writer(c, wid)
-                if source(c, wid, did, vid) != (generation, sha):
+                if source(c, wid, did, vid) != (generation, sha, mime):
                     raise ExtractionFailure(409)
                 if result is not None:
                     eligible = c.execute(
@@ -250,12 +279,13 @@ def _extract(
                     if eligible is None:
                         raise ExtractionFailure(409)
                     budget.check()
+                    structured = result if isinstance(result, StructuredText) else None
                     c.execute(
                         text(
                             "INSERT INTO evidoc.source_spans(id,workspace_id,document_id,"
                             "version_id,run_id,source_generation,canonical_text,canonical_starts,"
-                            "byte_starts,byte_ends) VALUES (:id,:w,:d,:v,:r,:g,:text,:starts,:bs,"
-                            ":be)"
+                            "byte_starts,byte_ends,format_locators) "
+                            "VALUES (:id,:w,:d,:v,:r,:g,:text,:starts,:bs,:be,CAST(:loc AS jsonb))"
                         ),
                         {
                             "id": uuid4(),
@@ -265,9 +295,12 @@ def _extract(
                             "r": rid,
                             "g": generation,
                             "text": result.text,
-                            "starts": result.starts,
-                            "bs": result.byte_starts,
-                            "be": result.byte_ends,
+                            "starts": None if isinstance(result, StructuredText) else result.starts,
+                            "bs": None
+                            if isinstance(result, StructuredText)
+                            else result.byte_starts,
+                            "be": None if isinstance(result, StructuredText) else result.byte_ends,
+                            "loc": json.dumps(structured.locations) if structured else None,
                         },
                     )
                     budget.check()
@@ -281,7 +314,11 @@ def _extract(
                         {
                             "sha": result.sha256,
                             "chars": len(result.text),
-                            "lines": len(result.starts),
+                            "lines": len(
+                                result.locations
+                                if isinstance(result, StructuredText)
+                                else result.starts
+                            ),
                             "r": rid,
                             "w": wid,
                         },
@@ -331,7 +368,8 @@ def preview(
         row = (
             c.execute(
                 text(
-                    "SELECT id,canonical_starts,byte_starts,byte_ends FROM evidoc.source_spans "
+                    "SELECT id,canonical_starts,byte_starts,byte_ends,format_locators "
+                    "FROM evidoc.source_spans "
                     "WHERE workspace_id=:w AND run_id=:r"
                 ),
                 {"w": wid, "r": run.id},
@@ -341,6 +379,8 @@ def preview(
         )
         if row is None or offset > run.char_count:
             raise ExtractionFailure(422)
+        if row["format_locators"] is not None:
+            return structured_preview(c, run, row["id"], row["format_locators"], offset, limit)
         starts, bs, be = row["canonical_starts"], row["byte_starts"], row["byte_ends"]
         index = max(0, bisect_right(starts, offset) - 1)
         end = min(
@@ -383,14 +423,65 @@ def preview(
             "version_id": str(vid),
             "run_id": str(run.id),
             "span_id": str(row["id"]),
-            "extractor_name": NAME,
-            "extractor_version": VERSION,
+            "extractor_name": run.extractor_name,
+            "extractor_version": run.extractor_version,
             "offset_unit": "unicode_code_points",
             "start": offset,
             "end": end,
             "next_offset": end if end < run.char_count else None,
             "lines": lines,
         }
+
+
+def structured_preview(
+    connection: Connection,
+    run: Extraction,
+    span_id: UUID,
+    locations: list[dict[str, int | str]],
+    offset: int,
+    limit: int,
+) -> dict[str, object]:
+    assert run.char_count is not None
+    index = bisect_right([int(item["end"]) for item in locations], offset)
+    selected = locations[index : index + 20]
+    end = min(offset + limit, run.char_count)
+    if selected:
+        end = min(end, int(selected[-1]["end"]))
+    snippet = connection.execute(
+        text(
+            "SELECT substring(canonical_text FROM :start FOR :count) FROM evidoc.source_spans "
+            "WHERE workspace_id=:w AND id=:id"
+        ),
+        {"w": run.workspace_id, "id": span_id, "start": offset + 1, "count": end - offset},
+    ).scalar_one()
+    fragments = []
+    for item in selected:
+        left, right = max(offset, int(item["start"])), min(end, int(item["end"]))
+        if left >= end:
+            break
+        fragments.append(
+            {
+                **item,
+                "preview_start": left,
+                "preview_end": right,
+                "text": snippet[left - offset : right - offset],
+            }
+        )
+    return {
+        "workspace_id": str(run.workspace_id),
+        "document_id": str(run.document_id),
+        "version_id": str(run.version_id),
+        "run_id": str(run.id),
+        "span_id": str(span_id),
+        "extractor_name": run.extractor_name,
+        "extractor_version": run.extractor_version,
+        "offset_unit": "unicode_code_points",
+        "start": offset,
+        "end": end,
+        "next_offset": end if end < run.char_count else None,
+        "locations": fragments,
+        "coverage": "supported_profile_only",
+    }
 
 
 def extract(

@@ -48,7 +48,7 @@ test('real login, invalid credentials, refresh, two-tab rotation/logout/login an
   let logoutPosts = 0;
   await second.route('**/api/v1/auth/logout', async route => {
     ++logoutPosts;
-    if (logoutPosts === 1) await context.request.get('/api/v1/auth/csrf', { headers: { Origin: 'http://127.0.0.1:5173' } });
+    if (logoutPosts === 1) await context.request.get('/api/v1/auth/csrf', { headers: { Origin: 'http://127.0.0.1:15173' } });
     await route.continue();
   });
   await second.getByRole('button', { name: 'Sign out', exact: true }).click();

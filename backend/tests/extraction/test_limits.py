@@ -78,7 +78,7 @@ async def test_database_span_count_and_size_constraints(
     doc = (await upload(api, extraction)).json()
     rid = uuid4()
     with tenant_transaction(extraction.runtime, extraction.actors[0], extraction.spaces[0]) as c:
-        gen, sha = source(c, extraction.spaces[0], UUID(doc["id"]), UUID(doc["version_id"]))
+        gen, sha, _ = source(c, extraction.spaces[0], UUID(doc["id"]), UUID(doc["version_id"]))
         c.execute(
             text(
                 "INSERT INTO evidoc.ingestion_runs(id,workspace_id,document_id,"

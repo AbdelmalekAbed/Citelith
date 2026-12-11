@@ -33,7 +33,7 @@ describe('documents UI and shared session (mock HTTP)',()=>{
   it('shows only a verified empty state and an accessible file chooser',async()=>{
     await setup([me(),list()]);
     expect(await screen.findByText('No accessible documents yet.')).toBeInTheDocument();
-    expect(screen.getByLabelText('Text document')).toHaveAttribute('accept','.txt,.md,text/plain,text/markdown');
+    expect(screen.getByLabelText('Text document')).toHaveAttribute('accept','.txt,.md,.pdf,.docx,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document');
     expect(screen.getByRole('button',{name:'Upload original'})).toBeDisabled();
   });
   it('uploads through existing CSRF, sends File bytes and refreshes authorized metadata',async()=>{
@@ -76,7 +76,7 @@ describe('documents UI and shared session (mock HTTP)',()=>{
     expect(mutations(fetch)).toHaveLength(1);expect(pendingDocument(account,workspace.id)).not.toBeNull();
   });
   it('rejects unsupported and oversized selections before sending an upload',async()=>{
-    const {fetch} = await setup([me(),list()]);await screen.findByText('No accessible documents yet.');choose('bad.pdf');submit();
+    const {fetch} = await setup([me(),list()]);await screen.findByText('No accessible documents yet.');choose('bad.doc');submit();
     await screen.findByText(/Choose a non-empty/);choose('large.txt','x'.repeat(2097153));submit();
     expect(mutations(fetch)).toHaveLength(0);
   });

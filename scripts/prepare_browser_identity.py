@@ -34,7 +34,7 @@ def main() -> None:
         **os.environ,
         "EVIDOC_ENVIRONMENT": "test",
         "EVIDOC_DB_NAME": settings.db_name,
-        "EVIDOC_AUTH_ORIGIN": "http://127.0.0.1:5173",
+        "EVIDOC_AUTH_ORIGIN": "http://127.0.0.1:15173",
         "EVIDOC_AUTH_ALLOW_HTTP_LOOPBACK": "true",
     }
     process = subprocess.Popen(
@@ -51,6 +51,7 @@ def main() -> None:
         stdout=slave,
         stderr=slave,
         env=env,
+        start_new_session=True,
     )
     os.close(slave)
     buffer = b""

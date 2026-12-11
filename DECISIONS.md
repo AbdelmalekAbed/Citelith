@@ -1,5 +1,13 @@
 # Engineering decisions
 
+## P2.2b — bounded binary parsers and typed source locations (2026-12-11)
+
+User approved P2.2a locally. Clean actual starting HEAD retained the separate user-authorized focus fix on top of the named checkpoint. The [Stage A plan](docs/decisions/P2.2b-parser-plan.md) identifies why UTF-8 validation, fixed extraction profiles and line/byte arrays cannot represent PDF/DOCX unchanged.
+
+Pin pypdf 7.3.1 after official release/security review. Use a strict, bounded DOCX ZIP/XML body traversal with explicit unsupported structures rather than introducing a second Office library. Parse in a dedicated Linux child only after kernel seccomp installation, with exact stdin bytes, clean environment, no child process creation and enforced resource limits. The parent validates all output before existing final publication. No external resource or executable preview. Supported PDF coverage requires text on every physical page. DOCX locators bind one-based structural coordinates, with Unicode code-point ranges for both formats. Keep missing offsets absent.
+
+Reuse the existing compact span, run, quota, source authorization and deletion mechanisms. Migration0006 adds structured locator arrays and new fixed profiles without recomputing historical data. Existing offline recovery also redacts binary locators. Move only browser fixture services to loopback 15173/18000 because normal development ports were occupied. [Format and security contract](docs/binary-sources.md).
+
 ## P2.2a — deterministic compact provenance and derived lifecycle (2026-12-11)
 
 User communicated P2.1 local approval and authorized only TXT/Markdown extraction. [Pre-production source review](docs/decisions/P2.2a-extraction-plan.md) selects explicit bounded synchronous processing over historical worker/job architecture under this authorization; no FastAPI background task or package addition. Exact checked input buffer, strict UTF-8/one leading BOM removal/CRLF-CR→LF, Unicode and whitespace preservation, inert Markdown, reject unusable all-whitespace publication. Code-point and original-byte ranges stay distinct, final empty lines retained, no page numbers. Fixed profile fingerprint prevents silent rewriting of valid extraction.

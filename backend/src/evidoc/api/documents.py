@@ -1,5 +1,6 @@
 """Bounded text-body upload and authenticated attachment routes; no static byte paths."""
 
+import hashlib
 from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Annotated, BinaryIO
@@ -32,17 +33,24 @@ from evidoc.documents.service import (
     stream_original,
     upload_name,
 )
-from evidoc.storage.local import PrivateStorage
+from evidoc.parsing.contract import Format, format_for, validate_original
+from evidoc.parsing.limits import ParseFailure
+from evidoc.storage.local import PrivateStorage, StoredBytes, TextUpload
 
 
 class OriginalResponse(StreamingResponse):
     """Own the descriptor even when ASGI send fails before the iterator starts."""
 
     def __init__(
-        self, handle: BinaryIO, content: Iterator[bytes], *, headers: dict[str, str] | None = None
+        self,
+        handle: BinaryIO,
+        content: Iterator[bytes],
+        *,
+        headers: dict[str, str] | None = None,
+        media_type: str = "text/plain; charset=utf-8",
     ) -> None:
         self.original = handle
-        super().__init__(content, media_type="text/plain; charset=utf-8", headers=headers)
+        super().__init__(content, media_type=media_type, headers=headers)
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         try:
@@ -83,6 +91,18 @@ router = APIRouter(
 )
 
 
+def validate_staged(fmt: Format, staged: TextUpload, received: StoredBytes) -> None:
+    staged.file.seek(0)
+    raw = staged.file.read(received.size + 1)
+    if len(raw) != received.size or hashlib.sha256(raw).hexdigest() != received.sha256:
+        raise DocumentFailure(503)
+    try:
+        validate_original(fmt, raw, anyio.from_thread.check_cancelled)
+    except ParseFailure as error:
+        status = 503 if error.code.startswith("parser_") else 422
+        raise DocumentFailure(status, code=error.code) from None
+
+
 @router.post("", response_model=Document, status_code=201)
 async def upload(
     request: Request,
@@ -96,6 +116,7 @@ async def upload(
     settings: Settings = request.app.state.settings
     await anyio.to_thread.run_sync(authorize_write, auth.business, actor, workspace_id)
     name, content_type = upload_name(filename, request.headers.get("content-type", ""))
+    fmt = format_for(content_type)
     try:
         declared = int(request.headers.get("content-length", "0"))
     except ValueError:
@@ -103,11 +124,17 @@ async def upload(
     if not 0 <= declared <= settings.document_max_bytes:
         raise DocumentFailure(413)
     try:
-        with storage_for(settings) as storage, storage.locked(), storage.staging() as staged:
+        with (
+            storage_for(settings) as storage,
+            storage.locked(),
+            storage.staging(binary=fmt is not None) as staged,
+        ):
             with anyio.fail_after(30):
                 async for chunk in request.stream():
                     await anyio.to_thread.run_sync(staged.write, chunk)
                 received = await anyio.to_thread.run_sync(staged.finish)
+                if fmt is not None:
+                    await anyio.to_thread.run_sync(validate_staged, fmt, staged, received)
                 result, created = await anyio.to_thread.run_sync(
                     finish_upload,
                     auth.business,
@@ -180,6 +207,9 @@ def original(
     return OriginalResponse(
         handle,
         stream_original(engine, actor, workspace_id, doc, handle),
+        media_type=doc.content_type
+        if format_for(doc.content_type)
+        else "text/plain; charset=utf-8",
         headers={
             "Content-Length": str(doc.byte_size),
             "Content-Disposition": "attachment; filename=\"document.txt\"; filename*=UTF-8''"

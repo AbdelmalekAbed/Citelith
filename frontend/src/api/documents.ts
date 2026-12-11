@@ -1,7 +1,21 @@
 import { HttpFailure } from './session';
+const contentTypes = {
+  txt: 'text/plain',
+  md: 'text/markdown',
+  pdf: 'application/pdf',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+} as const;
+type ContentType = typeof contentTypes[keyof typeof contentTypes];
+
+export function uploadContentType(file: File): ContentType | undefined {
+  const extension = file.name.match(/\.(txt|md|pdf|docx)$/i)?.[1].toLowerCase();
+  if (!extension) return;
+  return contentTypes[extension as keyof typeof contentTypes];
+}
+
 export type Original = Readonly<{
   id: string; workspace_id: string; version_id: string; ordinal: number;
-  original_filename: string; content_type: 'text/plain' | 'text/markdown';
+  original_filename: string; content_type: ContentType;
   byte_size: number; sha256: string; uploaded_by: string;
   status: 'stored' | 'missing'; created_at: string;
 }>;
@@ -16,7 +30,7 @@ export function original(value: unknown, workspace: string): Original {
   if (!validID(row.id) || row.workspace_id !== workspace || !validID(row.version_id) || !validID(row.uploaded_by)
     || !Number.isInteger(row.ordinal) || (row.ordinal as number) < 1
     || typeof row.original_filename !== 'string' || !row.original_filename || row.original_filename.length > 320
-    || typeof row.content_type !== 'string' || !['text/plain','text/markdown'].includes(row.content_type)
+    || typeof row.content_type !== 'string' || !Object.values<string>(contentTypes).includes(row.content_type)
     || !Number.isInteger(row.byte_size) || (row.byte_size as number) < 1 || (row.byte_size as number) > 2097152
     || typeof row.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(row.sha256)
     || typeof row.status !== 'string' || !['stored','missing'].includes(row.status)
