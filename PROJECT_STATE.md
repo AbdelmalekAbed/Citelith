@@ -1,5 +1,9 @@
 # Evidoc project state
 
+## P3.1 — offline grounded generation feasibility, BLOCKED (2026-12-12)
+
+Independent review closed P2.3b.2 and authorized P3.1 subject to a generation gate. The pinned CPU Qwen2.5 and permitted Qwen3 non-thinking fallback both ran in the isolated child, but both cited repair costs as an inspection fee. Qwen3 handled the conflict correctly and gave an incorrect French answer with a verbatim quotation. Generation remains offline. The 540 original backend cases, ten offline validation cases, 108 frontend cases, 27 actual Chrome journeys and all eleven existing gates passed. The guarded fixture was removed. Main PostgreSQL remains at `0008_embedding_worker` with eleven matching table fingerprints. P3.2 awaits separate approval. [P3.1 report](docs/reports/P3.1-evidence-grounded-rag-report.md) · [Machine-readable validation](docs/reports/P3.1-validation.json)
+
 ## P2.3b.2 — final held-out v2 evaluation (2026-12-12)
 
 Independent review approved annotations v2 and authorized the single held-out comparison. All 72 requests succeeded against the frozen configuration on real PostgreSQL and the pinned CPU model. Semantic and Hybrid both recovered all required evidence by rank 3 and returned identical ranked passages, including 80 irrelevant hits each across eight unsupported cases. Recommend Semantic for the next separately authorized experiment. The local evaluation is PASS recommended and awaits final independent review. The main database and fixture cleanup were verified. Python/Expat patch review, backup-deletion replay and production operational security remain deployment blockers. [Final report](docs/reports/P2.3b.2-final-evaluation-report.md) · [Complete held-out v2 results](docs/reports/P2.3b.2-held-out-v2.json)

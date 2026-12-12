@@ -1,0 +1,96 @@
+{
+  "source_file": "evals/p3_1/feasibility/long-cases.json",
+  "case_hash": "554610567bdbb3b14add5311ba35cfb6ca3c1ee58cc207a70899644b2d3b35a6",
+  "system_hash": "9ae455dbbfd47459cf329679945ae8f9e605dbe716626e3dcc10c15404e542f5",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4",
+  "executable_sha256": "abff43a5ce1ef676e16317fa2df512f6c61e3c4633776866a755f533bbdfd4e7",
+  "cold_ms_including_artifact_verification_and_warmup": 1149.3954889992892,
+  "native_probe": "filesystem, socket, clone and exec denied before ready",
+  "oversize_context": "rejected",
+  "cases": [
+    {
+      "id": "long-en-cutoff",
+      "question": "What is the cutoff on service days for certified cases on the live Clover receiving cart?",
+      "evidence": [
+        "e gate in its original position after moving test equipment. The next section describes the live receiving procedure.\n\nA live Clover receiving cart accepts certified cases until 15:45 on service days. Large cases wait on the marked landing. Demo carts stop at 16:30, outside the live process."
+      ],
+      "expected_status": "answered",
+      "expected_facts": [
+        "15:45 on service days",
+        "exclude demo cutoff"
+      ],
+      "required_sources": [
+        "E1"
+      ],
+      "usage": {
+        "input_tokens": 323,
+        "evidence_tokens": 77,
+        "output_tokens": 22,
+        "prefill_ms": 1598,
+        "generation_ms": 824,
+        "peak_rss_kib": 1943196
+      },
+      "fictional_model_output": "{\n  \"status\": \"insufficient_evidence\",\n  \"claims\": [\n    \t\t]\n}",
+      "validated": {
+        "status": "insufficient_evidence",
+        "claims": []
+      },
+      "status_matches": false,
+      "required_sources_covered": false,
+      "round_trip_ms": 2426.268638999318
+    },
+    {
+      "id": "long-fr-multi",
+      "question": "Quelle équipe peut ouvrir un colis sensible du quai Églantier, et dans quel registre faut-il le noter ?",
+      "evidence": [
+        "e précise les démarches qui s’appliquent aux colis réels arrivant au quai après le dernier tour de formation.\n\nSeule l’équipe Nacre peut ouvrir un colis sensible arrivé au quai Églantier. La règle s’applique après la réception par le guichet.",
+        "édure active décrite ci-dessous s’applique à la réception des colis sensibles.\n\nPour un colis sensible du quai Églantier, consigner chaque ouverture dans le registre Osmose. Les matériels de formation ont un registre distinct."
+      ],
+      "expected_status": "answered",
+      "expected_facts": [
+        "équipe Nacre",
+        "registre Osmose"
+      ],
+      "required_sources": [
+        "E1",
+        "E2"
+      ],
+      "usage": {
+        "input_tokens": 414,
+        "evidence_tokens": 155,
+        "output_tokens": 254,
+        "prefill_ms": 2102,
+        "generation_ms": 10866,
+        "peak_rss_kib": 1961048
+      },
+      "fictional_model_output": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"L'équipe Nacre peut ouvrir un colis sensible du quai Églantier.\",\n      \"evidence\": [\n       {\"evidence_id\":\"E1\",\"quote\":\"e précise les démarches qui s’appliquent aux colis réels arrivant au quai après le dernier tour de formation.\\n\\nSeule l’équipe Nacre peut ouvrir un colis sensible arrivé au quai Églantier. La règle s’applique après la réception par le guichet.\"}\n      ]\n    },\n    {\n      \"text\": \"Dans le registre Osmose faut noter l'ouverture d'un colis sensible du quai Églantier.\",\n      \"evidence\": [\n       {\"evidence_id\":\"E2\",\"quote\":\"édure active décrite ci-dessous s’applique à la réception des colis sensibles.\\n\\nPour un colis sensible du quai Églantier, consigner chaque ouverture dans le registre Osmose. Les matériels de formation ont un registre distinct.\"}\n      ]\n    }\n  ]\n}",
+      "validated": {
+        "status": "answered",
+        "claims": [
+          {
+            "text": "L'équipe Nacre peut ouvrir un colis sensible du quai Églantier.",
+            "evidence": [
+              {
+                "evidence_id": "E1",
+                "quote": "e précise les démarches qui s’appliquent aux colis réels arrivant au quai après le dernier tour de formation.\n\nSeule l’équipe Nacre peut ouvrir un colis sensible arrivé au quai Églantier. La règle s’applique après la réception par le guichet."
+              }
+            ]
+          },
+          {
+            "text": "Dans le registre Osmose faut noter l'ouverture d'un colis sensible du quai Églantier.",
+            "evidence": [
+              {
+                "evidence_id": "E2",
+                "quote": "édure active décrite ci-dessous s’applique à la réception des colis sensibles.\n\nPour un colis sensible du quai Églantier, consigner chaque ouverture dans le registre Osmose. Les matériels de formation ont un registre distinct."
+              }
+            ]
+          }
+        ]
+      },
+      "status_matches": true,
+      "required_sources_covered": true,
+      "round_trip_ms": 12971.930491999956
+    }
+  ]
+}

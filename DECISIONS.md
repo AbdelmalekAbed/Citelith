@@ -1,5 +1,9 @@
 # Engineering decisions
 
+## P3.1 — stop at the generation gate (2026-12-12)
+
+Preserve the isolated offline implementation and its fictional evidence. Exact citations admitted an unsupported price under both bounded model profiles. Keep generated answers out of the API and workspace UI. The current standalone modes and default remain in place. Exact Semantic top five remains the proposed evidence source for a subsequently approved serving attempt, with CR-06 revalidation for every supplied dependency. [Feasibility and independent-review handoff](docs/reports/P3.1-evidence-grounded-rag-report.md)
+
 ## P2.3b.2 — v2 held-out decision (2026-12-12)
 
 Recommend Semantic as the candidate evidence retrieval mode for separately authorized P3.1. It matched Hybrid on every held-out v2 ranking and had lower measured p50 and p95. Four two-group questions needed two passages. Both dense modes surfaced irrelevant passages on every unsupported case, so answerability needs separate evaluation. Keep the existing product default and preserve the exposed development results as v1. [Evaluation and limits](docs/reports/P2.3b.2-final-evaluation-report.md)

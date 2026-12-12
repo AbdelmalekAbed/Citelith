@@ -1,0 +1,144 @@
+{
+  "idle": {
+    "retrieval_ms": 42.842680000831024,
+    "observed_search_and_offline_generation_ms": 3689.6904550003455,
+    "embedding_job_running_at_completion": false,
+    "processes_before": {
+      "app_and_probe": {
+        "rss_kib": 111148,
+        "cpu_seconds": 1.59
+      },
+      "worker": {
+        "rss_kib": 49320,
+        "cpu_seconds": 0.11
+      },
+      "e5": {
+        "rss_kib": 601588,
+        "cpu_seconds": 0.62
+      },
+      "llm": {
+        "rss_kib": 1875388,
+        "cpu_seconds": 0.66
+      }
+    },
+    "processes_after": {
+      "app_and_probe": {
+        "rss_kib": 111228,
+        "cpu_seconds": 1.61
+      },
+      "worker": {
+        "rss_kib": 49388,
+        "cpu_seconds": 0.11
+      },
+      "e5": {
+        "rss_kib": 601616,
+        "cpu_seconds": 0.63
+      },
+      "llm": {
+        "rss_kib": 1939420,
+        "cpu_seconds": 15.37
+      }
+    },
+    "combined_sample_rss_kib_after": 2701652,
+    "model": {
+      "input_tokens": 259,
+      "evidence_tokens": 23,
+      "output_tokens": 67,
+      "prefill_ms": 1222,
+      "generation_ms": 2420,
+      "peak_rss_kib": 1938632
+    },
+    "answer": {
+      "status": "answered",
+      "claims": [
+        {
+          "text": "Visitors obtain temporary badges at the east reception desk.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "quote": "Visitors obtain temporary badges at the east reception desk."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "active": {
+    "retrieval_ms": 1061.1822829996527,
+    "observed_search_and_offline_generation_ms": 6685.358785999597,
+    "embedding_job_running_at_completion": true,
+    "processes_before": {
+      "app_and_probe": {
+        "rss_kib": 111268,
+        "cpu_seconds": 1.66
+      },
+      "worker": {
+        "rss_kib": 49388,
+        "cpu_seconds": 0.11
+      },
+      "e5": {
+        "rss_kib": 712760,
+        "cpu_seconds": 0.85
+      },
+      "llm": {
+        "rss_kib": 1939420,
+        "cpu_seconds": 16.09
+      }
+    },
+    "processes_after": {
+      "app_and_probe": {
+        "rss_kib": 111376,
+        "cpu_seconds": 1.71
+      },
+      "worker": {
+        "rss_kib": 49968,
+        "cpu_seconds": 0.13
+      },
+      "e5": {
+        "rss_kib": 817776,
+        "cpu_seconds": 46.39
+      },
+      "llm": {
+        "rss_kib": 1940616,
+        "cpu_seconds": 38.55
+      }
+    },
+    "combined_sample_rss_kib_after": 2919736,
+    "model": {
+      "input_tokens": 259,
+      "evidence_tokens": 23,
+      "output_tokens": 67,
+      "prefill_ms": 1575,
+      "generation_ms": 4038,
+      "peak_rss_kib": 1939912
+    },
+    "answer": {
+      "status": "answered",
+      "claims": [
+        {
+          "text": "Visitors obtain temporary badges at the east reception desk.",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "quote": "Visitors obtain temporary badges at the east reception desk."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "embedding_job": {
+    "status": "succeeded",
+    "chunks": 236
+  },
+  "cancellation": {
+    "result": "cancelled",
+    "overrun_ms": 49.416884000493155,
+    "reaped": true
+  },
+  "deadline": {
+    "result": "model_deadline",
+    "overrun_ms": 45.70570400028373,
+    "reaped": true
+  }
+}

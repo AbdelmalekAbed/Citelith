@@ -243,3 +243,9 @@ The recorded database must be the only target of fixture code. With the pinned o
 ```
 
 The authorized v2 held-out comparison used the [approved annotations](../evals/p2_3b_2/comparative/annotation-review-v2.md) and the fixed `held-out-v2` evaluator. See the [final report](reports/P2.3b.2-final-evaluation-report.md) for exact commands and the first-run result. A repeat uses exposed data. GitHub Actions execution is a separate check from the local commands above.
+
+### Advancing a local main database from 0008
+
+The main database stayed on `0008_embedding_worker` during evaluation. Before normal use of the approved retrieval checkpoint, verify the local target and backup, complete the disposable migration and restricted-role checks above, and then run `.venv/bin/python -m alembic current` with the ordinary local application configuration. If it reports `0008_embedding_worker`, run `.venv/bin/python -m alembic upgrade head`, followed by `.venv/bin/python -m alembic current`. Expect `0010_semantic_visibility (head)`. Run `scripts/check_index_database.py` and `scripts/check_embedding_database.py` using the same configuration. The upgrade applies the two approved retrieval-read migrations. Preserve the original volume, role separation and private storage.
+
+The [P3.1 offline generation probe](generation-feasibility.md) is an explicit developer command for fictional data. The standalone retrieval setup above is sufficient for normal local application use.

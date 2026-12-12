@@ -1,5 +1,10 @@
 # Changelog
 
+## P3.1 — offline generation gate (2026-12-12)
+
+- Evaluated two pinned CPU models through the local pipe-only, seccomp-sealed probe and checked structured output, exact quotes, token bounds, interruption and real E5 contention.
+- Preserved the bilingual fictional evidence and all observed failures. Both models falsely reported an inspection fee with an exact quotation. P3.1 is blocked before the QA API and browser work. [Report](docs/reports/P3.1-evidence-grounded-rag-report.md)
+
 ## P2.3b.2 — final held-out evaluation v2 (2026-12-12)
 
 - Ran the authorized 24-question comparison once through the authenticated retrieval API with the immutable v2 labels and selected configuration.

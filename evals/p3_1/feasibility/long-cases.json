@@ -1,0 +1,67 @@
+{
+  "kind": "Fictional long documents. Existing fixed windows are manually selected before inference; no retrieval ranking is claimed.",
+  "originals": {
+    "clover-procedure": "Clover station handling register. This register is for test fixtures and unpowered carts. Operators inspect the cover at the start of an exercise and record a lamp check in the training booklet. The front panel has an inventory number. Write down the inventory number after moving a cart between racks. Availability of stools, portable stands and protective sleeves is recorded in the station log. Use the left compartment to file unused labels. The key for the label cabinet is tagged with a blue circle. Unmarked sleeves are found on the bottom shelf. Do not repurpose sleeves with torn seams. A quarterly walkthrough checks the cabinet hinges, the display frame and the presence of the service insert. The station register lists stock counts independently of temporary exercise labels. This excerpt includes an administrative note about leaving the gate in its original position after moving test equipment. The next section describes the live receiving procedure.\n\nA live Clover receiving cart accepts certified cases until 15:45 on service days. Large cases wait on the marked landing. Demo carts stop at 16:30, outside the live process.",
+    "quai-procedure": "Cahier de préparation du quai Églantier. Au début de chaque séance de formation, le responsable attribue des plateaux vides et vérifie la présence des panneaux de circulation. Les panneaux gris sont rangés dans la première armoire. Le matériel de démonstration n’entre pas dans le relevé des arrivées. La liste des outils doit être signée avant leur déplacement. Pour consigner un objet manquant, noter sa couleur, son aspect et son numéro de série sur la feuille prévue à cet effet. Le personnel relève le nombre de chariots et remet la barrière en place à la fin de la séance. Les visiteurs restent dans la zone marquée au sol. Les armoires ouvertes doivent être refermées avant le changement d’équipe. Les informations de maintenance mensuelle ont leur propre registre. Les anciennes feuilles vierges sont retirées des tabliers. La section suivante précise les démarches qui s’appliquent aux colis réels arrivant au quai après le dernier tour de formation.\n\nSeule l’équipe Nacre peut ouvrir un colis sensible arrivé au quai Églantier. La règle s’applique après la réception par le guichet.",
+    "quai-registre": "Cahier de suivi des fournitures du réseau Églantier. Les exemplaires de démonstration sont remis à l’accueil. Le lot de formulaires vierges est inventorié à la clôture de la semaine, avec les stylos et les étiquettes temporaires. Tout déplacement d’un classeur doit être noté sur la fiche de rangement réservée aux consommables. Les équipes renseignent un total séparé pour les feuilles utilisées au cours d’un exercice. Le local d’archives est identifié par le dessin d’un tiroir sur la porte. Le personnel rapproche les références du stock de la liste imprimée dans le couloir. Les cartes affichées près des armoires indiquent les rayons ouverts. Utiliser des pochettes sombres pour les formulaires déjà contrôlés puis placer les exemplaires inutilisés sur l’étagère basse. Le tableau de formation reste disponible pour la prochaine séance. La procédure active décrite ci-dessous s’applique à la réception des colis sensibles.\n\nPour un colis sensible du quai Églantier, consigner chaque ouverture dans le registre Osmose. Les matériels de formation ont un registre distinct."
+  },
+  "questions": [
+    {
+      "id": "long-en-cutoff",
+      "question": "What is the cutoff on service days for certified cases on the live Clover receiving cart?",
+      "expected_status": "answered",
+      "expected_facts": [
+        "15:45 on service days",
+        "exclude demo cutoff"
+      ],
+      "required_sources": [
+        "E1"
+      ],
+      "selected_windows": [
+        {
+          "document": "clover-procedure",
+          "chunk": 2,
+          "start": 850,
+          "end": 1142,
+          "sha256": "6a6cf3f19907f367046dd086abe8b80773ccefd16a52046baae444307cf596f3"
+        }
+      ],
+      "context": [
+        "e gate in its original position after moving test equipment. The next section describes the live receiving procedure.\n\nA live Clover receiving cart accepts certified cases until 15:45 on service days. Large cases wait on the marked landing. Demo carts stop at 16:30, outside the live process."
+      ]
+    },
+    {
+      "id": "long-fr-multi",
+      "question": "Quelle équipe peut ouvrir un colis sensible du quai Églantier, et dans quel registre faut-il le noter ?",
+      "expected_status": "answered",
+      "expected_facts": [
+        "équipe Nacre",
+        "registre Osmose"
+      ],
+      "required_sources": [
+        "E1",
+        "E2"
+      ],
+      "selected_windows": [
+        {
+          "document": "quai-procedure",
+          "chunk": 2,
+          "start": 850,
+          "end": 1092,
+          "sha256": "93df61adf194df0c1c2c7c2e8c2bb81ae66642dedd5c228619d7fa294ffa61dd"
+        },
+        {
+          "document": "quai-registre",
+          "chunk": 2,
+          "start": 850,
+          "end": 1076,
+          "sha256": "66da6d9a48f0da72014a3c1285ff30d82dd9d1293f5ee3be1cd478201cb6d41f"
+        }
+      ],
+      "context": [
+        "e précise les démarches qui s’appliquent aux colis réels arrivant au quai après le dernier tour de formation.\n\nSeule l’équipe Nacre peut ouvrir un colis sensible arrivé au quai Églantier. La règle s’applique après la réception par le guichet.",
+        "édure active décrite ci-dessous s’applique à la réception des colis sensibles.\n\nPour un colis sensible du quai Églantier, consigner chaque ouverture dans le registre Osmose. Les matériels de formation ont un registre distinct."
+      ]
+    }
+  ]
+}

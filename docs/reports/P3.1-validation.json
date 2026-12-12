@@ -1,0 +1,481 @@
+{
+  "starting_checkpoint": "da782d17df40ca56ae79814468b3167158d35992",
+  "status": "blocked",
+  "backend_original": {
+    "passed": 540,
+    "failed": 0,
+    "skipped": 0,
+    "approved_identities_exact": 540,
+    "real_postgresql": 393,
+    "standalone_model": 2
+  },
+  "prototype_contract": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+  },
+  "frontend_original": {
+    "passed": 108,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser_original": {
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "suites": {
+      "auth": {
+        "startTime": "2026-12-12T17:51:15.521Z",
+        "duration": 8693.197,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "binary": {
+        "startTime": "2026-12-12T17:52:01.465Z",
+        "duration": 7838.976000000001,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "documents": {
+        "startTime": "2026-12-12T17:51:40.122Z",
+        "duration": 11168.255000000001,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "embedding": {
+        "startTime": "2026-12-12T17:52:21.401Z",
+        "duration": 58734.484,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "extraction": {
+        "startTime": "2026-12-12T17:51:51.580Z",
+        "duration": 9580.894,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "retrieval": {
+        "startTime": "2026-12-12T17:53:20.467Z",
+        "duration": 10466.946,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "search": {
+        "startTime": "2026-12-12T17:52:09.592Z",
+        "duration": 11520.295,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "workspaces": {
+        "startTime": "2026-12-12T17:51:24.519Z",
+        "duration": 15287.799,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  },
+  "exact_gates": {
+    "foundation": 9,
+    "auth": 60,
+    "tenant": 65,
+    "documents": 80,
+    "extraction": 54,
+    "binary": 21,
+    "index": 67,
+    "queue": 16,
+    "model": 10,
+    "retrieval": 11,
+    "retrieval-model": 2
+  },
+  "preservation": {
+    "main_schema": "0008_embedding_worker",
+    "main_table_fingerprints_equal": 11,
+    "fixture_revision": "0010_semantic_visibility",
+    "db_and_browser_state_removed": true,
+    "earlier_frozen_paths_unchanged": true
+  },
+  "checks": [
+    {
+      "name": "fixture-migration-downgrade",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python -m alembic downgrade 0008_embedding_worker",
+      "exit_code": 0,
+      "seconds": 0.309
+    },
+    {
+      "name": "fixture-migration-upgrade",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python -m alembic upgrade head",
+      "exit_code": 0,
+      "seconds": 0.277
+    },
+    {
+      "name": "check_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_database.py",
+      "exit_code": 0,
+      "seconds": 0.235
+    },
+    {
+      "name": "check_auth_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_auth_database.py",
+      "exit_code": 0,
+      "seconds": 0.532
+    },
+    {
+      "name": "check_tenant_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_tenant_database.py",
+      "exit_code": 0,
+      "seconds": 0.222
+    },
+    {
+      "name": "check_document_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_document_database.py",
+      "exit_code": 0,
+      "seconds": 0.219
+    },
+    {
+      "name": "check_extraction_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_extraction_database.py",
+      "exit_code": 0,
+      "seconds": 0.229
+    },
+    {
+      "name": "check_index_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_index_database.py",
+      "exit_code": 0,
+      "seconds": 0.233
+    },
+    {
+      "name": "check_embedding_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_embedding_database.py",
+      "exit_code": 0,
+      "seconds": 0.143
+    },
+    {
+      "name": "backend",
+      "command": "EVIDOC_FOUNDATION_USE_FIXTURE=1 EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_EXTRACTION_TESTS=1 EVIDOC_RUN_BINARY_TESTS=1 EVIDOC_RUN_INDEX_TESTS=1 EVIDOC_RUN_EMBEDDING_TESTS=1 EVIDOC_RUN_REAL_MODEL=1 .venv/bin/python -m pytest --tb=short --junitxml=.cache/p3.1/regression/backend.xml",
+      "exit_code": 0,
+      "seconds": 285.767
+    },
+    {
+      "name": "check_integration",
+      "command": "EVIDOC_FOUNDATION_USE_FIXTURE=1 .venv/bin/python scripts/check_integration.py",
+      "exit_code": 0,
+      "seconds": 0.529
+    },
+    {
+      "name": "check_auth_integration",
+      "command": ".venv/bin/python scripts/check_auth_integration.py",
+      "exit_code": 0,
+      "seconds": 28.35
+    },
+    {
+      "name": "check_tenant_integration",
+      "command": ".venv/bin/python scripts/check_tenant_integration.py",
+      "exit_code": 0,
+      "seconds": 15.738
+    },
+    {
+      "name": "check_document_integration",
+      "command": ".venv/bin/python scripts/check_document_integration.py",
+      "exit_code": 0,
+      "seconds": 40.966
+    },
+    {
+      "name": "check_extraction_integration",
+      "command": ".venv/bin/python scripts/check_extraction_integration.py",
+      "exit_code": 0,
+      "seconds": 33.53
+    },
+    {
+      "name": "check_binary_integration",
+      "command": ".venv/bin/python scripts/check_binary_integration.py",
+      "exit_code": 0,
+      "seconds": 15.154
+    },
+    {
+      "name": "check_index_integration",
+      "command": ".venv/bin/python scripts/check_index_integration.py",
+      "exit_code": 0,
+      "seconds": 49.675
+    },
+    {
+      "name": "queue-gate",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py queue",
+      "exit_code": 0,
+      "seconds": 13.124
+    },
+    {
+      "name": "model-gate",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py model",
+      "exit_code": 0,
+      "seconds": 56.221
+    },
+    {
+      "name": "retrieval-gate",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py retrieval",
+      "exit_code": 0,
+      "seconds": 9.523
+    },
+    {
+      "name": "retrieval-model-gate",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py retrieval-model",
+      "exit_code": 0,
+      "seconds": 23.894
+    },
+    {
+      "name": "prepare_browser_identity",
+      "command": ".venv/bin/python scripts/prepare_browser_identity.py",
+      "exit_code": 0,
+      "seconds": 0.923
+    },
+    {
+      "name": "prepare_workspace_browser",
+      "command": ".venv/bin/python scripts/prepare_workspace_browser.py",
+      "exit_code": 0,
+      "seconds": 0.474
+    },
+    {
+      "name": "chrome",
+      "command": "PATH=~/.nvm/versions/node/v24.16.0/bin:$PATH PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix frontend run test:browser",
+      "exit_code": 0,
+      "seconds": 135.969
+    },
+    {
+      "name": "frontend",
+      "command": "PATH=~/.nvm/versions/node/v24.16.0/bin:$PATH PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix frontend test -- --reporter=json --outputFile=~/Evidoc/.cache/p3.1/regression/frontend-final.json",
+      "exit_code": 0,
+      "seconds": 2.868
+    },
+    {
+      "name": "typescript",
+      "command": "PATH=~/.nvm/versions/node/v24.16.0/bin:$PATH PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix frontend run typecheck",
+      "exit_code": 0,
+      "seconds": 0.344
+    },
+    {
+      "name": "build",
+      "command": "PATH=~/.nvm/versions/node/v24.16.0/bin:$PATH PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix frontend run build",
+      "exit_code": 0,
+      "seconds": 0.717
+    },
+    {
+      "name": "ruff",
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0,
+      "seconds": 0.011
+    },
+    {
+      "name": "format",
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0,
+      "seconds": 0.01
+    },
+    {
+      "name": "mypy",
+      "command": ".venv/bin/mypy",
+      "exit_code": 0,
+      "seconds": 0.19
+    },
+    {
+      "name": "local-postgres-unprivileged-default-sandbox",
+      "command": "pg_isready -h 127.0.0.1 -p 55432 -t 2",
+      "exit_code": 2,
+      "result": "Default sandbox produced no response; same command accepted connections on the sanctioned host path."
+    },
+    {
+      "name": "local-postgres-host",
+      "command": "pg_isready -h 127.0.0.1 -p 55432 -t 2",
+      "exit_code": 0
+    },
+    {
+      "name": "fixture-create",
+      "command": ".venv/bin/python scripts/auth_test_database.py create",
+      "exit_code": 0
+    },
+    {
+      "name": "primary-weight-sha",
+      "command": "sha256sum .cache/p3.1/model/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "exit_code": 0
+    },
+    {
+      "name": "pinned-runtime-fetch",
+      "command": "git -C .cache/p3.1/llama-source fetch --depth=1 https://github.com/ggml-org/llama.cpp.git 1579b02545274244eb159d204218d8dfab37baf0",
+      "exit_code": 0
+    },
+    {
+      "name": "runtime-configure",
+      "command": "cmake -S .cache/p3.1/llama-source -B .cache/p3.1/llama-build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DLLAMA_BUILD_COMMON=OFF -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_TOOLS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_CURL=OFF -DGGML_OPENMP=OFF -DGGML_RPC=OFF -DGGML_CUDA=OFF -DGGML_VULKAN=OFF -DGGML_NATIVE=ON",
+      "exit_code": 0
+    },
+    {
+      "name": "runtime-library-build",
+      "command": "cmake --build .cache/p3.1/llama-build --target llama -j4",
+      "exit_code": 0
+    },
+    {
+      "name": "initial-native-compile",
+      "command": "g++ -std=c++17 -O2 -Wall -Wextra -Werror -I.cache/p3.1/llama-source/include -I.cache/p3.1/llama-source/ggml/include -c backend/native/generation.cpp -o .cache/p3.1/generation.o",
+      "exit_code": 1,
+      "result": "Pinned C API marks old decode entry points deprecated. Switched to the extended batch API."
+    },
+    {
+      "name": "native-compile",
+      "command": "g++ -std=c++17 -O2 -Wall -Wextra -Werror -I.cache/p3.1/llama-source/include -I.cache/p3.1/llama-source/ggml/include -c backend/native/generation.cpp -o .cache/p3.1/generation.o",
+      "exit_code": 0
+    },
+    {
+      "name": "native-link-initial",
+      "command": "g++ .cache/p3.1/generation.o -Wl,--start-group .cache/p3.1/llama-build/src/libllama.a .cache/p3.1/llama-build/ggml/src/libggml.a .cache/p3.1/llama-build/ggml/src/libggml-cpu.a .cache/p3.1/llama-build/ggml/src/libggml-base.a -Wl,--end-group -pthread -ldl -l:libseccomp.so.2 -o .cache/p3.1/evidoc-generate",
+      "exit_code": 0
+    },
+    {
+      "name": "native-link-both-models",
+      "command": "g++ .cache/p3.1/generation.o -Wl,--start-group .cache/p3.1/llama-build/src/libllama.a .cache/p3.1/llama-build/ggml/src/libggml.a .cache/p3.1/llama-build/ggml/src/libggml-cpu.a .cache/p3.1/llama-build/ggml/src/libggml-base.a -Wl,--end-group -pthread -ldl -l:libseccomp.so.2 -o .cache/p3.1/evidoc-generate-qwen3",
+      "exit_code": 0
+    },
+    {
+      "name": "build-intermediate-cleanup",
+      "command": "cmake --build .cache/p3.1/llama-build --target clean",
+      "exit_code": 0
+    },
+    {
+      "name": "qwen25-recipe-1",
+      "command": ".venv/bin/python scripts/probe_generation.py --executable .cache/p3.1/evidoc-generate --model .cache/p3.1/model/qwen2.5-1.5b-instruct-q4_k_m.gguf --output .cache/p3.1/smoke-1.json",
+      "exit_code": 0,
+      "result": "Measurement completed. See fictional results for semantic and structural failures."
+    },
+    {
+      "name": "qwen25-recipe-2",
+      "command": ".venv/bin/python scripts/probe_generation.py --recipe 2 --executable .cache/p3.1/evidoc-generate --model .cache/p3.1/model/qwen2.5-1.5b-instruct-q4_k_m.gguf --output .cache/p3.1/smoke-2.json",
+      "exit_code": 0,
+      "result": "Measurement completed. See fictional results for semantic and structural failures."
+    },
+    {
+      "name": "qwen25-recipe-3",
+      "command": ".venv/bin/python scripts/probe_generation.py --recipe 3 --executable .cache/p3.1/evidoc-generate --model .cache/p3.1/model/qwen2.5-1.5b-instruct-q4_k_m.gguf --output .cache/p3.1/smoke-3.json",
+      "exit_code": 0,
+      "result": "Measurement completed. See fictional results for semantic and structural failures."
+    },
+    {
+      "name": "qwen25-long",
+      "command": ".venv/bin/python scripts/probe_generation.py --profile qwen25 --recipe 1 --cases evals/p3_1/feasibility/long-cases.json --executable .cache/p3.1/evidoc-generate-qwen3 --model .cache/p3.1/model/qwen2.5-1.5b-instruct-q4_k_m.gguf --output .cache/p3.1/smoke-long-qwen25.json",
+      "exit_code": 0
+    },
+    {
+      "name": "contention-initial",
+      "command": ".venv/bin/python scripts/probe_generation_contention.py --executable .cache/p3.1/evidoc-generate --model .cache/p3.1/model/qwen2.5-1.5b-instruct-q4_k_m.gguf --output .cache/p3.1/contention.json",
+      "exit_code": 1,
+      "result": "Existing Semantic endpoint returned 415 because the harness lacked the required exact content type."
+    },
+    {
+      "name": "contention-corrected",
+      "command": ".venv/bin/python scripts/probe_generation_contention.py --executable .cache/p3.1/evidoc-generate --model .cache/p3.1/model/qwen2.5-1.5b-instruct-q4_k_m.gguf --output .cache/p3.1/contention.json",
+      "exit_code": 0,
+      "result": "Real E5 load, fixture Semantic API and offline Qwen2.5. Cancellation/deadline probes reaped the child."
+    },
+    {
+      "name": "qwen3-first-transfer",
+      "command": "curl -fLsS --retry 1 --max-time 280 https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf -o .cache/p3.1/model/Qwen3-1.7B-Q8_0.gguf.part",
+      "exit_code": 28,
+      "result": "First transfer timed out. Automatic retry was stopped and partial bytes were resumed."
+    },
+    {
+      "name": "qwen3-resumed-transfer",
+      "command": "curl -fLsS -C - --max-time 480 https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf -o .cache/p3.1/model/Qwen3-1.7B-Q8_0.gguf.part",
+      "exit_code": 0
+    },
+    {
+      "name": "qwen3-weight-sha",
+      "command": "printf '%s  %s\\n' '061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a' '.cache/p3.1/model/Qwen3-1.7B-Q8_0.gguf.part' | sha256sum -c -",
+      "exit_code": 0
+    },
+    {
+      "name": "qwen3-startup-initial",
+      "command": ".venv/bin/python scripts/probe_generation.py --profile qwen3 --recipe 1 --executable .cache/p3.1/evidoc-generate-qwen3 --model .cache/p3.1/model/Qwen3-1.7B-Q8_0.gguf --output .cache/p3.1/smoke-qwen3.json",
+      "exit_code": 1,
+      "result": "Failed closed on the template hash. The publisher GGUF contained a template differing from the separate tokenizer config; re-read only the digest-qualified model and reviewed the difference."
+    },
+    {
+      "name": "qwen3-recipe-1",
+      "command": ".venv/bin/python scripts/probe_generation.py --profile qwen3 --recipe 1 --executable .cache/p3.1/evidoc-generate-qwen3 --model .cache/p3.1/model/Qwen3-1.7B-Q8_0.gguf --output .cache/p3.1/smoke-qwen3.json",
+      "exit_code": 0,
+      "result": "Measurement completed. The partial and French answers contained material unsupported claims."
+    },
+    {
+      "name": "qwen3-long",
+      "command": ".venv/bin/python scripts/probe_generation.py --profile qwen3 --recipe 1 --cases evals/p3_1/feasibility/long-cases.json --executable .cache/p3.1/evidoc-generate-qwen3 --model .cache/p3.1/model/Qwen3-1.7B-Q8_0.gguf --output .cache/p3.1/smoke-long-qwen3.json",
+      "exit_code": 0
+    },
+    {
+      "name": "offline-contract",
+      "command": ".venv/bin/python -m pytest -q backend/tests/test_generation_probe.py",
+      "exit_code": 0
+    },
+    {
+      "name": "docs",
+      "command": ".venv/bin/python scripts/check_docs.py",
+      "exit_code": 0
+    },
+    {
+      "name": "secret-source-scan",
+      "command": ".venv/bin/python scripts/check_secrets.py",
+      "exit_code": 0
+    },
+    {
+      "name": "browser-storage-cleanup",
+      "command": ".venv/bin/python scripts/cleanup_document_browser.py",
+      "exit_code": 0,
+      "result": "19 generated fixture blobs removed."
+    },
+    {
+      "name": "database-fixture-cleanup",
+      "command": ".venv/bin/python scripts/auth_test_database.py drop",
+      "exit_code": 0
+    },
+    {
+      "name": "main-table-fingerprints",
+      "command": "cmp -s .cache/p3.1/main-before.json .cache/p3.1/main-after.json",
+      "exit_code": 0,
+      "result": "Same 11 table fingerprints, main still at 0008_embedding_worker. Inputs came from the guarded local read-only catalog snapshot."
+    },
+    {
+      "name": "fixture-ports",
+      "command": "ss -H -ltn '( sport = :15173 or sport = :18000 )'",
+      "exit_code": 0,
+      "result": "No local listening fixture ports."
+    },
+    {
+      "name": "prior-artifacts-unchanged",
+      "command": "git diff --exit-code da782d1 -- evals/p2_3a evals/p2_3b evals/p2_3b_2 docs/reports/P2.3b.2-held-out-v2.json",
+      "exit_code": 0
+    }
+  ],
+  "fictional_artifact_sha256": {
+    "evals/p3_1/feasibility/cases.json": "422abde035144eaca3f7ae022d7a9f082e9a9ab709a681d74be0daa452e58d71",
+    "evals/p3_1/feasibility/long-cases.json": "554610567bdbb3b14add5311ba35cfb6ca3c1ee58cc207a70899644b2d3b35a6",
+    "evals/p3_1/feasibility/results/qwen25-contention.json": "9bd8500df6966c17be1ab00c9a92232a2daec4d4c8ea2e1fde206d91709f9ce8",
+    "evals/p3_1/feasibility/results/qwen25-long.json": "d4a4668e56a8bb16538e63d0904926164f71a93451fae24e81956dd9e35eb1dc",
+    "evals/p3_1/feasibility/results/qwen25-recipe1.json": "fafe14d2e965c277d7bea4db03c4f860d4ead3d49f119693a780685cb2c5243a",
+    "evals/p3_1/feasibility/results/qwen25-recipe2.json": "aeb9e7541cb9ee2d3a03ee19ba1a6c0c90871ad692a049a8625790d895b5ff7f",
+    "evals/p3_1/feasibility/results/qwen25-recipe3.json": "6bf60c3a15f3af6fc0c13fccbd4434422b945c80ebecef9e9a69459cd0b47c09",
+    "evals/p3_1/feasibility/results/qwen3-long.json": "e96581f1de0275c49f8828e9ccac11c2239127ff500a8ada956ef0ecb2d6be34",
+    "evals/p3_1/feasibility/results/qwen3-recipe1.json": "c37b58bb805cd3384321814b29fe4de37125d59facaf9e933fbc145a20b95fe2"
+  },
+  "remote_github_actions": "NOT RUN"
+}
