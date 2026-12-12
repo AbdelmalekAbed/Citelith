@@ -11,7 +11,12 @@ def main() -> None:
     os.umask(0o077)
     secret_dir = ROOT / ".secrets"
     secret_dir.mkdir(mode=0o700, exist_ok=True)
-    for name in ("postgres_password", "migrator_password", "runtime_password"):
+    for name in (
+        "postgres_password",
+        "migrator_password",
+        "runtime_password",
+        "embedding_query_key",
+    ):
         path = secret_dir / name
         if not path.exists():
             with path.open("x") as handle:

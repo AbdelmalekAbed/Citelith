@@ -67,7 +67,10 @@ class Inference:
                             limit += size
         result: object = json.loads(collected[4:])
         if not isinstance(result, dict) or "error" in result:
-            raise ModelError("coverage_limit" if isinstance(result, dict) else "model_protocol")
+            code = result.get("error") if isinstance(result, dict) else None
+            if code in ("invalid_query", "coverage_limit"):
+                raise ModelError(code)
+            raise ModelError("model_protocol")
         return result
 
     def start(self) -> None:
@@ -116,6 +119,17 @@ class Inference:
             return self._exchange(len(raw).to_bytes(4) + raw, check, FRAME_SECONDS)
         except BaseException:
             self.close()
+            raise
+
+    def query(self, value: str, check: Callable[[], None], timeout: float) -> dict[str, Any]:
+        raw = json.dumps({"query": value}, ensure_ascii=False, separators=(",", ":")).encode()
+        if self.child is None or not 0 < len(raw) <= 4096:
+            raise ModelError("model_unavailable")
+        try:
+            return self._exchange(len(raw).to_bytes(4) + raw, check, timeout)
+        except BaseException as error:
+            if not isinstance(error, ModelError) or str(error) != "invalid_query":
+                self.close()
             raise
 
     def fictional_query(self, check: Callable[[], None]) -> float:

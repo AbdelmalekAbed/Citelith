@@ -25,7 +25,8 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from evidoc.embeddings.inference import Inference, ModelError
-from evidoc.embeddings.profile import DIMENSION, JOB_SECONDS, MAX_VECTORS, MAX_WINDOWS
+from evidoc.embeddings.profile import DIMENSION, IPC_CHUNKS, JOB_SECONDS, MAX_VECTORS, MAX_WINDOWS
+from evidoc.embeddings.query_ipc import QueryServer, serving
 
 WorkerConnection = psycopg.Connection[tuple[Any, ...]]
 
@@ -129,6 +130,8 @@ def process(
     stopping: threading.Event,
     *,
     probe: bool = False,
+    queries: QueryServer | None = None,
+    batch_chunks: int = IPC_CHUNKS,
 ) -> dict[str, object]:
     jid, token, count = claim
     began = monotonic()
@@ -160,7 +163,7 @@ def process(
         now = monotonic()
         batch = c.execute(
             "SELECT * FROM evidoc.embedding_batch(%s,%s,%s)", (jid, token, progress)
-        ).fetchall()
+        ).fetchall()[:batch_chunks]
         sql_seconds += monotonic() - now
         if not batch:
             raise StopWork("authority_lost")
@@ -192,6 +195,8 @@ def process(
         progress += len(batch)
         renew()
         c.execute("SELECT evidoc.embedding_signal('ready')")
+        if queries:
+            queries.dispatch(model, check)
     check()
     now = monotonic()
     # A disconnected worker cannot issue COMMIT after the server has finished this statement.
@@ -224,13 +229,34 @@ def serve(
     model: Inference,
     stopping: threading.Event,
     once: bool,
+    database: str,
     *,
     probe: bool = False,
+    batch_chunks: int = IPC_CHUNKS,
 ) -> int:
     if c.execute("SELECT pg_try_advisory_lock(881009,3)").fetchone() != (True,):
         print('{"state":"worker_lock_busy"}', flush=True)
         return 2
+    with serving(database, enabled=not once) as queries:
+        return work_loop(c, model, stopping, once, queries, probe=probe, batch_chunks=batch_chunks)
+
+
+def work_loop(
+    c: WorkerConnection,
+    model: Inference,
+    stopping: threading.Event,
+    once: bool,
+    queries: QueryServer | None,
+    *,
+    probe: bool,
+    batch_chunks: int,
+) -> int:
     started_at = monotonic()
+
+    def check() -> None:
+        if stopping.is_set():
+            raise StopWork("interrupted")
+
     try:
         while not stopping.is_set():
             if monotonic() - started_at >= 3600:
@@ -250,11 +276,27 @@ def serve(
             if row is None:
                 if once:
                     return 0
-                stopping.wait(0.5)
+                if queries:
+                    queries.wait()
+                    if not stopping.is_set():
+                        try:
+                            queries.dispatch(model, check)
+                        except StopWork:
+                            return 0
+                else:
+                    stopping.wait(0.5)
                 continue
             jid, token, count = row
             try:
-                evidence = process(c, model, (jid, token, count), stopping, probe=probe)
+                evidence = process(
+                    c,
+                    model,
+                    (jid, token, count),
+                    stopping,
+                    probe=probe,
+                    queries=queries,
+                    batch_chunks=batch_chunks,
+                )
             except (StopWork, ModelError, psycopg.Error, OSError, ValueError) as error:
                 code = (
                     str(error)
@@ -285,6 +327,9 @@ def main() -> int:
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--verify-model", action="store_true")
     parser.add_argument("--probe-fictional-query", action="store_true")
+    parser.add_argument(
+        "--benchmark-batch-chunks", type=int, choices=(4, IPC_CHUNKS), default=IPC_CHUNKS
+    )
     args = parser.parse_args()
     stopping = threading.Event()
 
@@ -309,12 +354,22 @@ def main() -> int:
             )
             return 0
         settings = WorkerSettings()
-        if args.probe_fictional_query and settings.environment != "test":
+        if (
+            args.probe_fictional_query or args.benchmark_batch_chunks != IPC_CHUNKS
+        ) and settings.environment != "test":
             raise ValueError("Fictional probes require an isolated test database")
         while not stopping.is_set():
             try:
                 with settings.connect() as c:
-                    return serve(c, model, stopping, args.once, probe=args.probe_fictional_query)
+                    return serve(
+                        c,
+                        model,
+                        stopping,
+                        args.once,
+                        settings.db_name,
+                        probe=args.probe_fictional_query,
+                        batch_chunks=args.benchmark_batch_chunks,
+                    )
             except psycopg.OperationalError:
                 print('{"state":"database_unavailable"}', flush=True)
                 if args.once:

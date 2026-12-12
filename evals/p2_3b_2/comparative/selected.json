@@ -1,0 +1,14 @@
+{
+  "lexical_default": true,
+  "hybrid": {
+    "rrf_constant": 60,
+    "candidates_per_channel": 10,
+    "selection_data": "frozen development families only",
+    "selection": "All four grid points tied. Retain the original constant and choose the smaller depth.",
+    "relevance_threshold": null
+  },
+  "fresh_held_out": {
+    "evaluated": false,
+    "required_authorization": "Independent review of annotation-review.md and explicit approval"
+  }
+}

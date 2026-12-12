@@ -9,7 +9,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 EXPECTED_CASES = frozenset(json.loads(Path(__file__).with_name("index_cases.json").read_text()))
-EXPECTED_INDEX_TESTS = 66
+EXPECTED_INDEX_TESTS = 67
 
 
 def index_results_passed(report: Path) -> bool:

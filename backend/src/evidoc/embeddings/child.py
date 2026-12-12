@@ -22,9 +22,11 @@ from evidoc.embeddings.profile import (  # noqa: E402
     DIMENSION,
     IPC_CHUNKS,
     MAX_FRAME,
+    MAX_TOKENS,
     MODEL,
     PROFILE,
 )
+from evidoc.embeddings.query_protocol import valid_query  # noqa: E402
 
 
 def verified(root: Path, name: str) -> bytes:
@@ -114,6 +116,21 @@ def run(root: Path, threads: int, parent: int) -> None:
             ids = encode("query: where are visitor badges collected?").ids
             infer((ids,))
             send({"seconds": monotonic() - started})
+            continue
+        if isinstance(data, dict) and set(data) == {"query"}:
+            value = data["query"]
+            if not isinstance(value, str) or not valid_query(value):
+                send({"error": "invalid_query"})
+                continue
+            started = monotonic()
+            ids = encode("query: " + value).ids
+            if not 1 <= len(ids) <= MAX_TOKENS:
+                send({"error": "invalid_query"})
+                continue
+            vector = infer((ids,))[0]
+            if not np.isfinite(vector).all():
+                raise ValueError("Invalid query vector")
+            send({"vector": vector.tolist(), "encode_ms": (monotonic() - started) * 1000})
             continue
         if (
             not isinstance(data, list)

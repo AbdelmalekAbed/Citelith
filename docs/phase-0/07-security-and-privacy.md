@@ -1,5 +1,9 @@
 # Evidoc — Security and privacy design
 
+## P2.3b.2 implementation note
+
+Current search applies restricted-role eligible parent sets before lexical or cosine ranking. Separate current source and job checks under document locks and session/membership revalidation close access before delivery. Local model RPC uses an owner-private same-host capability and a bounded single-query connection. Query and result history stay out of storage and application telemetry. Review the approved runtime trust boundary and remaining operations blockers in [the retrieval contract](../retrieval.md).
+
 ## P2.3b.1 implementation note
 
 Durable embedding jobs use a separate LOGIN with scoped fixed-path functions and a contained, credential-free native process. Current lease, session, writer authority and exact source generation govern plaintext page and vector publication access. Forced RLS denies deleted vector payloads and the existing operator cleanup redacts them before parent chunks. See the concrete [worker security and operation contract](../embedding-worker.md).

@@ -109,3 +109,34 @@ describe('intentional indexing (mock HTTP)',()=>{
     expect(screen.getByRole('button',{name:'Retry same indexing'})).toBeEnabled();
   });
 });
+
+describe('explicit ranked search modes (mock HTTP)', () => {
+  it('shows partial authorized coverage and semantic source coordinates', async () => {
+    const { fetch, inspect } = await setup([me(), csrf(), respond(200, {
+      items: [{ ...hit('Fictional source content'), score: -.02, representation: {
+        start: 852, end: 860, locations: [{kind:'line', number:3}],
+      } }],
+      requested_mode: 'semantic', executed_mode: 'semantic', state: 'searched',
+      coverage: { lexical_documents: 2, semantic_documents: 1 },
+    })]);
+    fireEvent.change(screen.getByLabelText('Search mode'), {target: {value: 'semantic'}});
+    submit();
+    await screen.findByText('Ranked semantic passages');
+    expect(screen.getByText('Semantic indexing covers 1 of 2 indexed documents.')).toBeVisible();
+    expect(JSON.parse((posts(fetch)[0][1] as RequestInit).body as string).mode).toBe('semantic');
+    expect(screen.getByText(/Matched interval 852–860/)).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Inspect source notes.txt' }));
+    expect(inspect).toHaveBeenCalledWith(doc.id, doc.version_id, 852);
+  });
+  it('distinguishes an unavailable model from an empty semantic index', async () => {
+    await setup([me(), csrf(), respond(503, {code: 'model_unavailable'}), csrf(), respond(200, {
+      items: [], requested_mode: 'hybrid', executed_mode: null, state: 'no_semantic_index',
+      coverage: { lexical_documents: 2, semantic_documents: 0 },
+    })]);
+    fireEvent.change(screen.getByLabelText('Search mode'), {target: {value: 'hybrid'}});
+    submit();
+    await screen.findByText('The local search model is unavailable.');
+    submit();
+    await screen.findByText('No documents have completed semantic indexing.');
+  });
+});

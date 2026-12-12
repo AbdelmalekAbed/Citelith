@@ -1,8 +1,12 @@
 # Local setup and verification
 
+## Current retrieval checkpoint
+
+The current API expects Alembic `0010_semantic_visibility`. Read [setup and reproduction](#p23b2-local-passage-retrieval) before starting the worker and API.
+
 ## P2.3b.1 worker
 
-Provision the restricted database role and apply migration 0008 before starting the current API. Embedding processing uses the separately started local worker. Follow the [worker and model guide](embedding-worker.md) for exact commands, pinned artifacts, cancellation, cleanup and CI prerequisites. The lexical workflow works without a running model.
+Provision the restricted database role and apply migrations through the current head. Embedding processing uses the separately started local worker. Follow the [worker and model guide](embedding-worker.md) for exact commands, pinned artifacts, cancellation, cleanup and CI prerequisites. The lexical workflow works without a running model.
 
 ## P2.3a local lexical baseline
 
@@ -61,7 +65,7 @@ uv run --no-sync python scripts/check_document_database.py
 uv run --no-sync python scripts/check_extraction_database.py
 ```
 
-Postgres publishes only to `127.0.0.1:55432`; local applications use that address. Database name is `evidoc`. The PostgreSQL 18 volume mounts the parent `/var/lib/postgresql` path. Container initialization creates the original owner/migrator/runtime roles, schemas and vector extension. The explicit offline provisioner adds restricted identity/NOLOGIN helper roles using the existing private bootstrap credential. Alembic applies0001_foundation through 0008_embedding_worker, creating reviewed identity, workspace/membership and document entities/helpers. P2.1 adds the offline restricted NOLOGIN cleanup role, without a new runtime credential. Initialization is one-time on an empty volume: restarting does not rotate passwords or rerun SQL. Do not delete a volume to repair a credential mismatch. Keep original credentials, or perform a separately reviewed rotation with the database administrator.
+Postgres publishes only to `127.0.0.1:55432`; local applications use that address. Database name is `evidoc`. The PostgreSQL 18 volume mounts the parent `/var/lib/postgresql` path. Container initialization creates the original owner/migrator/runtime roles, schemas and vector extension. The explicit offline provisioner adds restricted identity/NOLOGIN helper roles using the existing private bootstrap credential. Alembic applies `0001_foundation` through `0010_semantic_visibility`, creating reviewed identity, workspace/membership and document entities/helpers. P2.1 adds the offline restricted NOLOGIN cleanup role, without a new runtime credential. Initialization is one-time on an empty volume: restarting does not rotate passwords or rerun SQL. Do not delete a volume to repair a credential mismatch. Keep original credentials, or perform a separately reviewed rotation with the database administrator.
 
 The official container entrypoint starts with root bootstrap and drops to postgres. Our small wrapper reads owner-only role-secret files before that drop, since local Compose bind-backed secrets do not portably remap ownership. The sourced init script clears those transient variables after role provisioning. The running database now has the expected roles, schemas and extension; Codex verified them over TCP after user-operated startup. Do not set executable mode on `infra/postgres/init.sh`; it must remain sourced by the official entrypoint. Do not enable shell tracing or SQL statement logging during secret provisioning.
 
@@ -81,7 +85,7 @@ Terminal 2, repository root:
 npm --prefix frontend run dev
 ```
 
-Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic 0008_embedding_worker revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
+Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic `0010_semantic_visibility` revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
 
 Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For an intentional development identity and isolated real-browser checks, follow the frontend/browser guide above. The selected-workspace UI retains originals and adds intentional extraction/line preview. Browser fixtures and five fresh-server suites (auth/workspaces/documents/extraction/binary) use real PostgreSQL and isolated private storage; details are in the extraction guide. No member administration or RAG.
 
@@ -103,6 +107,8 @@ uv run --no-sync python scripts/check_binary_integration.py
 uv run --no-sync python scripts/check_index_integration.py
 uv run --no-sync python scripts/check_embedding_integration.py queue
 uv run --no-sync python scripts/check_embedding_integration.py model
+uv run --no-sync python scripts/check_embedding_integration.py retrieval
+uv run --no-sync python scripts/check_embedding_integration.py retrieval-model
 uv run --no-sync python scripts/check_embedding_database.py
 uv run --no-sync python scripts/check_integration.py
 uv run --no-sync python scripts/check_database.py
@@ -115,7 +121,7 @@ python3 scripts/check_docs.py
 python3 scripts/check_secrets.py
 ```
 
-Without opt-in flags pytest skips integration suites. The unit-only selector deliberately deselects them. Use the complete opt-in command and the seven historical plus two embedding gates for local acceptance. Each real test failure stops acceptance, including missing PostgreSQL or an invalid recorded fixture. The checks use genuine PostgreSQL and private test storage. Frontend unit/component tests use synthetic HTTP responses. The Chrome runner uses actual servers, and the local gates are separate from remote GitHub Actions. Continue to the browser workflow below before removing the recorded fixture. The historical P1.1 persistence probe is separate from P2.3a verification; do not run the optional restart probe for this milestone.
+Without opt-in flags pytest skips integration suites. The unit-only selector deliberately deselects them. Use the complete opt-in command and the seven historical plus the two worker and two retrieval gates for local acceptance. Each real test failure stops acceptance, including missing PostgreSQL or an invalid recorded fixture. The checks use genuine PostgreSQL and private test storage. Frontend unit/component tests use synthetic HTTP responses. The Chrome runner uses actual servers, and the local gates are separate from remote GitHub Actions. Continue to the browser workflow below before removing the recorded fixture. The historical P1.1 persistence probe is separate from P2.3a verification; do not run the optional restart probe for this milestone.
 
 ### Persistence when Docker requires user-operated sudo
 
@@ -215,3 +221,25 @@ The browser runner preserves the20 approved journeys and adds3 real lexical jour
 Existing offline `scripts/reconcile_documents.py --limit 100` additionally reports indexes_recovered/indexes_purged and redacts chunks/lexemes before extraction payload/original purge. It must be run intentionally by the operator, not by the API or a scheduler. No immediate WAL/backup/media erasure is claimed. Keep fixture credentials private through source/staged secret scans, then use the guarded browser-storage cleanup/database drop commands above. Do not remove unrelated main originals or volumes.
 
 Manual browser check: sign in, select/create a workspace, upload a fictional supported file, explicitly extract and index it, search for an actual term, inspect source coordinates/preview, delete it and verify empty results. Verify a Member can search but cannot index, a foreign identity gets no content, and switching workspace/signing out conceals prior results. Queries/content must stay out of URL and browser storage. No chatbot or generated answers are present.
+
+### P2.3b.2 local passage retrieval
+
+Initialize the local query capability with `.venv/bin/python scripts/init_local.py`. Existing credentials are reused. On the recorded disposable database, migrate through Alembic head and run the restricted catalog and PostgreSQL gates before selecting a rollout. The application expects `0010_semantic_visibility`. Apply the ordinary `alembic upgrade head` command to your configured local application database when you are ready to run this checkpoint. Back up local application data following your existing procedure. The new migrations update read policies only. They preserve original and derived data.
+
+Use the [local worker guide](embedding-worker.md) and [search modes and errors](retrieval.md). In the browser, index two fictional documents and publish embeddings for one. Search with each explicit mode and inspect the actual source. Confirm the coverage shows one of two, and that stopping the owned worker leaves lexical search available. Delete an indexed source from the application and confirm search conceals its results.
+
+The recorded database must be the only target of fixture code. With the pinned offline model present, reproduce the lexical, scheduling and comparative reports in a fresh output location. Run these commands sequentially because the suites share the fixture.
+
+```bash
+.venv/bin/python scripts/auth_test_database.py create
+.venv/bin/python scripts/measure_lexical_recovery.py --output .cache/lexical-recovery --equivalence
+.venv/bin/python scripts/evaluate_lexical.py --compare-baseline --output .cache/lexical-regression.json
+.venv/bin/python scripts/measure_retrieval_contention.py --output .cache/retrieval-contention
+.venv/bin/python scripts/evaluate_retrieval.py historical --output .cache/historical-retrieval.json
+.venv/bin/python scripts/evaluate_retrieval.py development --output .cache/development-retrieval.json
+.venv/bin/python scripts/check_embedding_integration.py retrieval
+.venv/bin/python scripts/check_embedding_integration.py retrieval-model
+.venv/bin/python scripts/auth_test_database.py drop
+```
+
+Read the [evaluation manifest and annotation review](../evals/p2_3b_2/comparative/annotation-review.md) before any fresh held-out work. The current evaluation CLI only exposes the historical and development runs. GitHub Actions execution is a separate check from the local commands above.

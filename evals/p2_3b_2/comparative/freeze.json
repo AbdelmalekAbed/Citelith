@@ -1,0 +1,33 @@
+{
+  "purpose": "Fictional source intervals with development-only comparative execution",
+  "files": {
+    "annotation-review.md": "3d534df17dd69060097238732c07df269823e72248564389e5306470a3dc1359",
+    "corpus.json": "1047b5c6373c1ad20935306af2c1b434f7fe90e9c1b2c49d2600bd3d21b4a074",
+    "corpus/aviary-1.pdf": "76ffec20e8e8980fd2221426d1acfcddac0c2167caac5aea55fc69d167f2b178",
+    "corpus/aviary-2.txt": "b00d7ddf29d29b6d6c89bcf0c747ceb07387d744824c763d3a3fc34ae76a6dbb",
+    "corpus/aviary-3.md": "d1140a8f259c2705f51207a6ea0d277cd393e396ba12517b05b6a480655be95f",
+    "corpus/cartotheque-1.txt": "9c0be95f12287974256e8d6511dc0dcf679c7ede7a63b56ce7d8fce23f0a56c2",
+    "corpus/cartotheque-2.pdf": "3970456b174146831339f7266d8bcbf68325b63d67b2545df3c7c0fffb8099d5",
+    "corpus/cartotheque-3.md": "d865d68436f4b8024582f1c745ec30e728bc657c371f7ef0162be964fc550e41",
+    "corpus/cave-1.md": "9bea6d08a32d035df9a4a62be9e7b162944b03b418ac77fd7a1ef3b9f35f1d78",
+    "corpus/cave-2.docx": "891ffffbc0f6ace70384563fb207ce81886b6597fdfd935560a9fe59f137049a",
+    "corpus/cave-3.txt": "1dbd944f00544ad39bc8ca9eaddb8110654edccea889b1bd771f8d32fb1baed3",
+    "corpus/ceramics-1.docx": "4a880aa4f265f208014c124d641fb85c6bfe27e2257bf00bca85ea73e7978a38",
+    "corpus/ceramics-2.md": "ce39a35022aef0e179933ad11af88731f72309e49d71f67b701c409ad62e79dc",
+    "corpus/ceramics-3.pdf": "5067a70e7af86ea777cf686d1846b1826cb9b37a9e84d5cbdf328af9bb38f750",
+    "corpus/ferry-1.pdf": "8366e61e53c052a55c78ff40782b7442202f01ae21f140ae62c6574422b41bf6",
+    "corpus/ferry-2.txt": "342555c74efb33ed861f828b04d84b8b680ff60dab2d796e126414fd5d589c65",
+    "corpus/ferry-3.docx": "85208fa71ee6ab4081f7aef5fea94b1c53cc6b629b30fb8b5e21dda4e9ec5adc",
+    "corpus/moulin-1.txt": "d8ec2f3dd7a605c671c09def294fafcfa243e8bceffe3df329a13a3e0010c0ea",
+    "corpus/moulin-2.docx": "30447d8098fe0e6acd30726532128e2f18ca7857b1b3a1ac0777a5605c5fe65b",
+    "corpus/moulin-3.pdf": "80e0cacffffb4864a06fb0f7fca7ebc7fa373d8f2e1d08c30400c2e2cacf4d2c",
+    "corpus/observatory-1.md": "4f4127c1419b7d300f824233f29a22a6422071e3529a35562e488e92af134497",
+    "corpus/observatory-2.txt": "964f07b17c7aae4a7f34d34028c4ae4656351200ac584156f7a199b83d8f9f10",
+    "corpus/observatory-3.docx": "af15c7a26577855b20ce00d1f243461c268d62d6ce84edbb6f3625e1bf7f11cb",
+    "corpus/serre-1.docx": "17f3dd9335cf85b80f4b5e5f21d2bb8511b68bb86b4db71c99f977ca6607cfc3",
+    "corpus/serre-2.pdf": "7b665a8de969f4397d350045f456cd21775546a0cedbb434e258198a0ee6d29d",
+    "corpus/serre-3.txt": "e9cd9c544c59d61a6fe16d17f6aca2f476b31ea65a2ee82d22091b63b0e375f0",
+    "labels.json": "f3b54a6cabee67801462262fb320893f3a49d2852251aa8c362a87eb3183f865",
+    "queries.json": "a1abaa1ef60a9c329008b82ec201afe774d08db86f93aa1f2dd5ff6a7d4a6298"
+  }
+}

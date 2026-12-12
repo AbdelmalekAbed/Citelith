@@ -1,0 +1,404 @@
+{
+  "starting_commit": "39827bee12c37eca4b1380c01dcb91988071d646",
+  "fixture_revision": "0010_semantic_visibility",
+  "status": "awaiting_independent_annotation_review",
+  "backend": {
+    "passed": 540,
+    "failed": 0,
+    "skipped": 0,
+    "actual_postgresql": 393,
+    "standalone_actual_model": 2,
+    "unit": 145,
+    "approved_case_identities_retained": 524
+  },
+  "frontend": {
+    "passed": 108,
+    "failed": 0,
+    "skipped": 0,
+    "method": "mock HTTP component/unit"
+  },
+  "chrome": {
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "approved_case_identities_retained": 25,
+    "suites": {
+      "auth": {
+        "expected": 6,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration": 7224.903
+      },
+      "binary": {
+        "expected": 3,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration": 6853.715
+      },
+      "documents": {
+        "expected": 4,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration": 8936.477
+      },
+      "embedding": {
+        "expected": 2,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration": 58607.545999999995
+      },
+      "extraction": {
+        "expected": 3,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration": 7752.182000000001
+      },
+      "retrieval": {
+        "expected": 2,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration": 11467.025
+      },
+      "search": {
+        "expected": 3,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration": 10174.680999999999
+      },
+      "workspaces": {
+        "expected": 4,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration": 11491.257
+      }
+    }
+  },
+  "local_fixture_http_status": {
+    "18000/live": 200,
+    "18000/ready": 200,
+    "15173/live": 200,
+    "15173/ready": 200
+  },
+  "required_exact_gates": {
+    "foundation": 9,
+    "auth": 60,
+    "tenant": 65,
+    "documents": 80,
+    "extraction": 54,
+    "binary": 21,
+    "index": 67,
+    "queue": 16,
+    "model": 10,
+    "retrieval": 11,
+    "retrieval-model": 2
+  },
+  "preservation": {
+    "main_migration": "0008_embedding_worker",
+    "table_fingerprints_equal": 11,
+    "main_originals_verified": 1,
+    "fixture_dropped": true,
+    "browser_fixture_blobs_removed": 38,
+    "previous_frozen_artifacts_byte_identical": true
+  },
+  "not_run": {
+    "fresh_held_out": "independent annotation approval pending",
+    "remote_github_actions": "not started",
+    "docker_restart": "not part of this milestone"
+  },
+  "disclosed_attempts": [
+    "A first lexical run missed the active interval on a very short job. Fixed the polling and preserved shorter-job sample counts.",
+    "A grouped-only lexical candidate retained repeated parent filtering and timeouts. Replaced the repeating profile join with a materialized parent set.",
+    "The frozen regression was interrupted during the original diagnostic. Recreated only the recorded fixture and disabled JIT for exact-row comparisons.",
+    "One lexical gate manifest omitted the fully qualified name of a passing test. Corrected the manifest and reran all 67.",
+    "Two initial retrieval tests used inconsistent fixture transitions. Set the archive timestamp and guarded the stale-generation injection.",
+    "The first four/eight calibration attempted duplicate upload in one workspace. The final calibration uses equal inputs in separate authorized workspaces.",
+    "The first full suite had one expected local bootstrap file-count assertion to update for the IPC capability key.",
+    "The first Chrome run consumed its original workspace CSRF bootstrap rate allowance in the combined suite. Split worker and retrieval suites into separate API lifetimes and reselected Hybrid after the deliberate post-deletion reset."
+  ],
+  "commands": [
+    {
+      "name": "fixture-migration-downgrade",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python -m alembic downgrade 0008_embedding_worker",
+      "exit_code": 0,
+      "seconds": 0.354
+    },
+    {
+      "name": "fixture-migration-upgrade",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python -m alembic upgrade head",
+      "exit_code": 0,
+      "seconds": 0.323
+    },
+    {
+      "name": "check_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_database.py",
+      "exit_code": 0,
+      "seconds": 0.266
+    },
+    {
+      "name": "check_auth_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_auth_database.py",
+      "exit_code": 0,
+      "seconds": 0.599
+    },
+    {
+      "name": "check_tenant_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_tenant_database.py",
+      "exit_code": 0,
+      "seconds": 0.255
+    },
+    {
+      "name": "check_document_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_document_database.py",
+      "exit_code": 0,
+      "seconds": 0.256
+    },
+    {
+      "name": "check_extraction_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_extraction_database.py",
+      "exit_code": 0,
+      "seconds": 0.258
+    },
+    {
+      "name": "check_index_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_index_database.py",
+      "exit_code": 0,
+      "seconds": 0.26
+    },
+    {
+      "name": "check_embedding_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_embedding_database.py",
+      "exit_code": 0,
+      "seconds": 0.16
+    },
+    {
+      "name": "backend",
+      "command": "EVIDOC_FOUNDATION_USE_FIXTURE=1 EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_EXTRACTION_TESTS=1 EVIDOC_RUN_BINARY_TESTS=1 EVIDOC_RUN_INDEX_TESTS=1 EVIDOC_RUN_EMBEDDING_TESTS=1 EVIDOC_RUN_REAL_MODEL=1 .venv/bin/python -m pytest --tb=short --junitxml=.cache/p2.3b.2/backend.xml",
+      "exit_code": 1,
+      "seconds": 297.478
+    },
+    {
+      "name": "check_integration",
+      "command": "EVIDOC_FOUNDATION_USE_FIXTURE=1 .venv/bin/python scripts/check_integration.py",
+      "exit_code": 0,
+      "seconds": 0.561
+    },
+    {
+      "name": "check_auth_integration",
+      "command": ".venv/bin/python scripts/check_auth_integration.py",
+      "exit_code": 0,
+      "seconds": 28.846
+    },
+    {
+      "name": "check_tenant_integration",
+      "command": ".venv/bin/python scripts/check_tenant_integration.py",
+      "exit_code": 0,
+      "seconds": 16.513
+    },
+    {
+      "name": "check_document_integration",
+      "command": ".venv/bin/python scripts/check_document_integration.py",
+      "exit_code": 0,
+      "seconds": 47.749
+    },
+    {
+      "name": "check_extraction_integration",
+      "command": ".venv/bin/python scripts/check_extraction_integration.py",
+      "exit_code": 0,
+      "seconds": 37.457
+    },
+    {
+      "name": "check_binary_integration",
+      "command": ".venv/bin/python scripts/check_binary_integration.py",
+      "exit_code": 0,
+      "seconds": 17.268
+    },
+    {
+      "name": "check_index_integration",
+      "command": ".venv/bin/python scripts/check_index_integration.py",
+      "exit_code": 0,
+      "seconds": 61.602
+    },
+    {
+      "name": "queue-gate",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py queue",
+      "exit_code": 0,
+      "seconds": 14.246
+    },
+    {
+      "name": "model-gate",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py model",
+      "exit_code": 0,
+      "seconds": 58.377
+    },
+    {
+      "name": "retrieval-gate",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py retrieval",
+      "exit_code": 0,
+      "seconds": 9.639
+    },
+    {
+      "name": "retrieval-model-gate",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py retrieval-model",
+      "exit_code": 0,
+      "seconds": 20.573
+    },
+    {
+      "name": "measure_lexical_recovery",
+      "command": ".venv/bin/python scripts/measure_lexical_recovery.py --output .cache/p2.3b.2/lexical-final-api",
+      "exit_code": 0,
+      "seconds": 190.544
+    },
+    {
+      "name": "prepare_browser_identity",
+      "command": ".venv/bin/python scripts/prepare_browser_identity.py",
+      "exit_code": 0,
+      "seconds": 0.849
+    },
+    {
+      "name": "prepare_workspace_browser",
+      "command": ".venv/bin/python scripts/prepare_workspace_browser.py",
+      "exit_code": 0,
+      "seconds": 0.464
+    },
+    {
+      "name": "chrome",
+      "command": "npm --prefix frontend run test:browser",
+      "exit_code": 1,
+      "seconds": 123.949
+    },
+    {
+      "name": "frontend",
+      "command": "npm --prefix frontend test -- --reporter=json --outputFile=~/Evidoc/.cache/p2.3b.2/frontend-final.json",
+      "exit_code": 0,
+      "seconds": 2.314
+    },
+    {
+      "name": "typescript",
+      "command": "npm --prefix frontend run typecheck",
+      "exit_code": 0,
+      "seconds": 0.235
+    },
+    {
+      "name": "build",
+      "command": "npm --prefix frontend run build",
+      "exit_code": 0,
+      "seconds": 0.486
+    },
+    {
+      "name": "ruff",
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0,
+      "seconds": 0.009
+    },
+    {
+      "name": "format",
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0,
+      "seconds": 0.01
+    },
+    {
+      "name": "mypy",
+      "command": ".venv/bin/mypy",
+      "exit_code": 0,
+      "seconds": 0.17
+    },
+    {
+      "name": "check_docs",
+      "command": ".venv/bin/python scripts/check_docs.py",
+      "exit_code": 0,
+      "seconds": 0.026
+    },
+    {
+      "name": "check_secrets",
+      "command": ".venv/bin/python scripts/check_secrets.py",
+      "exit_code": 0,
+      "seconds": 0.055
+    },
+    {
+      "name": "backend-final",
+      "command": "EVIDOC_FOUNDATION_USE_FIXTURE=1 EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_EXTRACTION_TESTS=1 EVIDOC_RUN_BINARY_TESTS=1 EVIDOC_RUN_INDEX_TESTS=1 EVIDOC_RUN_EMBEDDING_TESTS=1 EVIDOC_RUN_REAL_MODEL=1 .venv/bin/python -m pytest --tb=short --junitxml=.cache/p2.3b.2/backend-final.xml",
+      "exit_code": 0,
+      "seconds": 298.095
+    },
+    {
+      "name": "chrome-final",
+      "command": "PATH=~/.nvm/versions/node/v24.16.0/bin:$PATH PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix frontend run test:browser",
+      "exit_code": 0
+    },
+    {
+      "name": "lexical-baseline",
+      "command": ".venv/bin/python scripts/measure_lexical_recovery.py --output .cache/p2.3b.2/baseline-2",
+      "exit_code": 0,
+      "backend_revision": "39827bee12c37eca4b1380c01dcb91988071d646"
+    },
+    {
+      "name": "lexical-equivalence",
+      "command": ".venv/bin/python scripts/measure_lexical_recovery.py --output .cache/p2.3b.2/materialized --equivalence",
+      "exit_code": 0
+    },
+    {
+      "name": "frozen-lexical",
+      "command": ".venv/bin/python scripts/evaluate_lexical.py --compare-baseline --output .cache/p2.3b.2/frozen-regression.json",
+      "exit_code": 0
+    },
+    {
+      "name": "freeze-labels",
+      "command": ".venv/bin/python scripts/freeze_retrieval_labels.py",
+      "exit_code": 0
+    },
+    {
+      "name": "historical-evaluation",
+      "command": ".venv/bin/python scripts/evaluate_retrieval.py historical --output .cache/p2.3b.2/historical.json",
+      "exit_code": 0
+    },
+    {
+      "name": "development-evaluation",
+      "command": ".venv/bin/python scripts/evaluate_retrieval.py development --output .cache/p2.3b.2/development.json",
+      "exit_code": 0
+    },
+    {
+      "name": "interleaving-comparison",
+      "command": ".venv/bin/python scripts/measure_retrieval_contention.py --output .cache/p2.3b.2/contention-final",
+      "exit_code": 0
+    },
+    {
+      "name": "guarded-browser-reset",
+      "command": ".venv/bin/python scripts/workspace_browser_control.py reset",
+      "exit_code": 0
+    },
+    {
+      "name": "guarded-browser-cleanup",
+      "command": ".venv/bin/python scripts/cleanup_document_browser.py",
+      "exit_code": 0
+    },
+    {
+      "name": "guarded-fixture-drop",
+      "command": ".venv/bin/python scripts/auth_test_database.py drop",
+      "exit_code": 0
+    },
+    {
+      "name": "lock",
+      "command": "UV_CACHE_DIR=\"$PWD/.cache/uv\" .cache/tools/uv/bin/uv lock --check --offline",
+      "exit_code": 0
+    },
+    {
+      "name": "frozen-previous-artifacts",
+      "command": "git diff --cached --exit-code -- evals/p2_3a evals/p2_3b",
+      "exit_code": 0
+    },
+    {
+      "name": "staged-secret-scan",
+      "command": ".venv/bin/python scripts/check_secrets.py",
+      "exit_code": 0
+    }
+  ]
+}

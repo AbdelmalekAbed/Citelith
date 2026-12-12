@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## P2.3b.2 — scoped exact retrieval and annotation gate (2026-12-12)
+
+Materialize authorized lexical parents once per statement and constrain chunk visibility through the existing exact composite relationships. Apply the same parent-set visibility to completed jobs and vectors under FORCE RLS. Keep profile, scores, deterministic ties, write/deletion controls, final locks and current authorization. The original and optimized plans explain the workload regression and recovery. [Source review](docs/decisions/P2.3b.2-retrieval-plan.md) · [Measured lexical gate](docs/reports/P2.3b.2-lexical-recovery.md)
+
+Authorize before local IPC and recheck before delivery. Reuse one isolated E5 child, one interactive dispatch per document-batch boundary, and the eight-chunk production input size. Exact cosine uses the closest representation per chunk. Hybrid uses RRF constant 60 and depth 10 per channel because tested development grids tied. Lexical remains the default and Hybrid reports failures explicitly. The new frozen families must pass independent annotation review before any held-out execution. [Architecture](docs/retrieval.md) · [Frozen comparison](evals/p2_3b_2/comparative/README.md)
+
 ## P2.3b.1 — fenced PostgreSQL queue and isolated CPU worker (2026-12-12)
 
 Use a durable queue row as the embedding publication record. Keep no transaction or original-storage flock during CPU work. Claim with database-time fencing, use short exact-source pages and commit the entire vector set and success together. Use explicit final transaction commit so a worker killed while its final statement waits does not inadvertently commit under autocommit. Document lock ordering coordinates cancel, logical delete and final publication.

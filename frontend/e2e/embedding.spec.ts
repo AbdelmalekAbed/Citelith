@@ -104,3 +104,58 @@ test('restarts a killed worker and finishes the durable job after lease expiry',
     await stop(next);
   }
 });
+
+test('returns semantic and hybrid source passages and conceals them after deletion', { tag: '@retrieval' }, async ({ page }) => {
+  test.setTimeout(40_000);
+  await uploadAndIndex(page, 'aviary.txt', 'Visitors collect temporary badges at the east reception desk.');
+  await button(page, 'Generate embeddings').click();
+  const worker = runWorker();
+  try {
+    await expect(page.getByText('Embedding job completed.')).toBeVisible({ timeout: 15000 });
+    for (const mode of ['semantic', 'hybrid']) {
+      await page.getByLabel('Search mode').selectOption(mode);
+      await page.getByLabel('Search indexed passages').fill('Where are temporary passes picked up?');
+      await button(page, 'Search passages').click();
+      await expect(page.getByText(`Ranked ${mode} passages`)).toBeVisible();
+      await expect(page.getByText('Semantic indexing covers 1 of 1 indexed documents.')).toBeVisible();
+      await expect(page.getByText(/Matched interval 0–/)).toContainText('Line 1');
+    }
+    const preview = page.waitForResponse(response => response.url().includes('/extraction/preview?offset=0'));
+    await button(page, 'Inspect source aviary.txt').click();
+    expect((await preview).status()).toBe(200);
+    await expect(page.getByLabel('Extracted plain text')).toContainText('Visitors collect temporary badges');
+    await button(page, 'Delete aviary.txt').click();
+    const deleted = page.waitForResponse(response => response.request().method() === 'DELETE' &&
+      response.url().includes('/documents/'));
+    await button(page, 'Confirm deletion').click();
+    expect((await deleted).status()).toBe(202);
+    await expect(button(page, 'Inspect source aviary.txt')).toHaveCount(0);
+    await expect(page.getByText('No accessible documents yet.')).toBeVisible();
+    await page.getByLabel('Search mode').selectOption('hybrid');
+    await page.getByLabel('Search indexed passages').fill('temporary passes');
+    await button(page, 'Search passages').click();
+    await expect(page.getByText('No documents have completed semantic indexing.')).toBeVisible();
+  } finally {
+    await stop(worker);
+  }
+});
+
+test('reports the stopped local model and keeps the lexical mode available', { tag: '@retrieval' }, async ({ page }) => {
+  test.setTimeout(30_000);
+  await uploadAndIndex(page, 'night.txt', 'The evening watch records visitors in the Flint ledger.');
+  await button(page, 'Generate embeddings').click();
+  const worker = runWorker();
+  try {
+    await expect(page.getByText('Embedding job completed.')).toBeVisible({ timeout: 15000 });
+  } finally {
+    await stop(worker);
+  }
+  await page.getByLabel('Search mode').selectOption('hybrid');
+  await page.getByLabel('Search indexed passages').fill('visitors');
+  await button(page, 'Search passages').click();
+  await expect(page.getByText('The local search model is unavailable.')).toBeVisible();
+  await expect(button(page, 'Inspect source night.txt')).toHaveCount(0);
+  await page.getByLabel('Search mode').selectOption('lexical');
+  await button(page, 'Search passages').click();
+  await expect(button(page, 'Inspect source night.txt')).toBeVisible();
+});

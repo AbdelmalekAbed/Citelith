@@ -1,5 +1,11 @@
 # Changelog
 
+## P2.3b.2 — lexical recovery and exact local passage search (2026-12-12)
+
+- Recovered broad lexical searches with scoped parent sets and preserved ranking and provenance. Added restricted-role before/after measurements and an exact near-limit regression.
+- Added private interactive query IPC for the single pinned CPU model, exact workspace cosine retrieval with subwindow provenance, RRF and explicit browser search modes.
+- Froze a new 48-question bilingual annotation set and recorded exposed historical, development-only and live contention comparisons. Fresh held-out approval is pending. [Evidence and annotation handoff](evals/p2_3b_2/comparative/README.md)
+
 ## P2.3b.1 — durable local embedding jobs (2026-12-12)
 
 - Added PostgreSQL embedding jobs with bounded claims, leases, cancellation and explicit retry. The dedicated local worker uses a reusable isolated CPU model process.

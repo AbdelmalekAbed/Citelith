@@ -17,6 +17,7 @@ from evidoc.indexing.metrics import measure
 from evidoc.indexing.profile import CONFIG
 from evidoc.indexing.search import SEARCH_SQL, search
 from evidoc.workspaces.context import tenant_transaction
+from measure_lexical_recovery import compare_rankings
 from sqlalchemy import text
 
 # Reuse only the existing guarded fixture lifecycle. No main account or document setup.
@@ -34,7 +35,7 @@ MIME = {
 }
 
 
-async def evaluate(destination: Path) -> None:
+async def evaluate(destination: Path, *, compare: bool = False) -> None:
     freeze = json.loads((ROOT / "freeze.json").read_text())
     for filename, digest in freeze["files"].items():
         assert hashlib.sha256((ROOT / filename).read_bytes()).hexdigest() == digest
@@ -102,6 +103,19 @@ async def evaluate(destination: Path) -> None:
                 counts[doc["id"]] = indexed.json()["chunk_count"]
             all_results = []
             queries = json.loads((ROOT / "queries.json").read_text())
+            equivalence = (
+                compare_rankings(
+                    state,
+                    {
+                        q["id"]: (state.spaces[0 if q["split"] == "development" else 2], q["query"])
+                        for q in queries
+                    },
+                )
+                if compare
+                else {}
+            )
+            if equivalence and not all(equivalence.values()):
+                raise RuntimeError("Frozen corpus changed rank, score, identity or provenance")
             for split in ("development", "held_out"):
                 workspace = state.spaces[0 if split == "development" else 2]
                 cases = []
@@ -220,6 +234,8 @@ async def evaluate(destination: Path) -> None:
                     "Held-out families become exposed regression data after this run.",
                 ],
             )
+            if equivalence:
+                output["baseline_equivalence"] = equivalence
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_text(json.dumps(output, indent=2, default=str) + "\n")
             for result in all_results:
@@ -242,12 +258,17 @@ def main() -> None:
     parser.add_argument(
         "--output", type=Path, default=ROOT / "results" / "selected-evaluation.json"
     )
+    parser.add_argument(
+        "--compare-baseline",
+        action="store_true",
+        help="Compare the original and current policy against the same recorded fixture data",
+    )
     args = parser.parse_args()
     if args.output.exists():
         raise SystemExit(
             "Result exists. Use a distinct --output path for a disclosed regression rerun."
         )
-    asyncio.run(evaluate(args.output))
+    asyncio.run(evaluate(args.output, compare=args.compare_baseline))
 
 
 if __name__ == "__main__":

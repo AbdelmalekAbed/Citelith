@@ -1,0 +1,4 @@
+Inspection du moulin Rivage
+Le capteur MR-801 relève la pression de la conduite basse.
+Inspecter la conduite si la pression descend sous 17 bars.
+Ne jamais ouvrir la vanne pendant une inspection.

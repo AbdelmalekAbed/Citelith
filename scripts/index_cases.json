@@ -31,6 +31,7 @@
   "backend.tests.indexing.test_pipeline.test_index_request_key_cannot_change_target_even_after_successful_replay",
   "backend.tests.indexing.test_pipeline.test_member_searches_but_cannot_publish_index",
   "backend.tests.indexing.test_security.test_actual_new_relation_ownership_helpers_and_no_cleanup_payload_read",
+  "backend.tests.indexing.test_security.test_broad_search_ranks_a_near_limit_source_within_sql_deadline",
   "backend.tests.indexing.test_security.test_empty_stopwords_no_match_and_sql_text_return_no_fabricated_results[  ]",
   "backend.tests.indexing.test_security.test_empty_stopwords_no_match_and_sql_text_return_no_fabricated_results['; SELECT body FROM evidoc.chunks --]",
   "backend.tests.indexing.test_security.test_empty_stopwords_no_match_and_sql_text_return_no_fabricated_results[the and or]",

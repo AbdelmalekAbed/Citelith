@@ -7,7 +7,7 @@ from sqlalchemy.pool import ConnectionPoolEntry, PoolResetState
 
 from evidoc.core.config import Settings
 
-SCHEMA_REVISION = "0008_embedding_worker"
+SCHEMA_REVISION = "0010_semantic_visibility"
 
 
 def create_database_engine(settings: Settings, *, pool_size: int = 2) -> Engine:

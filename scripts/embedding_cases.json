@@ -28,5 +28,22 @@
     "backend.tests.embedding.test_model.test_hung_inference_child_hits_frame_deadline_without_staging",
     "backend.tests.embedding.test_model.test_corrupt_and_missing_pinned_model_do_not_start",
     "backend.tests.embedding.test_model.test_blocked_native_batch_leaves_unrelated_upload_and_search_available"
+  ],
+  "retrieval": [
+    "backend.tests.embedding.test_retrieval.test_exact_distance_and_chunk_ties_precede_foreign_ranking",
+    "backend.tests.embedding.test_retrieval.test_hybrid_channel_failure_is_distinct_from_empty",
+    "backend.tests.embedding.test_retrieval.test_partial_publication_and_incompatible_profile_are_not_searchable",
+    "backend.tests.embedding.test_retrieval.test_ranked_semantic_source_requires_fresh_final_authority[delete]",
+    "backend.tests.embedding.test_retrieval.test_ranked_semantic_source_requires_fresh_final_authority[membership]",
+    "backend.tests.embedding.test_retrieval.test_ranked_semantic_source_requires_fresh_final_authority[session]",
+    "backend.tests.embedding.test_retrieval.test_raw_vector_and_job_visibility_fail_closed[archived]",
+    "backend.tests.embedding.test_retrieval.test_raw_vector_and_job_visibility_fail_closed[generation]",
+    "backend.tests.embedding.test_retrieval.test_raw_vector_and_job_visibility_fail_closed[malformed]",
+    "backend.tests.embedding.test_retrieval.test_raw_vector_and_job_visibility_fail_closed[missing]",
+    "backend.tests.embedding.test_retrieval.test_raw_vector_and_job_visibility_fail_closed[revoked]"
+  ],
+  "retrieval-model": [
+    "backend.tests.embedding.test_retrieval_model.test_interactive_requests_are_isolated_and_worker_retains_progress",
+    "backend.tests.embedding.test_retrieval_model.test_real_semantic_hybrid_partial_coverage_unavailability_and_deletion"
   ]
 }

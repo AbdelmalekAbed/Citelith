@@ -1,0 +1,4 @@
+South telescope cleaning
+The south telescope is calibrated with LQ-240.
+The operator may wipe the transport cover with the inventory cloth.
+The south status indicator is amber when the cover is removed.

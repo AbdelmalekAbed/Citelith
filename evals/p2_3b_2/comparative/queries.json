@@ -1,0 +1,858 @@
+[
+  {
+    "id": "aviary-q1",
+    "family": "aviary",
+    "split": "development",
+    "language": "en",
+    "category": "exact",
+    "query": "Which permit replaced AV-017 for the east aviary?",
+    "evidence": [
+      {
+        "document": "aviary-1",
+        "group": "1",
+        "start": 33,
+        "end": 95,
+        "quote": "Tag AV-071 is the active transport permit for the east aviary.",
+        "location": "physical page 1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "aviary-q2",
+    "family": "aviary",
+    "split": "development",
+    "language": "en",
+    "category": "paraphrase",
+    "query": "Who needs to be reached before relocating a wounded bird?",
+    "evidence": [
+      {
+        "document": "aviary-1",
+        "group": "1",
+        "start": 96,
+        "end": 164,
+        "quote": "For an injured bird, call the duty keeper before moving the carrier.",
+        "location": "physical page 1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "aviary-q3",
+    "family": "aviary",
+    "split": "development",
+    "language": "en",
+    "category": "negation",
+    "query": "Can carriers use the glazed hallway at 18:15?",
+    "evidence": [
+      {
+        "document": "aviary-1",
+        "group": "1",
+        "start": 165,
+        "end": 231,
+        "quote": "Carriers must not be moved through the glass corridor after 18:00.",
+        "location": "physical page 1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "aviary-q4",
+    "family": "aviary",
+    "split": "development",
+    "language": "en",
+    "category": "multi",
+    "query": "Before moving a hurt bird, who signs off and where does that person log the move?",
+    "evidence": [
+      {
+        "document": "aviary-1",
+        "group": "1",
+        "start": 96,
+        "end": 164,
+        "quote": "For an injured bird, call the duty keeper before moving the carrier.",
+        "location": "physical page 1"
+      },
+      {
+        "document": "aviary-3",
+        "group": "2",
+        "start": 28,
+        "end": 105,
+        "quote": "The duty keeper records each approved carrier movement in the Cedar register.",
+        "location": "line 2"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "aviary-q5",
+    "family": "aviary",
+    "split": "development",
+    "language": "en",
+    "category": "unsupported",
+    "query": "Which treatment dose is printed on AV-071?",
+    "evidence": [],
+    "unsupported_reason": "AV-071 is a transport permit. No circular specifies medication or dosage."
+  },
+  {
+    "id": "aviary-q6",
+    "family": "aviary",
+    "split": "development",
+    "language": "en",
+    "category": "unsupported",
+    "query": "At what minute is the east aviary heating system switched off?",
+    "evidence": [],
+    "unsupported_reason": "Times cover carrier movement, loading and vans. Heating is absent."
+  },
+  {
+    "id": "serre-q1",
+    "family": "serre",
+    "split": "development",
+    "language": "fr",
+    "category": "exact",
+    "query": "Quelle installation contrôle IR-52 ?",
+    "evidence": [
+      {
+        "document": "serre-1",
+        "group": "1",
+        "start": 28,
+        "end": 81,
+        "quote": "Le coffret IR-52 commande le rideau de la serre Iris.",
+        "location": "paragraph 2"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "serre-q2",
+    "family": "serre",
+    "split": "development",
+    "language": "fr",
+    "category": "paraphrase",
+    "query": "Quand peut-on rouvrir le store d'Iris s'il fait assez froid pour geler ?",
+    "evidence": [
+      {
+        "document": "serre-1",
+        "group": "1",
+        "start": 82,
+        "end": 140,
+        "quote": "En cas de gel, laisser le rideau fermé jusqu'à dix heures.",
+        "location": "paragraph 3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "serre-q3",
+    "family": "serre",
+    "split": "development",
+    "language": "fr",
+    "category": "negation",
+    "query": "Les groupes peuvent-ils entrer à Iris pendant le dégivrage ?",
+    "evidence": [
+      {
+        "document": "serre-1",
+        "group": "1",
+        "start": 141,
+        "end": 199,
+        "quote": "L'accès aux visiteurs reste interdit pendant le dégivrage.",
+        "location": "paragraph 4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "serre-q4",
+    "family": "serre",
+    "split": "development",
+    "language": "fr",
+    "category": "multi",
+    "query": "Quand le rideau d'Iris peut-il ouvrir après un gel et comment avertir le gardien après dégivrage ?",
+    "evidence": [
+      {
+        "document": "serre-1",
+        "group": "1",
+        "start": 82,
+        "end": 140,
+        "quote": "En cas de gel, laisser le rideau fermé jusqu'à dix heures.",
+        "location": "paragraph 3"
+      },
+      {
+        "document": "serre-3",
+        "group": "2",
+        "start": 29,
+        "end": 95,
+        "quote": "Après le dégivrage d'Iris, prévenir le gardien par le canal Silex.",
+        "location": "line 2"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "serre-q5",
+    "family": "serre",
+    "split": "development",
+    "language": "fr",
+    "category": "unsupported",
+    "query": "Quel est le prix du coffret IR-52 ?",
+    "evidence": [],
+    "unsupported_reason": "Aucune source ne couvre les achats ou les coûts."
+  },
+  {
+    "id": "serre-q6",
+    "family": "serre",
+    "split": "development",
+    "language": "fr",
+    "category": "unsupported",
+    "query": "Quelle est la température de consigne du chauffage d'Iris ?",
+    "evidence": [],
+    "unsupported_reason": "Les consignes disent quoi faire en cas de gel sans fixer de température."
+  },
+  {
+    "id": "observatory-q1",
+    "family": "observatory",
+    "split": "development",
+    "language": "en",
+    "category": "exact",
+    "query": "What is LQ-204 used for?",
+    "evidence": [
+      {
+        "document": "observatory-1",
+        "group": "1",
+        "start": 28,
+        "end": 94,
+        "quote": "The current calibration fixture is LQ-204 for the north telescope.",
+        "location": "line 2"
+      },
+      {
+        "document": "observatory-3",
+        "group": "1",
+        "start": 168,
+        "end": 214,
+        "quote": "LQ-204 is the active north instrument fixture.",
+        "location": "paragraph 4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "observatory-q2",
+    "family": "observatory",
+    "split": "development",
+    "language": "en",
+    "category": "paraphrase",
+    "query": "What signal allows resuming after condensation on the northern instrument?",
+    "evidence": [
+      {
+        "document": "observatory-1",
+        "group": "1",
+        "start": 95,
+        "end": 157,
+        "quote": "When the mirror fogs, wait for the amber indicator to go dark.",
+        "location": "line 3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "observatory-q3",
+    "family": "observatory",
+    "split": "development",
+    "language": "en",
+    "category": "negation",
+    "query": "May someone use the stock rag to clean the north telescope's mirror?",
+    "evidence": [
+      {
+        "document": "observatory-1",
+        "group": "1",
+        "start": 158,
+        "end": 205,
+        "quote": "Never wipe the mirror with the inventory cloth.",
+        "location": "line 4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "observatory-q4",
+    "family": "observatory",
+    "split": "development",
+    "language": "en",
+    "category": "multi",
+    "query": "What lamp condition permits a restart and where is that restart logged?",
+    "evidence": [
+      {
+        "document": "observatory-1",
+        "group": "1",
+        "start": 95,
+        "end": 157,
+        "quote": "When the mirror fogs, wait for the amber indicator to go dark.",
+        "location": "line 3"
+      },
+      {
+        "document": "observatory-3",
+        "group": "2",
+        "start": 22,
+        "end": 109,
+        "quote": "After north telescope fog clears, the operator records the restart in the Flint ledger.",
+        "location": "paragraph 2"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "observatory-q5",
+    "family": "observatory",
+    "split": "development",
+    "language": "en",
+    "category": "unsupported",
+    "query": "What is the mirror diameter for LQ-204 calibration?",
+    "evidence": [],
+    "unsupported_reason": "The north fixture and fog instructions omit dimensions."
+  },
+  {
+    "id": "observatory-q6",
+    "family": "observatory",
+    "split": "development",
+    "language": "en",
+    "category": "unsupported",
+    "query": "What wavelength range does the amber lamp emit?",
+    "evidence": [],
+    "unsupported_reason": "The records describe the lamp state and label without spectral specifications."
+  },
+  {
+    "id": "moulin-q1",
+    "family": "moulin",
+    "split": "development",
+    "language": "fr",
+    "category": "exact",
+    "query": "Que mesure MR-801 ?",
+    "evidence": [
+      {
+        "document": "moulin-1",
+        "group": "1",
+        "start": 28,
+        "end": 86,
+        "quote": "Le capteur MR-801 relève la pression de la conduite basse.",
+        "location": "line 2"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "moulin-q2",
+    "family": "moulin",
+    "split": "development",
+    "language": "fr",
+    "category": "paraphrase",
+    "query": "Quelle baisse de pression déclenche une vérification du tuyau inférieur à Rivage ?",
+    "evidence": [
+      {
+        "document": "moulin-1",
+        "group": "1",
+        "start": 87,
+        "end": 145,
+        "quote": "Inspecter la conduite si la pression descend sous 17 bars.",
+        "location": "line 3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "moulin-q3",
+    "family": "moulin",
+    "split": "development",
+    "language": "fr",
+    "category": "negation",
+    "query": "Peut-on actionner la vanne pour la laisser ouverte pendant le contrôle à Rivage ?",
+    "evidence": [
+      {
+        "document": "moulin-1",
+        "group": "1",
+        "start": 146,
+        "end": 195,
+        "quote": "Ne jamais ouvrir la vanne pendant une inspection.",
+        "location": "line 4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "moulin-q4",
+    "family": "moulin",
+    "split": "development",
+    "language": "fr",
+    "category": "multi",
+    "query": "Quel seuil déclenche le contrôle de la conduite basse et dans quel registre le noter ?",
+    "evidence": [
+      {
+        "document": "moulin-1",
+        "group": "1",
+        "start": 87,
+        "end": 145,
+        "quote": "Inspecter la conduite si la pression descend sous 17 bars.",
+        "location": "line 3"
+      },
+      {
+        "document": "moulin-3",
+        "group": "2",
+        "start": 32,
+        "end": 101,
+        "quote": "Le contrôle de la conduite basse est consigné dans le registre Aster.",
+        "location": "physical page 1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "moulin-q5",
+    "family": "moulin",
+    "split": "development",
+    "language": "fr",
+    "category": "unsupported",
+    "query": "Quel débit horaire faut-il programmer sur MR-801 ?",
+    "evidence": [],
+    "unsupported_reason": "Le dossier traite de pression. Aucun débit ni réglage horaire n'est indiqué."
+  },
+  {
+    "id": "moulin-q6",
+    "family": "moulin",
+    "split": "development",
+    "language": "fr",
+    "category": "unsupported",
+    "query": "Combien de litres la conduite de Rivage contient-elle avant l'inspection ?",
+    "evidence": [],
+    "unsupported_reason": "Les documents omettent tout volume de conduite."
+  },
+  {
+    "id": "ferry-q1",
+    "family": "ferry",
+    "split": "held_out",
+    "language": "en",
+    "category": "exact",
+    "query": "Which sailing uses gate JT-48?",
+    "evidence": [
+      {
+        "document": "ferry-1",
+        "group": "1",
+        "start": 22,
+        "end": 81,
+        "quote": "Pallet gate JT-48 is assigned to the Juniper night sailing.",
+        "location": "physical page 1"
+      },
+      {
+        "document": "ferry-3",
+        "group": "1",
+        "start": 81,
+        "end": 132,
+        "quote": "JT-48 is marked on the quay map for the night boat.",
+        "location": "paragraph 3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "ferry-q2",
+    "family": "ferry",
+    "split": "held_out",
+    "language": "en",
+    "category": "paraphrase",
+    "query": "Who can give permission to restart freight movement on a slick ramp?",
+    "evidence": [
+      {
+        "document": "ferry-1",
+        "group": "1",
+        "start": 82,
+        "end": 154,
+        "quote": "When the ramp is slippery, stop loading until the deck lead releases it.",
+        "location": "physical page 1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "ferry-q3",
+    "family": "ferry",
+    "split": "held_out",
+    "language": "en",
+    "category": "negation",
+    "query": "May cyclists stand in the freight pallet line while waiting?",
+    "evidence": [
+      {
+        "document": "ferry-1",
+        "group": "1",
+        "start": 155,
+        "end": 197,
+        "quote": "Bicycles must not wait in the pallet lane.",
+        "location": "physical page 1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "ferry-q4",
+    "family": "ferry",
+    "split": "held_out",
+    "language": "en",
+    "category": "multi",
+    "query": "Who can clear the wet ramp and where is their clearance recorded?",
+    "evidence": [
+      {
+        "document": "ferry-1",
+        "group": "1",
+        "start": 82,
+        "end": 154,
+        "quote": "When the ramp is slippery, stop loading until the deck lead releases it.",
+        "location": "physical page 1"
+      },
+      {
+        "document": "ferry-3",
+        "group": "2",
+        "start": 23,
+        "end": 80,
+        "quote": "The deck lead records each ramp release in the Reed book.",
+        "location": "paragraph 2"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "ferry-q5",
+    "family": "ferry",
+    "split": "held_out",
+    "language": "en",
+    "category": "unsupported",
+    "query": "What is the maximum vehicle mass accepted through JT-48?",
+    "evidence": [],
+    "unsupported_reason": "The sources identify a gate and operating conditions but omit vehicle limits."
+  },
+  {
+    "id": "ferry-q6",
+    "family": "ferry",
+    "split": "held_out",
+    "language": "en",
+    "category": "unsupported",
+    "query": "How many passengers are allowed on the ferry at night?",
+    "evidence": [],
+    "unsupported_reason": "Passenger capacity is absent. No inference follows from loading procedures."
+  },
+  {
+    "id": "cave-q1",
+    "family": "cave",
+    "split": "held_out",
+    "language": "fr",
+    "category": "exact",
+    "query": "Quelle zone est désignée par CB-104 ?",
+    "evidence": [
+      {
+        "document": "cave-1",
+        "group": "1",
+        "start": 28,
+        "end": 95,
+        "quote": "Le code CB-104 identifie la zone de réserve, près de la porte nord.",
+        "location": "line 2"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "cave-q2",
+    "family": "cave",
+    "split": "held_out",
+    "language": "fr",
+    "category": "paraphrase",
+    "query": "Quelle voie prendre pour sortir de la réserve si une sirène retentit ?",
+    "evidence": [
+      {
+        "document": "cave-1",
+        "group": "1",
+        "start": 96,
+        "end": 157,
+        "quote": "Si le détecteur sonne, quitter la réserve par l'escalier Est.",
+        "location": "line 3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "cave-q3",
+    "family": "cave",
+    "split": "held_out",
+    "language": "fr",
+    "category": "negation",
+    "query": "L'ascenseur de service est-il utilisable pendant une alerte ?",
+    "evidence": [
+      {
+        "document": "cave-1",
+        "group": "1",
+        "start": 158,
+        "end": 208,
+        "quote": "Ne pas emprunter le monte-charge pendant l'alarme.",
+        "location": "line 4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "cave-q4",
+    "family": "cave",
+    "split": "held_out",
+    "language": "fr",
+    "category": "multi",
+    "query": "Par où évacuer la réserve en cas d'alarme et où le personnel se retrouve-t-il ?",
+    "evidence": [
+      {
+        "document": "cave-1",
+        "group": "1",
+        "start": 96,
+        "end": 157,
+        "quote": "Si le détecteur sonne, quitter la réserve par l'escalier Est.",
+        "location": "line 3"
+      },
+      {
+        "document": "cave-3",
+        "group": "2",
+        "start": 26,
+        "end": 103,
+        "quote": "Après avoir quitté la réserve, rejoindre le point de rassemblement Monolithe.",
+        "location": "line 2"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "cave-q5",
+    "family": "cave",
+    "split": "held_out",
+    "language": "fr",
+    "category": "unsupported",
+    "query": "Combien de personnes la zone CB-104 peut-elle accueillir ?",
+    "evidence": [],
+    "unsupported_reason": "Aucune capacité de la réserve n'est donnée."
+  },
+  {
+    "id": "cave-q6",
+    "family": "cave",
+    "split": "held_out",
+    "language": "fr",
+    "category": "unsupported",
+    "query": "Quel numéro de téléphone joindre pour remplacer le détecteur de Basalte ?",
+    "evidence": [],
+    "unsupported_reason": "La seule procédure concerne l'évacuation. Aucun contact de maintenance n'est fourni."
+  },
+  {
+    "id": "ceramics-q1",
+    "family": "ceramics",
+    "split": "held_out",
+    "language": "en",
+    "category": "exact",
+    "query": "Which kiln uses sequence KI-603?",
+    "evidence": [
+      {
+        "document": "ceramics-1",
+        "group": "1",
+        "start": 25,
+        "end": 82,
+        "quote": "Cycle KI-603 is the current sequence for the Indigo kiln.",
+        "location": "paragraph 2"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "ceramics-q2",
+    "family": "ceramics",
+    "split": "held_out",
+    "language": "en",
+    "category": "paraphrase",
+    "query": "What should technicians do when the fuel pressure gauge keeps swinging?",
+    "evidence": [
+      {
+        "document": "ceramics-1",
+        "group": "1",
+        "start": 83,
+        "end": 158,
+        "quote": "If the pressure needle oscillates, suspend fuel until the pressure settles.",
+        "location": "paragraph 3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "ceramics-q3",
+    "family": "ceramics",
+    "split": "held_out",
+    "language": "en",
+    "category": "negation",
+    "query": "Can the Indigo cycle resume while the back hatch remains open?",
+    "evidence": [
+      {
+        "document": "ceramics-1",
+        "group": "1",
+        "start": 159,
+        "end": 199,
+        "quote": "Do not restart with the rear hatch open.",
+        "location": "paragraph 4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "ceramics-q4",
+    "family": "ceramics",
+    "split": "held_out",
+    "language": "en",
+    "category": "multi",
+    "query": "What action follows a swinging pressure needle and where is the action recorded?",
+    "evidence": [
+      {
+        "document": "ceramics-1",
+        "group": "1",
+        "start": 83,
+        "end": 158,
+        "quote": "If the pressure needle oscillates, suspend fuel until the pressure settles.",
+        "location": "paragraph 3"
+      },
+      {
+        "document": "ceramics-3",
+        "group": "2",
+        "start": 24,
+        "end": 79,
+        "quote": "Fuel suspension on Indigo is recorded in the Ash folio.",
+        "location": "physical page 1"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "ceramics-q5",
+    "family": "ceramics",
+    "split": "held_out",
+    "language": "en",
+    "category": "unsupported",
+    "query": "Which clay recipe is specified for KI-603?",
+    "evidence": [],
+    "unsupported_reason": "The documents give operating conditions and a sequence identifier without materials or ingredient quantities."
+  },
+  {
+    "id": "ceramics-q6",
+    "family": "ceramics",
+    "split": "held_out",
+    "language": "en",
+    "category": "unsupported",
+    "query": "How long must pressure stay constant before a restart?",
+    "evidence": [],
+    "unsupported_reason": "The instruction requires settling but gives no duration."
+  },
+  {
+    "id": "cartotheque-q1",
+    "family": "cartotheque",
+    "split": "held_out",
+    "language": "fr",
+    "category": "exact",
+    "query": "Quels plans contient CT-092 ?",
+    "evidence": [
+      {
+        "document": "cartotheque-1",
+        "group": "1",
+        "start": 36,
+        "end": 95,
+        "quote": "Le lot CT-092 contient les plans de la galerie des Sources.",
+        "location": "line 2"
+      },
+      {
+        "document": "cartotheque-3",
+        "group": "1",
+        "start": 103,
+        "end": 162,
+        "quote": "Les plans de la galerie des Sources portent le code CT-092.",
+        "location": "line 3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "cartotheque-q2",
+    "family": "cartotheque",
+    "split": "held_out",
+    "language": "fr",
+    "category": "paraphrase",
+    "query": "Où poser une boîte mouillée et comment la disposer ?",
+    "evidence": [
+      {
+        "document": "cartotheque-1",
+        "group": "1",
+        "start": 96,
+        "end": 162,
+        "quote": "Déplacer un carton humide vers la table de séchage sans l'empiler.",
+        "location": "line 3"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "cartotheque-q3",
+    "family": "cartotheque",
+    "split": "held_out",
+    "language": "fr",
+    "category": "negation",
+    "query": "La presse est-elle autorisée quand un carton reste humide ?",
+    "evidence": [
+      {
+        "document": "cartotheque-1",
+        "group": "1",
+        "start": 163,
+        "end": 220,
+        "quote": "Ne jamais utiliser la presse sur un carton encore humide.",
+        "location": "line 4"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "cartotheque-q4",
+    "family": "cartotheque",
+    "split": "held_out",
+    "language": "fr",
+    "category": "multi",
+    "query": "Où déposer les cartons humides et dans quel document noter le transfert ?",
+    "evidence": [
+      {
+        "document": "cartotheque-1",
+        "group": "1",
+        "start": 96,
+        "end": 162,
+        "quote": "Déplacer un carton humide vers la table de séchage sans l'empiler.",
+        "location": "line 3"
+      },
+      {
+        "document": "cartotheque-3",
+        "group": "2",
+        "start": 32,
+        "end": 102,
+        "quote": "Tout déplacement vers la table de séchage est noté sur la fiche Craie.",
+        "location": "line 2"
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "cartotheque-q5",
+    "family": "cartotheque",
+    "split": "held_out",
+    "language": "fr",
+    "category": "unsupported",
+    "query": "Combien de plans contient le lot CT-092 ?",
+    "evidence": [],
+    "unsupported_reason": "Le lot est identifié par collection sans quantité."
+  },
+  {
+    "id": "cartotheque-q6",
+    "family": "cartotheque",
+    "split": "held_out",
+    "language": "fr",
+    "category": "unsupported",
+    "query": "Quel temps de séchage est prescrit pour CT-092 ?",
+    "evidence": [],
+    "unsupported_reason": "La procédure décrit le transfert et l'interdiction de pressage sans durée."
+  }
+]

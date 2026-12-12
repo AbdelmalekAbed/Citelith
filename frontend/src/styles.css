@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
 a { color: inherit; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid #338065; outline-offset: 4px; }
 .app { min-height: 100dvh; display: flex; flex-direction: column; }
@@ -73,6 +73,7 @@ footer { color: #64705f; font-size: .7rem; padding: 1.25rem clamp(1.25rem, 6vw, 
 
 .workspace-search { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 .workspace-search form { display: grid; gap: .75rem; }
+.workspace-search select { min-height: 2.5rem; padding: .45rem .7rem; color: inherit; border: 1px solid var(--border); border-radius: .4rem; background: white; }
 .workspace-search li { margin: 1rem 0; }
 .workspace-search pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .875rem/1.6 ui-monospace, monospace; }
 .workspace-search h3 { overflow-wrap: anywhere; }

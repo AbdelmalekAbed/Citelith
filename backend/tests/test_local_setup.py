@@ -28,7 +28,16 @@ class LocalSetupTests(unittest.TestCase):
                 module.main()
             values = {p.name: p.read_bytes() for p in (root / ".secrets").iterdir()}
             env = (root / ".env").read_bytes()
-            self.assertEqual(len(values), 3)
+            self.assertEqual(
+                set(values),
+                {
+                    "postgres_password",
+                    "migrator_password",
+                    "runtime_password",
+                    "embedding_query_key",
+                },
+            )
+            self.assertEqual(len(values["embedding_query_key"].strip()), 64)
             for value in values.values():
                 self.assertGreaterEqual(len(value.strip()), 32)
                 self.assertFalse(

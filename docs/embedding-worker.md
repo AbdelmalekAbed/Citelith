@@ -60,3 +60,13 @@ PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix frontend run test:browser
 ```
 
 The query benchmark uses hardcoded fictional text routed through the same model process after a real document batch. It measures arrival-to-next-boundary delay without adding a query endpoint. The released application has no runtime dependency on that benchmark. Python 3.13.9 and Expat 2.6.3 patch review remains a public deployment blocker.
+
+## Interactive query inference
+
+Run `.venv/bin/python scripts/init_local.py` once to initialize the ignored owner-private query capability file. Restart only your existing local Evidoc worker if it was already running. The worker binds the per-database socket in its owner-private directory after obtaining the PostgreSQL single-supervisor lock. Both processes verify Linux peer credentials. The worker additionally verifies the local capability, validates the operation and query, and accepts one bounded packet per dedicated connection. A random request ID, monotonic deadline, write/read bounds and peer-close checks bind the response to the request. Local processes with the application's Unix identity and access to its credentials are within the trust boundary. The socket cannot expose source payloads or invoke job operations.
+
+The API checks the live Actor and membership in a short database transaction before local inference. It closes that transaction before forwarding. It opens a fresh authorized transaction for ranking and delivery. Request cancellation or timeout closes the local connection. The model controller discards an interrupted reply by closing its private child pipes and recycling the child before further encoding. Query text and resulting vectors never enter persistent storage. Existing log events carry status and coarse timing without text.
+
+A single process services one query after each document batch and after the lease heartbeat. An idle worker wakes on socket readiness. The document queue is examined between idle requests, and a full transport backlog cannot build an unbounded in-memory queue. The same native child applies the E5 query prefix, 512-token cap, masked mean pooling, finite 384-dimensional validation and L2 normalization. Longer token sequences fail explicitly. The child still receives only inherited pipes under the existing seccomp profile and runs without database credentials. Document deadlines remain 300 seconds per process attempt and 330 seconds from the database claim. The test-only batch calibration switches between four and eight chunks without changing production inference parallelism or lease limits.
+
+See [search states and coverage](retrieval.md) and the [source review and plan](decisions/P2.3b.2-retrieval-plan.md).

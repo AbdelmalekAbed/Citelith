@@ -1,5 +1,11 @@
 # Evidoc project state
 
+## P2.3b.2 — recovered lexical performance and local passage search (2026-12-12)
+
+The user accepted P2.3b.1 and authorized this gated retrieval increment. The reproduced broad lexical workload fell from 40 of 40 query timeouts to zero, with p95 39.7 ms idle and 58.0 ms during the native worker job. The final API with coverage repeated the gate at 31.0 ms idle and 62.0 ms active. The same-row test preserved every ranked row and source locator for 45 large and frozen queries. The local worker now serves bounded interactive E5 queries and the workspace offers explicit Lexical, Semantic and Hybrid modes. [Implementation report](docs/reports/P2.3b.2-retrieval-report.md) · [Lexical evidence](docs/reports/P2.3b.2-lexical-recovery.md) · [Retrieval contract](docs/retrieval.md)
+
+Lexical remains the default. Historical and development results use the pinned model and real PostgreSQL. The final local checks passed 540 backend cases, 108 frontend cases, 27 actual Chrome journeys and all eleven integration gates. The new 48-question source-interval benchmark is frozen. Independent annotation review and explicit approval are pending for its fresh held-out evaluation. Python/Expat patch review, backup-deletion replay and operational security remain public deployment blockers. [Annotation handoff](evals/p2_3b_2/comparative/annotation-review.md) · [Comparative evidence](evals/p2_3b_2/comparative/README.md) · [Verification commands](docs/reports/P2.3b.2-validation.json)
+
 ## P2.3b.1 — durable local embedding jobs (2026-12-12)
 
 The user accepted the CPU feasibility probe and authorized a single local worker backed by PostgreSQL. Migration 0008 adds an exact-parent queue and private vector records. Explicit enqueue and cancellation use the existing tenant and CSRF boundary. The separate worker claim role and isolated model child publish only a fully validated set. [Operating guide](docs/embedding-worker.md) · [Implementation report](docs/reports/P2.3b.1-durable-worker-report.md) · [Evidence](docs/reports/P2.3b.1-validation.json)

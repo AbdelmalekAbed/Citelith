@@ -5,3 +5,7 @@ evals/p2_3a/corpus/*.docx binary
 # Authored source boilerplate intentionally retains trailing spaces.
 evals/p2_3a/corpus/*.txt whitespace=-blank-at-eol
 evals/p2_3a/corpus/*.md whitespace=-blank-at-eol
+
+evals/p2_3b_2/** -text
+evals/p2_3b_2/comparative/corpus/*.pdf binary
+evals/p2_3b_2/comparative/corpus/*.docx binary

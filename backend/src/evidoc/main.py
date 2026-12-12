@@ -1,7 +1,7 @@
 import logging
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
-from time import perf_counter
+from time import monotonic, perf_counter
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
@@ -78,6 +78,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
         request.state.request_id = str(uuid4())
+        request.state.started_at = monotonic()
         start = perf_counter()
         try:
             response = await call_next(request)

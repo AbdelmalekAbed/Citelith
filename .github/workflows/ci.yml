@@ -86,12 +86,14 @@ jobs:
           uv run --no-sync python scripts/check_binary_integration.py
           uv run --no-sync python scripts/check_index_integration.py
           uv run --no-sync python scripts/check_embedding_integration.py queue
+          uv run --no-sync python scripts/check_embedding_integration.py retrieval
       - name: Explicitly provision the pinned CPU model and require the real-model gate
         run: |
           uv venv --python .venv/bin/python .cache/p2.3b/runtime
           uv pip sync --only-binary :all: --require-hashes --python .cache/p2.3b/runtime/bin/python evals/p2_3b/feasibility/runtime.txt
           uv run --no-sync python scripts/provision_embedding_artifacts.py .cache/p2.3b/models/e5-small
           uv run --no-sync python scripts/check_embedding_integration.py model
+          uv run --no-sync python scripts/check_embedding_integration.py retrieval-model
       - name: Real Chrome against isolated PostgreSQL and the embedding worker
         run: |
           command -v google-chrome

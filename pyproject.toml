@@ -36,6 +36,8 @@ packages = ["backend/src/evidoc"]
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]
 markers = [
+  "retrieval_integration: restricted PostgreSQL exact vector and retrieval authorization",
+  "retrieval_model: pinned model interactive retrieval and worker scheduling",
   "index_integration: actual PostgreSQL lexical ranking, provenance and deletion",
   "embedding_integration: actual PostgreSQL durable embedding queue",
   "embedding_model: actual pinned isolated model and PostgreSQL worker",

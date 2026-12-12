@@ -44,6 +44,8 @@ Production uses explicit `pg_catalog.english`, parameterized `plainto_tsquery`, 
 
 SQL constrains actual workspace, current session/membership, published index, exact extraction/span/generation and stored active parent **before** rank/limit. No global corpus statistics are returned. Selected documents are locked and current source eligibility is rechecked before response; the tenant transaction also rechecks session/member at exit. The unavoidable boundary after final transaction completion remains. A GIN index on terms and workspace B-tree exist. On the48-chunk fictional corpus PostgreSQL chose the workspace B-tree, including the discouraged-seqscan probe. GIN availability is verified, GIN use/scalability is not established.
 
+Migration `0009_lexical_visibility` changes the runtime chunk read policy to test the set of visible succeeded index IDs in the current workspace. The validated composite foreign key includes the full document, version, extraction, generation and span tuple, so every admitted chunk inherits the exact parent's invoker source guard. The existing insert predicate and other roles' policies remain in force. The ranking query reuses the eligible parent set and gets provenance arrays only for the bounded ranked rows in the same statement snapshot. The existing document locks, current source checks and session/membership revalidation still guard delivery.
+
 Results contain bounded actual chunk text, stable chunk/document/version/extraction/span/index IDs, generation, ordinal, canonical range/hash, safe filename/type, lexical score and derived locators. No fabricated snippet/answer or internal path. No-match is `items: []`.
 
 ## UI and source health
@@ -60,6 +62,6 @@ Maximum256 nonpurged index runs globally;64MiB logical indexed payload computed 
 
 ## Reproduction and limits
 
-Use the [setup guide](setup.md) and recorded disposable database only for testing. Run `scripts/check_index_integration.py` for the66 exact reviewed real PostgreSQL cases; missing/substituted/duplicated/skipped/failed/error/malformed evidence fails the gate. The8 gate XML unit cases are synthetic and separate from real integration. CI includes the same dedicated gate; remote GitHub Actions is NOT RUN locally. Frozen corpus/labels/profile/results and reproduction commands are in the [evaluation directory](../evals/p2_3a/README.md).
+Use the [setup guide](setup.md) and recorded disposable database only for testing. Run `scripts/check_index_integration.py` for 67 exact reviewed real PostgreSQL cases; missing/substituted/duplicated/skipped/failed/error/malformed evidence fails the gate. The8 gate XML unit cases are synthetic and separate from real integration. CI includes the same dedicated gate; remote GitHub Actions is NOT RUN locally. Frozen corpus/labels/profile/results and reproduction commands are in the [evaluation directory](../evals/p2_3a/README.md).
 
 The fictional family-held-out sample has16 answerable and4 no-answer cases. Scores0.75 expose lexical vocabulary mismatch; they establish neither production quality nor answerability. Codex authored the independent source-range labels, which have not received independent human review. No tuning on held-out results. Python3.13.9/Expat2.6.3 patch review remains an explicit public-deployment blocker. Public deployment and all model retrieval/generation remain unauthorized.

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "aviary", "split": "development", "language": "en",
+    "documents": [
+      ["pdf", "Aviary winter transport circular", "Tag AV-071 is the active transport permit for the east aviary.", "For an injured bird, call the duty keeper before moving the carrier.", "Carriers must not be moved through the glass corridor after 18:00."],
+      ["txt", "Aviary spring circular, superseded", "Tag AV-017 was the spring permit for the east aviary.", "The spring loading door closed at 18:30.", "This circular was withdrawn on October 2."],
+      ["md", "Duty keeper incident record", "The duty keeper records each approved carrier movement in the Cedar register.", "Evening delivery vans use the glass corridor until 20:00."]
+    ],
+    "questions": [
+      ["Which permit replaced AV-017 for the east aviary?", "exact", [[0,1]]],
+      ["Who needs to be reached before relocating a wounded bird?", "paraphrase", [[0,2]]],
+      ["Can carriers use the glazed hallway at 18:15?", "negation", [[0,3]]],
+      ["Before moving a hurt bird, who signs off and where does that person log the move?", "multi", [[0,2],[2,1]]],
+      ["Which treatment dose is printed on AV-071?", "unsupported", [], "AV-071 is a transport permit. No circular specifies medication or dosage."],
+      ["At what minute is the east aviary heating system switched off?", "unsupported", [], "Times cover carrier movement, loading and vans. Heating is absent."]
+    ]
+  },
+  {
+    "id": "serre", "split": "development", "language": "fr",
+    "documents": [
+      ["docx", "Consigne pour la serre Iris", "Le coffret IR-52 commande le rideau de la serre Iris.", "En cas de gel, laisser le rideau fermé jusqu'à dix heures.", "L'accès aux visiteurs reste interdit pendant le dégivrage."],
+      ["pdf", "Registre de la serre Orchidée", "Le coffret IR-25 commande le rideau de la serre Orchidée.", "En cas de gel, ouvrir Orchidée à neuf heures.", "Orchidée reçoit les visites scolaires le mercredi."],
+      ["txt", "Consigne de relève du jardin", "Après le dégivrage d'Iris, prévenir le gardien par le canal Silex.", "Le gardien ne transmet aucune consigne pour Orchidée."]
+    ],
+    "questions": [
+      ["Quelle installation contrôle IR-52 ?", "exact", [[0,1]]],
+      ["Quand peut-on rouvrir le store d'Iris s'il fait assez froid pour geler ?", "paraphrase", [[0,2]]],
+      ["Les groupes peuvent-ils entrer à Iris pendant le dégivrage ?", "negation", [[0,3]]],
+      ["Quand le rideau d'Iris peut-il ouvrir après un gel et comment avertir le gardien après dégivrage ?", "multi", [[0,2],[2,1]]],
+      ["Quel est le prix du coffret IR-52 ?", "unsupported", [], "Aucune source ne couvre les achats ou les coûts."],
+      ["Quelle est la température de consigne du chauffage d'Iris ?", "unsupported", [], "Les consignes disent quoi faire en cas de gel sans fixer de température."]
+    ]
+  },
+  {
+    "id": "observatory", "split": "development", "language": "en",
+    "documents": [
+      ["md", "North telescope calibration", "The current calibration fixture is LQ-204 for the north telescope.", "When the mirror fogs, wait for the amber indicator to go dark.", "Never wipe the mirror with the inventory cloth."],
+      ["txt", "South telescope cleaning", "The south telescope is calibrated with LQ-240.", "The operator may wipe the transport cover with the inventory cloth.", "The south status indicator is amber when the cover is removed."],
+      ["docx", "Optics operations log", "After north telescope fog clears, the operator records the restart in the Flint ledger.", "An amber lamp does not authorize anyone to wipe an optic.", "LQ-204 is the active north instrument fixture."]
+    ],
+    "questions": [
+      ["What is LQ-204 used for?", "exact", [[0,1],[2,3]]],
+      ["What signal allows resuming after condensation on the northern instrument?", "paraphrase", [[0,2]]],
+      ["May someone use the stock rag to clean the north telescope's mirror?", "negation", [[0,3]]],
+      ["What lamp condition permits a restart and where is that restart logged?", "multi", [[0,2],[2,1]]],
+      ["What is the mirror diameter for LQ-204 calibration?", "unsupported", [], "The north fixture and fog instructions omit dimensions."],
+      ["What wavelength range does the amber lamp emit?", "unsupported", [], "The records describe the lamp state and label without spectral specifications."]
+    ]
+  },
+  {
+    "id": "moulin", "split": "development", "language": "fr",
+    "documents": [
+      ["txt", "Inspection du moulin Rivage", "Le capteur MR-801 relève la pression de la conduite basse.", "Inspecter la conduite si la pression descend sous 17 bars.", "Ne jamais ouvrir la vanne pendant une inspection."],
+      ["docx", "Inspection du moulin Plaine", "Le capteur MR-810 relève la pression de la conduite haute.", "Le seuil de la conduite haute est de 71 bars.", "La vanne de vidange peut être ouverte après la fin du contrôle."],
+      ["pdf", "Transmission de l'équipe Rivage", "Le contrôle de la conduite basse est consigné dans le registre Aster.", "Le registre de Plaine reste distinct de celui de Rivage."]
+    ],
+    "questions": [
+      ["Que mesure MR-801 ?", "exact", [[0,1]]],
+      ["Quelle baisse de pression déclenche une vérification du tuyau inférieur à Rivage ?", "paraphrase", [[0,2]]],
+      ["Peut-on actionner la vanne pour la laisser ouverte pendant le contrôle à Rivage ?", "negation", [[0,3]]],
+      ["Quel seuil déclenche le contrôle de la conduite basse et dans quel registre le noter ?", "multi", [[0,2],[2,1]]],
+      ["Quel débit horaire faut-il programmer sur MR-801 ?", "unsupported", [], "Le dossier traite de pression. Aucun débit ni réglage horaire n'est indiqué."],
+      ["Combien de litres la conduite de Rivage contient-elle avant l'inspection ?", "unsupported", [], "Les documents omettent tout volume de conduite."]
+    ]
+  },
+  {
+    "id": "ferry", "split": "held_out", "language": "en",
+    "documents": [
+      ["pdf", "Juniper ferry loading", "Pallet gate JT-48 is assigned to the Juniper night sailing.", "When the ramp is slippery, stop loading until the deck lead releases it.", "Bicycles must not wait in the pallet lane."],
+      ["txt", "Juniper daytime dispatch", "Pallet gate JT-84 is assigned to the Juniper morning sailing.", "Bicycles may wait in the marked vehicle lane.", "The morning shift uses the driver's release for the shore gate."],
+      ["docx", "Juniper night handover", "The deck lead records each ramp release in the Reed book.", "JT-48 is marked on the quay map for the night boat."]
+    ],
+    "questions": [
+      ["Which sailing uses gate JT-48?", "exact", [[0,1],[2,2]]],
+      ["Who can give permission to restart freight movement on a slick ramp?", "paraphrase", [[0,2]]],
+      ["May cyclists stand in the freight pallet line while waiting?", "negation", [[0,3]]],
+      ["Who can clear the wet ramp and where is their clearance recorded?", "multi", [[0,2],[2,1]]],
+      ["What is the maximum vehicle mass accepted through JT-48?", "unsupported", [], "The sources identify a gate and operating conditions but omit vehicle limits."],
+      ["How many passengers are allowed on the ferry at night?", "unsupported", [], "Passenger capacity is absent. No inference follows from loading procedures."]
+    ]
+  },
+  {
+    "id": "cave", "split": "held_out", "language": "fr",
+    "documents": [
+      ["md", "Consigne de la cave Basalte", "Le code CB-104 identifie la zone de réserve, près de la porte nord.", "Si le détecteur sonne, quitter la réserve par l'escalier Est.", "Ne pas emprunter le monte-charge pendant l'alarme."],
+      ["docx", "Consigne de la cave Calcaire", "Le code CB-140 identifie la zone de réception, près de la porte nord.", "L'escalier Ouest dessert la réception de Calcaire.", "Le monte-charge est accessible hors alarme."],
+      ["txt", "Point de contrôle Basalte", "Après avoir quitté la réserve, rejoindre le point de rassemblement Monolithe.", "Le point de contrôle des livraisons est situé à Calcaire."]
+    ],
+    "questions": [
+      ["Quelle zone est désignée par CB-104 ?", "exact", [[0,1]]],
+      ["Quelle voie prendre pour sortir de la réserve si une sirène retentit ?", "paraphrase", [[0,2]]],
+      ["L'ascenseur de service est-il utilisable pendant une alerte ?", "negation", [[0,3]]],
+      ["Par où évacuer la réserve en cas d'alarme et où le personnel se retrouve-t-il ?", "multi", [[0,2],[2,1]]],
+      ["Combien de personnes la zone CB-104 peut-elle accueillir ?", "unsupported", [], "Aucune capacité de la réserve n'est donnée."],
+      ["Quel numéro de téléphone joindre pour remplacer le détecteur de Basalte ?", "unsupported", [], "La seule procédure concerne l'évacuation. Aucun contact de maintenance n'est fourni."]
+    ]
+  },
+  {
+    "id": "ceramics", "split": "held_out", "language": "en",
+    "documents": [
+      ["docx", "Indigo kiln firing notes", "Cycle KI-603 is the current sequence for the Indigo kiln.", "If the pressure needle oscillates, suspend fuel until the pressure settles.", "Do not restart with the rear hatch open."],
+      ["md", "Cobalt kiln firing notes", "Cycle KI-630 is the current sequence for the Cobalt kiln.", "The Cobalt exhaust hatch has a separate sensor.", "Preparation may continue with the rear hatch open before firing."],
+      ["pdf", "Indigo firing shift log", "Fuel suspension on Indigo is recorded in the Ash folio.", "The fuel cutoff is located at the Indigo station."]
+    ],
+    "questions": [
+      ["Which kiln uses sequence KI-603?", "exact", [[0,1]]],
+      ["What should technicians do when the fuel pressure gauge keeps swinging?", "paraphrase", [[0,2]]],
+      ["Can the Indigo cycle resume while the back hatch remains open?", "negation", [[0,3]]],
+      ["What action follows a swinging pressure needle and where is the action recorded?", "multi", [[0,2],[2,1]]],
+      ["Which clay recipe is specified for KI-603?", "unsupported", [], "The documents give operating conditions and a sequence identifier without materials or ingredient quantities."],
+      ["How long must pressure stay constant before a restart?", "unsupported", [], "The instruction requires settling but gives no duration."]
+    ]
+  },
+  {
+    "id": "cartotheque", "split": "held_out", "language": "fr",
+    "documents": [
+      ["txt", "Inventaire de la cartothèque Lichen", "Le lot CT-092 contient les plans de la galerie des Sources.", "Déplacer un carton humide vers la table de séchage sans l'empiler.", "Ne jamais utiliser la presse sur un carton encore humide."],
+      ["pdf", "Inventaire de la cartothèque Sable", "Le lot CT-029 contient les plans de la galerie du Vent.", "La presse est réservée aux dossiers déjà secs.", "La table de séchage de Sable est disponible aux Archives."],
+      ["md", "Relève de la cartothèque Lichen", "Tout déplacement vers la table de séchage est noté sur la fiche Craie.", "Les plans de la galerie des Sources portent le code CT-092."]
+    ],
+    "questions": [
+      ["Quels plans contient CT-092 ?", "exact", [[0,1],[2,2]]],
+      ["Où poser une boîte mouillée et comment la disposer ?", "paraphrase", [[0,2]]],
+      ["La presse est-elle autorisée quand un carton reste humide ?", "negation", [[0,3]]],
+      ["Où déposer les cartons humides et dans quel document noter le transfert ?", "multi", [[0,2],[2,1]]],
+      ["Combien de plans contient le lot CT-092 ?", "unsupported", [], "Le lot est identifié par collection sans quantité."],
+      ["Quel temps de séchage est prescrit pour CT-092 ?", "unsupported", [], "La procédure décrit le transfert et l'interdiction de pressage sans durée."]
+    ]
+  }
+]

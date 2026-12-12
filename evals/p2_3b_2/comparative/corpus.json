@@ -1,0 +1,242 @@
+[
+  {
+    "id": "aviary-1",
+    "family": "aviary",
+    "split": "development",
+    "language": "en",
+    "path": "corpus/aviary-1.pdf",
+    "format": "pdf",
+    "sha256": "76ffec20e8e8980fd2221426d1acfcddac0c2167caac5aea55fc69d167f2b178",
+    "canonical": "Aviary winter transport circular\nTag AV-071 is the active transport permit for the east aviary.\nFor an injured bird, call the duty keeper before moving the carrier.\nCarriers must not be moved through the glass corridor after 18:00."
+  },
+  {
+    "id": "aviary-2",
+    "family": "aviary",
+    "split": "development",
+    "language": "en",
+    "path": "corpus/aviary-2.txt",
+    "format": "txt",
+    "sha256": "b00d7ddf29d29b6d6c89bcf0c747ceb07387d744824c763d3a3fc34ae76a6dbb",
+    "canonical": "Aviary spring circular, superseded\nTag AV-017 was the spring permit for the east aviary.\nThe spring loading door closed at 18:30.\nThis circular was withdrawn on October 2.\n"
+  },
+  {
+    "id": "aviary-3",
+    "family": "aviary",
+    "split": "development",
+    "language": "en",
+    "path": "corpus/aviary-3.md",
+    "format": "md",
+    "sha256": "d1140a8f259c2705f51207a6ea0d277cd393e396ba12517b05b6a480655be95f",
+    "canonical": "Duty keeper incident record\nThe duty keeper records each approved carrier movement in the Cedar register.\nEvening delivery vans use the glass corridor until 20:00.\n"
+  },
+  {
+    "id": "serre-1",
+    "family": "serre",
+    "split": "development",
+    "language": "fr",
+    "path": "corpus/serre-1.docx",
+    "format": "docx",
+    "sha256": "17f3dd9335cf85b80f4b5e5f21d2bb8511b68bb86b4db71c99f977ca6607cfc3",
+    "canonical": "Consigne pour la serre Iris\nLe coffret IR-52 commande le rideau de la serre Iris.\nEn cas de gel, laisser le rideau fermé jusqu'à dix heures.\nL'accès aux visiteurs reste interdit pendant le dégivrage."
+  },
+  {
+    "id": "serre-2",
+    "family": "serre",
+    "split": "development",
+    "language": "fr",
+    "path": "corpus/serre-2.pdf",
+    "format": "pdf",
+    "sha256": "7b665a8de969f4397d350045f456cd21775546a0cedbb434e258198a0ee6d29d",
+    "canonical": "Registre de la serre Orchidée\nLe coffret IR-25 commande le rideau de la serre Orchidée.\nEn cas de gel, ouvrir Orchidée à neuf heures.\nOrchidée reçoit les visites scolaires le mercredi."
+  },
+  {
+    "id": "serre-3",
+    "family": "serre",
+    "split": "development",
+    "language": "fr",
+    "path": "corpus/serre-3.txt",
+    "format": "txt",
+    "sha256": "e9cd9c544c59d61a6fe16d17f6aca2f476b31ea65a2ee82d22091b63b0e375f0",
+    "canonical": "Consigne de relève du jardin\nAprès le dégivrage d'Iris, prévenir le gardien par le canal Silex.\nLe gardien ne transmet aucune consigne pour Orchidée.\n"
+  },
+  {
+    "id": "observatory-1",
+    "family": "observatory",
+    "split": "development",
+    "language": "en",
+    "path": "corpus/observatory-1.md",
+    "format": "md",
+    "sha256": "4f4127c1419b7d300f824233f29a22a6422071e3529a35562e488e92af134497",
+    "canonical": "North telescope calibration\nThe current calibration fixture is LQ-204 for the north telescope.\nWhen the mirror fogs, wait for the amber indicator to go dark.\nNever wipe the mirror with the inventory cloth.\n"
+  },
+  {
+    "id": "observatory-2",
+    "family": "observatory",
+    "split": "development",
+    "language": "en",
+    "path": "corpus/observatory-2.txt",
+    "format": "txt",
+    "sha256": "964f07b17c7aae4a7f34d34028c4ae4656351200ac584156f7a199b83d8f9f10",
+    "canonical": "South telescope cleaning\nThe south telescope is calibrated with LQ-240.\nThe operator may wipe the transport cover with the inventory cloth.\nThe south status indicator is amber when the cover is removed.\n"
+  },
+  {
+    "id": "observatory-3",
+    "family": "observatory",
+    "split": "development",
+    "language": "en",
+    "path": "corpus/observatory-3.docx",
+    "format": "docx",
+    "sha256": "af15c7a26577855b20ce00d1f243461c268d62d6ce84edbb6f3625e1bf7f11cb",
+    "canonical": "Optics operations log\nAfter north telescope fog clears, the operator records the restart in the Flint ledger.\nAn amber lamp does not authorize anyone to wipe an optic.\nLQ-204 is the active north instrument fixture."
+  },
+  {
+    "id": "moulin-1",
+    "family": "moulin",
+    "split": "development",
+    "language": "fr",
+    "path": "corpus/moulin-1.txt",
+    "format": "txt",
+    "sha256": "d8ec2f3dd7a605c671c09def294fafcfa243e8bceffe3df329a13a3e0010c0ea",
+    "canonical": "Inspection du moulin Rivage\nLe capteur MR-801 relève la pression de la conduite basse.\nInspecter la conduite si la pression descend sous 17 bars.\nNe jamais ouvrir la vanne pendant une inspection.\n"
+  },
+  {
+    "id": "moulin-2",
+    "family": "moulin",
+    "split": "development",
+    "language": "fr",
+    "path": "corpus/moulin-2.docx",
+    "format": "docx",
+    "sha256": "30447d8098fe0e6acd30726532128e2f18ca7857b1b3a1ac0777a5605c5fe65b",
+    "canonical": "Inspection du moulin Plaine\nLe capteur MR-810 relève la pression de la conduite haute.\nLe seuil de la conduite haute est de 71 bars.\nLa vanne de vidange peut être ouverte après la fin du contrôle."
+  },
+  {
+    "id": "moulin-3",
+    "family": "moulin",
+    "split": "development",
+    "language": "fr",
+    "path": "corpus/moulin-3.pdf",
+    "format": "pdf",
+    "sha256": "80e0cacffffb4864a06fb0f7fca7ebc7fa373d8f2e1d08c30400c2e2cacf4d2c",
+    "canonical": "Transmission de l'équipe Rivage\nLe contrôle de la conduite basse est consigné dans le registre Aster.\nLe registre de Plaine reste distinct de celui de Rivage."
+  },
+  {
+    "id": "ferry-1",
+    "family": "ferry",
+    "split": "held_out",
+    "language": "en",
+    "path": "corpus/ferry-1.pdf",
+    "format": "pdf",
+    "sha256": "8366e61e53c052a55c78ff40782b7442202f01ae21f140ae62c6574422b41bf6",
+    "canonical": "Juniper ferry loading\nPallet gate JT-48 is assigned to the Juniper night sailing.\nWhen the ramp is slippery, stop loading until the deck lead releases it.\nBicycles must not wait in the pallet lane."
+  },
+  {
+    "id": "ferry-2",
+    "family": "ferry",
+    "split": "held_out",
+    "language": "en",
+    "path": "corpus/ferry-2.txt",
+    "format": "txt",
+    "sha256": "342555c74efb33ed861f828b04d84b8b680ff60dab2d796e126414fd5d589c65",
+    "canonical": "Juniper daytime dispatch\nPallet gate JT-84 is assigned to the Juniper morning sailing.\nBicycles may wait in the marked vehicle lane.\nThe morning shift uses the driver's release for the shore gate.\n"
+  },
+  {
+    "id": "ferry-3",
+    "family": "ferry",
+    "split": "held_out",
+    "language": "en",
+    "path": "corpus/ferry-3.docx",
+    "format": "docx",
+    "sha256": "85208fa71ee6ab4081f7aef5fea94b1c53cc6b629b30fb8b5e21dda4e9ec5adc",
+    "canonical": "Juniper night handover\nThe deck lead records each ramp release in the Reed book.\nJT-48 is marked on the quay map for the night boat."
+  },
+  {
+    "id": "cave-1",
+    "family": "cave",
+    "split": "held_out",
+    "language": "fr",
+    "path": "corpus/cave-1.md",
+    "format": "md",
+    "sha256": "9bea6d08a32d035df9a4a62be9e7b162944b03b418ac77fd7a1ef3b9f35f1d78",
+    "canonical": "Consigne de la cave Basalte\nLe code CB-104 identifie la zone de réserve, près de la porte nord.\nSi le détecteur sonne, quitter la réserve par l'escalier Est.\nNe pas emprunter le monte-charge pendant l'alarme.\n"
+  },
+  {
+    "id": "cave-2",
+    "family": "cave",
+    "split": "held_out",
+    "language": "fr",
+    "path": "corpus/cave-2.docx",
+    "format": "docx",
+    "sha256": "891ffffbc0f6ace70384563fb207ce81886b6597fdfd935560a9fe59f137049a",
+    "canonical": "Consigne de la cave Calcaire\nLe code CB-140 identifie la zone de réception, près de la porte nord.\nL'escalier Ouest dessert la réception de Calcaire.\nLe monte-charge est accessible hors alarme."
+  },
+  {
+    "id": "cave-3",
+    "family": "cave",
+    "split": "held_out",
+    "language": "fr",
+    "path": "corpus/cave-3.txt",
+    "format": "txt",
+    "sha256": "1dbd944f00544ad39bc8ca9eaddb8110654edccea889b1bd771f8d32fb1baed3",
+    "canonical": "Point de contrôle Basalte\nAprès avoir quitté la réserve, rejoindre le point de rassemblement Monolithe.\nLe point de contrôle des livraisons est situé à Calcaire.\n"
+  },
+  {
+    "id": "ceramics-1",
+    "family": "ceramics",
+    "split": "held_out",
+    "language": "en",
+    "path": "corpus/ceramics-1.docx",
+    "format": "docx",
+    "sha256": "4a880aa4f265f208014c124d641fb85c6bfe27e2257bf00bca85ea73e7978a38",
+    "canonical": "Indigo kiln firing notes\nCycle KI-603 is the current sequence for the Indigo kiln.\nIf the pressure needle oscillates, suspend fuel until the pressure settles.\nDo not restart with the rear hatch open."
+  },
+  {
+    "id": "ceramics-2",
+    "family": "ceramics",
+    "split": "held_out",
+    "language": "en",
+    "path": "corpus/ceramics-2.md",
+    "format": "md",
+    "sha256": "ce39a35022aef0e179933ad11af88731f72309e49d71f67b701c409ad62e79dc",
+    "canonical": "Cobalt kiln firing notes\nCycle KI-630 is the current sequence for the Cobalt kiln.\nThe Cobalt exhaust hatch has a separate sensor.\nPreparation may continue with the rear hatch open before firing.\n"
+  },
+  {
+    "id": "ceramics-3",
+    "family": "ceramics",
+    "split": "held_out",
+    "language": "en",
+    "path": "corpus/ceramics-3.pdf",
+    "format": "pdf",
+    "sha256": "5067a70e7af86ea777cf686d1846b1826cb9b37a9e84d5cbdf328af9bb38f750",
+    "canonical": "Indigo firing shift log\nFuel suspension on Indigo is recorded in the Ash folio.\nThe fuel cutoff is located at the Indigo station."
+  },
+  {
+    "id": "cartotheque-1",
+    "family": "cartotheque",
+    "split": "held_out",
+    "language": "fr",
+    "path": "corpus/cartotheque-1.txt",
+    "format": "txt",
+    "sha256": "9c0be95f12287974256e8d6511dc0dcf679c7ede7a63b56ce7d8fce23f0a56c2",
+    "canonical": "Inventaire de la cartothèque Lichen\nLe lot CT-092 contient les plans de la galerie des Sources.\nDéplacer un carton humide vers la table de séchage sans l'empiler.\nNe jamais utiliser la presse sur un carton encore humide.\n"
+  },
+  {
+    "id": "cartotheque-2",
+    "family": "cartotheque",
+    "split": "held_out",
+    "language": "fr",
+    "path": "corpus/cartotheque-2.pdf",
+    "format": "pdf",
+    "sha256": "3970456b174146831339f7266d8bcbf68325b63d67b2545df3c7c0fffb8099d5",
+    "canonical": "Inventaire de la cartothèque Sable\nLe lot CT-029 contient les plans de la galerie du Vent.\nLa presse est réservée aux dossiers déjà secs.\nLa table de séchage de Sable est disponible aux Archives."
+  },
+  {
+    "id": "cartotheque-3",
+    "family": "cartotheque",
+    "split": "held_out",
+    "language": "fr",
+    "path": "corpus/cartotheque-3.md",
+    "format": "md",
+    "sha256": "d865d68436f4b8024582f1c745ec30e728bc657c371f7ef0162be964fc550e41",
+    "canonical": "Relève de la cartothèque Lichen\nTout déplacement vers la table de séchage est noté sur la fiche Craie.\nLes plans de la galerie des Sources portent le code CT-092.\n"
+  }
+]

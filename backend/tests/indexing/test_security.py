@@ -321,3 +321,34 @@ async def test_search_and_index_csrf_origin_body_and_query_url_guards(
     assert (await api.post(path(indexing, doc), content=b"body", headers=h)).status_code == 413
     api.cookies.clear()
     assert (await api.post(search_url, json={"query": "pump"}, headers=h)).status_code == 401
+
+
+async def test_broad_search_ranks_a_near_limit_source_within_sql_deadline(
+    indexing: TenantFixture, api: AsyncClient
+) -> None:
+    source = ("Record: airfield service instructions. " * 26000)[:962500]
+    local = await extracted(api, indexing, source.encode())
+    assert (await api.post(path(indexing, local), headers=await headers(api))).status_code == 201
+    foreign = await extracted(api, indexing, b"record " * 140, space=2)
+    assert (
+        await api.post(path(indexing, foreign, 2), headers=await headers(api))
+    ).status_code == 201
+
+    response = await find(api, indexing, "record", limit=10)
+    assert response.status_code == 200
+    hits = response.json()["items"]
+    assert len(hits) == 10 and len({item["chunk_id"] for item in hits}) == 10
+    for hit in hits:
+        assert hit["document_id"] == local["id"]
+        assert hit["text"] == source[hit["start"] : hit["end"]]
+    assert [(item["score"], -item["ordinal"]) for item in hits] == sorted(
+        [(item["score"], -item["ordinal"]) for item in hits], reverse=True
+    )
+
+    from evidoc.documents.service import delete_document
+
+    delete_document(
+        indexing.runtime, indexing.actors[0], indexing.spaces[0], UUID(str(local["id"])), uuid4()
+    )
+    response = await find(api, indexing, "record", limit=10)
+    assert response.status_code == 200 and response.json()["items"] == []
