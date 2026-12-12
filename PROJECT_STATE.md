@@ -1,5 +1,11 @@
 # Evidoc project state
 
+## P2.3b.1 — durable local embedding jobs (2026-12-12)
+
+The user accepted the CPU feasibility probe and authorized a single local worker backed by PostgreSQL. Migration 0008 adds an exact-parent queue and private vector records. Explicit enqueue and cancellation use the existing tenant and CSRF boundary. The separate worker claim role and isolated model child publish only a fully validated set. [Operating guide](docs/embedding-worker.md) · [Implementation report](docs/reports/P2.3b.1-durable-worker-report.md) · [Evidence](docs/reports/P2.3b.1-validation.json)
+
+Recommend PASS for local P2.3b.1. Final checks passed 524 backend cases, including 379 on PostgreSQL, 106 frontend cases and 25 actual Chrome journeys. The final near-limit jobs published 1,133 and 2,265 vectors in 21.3 s and 131.6 s, with enqueue under 25 ms. Main data and its stored original were verified, and the recorded fixture was removed. Semantic and hybrid retrieval and RAG await separate authorization. The Python/Expat review stays a deployment blocker.
+
 ## P2.3b — semantic and hybrid retrieval feasibility (2026-12-12)
 
 The user approved the P2.3a lexical checkpoint for local development. The pinned multilingual E5 Small CPU runtime passed offline encoding, artifact integrity and host resource checks. Full document encoding exceeded the current request budget on eligible near-limit input. **BLOCKED pending a separate durable processing decision.** Findings, reproduction and the proposed minimum architecture are in the [feasibility report](docs/reports/P2.3b-semantic-hybrid-report.md) and [validation evidence](docs/reports/P2.3b-validation.json).

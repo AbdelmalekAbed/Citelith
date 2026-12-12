@@ -1,5 +1,9 @@
 # Deterministic chunks and workspace lexical search
 
+## P2.3b.1 embedding extension
+
+The optional local worker adds private vectors for complete lexical indexes. Exact lexical identities and offsets bind each embedding subwindow. The [worker contract](embedding-worker.md) covers durable processing, authorization, PDF and text provenance by parent reference, and deletion before lexical payload purge. The lexical search endpoint has no dependency on the worker.
+
 ## P2.3b feasibility status
 
 The source-bound lexical profile below is the serving contract. The separate [CPU feasibility report](reports/P2.3b-semantic-hybrid-report.md) records the synchronous processing blocker. The P2.3a study is frozen as exposed regression evidence. Model representations and their proposed deletion dependencies require a reviewed processing decision before implementation.

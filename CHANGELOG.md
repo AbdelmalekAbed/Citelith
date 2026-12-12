@@ -1,5 +1,11 @@
 # Changelog
 
+## P2.3b.1 — durable local embedding jobs (2026-12-12)
+
+- Added PostgreSQL embedding jobs with bounded claims, leases, cancellation and explicit retry. The dedicated local worker uses a reusable isolated CPU model process.
+- Added complete source-bound vector publication, readonly status, progress controls and offline vector redaction before lexical chunk cleanup.
+- Added exact queue and real-model gates, real process interruption tests and an integrated resource probe. [Implementation report](docs/reports/P2.3b.1-durable-worker-report.md)
+
 ## P2.3b — feasibility checkpoint (2026-12-12)
 
 - Added reproducible CPU-only model and tokenizer provisioning with binary wheel hashes and a standalone offline probe.

@@ -7,6 +7,7 @@ from uuid import UUID
 from sqlalchemy import Engine, text
 
 from evidoc.documents.errors import DocumentFailure
+from evidoc.embeddings.recovery import purge as purge_embeddings
 from evidoc.extraction.recovery import recover_runs
 from evidoc.indexing.recovery import recover as recover_index
 from evidoc.storage.local import CHUNK, PrivateStorage
@@ -21,6 +22,7 @@ class RecoveryResult:
     missing: int = 0
     overdue: int = 0
     next_cursor: UUID | None = None
+    embeddings_purged: int = 0
     indexes_recovered: int = 0
     indexes_purged: int = 0
     extractions_recovered: int = 0
@@ -82,6 +84,7 @@ def reconcile(
                     params,
                 ).scalar_one()
                 result.overdue += int(overdue)
+                result.embeddings_purged += purge_embeddings(c, row["workspace_id"], row["id"])
                 result.indexes_purged += recover_index(c, row["workspace_id"], row["id"], True)
                 result.extractions_purged += recover_runs(c, row["workspace_id"], row["id"], True)
                 # Unlink only this version's private key; dedup never shares a blob.
@@ -106,7 +109,8 @@ def reconcile(
                 c.execute(
                     text(
                         "UPDATE evidoc.document_operations SET request_hash=NULL "
-                        "WHERE workspace_id=:w AND document_id=:d AND kind='upload'"
+                        "WHERE workspace_id=:w AND document_id=:d "
+                        "AND kind IN ('upload','embedding')"
                     ),
                     params,
                 )

@@ -12,6 +12,7 @@ from starlette.exceptions import HTTPException
 
 from evidoc.api.auth import router as auth_router
 from evidoc.api.documents import router as document_router
+from evidoc.api.embeddings import router as embedding_router
 from evidoc.api.extraction import router as extraction_router
 from evidoc.api.health import router
 from evidoc.api.indexing import router as index_router
@@ -149,6 +150,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def index_error(request: Request, error: IndexFailure) -> JSONResponse:
         return problem(request, error.status, "Index request could not be completed", error.code)
 
+    app.include_router(embedding_router, prefix="/api/v1")
     app.include_router(index_router, prefix="/api/v1")
     app.include_router(extraction_router, prefix="/api/v1")
     app.include_router(document_router, prefix="/api/v1")

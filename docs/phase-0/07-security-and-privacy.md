@@ -1,5 +1,9 @@
 # Evidoc — Security and privacy design
 
+## P2.3b.1 implementation note
+
+Durable embedding jobs use a separate LOGIN with scoped fixed-path functions and a contained, credential-free native process. Current lease, session, writer authority and exact source generation govern plaintext page and vector publication access. Forced RLS denies deleted vector payloads and the existing operator cleanup redacts them before parent chunks. See the concrete [worker security and operation contract](../embedding-worker.md).
+
 ## P2.3a implementation note (2026-12-11)
 
 The user approved P2.2b locally and authorized only deterministic chunks and PostgreSQL native lexical retrieval/evaluation next. The [current indexing contract](../indexing.md) and [source review plan](../decisions/P2.3a-indexing-plan.md) resolve historical requirements for this slice. Exact fixed1000-code-point windows/150 overlap, immutable composite source parents, FORCE RLS, authorized SQL before rank/limit, source health/deletion propagation and numeric-only cleanup are implemented. Native English/plain/ts_rank_cd32 is a lexical baseline, not BM25, token-based model chunking, semantic/vector/hybrid retrieval or RAG. The [fictional evaluation](../../evals/p2_3a/README.md) freezes family-separated labels before retrieval and reports imperfect quality without a production claim. Embeddings, future model representations and backup-deletion journal remain unimplemented and require separate authorization. Public deployment is blocked on Python/Expat patch review. Older proposals below are historical and do not expand current authorization.

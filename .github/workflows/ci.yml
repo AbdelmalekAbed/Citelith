@@ -70,11 +70,13 @@ jobs:
           uv run --no-sync python scripts/provision_identity_role.py
           uv run --no-sync python scripts/provision_tenant_role.py
           uv run --no-sync python scripts/provision_document_role.py
+          uv run --no-sync python scripts/provision_embedding_role.py
           uv run --no-sync alembic upgrade head
           uv run --no-sync python scripts/check_database.py
           uv run --no-sync python scripts/check_document_database.py
           uv run --no-sync python scripts/check_extraction_database.py
           uv run --no-sync python scripts/check_index_database.py
+          uv run --no-sync python scripts/check_embedding_database.py
           uv run --no-sync python scripts/check_integration.py
           uv run --no-sync python scripts/auth_test_database.py create
           uv run --no-sync python scripts/check_auth_integration.py
@@ -83,7 +85,14 @@ jobs:
           uv run --no-sync python scripts/check_extraction_integration.py
           uv run --no-sync python scripts/check_binary_integration.py
           uv run --no-sync python scripts/check_index_integration.py
-      - name: Real Chrome authentication, workspaces, documents, extraction and lexical search against isolated PostgreSQL
+          uv run --no-sync python scripts/check_embedding_integration.py queue
+      - name: Explicitly provision the pinned CPU model and require the real-model gate
+        run: |
+          uv venv --python .venv/bin/python .cache/p2.3b/runtime
+          uv pip sync --only-binary :all: --require-hashes --python .cache/p2.3b/runtime/bin/python evals/p2_3b/feasibility/runtime.txt
+          uv run --no-sync python scripts/provision_embedding_artifacts.py .cache/p2.3b/models/e5-small
+          uv run --no-sync python scripts/check_embedding_integration.py model
+      - name: Real Chrome against isolated PostgreSQL and the embedding worker
         run: |
           command -v google-chrome
           uv run --no-sync python scripts/prepare_browser_identity.py

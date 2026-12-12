@@ -2,6 +2,8 @@
 
 Evidence-first document intelligence. Internal working name; public branding and licensing remain undecided.
 
+**P2.3b.1 durable local embeddings.** After indexing a document, an Owner or Admin can queue embedding generation, track real progress and cancel work. A separately started CPU worker publishes complete vectors tied to their original passages. [Worker setup and operation](docs/embedding-worker.md) · [Implementation report](docs/reports/P2.3b.1-durable-worker-report.md)
+
 **P2.3a deterministic chunks and lexical search.** P2.2b was approved locally. Owners/Admins can intentionally index eligible immutable TXT/Markdown/PDF/DOCX extraction results. Members can search actual ranked passages within their selected workspace, inspect exact source locations and open the existing preview. Deletion immediately closes derived access. This native PostgreSQL FTS baseline has no generated answers or semantic retrieval.
 
 - [Chunking, lexical API and deletion contract](docs/indexing.md)

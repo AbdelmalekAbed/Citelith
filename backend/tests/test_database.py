@@ -1,7 +1,10 @@
 """Real database gate: opt in explicitly; never silently replace it with SQLite/mocks."""
 
+import json
 import os
+import re
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 from evidoc.core.config import get_settings
@@ -16,7 +19,13 @@ pytestmark = pytest.mark.integration
 def database() -> Iterator[Engine]:
     if os.getenv("EVIDOC_RUN_DB_TESTS") != "1":
         pytest.skip("real Postgres required: set EVIDOC_RUN_DB_TESTS=1 after Compose/migrations")
-    engine = create_database_engine(get_settings())
+    settings = get_settings()
+    if os.getenv("EVIDOC_FOUNDATION_USE_FIXTURE") == "1":
+        name = json.loads(Path(".cache/p1.2a/test-database.json").read_text())["database"]
+        assert isinstance(name, str) and re.fullmatch(r"evidoc_test_[0-9a-f]{12}", name)
+        assert settings.db_host in {"127.0.0.1", "localhost"}
+        settings = settings.model_copy(update={"db_name": name, "environment": "test"})
+    engine = create_database_engine(settings)
     try:
         yield engine
     finally:

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { validID, type Original } from './api/documents';
 import { HttpFailure, SessionClient } from './api/session';
+import { EmbeddingPanel } from './Embedding';
 import { type Workspace } from './api/workspaces';
 
 type IndexState = { status: 'not_requested' | 'running' | 'failed' | 'succeeded'; chunk_count: number | null };
@@ -26,8 +27,8 @@ function remember(account: string, workspace: string, doc: Original, key: string
   history.replaceState(null, '', location.pathname + location.search + '#' + params.toString());
 }
 
-export function IndexPanel({ session, workspace, document: doc, revision }: {
-  session: SessionClient; workspace: Workspace; document: Original; revision: number;
+export function IndexPanel({ session, workspace, document: doc, revision, showEmbeddings = false }: {
+  session: SessionClient; workspace: Workspace; document: Original; revision: number; showEmbeddings?: boolean;
 }) {
   const auth = useSyncExternalStore(session.subscribe, session.getSnapshot);
   const account = auth.identity?.id ?? '';
@@ -120,6 +121,7 @@ export function IndexPanel({ session, workspace, document: doc, revision }: {
       <button className="secondary-button" type="button" disabled={busy} onClick={() => void publish()}>
         {pending ? 'Retry same indexing' : 'Index document'}
       </button>}
+    {showEmbeddings && state?.status === 'succeeded' && <EmbeddingPanel session={session} workspace={workspace} document={doc} />}
     {pending && <details><summary>Review pending indexing</summary>
       <label className="check-label"><input type="checkbox" checked={reviewed}
         onChange={event => setReviewed(event.target.checked)} />I have checked the index outcome</label>

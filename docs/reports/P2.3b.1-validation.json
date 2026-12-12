@@ -1,0 +1,2258 @@
+{
+  "phase": "P2.3b.1",
+  "date": "2026-12-12",
+  "timezone": "Africa/Tunis",
+  "starting_checkpoint": "8a482bff37ca208832fc4a9128ad562e396c4dae",
+  "final_checkpoint": "Local commit containing this report. Use git rev-parse HEAD.",
+  "recommendation": "PASS for local development",
+  "migration": {
+    "revision": "0008_embedding_worker",
+    "recorded_empty_fixture_roundtrip": true
+  },
+  "backend": {
+    "passed": 524,
+    "skipped": 0,
+    "error": 0,
+    "failure": 0,
+    "historical_495_identities_preserved": true,
+    "real_pg": 379,
+    "standalone_real_model": 2,
+    "unit": 143,
+    "modules": {
+      "backend.tests.auth.test_browser_recovery": 3,
+      "backend.tests.auth.test_concurrency": 9,
+      "backend.tests.auth.test_credential_races": 3,
+      "backend.tests.auth.test_lifecycle": 9,
+      "backend.tests.auth.test_privileges": 4,
+      "backend.tests.auth.test_security": 32,
+      "backend.tests.binary_integration.test_binary": 21,
+      "backend.tests.documents.test_api": 10,
+      "backend.tests.documents.test_boundaries": 10,
+      "backend.tests.documents.test_recovery": 9,
+      "backend.tests.documents.test_rls": 21,
+      "backend.tests.documents.test_validation": 30,
+      "backend.tests.embedding.test_model": 10,
+      "backend.tests.embedding.test_queue": 16,
+      "backend.tests.extraction.test_lifecycle": 11,
+      "backend.tests.extraction.test_limits": 11,
+      "backend.tests.extraction.test_pipeline": 7,
+      "backend.tests.extraction.test_security": 25,
+      "backend.tests.indexing.test_lifecycle": 10,
+      "backend.tests.indexing.test_limits": 14,
+      "backend.tests.indexing.test_pipeline": 7,
+      "backend.tests.indexing.test_security": 35,
+      "backend.tests.tenant.test_api": 11,
+      "backend.tests.tenant.test_isolation": 33,
+      "backend.tests.tenant.test_privileges": 12,
+      "backend.tests.tenant.test_transactions": 9,
+      "backend.tests.test_auth_config": 11,
+      "backend.tests.test_auth_integration_gate": 6,
+      "backend.tests.test_binary_integration_gate": 8,
+      "backend.tests.test_binary_parser": 14,
+      "backend.tests.test_database": 9,
+      "backend.tests.test_document_config": 4,
+      "backend.tests.test_document_integration_gate": 7,
+      "backend.tests.test_embedding_coverage": 3,
+      "backend.tests.test_extraction_canonical": 18,
+      "backend.tests.test_extraction_integration_gate": 7,
+      "backend.tests.test_foundation": 10,
+      "backend.tests.test_index_chunking": 23,
+      "backend.tests.test_index_integration_gate": 8,
+      "backend.tests.test_integration_gate": 6,
+      "backend.tests.test_local_setup.LocalSetupTests": 1,
+      "backend.tests.test_parser_isolation": 6,
+      "backend.tests.test_recovery_state": 5,
+      "backend.tests.test_tenant_integration_gate": 6
+    },
+    "exact_case_set_sha256": "88a712ed60e971564a6d37047d67aa5bc9dc4c0fa2be430dffce1be99d0f4c72"
+  },
+  "gates": {
+    "historical_counts": [
+      9,
+      60,
+      65,
+      80,
+      54,
+      21,
+      66
+    ],
+    "worker_case_manifest": {
+      "queue": [
+        "backend.tests.embedding.test_queue.test_durable_enqueue_key_and_lexical_availability_without_worker",
+        "backend.tests.embedding.test_queue.test_worker_cannot_read_tables_or_use_foreign_capability",
+        "backend.tests.embedding.test_queue.test_workspace_queue_cap_and_explicit_cancel_retry",
+        "backend.tests.embedding.test_queue.test_same_intent_cannot_select_another_index",
+        "backend.tests.embedding.test_queue.test_member_status_and_foreign_denial",
+        "backend.tests.embedding.test_queue.test_revocation_or_deletion_fences_leased_source[session]",
+        "backend.tests.embedding.test_queue.test_revocation_or_deletion_fences_leased_source[role]",
+        "backend.tests.embedding.test_queue.test_revocation_or_deletion_fences_leased_source[membership]",
+        "backend.tests.embedding.test_queue.test_revocation_or_deletion_fences_leased_source[delete]",
+        "backend.tests.embedding.test_queue.test_expired_lease_new_token_and_attempt_ceiling",
+        "backend.tests.embedding.test_queue.test_bad_publication_rolls_back_without_visible_vectors[gap]",
+        "backend.tests.embedding.test_queue.test_bad_publication_rolls_back_without_visible_vectors[hash]",
+        "backend.tests.embedding.test_queue.test_bad_publication_rolls_back_without_visible_vectors[zero]",
+        "backend.tests.embedding.test_queue.test_bad_publication_rolls_back_without_visible_vectors[dimension]",
+        "backend.tests.embedding.test_queue.test_bad_publication_rolls_back_without_visible_vectors[partial]",
+        "backend.tests.embedding.test_queue.test_global_pending_queue_bound"
+      ],
+      "model": [
+        "backend.tests.embedding.test_model.test_actual_pinned_process_publishes_exact_unicode_ranges_and_purge",
+        "backend.tests.embedding.test_model.test_actual_worker_process_kill_and_restart[after_claim]",
+        "backend.tests.embedding.test_model.test_actual_worker_process_kill_and_restart[before_commit]",
+        "backend.tests.embedding.test_model.test_actual_worker_process_kill_and_restart[after_commit]",
+        "backend.tests.embedding.test_model.test_actual_worker_process_kill_and_restart[during_inference]",
+        "backend.tests.embedding.test_model.test_model_child_failure_retry_and_lease_reconnect",
+        "backend.tests.embedding.test_model.test_real_worker_model_preflight",
+        "backend.tests.embedding.test_model.test_hung_inference_child_hits_frame_deadline_without_staging",
+        "backend.tests.embedding.test_model.test_corrupt_and_missing_pinned_model_do_not_start",
+        "backend.tests.embedding.test_model.test_blocked_native_batch_leaves_unrelated_upload_and_search_available"
+      ]
+    },
+    "exit_codes": {
+      "gate-auth": 0,
+      "gate-extraction": 0,
+      "model-final": 0,
+      "gate-index": 0,
+      "gate-tenant": 0,
+      "gate-foundation": 0,
+      "gate-binary": 0,
+      "gate-documents": 0,
+      "queue-final": 0
+    }
+  },
+  "frontend": {
+    "passed": 106,
+    "failed": 0,
+    "skipped": 0,
+    "mock_http": true,
+    "historical_103_identities_preserved": true,
+    "case_names": [
+      "authentication components (mock HTTP) bootstraps, signs in, reads identity and rotates CSRF with cookies only",
+      "authentication components (mock HTTP) bounds duplicate submissions while login is pending",
+      "authentication components (mock HTTP) conceals expired identity and returns to login after a real 401 contract",
+      "authentication components (mock HTTP) does not announce expiration on an initial StrictMode mount",
+      "authentication components (mock HTTP) does not claim logout after network failure and rechecks before retry",
+      "authentication components (mock HTTP) does not expose internal malformed identity data",
+      "authentication components (mock HTTP) does not replay login after an ambiguous network failure",
+      "authentication components (mock HTTP) does not retry a 5xx mutation automatically",
+      "authentication components (mock HTTP) gives generic invalid-credential feedback and erases the submitted password",
+      "authentication components (mock HTTP) handles initial failure and explicit session retry",
+      "authentication components (mock HTTP) never persists credentials or CSRF in browser storage",
+      "authentication components (mock HTTP) recovers a confirmed invalid cookie with one safe bootstrap GET retry",
+      "authentication components (mock HTTP) renders labeled native required fields and does not submit empty input",
+      "authentication components (mock HTTP) restores an identity without rotating CSRF on page refresh",
+      "authentication components (mock HTTP) retries a confirmed CSRF rejection once with a fresh bootstrap",
+      "authentication components (mock HTTP) signs out only after a confirmed server success",
+      "authentication components (mock HTTP) stops after a second CSRF rejection without an infinite loop",
+      "authentication components (mock HTTP) supports a keyboard-focusable password visibility control",
+      "discards a status response that arrives after the source panel unmounts",
+      "documents UI and shared session (mock HTTP) blocks duplicate submits and preserves original key after an ambiguous upload",
+      "documents UI and shared session (mock HTTP) conceals all names on denied refresh and never reuses a stale list",
+      "documents UI and shared session (mock HTTP) discards late document responses after workspace component unmount",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 403 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 409 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 413 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 415 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 422 document mutation",
+      "documents UI and shared session (mock HTTP) does not automatically replay a received 500 document mutation",
+      "documents UI and shared session (mock HTTP) hides protected metadata immediately while logout is pending",
+      "documents UI and shared session (mock HTTP) loads cursor pages and de-duplicates visible document IDs",
+      "documents UI and shared session (mock HTTP) offers members only read controls",
+      "documents UI and shared session (mock HTTP) refuses foreign metadata and renders uploaded names as text",
+      "documents UI and shared session (mock HTTP) rejects unsupported and oversized selections before sending an upload",
+      "documents UI and shared session (mock HTTP) requires explicit confirmation before delete, clears content and queues cleanup",
+      "documents UI and shared session (mock HTTP) restores a pending UUID after reload and requires reselection instead of automatic upload",
+      "documents UI and shared session (mock HTTP) retains same delete key and target after transport uncertainty and explicit retry",
+      "documents UI and shared session (mock HTTP) shows only a verified empty state and an accessible file chooser",
+      "documents UI and shared session (mock HTTP) uploads through existing CSRF, sends File bytes and refreshes authorized metadata",
+      "explicit extraction UI (mock HTTP) discards preview on loss of authorization and signals the parent to conceal",
+      "explicit extraction UI (mock HTTP) does not restore a late preview after unmount",
+      "explicit extraction UI (mock HTTP) immediately conceals text while logout is pending",
+      "explicit extraction UI (mock HTTP) never auto-replays a 403 mutation response",
+      "explicit extraction UI (mock HTTP) never auto-replays a 409 mutation response",
+      "explicit extraction UI (mock HTTP) never auto-replays a 429 mutation response",
+      "explicit extraction UI (mock HTTP) never auto-replays a 500 mutation response",
+      "explicit extraction UI (mock HTTP) rejects foreign or malformed extraction metadata without displaying content",
+      "explicit extraction UI (mock HTTP) renders Markdown/HTML source as inert text nodes with line numbers",
+      "explicit extraction UI (mock HTTP) requires intentional extraction and uses shared CSRF/key without file content",
+      "explicit extraction UI (mock HTTP) restores UUID-only pending intent and performs GETs until explicit retry",
+      "explicit extraction UI (mock HTTP) retains a lost extraction key and explicitly retries it without duplicate submit",
+      "explicit extraction UI (mock HTTP) shows members the preview without an extraction mutation control",
+      "explicit extraction UI (mock HTTP) uses the server code-point cursor and replaces bounded pages",
+      "format-aware source preview (mock HTTP) labels physical PDF pages and renders text inertly",
+      "format-aware source preview (mock HTTP) renders Word table coordinates without physical page labels",
+      "format-aware source preview (mock HTTP) shows unsupported PDF coverage and keeps the original available",
+      "foundation connectivity announces pending state while a request is unresolved",
+      "foundation connectivity connects through the same-origin API and can retry after disconnection",
+      "foundation connectivity distinguishes a reachable but unready service from a network failure",
+      "foundation connectivity reports an unexpected response without claiming readiness",
+      "foundation connectivity treats malformed service data as an error, not a disconnected network",
+      "intentional indexing (mock HTTP) requires eligible extracted text before offering indexing",
+      "intentional indexing (mock HTTP) requires explicit action and retains the same key after an ambiguous response",
+      "intentional indexing (mock HTTP) restores pending UUID intent with GET-only status until explicit retry",
+      "intentional indexing (mock HTTP) shows read-only status to Members",
+      "replays an ambiguous request only after explicit action with the same scoped key",
+      "response delivery deadline times out a stalled identity body instead of holding the tab lock indefinitely",
+      "restores job status and shows measured progress and offline availability",
+      "selected file survives a background session recheck (mock HTTP) keeps the chosen file when focus returns from the native file picker",
+      "selected file survives a background session recheck (mock HTTP) still conceals workspace documents when the focus recheck finds the session ended",
+      "selected file survives a background session recheck (mock HTTP) still removes a workspace whose access was revoked when focus returns",
+      "tab coordination and transport boundaries (unit) conceals identity on a session notification before pending revalidation finishes",
+      "tab coordination and transport boundaries (unit) rejects malformed CSRF data without sending a password request",
+      "tab coordination and transport boundaries (unit) sends only invalidation types across tabs, never credential material",
+      "tab coordination and transport boundaries (unit) uses the origin-wide Web Lock for a complete auth operation",
+      "workspace client/UI (mock HTTP) checks available workspaces after ambiguity without replaying POST",
+      "workspace client/UI (mock HTTP) clears revoked detail, refreshes list, and conceals previous names",
+      "workspace client/UI (mock HTTP) clears workspace information immediately on logout then identity change",
+      "workspace client/UI (mock HTTP) conceals malformed workspace/role data behind a generic error",
+      "workspace client/UI (mock HTTP) creates a new key only after an explicit separate-intent confirmation",
+      "workspace client/UI (mock HTTP) creates with UUID/key/CSRF and verifies selection from the server",
+      "workspace client/UI (mock HTTP) does not publish a stale selection response after the session has changed",
+      "workspace client/UI (mock HTTP) handles creation HTTP 403 without a fresh-key replay",
+      "workspace client/UI (mock HTTP) handles creation HTTP 409 without a fresh-key replay",
+      "workspace client/UI (mock HTTP) handles creation HTTP 422 without a fresh-key replay",
+      "workspace client/UI (mock HTTP) handles creation HTTP 500 without a fresh-key replay",
+      "workspace client/UI (mock HTTP) handles selection network failure without claiming selection succeeded",
+      "workspace client/UI (mock HTTP) keeps the original key/body across a lost response and an explicit retry",
+      "workspace client/UI (mock HTTP) loads cursor pages without losing or inventing authorized entries",
+      "workspace client/UI (mock HTTP) prevents duplicate submissions while a creation is unresolved",
+      "workspace client/UI (mock HTTP) reauthorizes same-document URL selectors and never trusts their account/role claims",
+      "workspace client/UI (mock HTTP) refreshes a rejected CSRF once while preserving the creation key and body",
+      "workspace client/UI (mock HTTP) rejects another identity preference without requesting its details",
+      "workspace client/UI (mock HTTP) renders multiple workspaces and verifies selection and switching",
+      "workspace client/UI (mock HTTP) retains the same key over refresh without storing a name or role",
+      "workspace client/UI (mock HTTP) shows a verified empty list without inventing workspaces",
+      "workspace client/UI (mock HTTP) uses server detail before restoring a matching-identity URL preference",
+      "workspace client/UI (mock HTTP) validates native required name and client whitespace before creating",
+      "workspace lexical search (mock HTTP) clears protected results while logout is pending",
+      "workspace lexical search (mock HTTP) discards a late result after source invalidation and allows a fresh search",
+      "workspace lexical search (mock HTTP) does not automatically replay a 403 search response",
+      "workspace lexical search (mock HTTP) does not automatically replay a 422 search response",
+      "workspace lexical search (mock HTTP) does not automatically replay a 500 search response",
+      "workspace lexical search (mock HTTP) does not restore a late query result after unmount",
+      "workspace lexical search (mock HTTP) rejects foreign result metadata without revealing its text",
+      "workspace lexical search (mock HTTP) represents no matches with an empty result list",
+      "workspace lexical search (mock HTTP) submits confidential query in a CSRF POST and renders actual inert passages"
+    ]
+  },
+  "browser": {
+    "suites": {
+      "auth": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration_ms": 7030.742,
+        "case_names": [
+          "real login, invalid credentials, refresh, two-tab rotation/logout/login and cookie policy",
+          "lost logout response never claims revocation and does not replay the POST",
+          "server-side expiry clears HttpOnly cookie and permits a fresh sign-in",
+          "keyboard/mobile validation, temporary failure and explicit recovery",
+          "login transport failure is not replayed; an explicit check precedes a fresh attempt",
+          "focus revalidation recovers another tab logout when BroadcastChannel is unavailable"
+        ]
+      },
+      "workspaces": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration_ms": 11970.685000000001,
+        "case_names": [
+          "empty list, create/select A, refresh, switch B, mobile keyboard and no sensitive storage",
+          "User B denied A, fixture membership grant/revoke enforced, cross-tab logout and identity change",
+          "archived workspace disappears after fresh backend authorization",
+          "lost committed creation response preserves key through refresh and explicit retry without duplicates"
+        ]
+      },
+      "documents": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration_ms": 9000.427,
+        "case_names": [
+          "real TXT/Markdown originals preserve bytes, download as safe attachment, delete and refresh",
+          "foreign user denied document APIs, member read only, revocation and workspace switching conceal names",
+          "lost real committed upload response retains key over reload and explicit same-file retry",
+          "invalid text rejected and lost committed deletion explicitly retries the original target"
+        ]
+      },
+      "extraction": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration_ms": 8262.884,
+        "case_names": [
+          "explicit TXT/Markdown extraction gives immutable canonical line provenance and deletion conceals preview",
+          "foreign source denied, Member preview read-only, revocation and logout remove derived text",
+          "lost committed extraction response survives refresh and same-key retry without another run"
+        ]
+      },
+      "binary": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration_ms": 12371.502,
+        "case_names": [
+          "PDF upload shows physical page provenance and deletion denies preview",
+          "DOCX upload shows headings and ordered table cells as inert text",
+          "PDF with mixed text coverage keeps the original and reports extraction failure"
+        ]
+      },
+      "search": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration_ms": 13533.088,
+        "case_names": [
+          "upload extract index search resolves inert source lines and deletion removes results",
+          "foreign search denied, Member can search but cannot index, revocation and logout conceal results",
+          "lost committed indexing response retains the key across refresh and explicit retry"
+        ]
+      },
+      "embedding": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration_ms": 58683.273,
+        "case_names": [
+          "queues with worker offline, restores status, completes and cancels a second job",
+          "restarts a killed worker and finishes the durable job after lease expiry"
+        ]
+      }
+    },
+    "real_chrome_real_postgresql": true,
+    "ports": [
+      15173,
+      18000
+    ]
+  },
+  "benchmarks": {
+    "six_workloads": {
+      "threads": 8,
+      "runs": [
+        {
+          "workload": "bilingual",
+          "canonical_codepoints": 155,
+          "source_bytes": 157,
+          "enqueue_seconds": 0.011827771999833203,
+          "queue_wait_seconds": 0.629956,
+          "db_total_seconds": 0.65486,
+          "observed_seconds": 1.044352551999964,
+          "vectors": 1,
+          "payload_bytes": 1728,
+          "cumulative_table_bytes": 2629632,
+          "cumulative_index_bytes": 131072,
+          "lexical_samples": 0,
+          "lexical_idle": [
+            [
+              200,
+              0.011820901000191952,
+              1
+            ],
+            [
+              200,
+              0.012438059000032808,
+              1
+            ]
+          ],
+          "lexical_inference": [],
+          "lexical_deadlines": 0,
+          "lexical_median_seconds": null,
+          "lexical_max_seconds": null,
+          "state": "succeeded",
+          "chunks": 1,
+          "representations": 1,
+          "tokenization_seconds": 0.00022635300001638825,
+          "inference_seconds": 0.005176374999791733,
+          "source_reads_seconds": 0.0038570930000787484,
+          "heartbeat_seconds": 0.0023886160001893586,
+          "publication_seconds": 0.005089172000225517,
+          "processing_seconds": 0.024867279999853054,
+          "child_peak_rss_kib": 707956,
+          "worker_peak_rss_kib": 172200,
+          "fictional_idle_query_seconds": 0.0035830319998240157,
+          "fictional_interleaved_queries": [
+            {
+              "wait_seconds": 0.0057117119999929855,
+              "model_seconds": 0.0030050029999983963,
+              "total_seconds": 0.008940719999827706
+            }
+          ]
+        },
+        {
+          "workload": "bilingual",
+          "canonical_codepoints": 108500,
+          "source_bytes": 110050,
+          "enqueue_seconds": 0.01154720200020165,
+          "queue_wait_seconds": 0.406571,
+          "db_total_seconds": 2.761798,
+          "observed_seconds": 3.689954324000155,
+          "vectors": 128,
+          "payload_bytes": 221184,
+          "cumulative_table_bytes": 2891776,
+          "cumulative_index_bytes": 155648,
+          "lexical_samples": 2,
+          "lexical_idle": [
+            [
+              200,
+              0.2667439470001227,
+              1
+            ],
+            [
+              200,
+              0.2721320900000137,
+              1
+            ]
+          ],
+          "lexical_inference": [
+            [
+              200,
+              0.30949834800003373,
+              1
+            ],
+            [
+              200,
+              0.30708170700017945,
+              1
+            ]
+          ],
+          "lexical_deadlines": 0,
+          "lexical_median_seconds": 0.3082900275001066,
+          "lexical_max_seconds": 0.30949834800003373,
+          "state": "succeeded",
+          "chunks": 128,
+          "representations": 128,
+          "tokenization_seconds": 0.034439101998486876,
+          "inference_seconds": 2.216310032999445,
+          "source_reads_seconds": 0.016149250000125903,
+          "heartbeat_seconds": 0.03698769900120169,
+          "publication_seconds": 0.013576677999935782,
+          "processing_seconds": 2.3551379909999923,
+          "child_peak_rss_kib": 707956,
+          "worker_peak_rss_kib": 172200,
+          "fictional_idle_query_seconds": 0.007006221999745321,
+          "fictional_interleaved_queries": [
+            {
+              "wait_seconds": 0.17256745599979695,
+              "model_seconds": 0.002612961000068026,
+              "total_seconds": 0.17527260399992883
+            },
+            {
+              "wait_seconds": 0.1145284719996198,
+              "model_seconds": 0.0026639830002750386,
+              "total_seconds": 0.11733765799999674
+            }
+          ]
+        },
+        {
+          "workload": "bilingual",
+          "canonical_codepoints": 962500,
+          "source_bytes": 976250,
+          "enqueue_seconds": 0.016027702999963367,
+          "queue_wait_seconds": 0.061501,
+          "db_total_seconds": 19.738711,
+          "observed_seconds": 21.394857873000092,
+          "vectors": 1133,
+          "payload_bytes": 1957824,
+          "cumulative_table_bytes": 5210112,
+          "cumulative_index_bytes": 237568,
+          "lexical_samples": 10,
+          "lexical_idle": [
+            [
+              503,
+              1.0108629350002047,
+              0
+            ],
+            [
+              503,
+              1.0105602910002744,
+              0
+            ]
+          ],
+          "lexical_inference": [
+            [
+              503,
+              1.0130446579996715,
+              0
+            ],
+            [
+              503,
+              1.011421639999753,
+              0
+            ],
+            [
+              503,
+              1.0109705240001858,
+              0
+            ],
+            [
+              503,
+              1.0133668579996993,
+              0
+            ],
+            [
+              503,
+              1.0164909059999445,
+              0
+            ],
+            [
+              503,
+              1.012848146000124,
+              0
+            ],
+            [
+              503,
+              1.0131081590002395,
+              0
+            ],
+            [
+              503,
+              1.0082420899998397,
+              0
+            ],
+            [
+              503,
+              1.0138289040000927,
+              0
+            ],
+            [
+              503,
+              1.0118924409998726,
+              0
+            ]
+          ],
+          "lexical_deadlines": 10,
+          "lexical_median_seconds": 1.0129464019998977,
+          "lexical_max_seconds": 1.0164909059999445,
+          "state": "succeeded",
+          "chunks": 1133,
+          "representations": 1133,
+          "tokenization_seconds": 0.2489725420009563,
+          "inference_seconds": 18.610061508002218,
+          "source_reads_seconds": 0.13054392899903178,
+          "heartbeat_seconds": 0.32806603499875564,
+          "publication_seconds": 0.12240397799996572,
+          "processing_seconds": 19.680701093000152,
+          "child_peak_rss_kib": 746800,
+          "worker_peak_rss_kib": 172200,
+          "fictional_idle_query_seconds": 0.00856079100003626,
+          "fictional_interleaved_queries": [
+            {
+              "wait_seconds": 0.1385311849999198,
+              "model_seconds": 0.002724317000229348,
+              "total_seconds": 0.1413446820001809
+            },
+            {
+              "wait_seconds": 0.14330419999987498,
+              "model_seconds": 0.003093278000051214,
+              "total_seconds": 0.1465302410001641
+            }
+          ]
+        },
+        {
+          "workload": "identifiers",
+          "canonical_codepoints": 155,
+          "source_bytes": 155,
+          "enqueue_seconds": 0.018520816000091145,
+          "queue_wait_seconds": 0.204407,
+          "db_total_seconds": 0.249554,
+          "observed_seconds": 1.066207464999934,
+          "vectors": 1,
+          "payload_bytes": 1728,
+          "cumulative_table_bytes": 5210112,
+          "cumulative_index_bytes": 237568,
+          "lexical_samples": 0,
+          "lexical_idle": [
+            [
+              503,
+              1.0084387860001698,
+              0
+            ],
+            [
+              503,
+              1.0072838450000745,
+              0
+            ]
+          ],
+          "lexical_inference": [],
+          "lexical_deadlines": 0,
+          "lexical_median_seconds": null,
+          "lexical_max_seconds": null,
+          "state": "succeeded",
+          "chunks": 1,
+          "representations": 1,
+          "tokenization_seconds": 0.0002560439997978392,
+          "inference_seconds": 0.02379001999997854,
+          "source_reads_seconds": 0.0018049510003947944,
+          "heartbeat_seconds": 0.0010521270000936056,
+          "publication_seconds": 0.0018317129997740267,
+          "processing_seconds": 0.04440007900029741,
+          "child_peak_rss_kib": 746800,
+          "worker_peak_rss_kib": 172200,
+          "fictional_idle_query_seconds": 0.011044264999782172,
+          "fictional_interleaved_queries": [
+            {
+              "wait_seconds": 0.024340487999779725,
+              "model_seconds": 0.0031467470003008202,
+              "total_seconds": 0.027640039999823784
+            }
+          ]
+        },
+        {
+          "workload": "identifiers",
+          "canonical_codepoints": 108500,
+          "source_bytes": 108500,
+          "enqueue_seconds": 0.01360880799984443,
+          "queue_wait_seconds": 0.140638,
+          "db_total_seconds": 14.859298,
+          "observed_seconds": 15.306680704999962,
+          "vectors": 255,
+          "payload_bytes": 440640,
+          "cumulative_table_bytes": 5734400,
+          "cumulative_index_bytes": 278528,
+          "lexical_samples": 7,
+          "lexical_idle": [
+            [
+              503,
+              1.008450842000002,
+              0
+            ],
+            [
+              503,
+              1.0096586390000084,
+              0
+            ]
+          ],
+          "lexical_inference": [
+            [
+              503,
+              1.0183778140003596,
+              0
+            ],
+            [
+              503,
+              1.0145297550002397,
+              0
+            ],
+            [
+              503,
+              1.0143379930000265,
+              0
+            ],
+            [
+              503,
+              1.0150514830002066,
+              0
+            ],
+            [
+              503,
+              1.0145941790001416,
+              0
+            ],
+            [
+              503,
+              1.0113001360000453,
+              0
+            ],
+            [
+              503,
+              1.0076374080003916,
+              0
+            ]
+          ],
+          "lexical_deadlines": 7,
+          "lexical_median_seconds": 1.0145297550002397,
+          "lexical_max_seconds": 1.0183778140003596,
+          "state": "succeeded",
+          "chunks": 128,
+          "representations": 255,
+          "tokenization_seconds": 0.07929603700131338,
+          "inference_seconds": 14.499144344999422,
+          "source_reads_seconds": 0.01960191000125633,
+          "heartbeat_seconds": 0.04224338500034719,
+          "publication_seconds": 0.020424598999852606,
+          "processing_seconds": 14.718694131999655,
+          "child_peak_rss_kib": 909580,
+          "worker_peak_rss_kib": 172200,
+          "fictional_idle_query_seconds": 0.007368706999841379,
+          "fictional_interleaved_queries": [
+            {
+              "wait_seconds": 1.1870220939999854,
+              "model_seconds": 0.005325206000179605,
+              "total_seconds": 1.192505509000057
+            },
+            {
+              "wait_seconds": 0.8909339060001003,
+              "model_seconds": 0.0028944900000169582,
+              "total_seconds": 0.8939860109999245
+            }
+          ]
+        },
+        {
+          "workload": "identifiers",
+          "canonical_codepoints": 962500,
+          "source_bytes": 962500,
+          "enqueue_seconds": 0.026980537000326876,
+          "queue_wait_seconds": 0.085111,
+          "db_total_seconds": 126.858955,
+          "observed_seconds": 127.45976804600014,
+          "vectors": 2265,
+          "payload_bytes": 3913920,
+          "cumulative_table_bytes": 10371072,
+          "cumulative_index_bytes": 475136,
+          "lexical_samples": 62,
+          "lexical_idle": [
+            [
+              503,
+              1.0067518969999583,
+              0
+            ],
+            [
+              503,
+              1.0087791050000305,
+              0
+            ]
+          ],
+          "lexical_inference": [
+            [
+              503,
+              1.0129535390001365,
+              0
+            ],
+            [
+              503,
+              1.014124307000202,
+              0
+            ],
+            [
+              503,
+              1.017901768000229,
+              0
+            ],
+            [
+              503,
+              1.0182836149997456,
+              0
+            ],
+            [
+              503,
+              1.0133950829999776,
+              0
+            ],
+            [
+              503,
+              1.0142046989999471,
+              0
+            ],
+            [
+              503,
+              1.0135878170003707,
+              0
+            ],
+            [
+              503,
+              1.017861251999875,
+              0
+            ],
+            [
+              503,
+              1.0111947049999799,
+              0
+            ],
+            [
+              503,
+              1.0145600549999472,
+              0
+            ],
+            [
+              503,
+              1.0155983640001978,
+              0
+            ],
+            [
+              503,
+              1.0137912099999085,
+              0
+            ],
+            [
+              503,
+              1.0294172160001835,
+              0
+            ],
+            [
+              503,
+              1.0160519989999557,
+              0
+            ],
+            [
+              503,
+              1.0091863819998252,
+              0
+            ],
+            [
+              503,
+              1.0115125749998697,
+              0
+            ],
+            [
+              503,
+              1.0176244310000584,
+              0
+            ],
+            [
+              503,
+              1.0122732310001084,
+              0
+            ],
+            [
+              503,
+              1.0154174099998272,
+              0
+            ],
+            [
+              503,
+              1.0117788070001552,
+              0
+            ],
+            [
+              503,
+              1.011493671000153,
+              0
+            ],
+            [
+              503,
+              1.0122238409999227,
+              0
+            ],
+            [
+              503,
+              1.0127626519997648,
+              0
+            ],
+            [
+              503,
+              1.0145411100002093,
+              0
+            ],
+            [
+              503,
+              1.011159759000293,
+              0
+            ],
+            [
+              503,
+              1.011535553000158,
+              0
+            ],
+            [
+              503,
+              1.0151569770000606,
+              0
+            ],
+            [
+              503,
+              1.0138819039998452,
+              0
+            ],
+            [
+              503,
+              1.0118366169999717,
+              0
+            ],
+            [
+              503,
+              1.0117065260001255,
+              0
+            ],
+            [
+              503,
+              1.0155882539997947,
+              0
+            ],
+            [
+              503,
+              1.0142128180000327,
+              0
+            ],
+            [
+              503,
+              1.0146485759996722,
+              0
+            ],
+            [
+              503,
+              1.0128768700001274,
+              0
+            ],
+            [
+              503,
+              1.01010081000004,
+              0
+            ],
+            [
+              503,
+              1.011591196000154,
+              0
+            ],
+            [
+              503,
+              1.0130263020000712,
+              0
+            ],
+            [
+              503,
+              1.0116982320000716,
+              0
+            ],
+            [
+              503,
+              1.0150299719998657,
+              0
+            ],
+            [
+              503,
+              1.0118159090002337,
+              0
+            ],
+            [
+              503,
+              1.0141116409999995,
+              0
+            ],
+            [
+              503,
+              1.0131787919999624,
+              0
+            ],
+            [
+              503,
+              1.0121073059999617,
+              0
+            ],
+            [
+              503,
+              1.012514513000042,
+              0
+            ],
+            [
+              503,
+              1.0128049919999285,
+              0
+            ],
+            [
+              503,
+              1.011905507999927,
+              0
+            ],
+            [
+              503,
+              1.0160624730001473,
+              0
+            ],
+            [
+              503,
+              1.017190496999774,
+              0
+            ],
+            [
+              503,
+              1.013287673999912,
+              0
+            ],
+            [
+              503,
+              1.0141934469997977,
+              0
+            ],
+            [
+              503,
+              1.0128701840003487,
+              0
+            ],
+            [
+              503,
+              1.01189617,
+              0
+            ],
+            [
+              503,
+              1.0130496299998413,
+              0
+            ],
+            [
+              503,
+              1.0158349960001942,
+              0
+            ],
+            [
+              503,
+              1.0142147639999166,
+              0
+            ],
+            [
+              503,
+              1.0138623709999592,
+              0
+            ],
+            [
+              503,
+              1.0133022160002838,
+              0
+            ],
+            [
+              503,
+              1.014669108000362,
+              0
+            ],
+            [
+              503,
+              1.0132676910002374,
+              0
+            ],
+            [
+              503,
+              1.013437473999602,
+              0
+            ],
+            [
+              503,
+              1.0147977019996688,
+              0
+            ],
+            [
+              503,
+              1.0146212570002717,
+              0
+            ]
+          ],
+          "lexical_deadlines": 62,
+          "lexical_median_seconds": 1.0134162784997898,
+          "lexical_max_seconds": 1.0294172160001835,
+          "state": "succeeded",
+          "chunks": 1133,
+          "representations": 2265,
+          "tokenization_seconds": 0.6518231559984997,
+          "inference_seconds": 124.9842178880017,
+          "source_reads_seconds": 0.1697306849978304,
+          "heartbeat_seconds": 0.36273460100119337,
+          "publication_seconds": 0.20929367100006857,
+          "processing_seconds": 126.77822605700021,
+          "child_peak_rss_kib": 909580,
+          "worker_peak_rss_kib": 172200,
+          "fictional_idle_query_seconds": 0.01096777100019608,
+          "fictional_interleaved_queries": [
+            {
+              "wait_seconds": 0.8447584969999298,
+              "model_seconds": 0.0027797409998129297,
+              "total_seconds": 0.8476302609997219
+            },
+            {
+              "wait_seconds": 0.8803301409998312,
+              "model_seconds": 0.0029654700001628953,
+              "total_seconds": 0.8834451990001071
+            }
+          ]
+        }
+      ],
+      "cancellation": {
+        "terminal_api_seconds": 0.03195695700014767,
+        "worker_observed_seconds": 0.8400173330001053
+      }
+    },
+    "final_near_limit_repeat": {
+      "threads": 8,
+      "runs": [
+        {
+          "workload": "bilingual",
+          "canonical_codepoints": 962500,
+          "source_bytes": 976250,
+          "enqueue_seconds": 0.02113003700014815,
+          "unrelated_upload_seconds": 0.0326392219999434,
+          "queue_wait_seconds": 0.499658,
+          "db_total_seconds": 21.331532,
+          "observed_seconds": 21.417944370999976,
+          "vectors": 1133,
+          "payload_bytes": 1957824,
+          "cumulative_table_bytes": 2564096,
+          "cumulative_index_bytes": 122880,
+          "lexical_samples": 10,
+          "lexical_idle": [
+            [
+              503,
+              1.0095454090001112,
+              0
+            ],
+            [
+              503,
+              1.0103714440001568,
+              0
+            ]
+          ],
+          "lexical_inference": [
+            [
+              503,
+              1.0122481670000525,
+              0
+            ],
+            [
+              503,
+              1.0089695599999686,
+              0
+            ],
+            [
+              503,
+              1.008422069000062,
+              0
+            ],
+            [
+              503,
+              1.0153447229999983,
+              0
+            ],
+            [
+              503,
+              1.0128674349998619,
+              0
+            ],
+            [
+              503,
+              1.0112439370000175,
+              0
+            ],
+            [
+              503,
+              1.0127426850003758,
+              0
+            ],
+            [
+              503,
+              1.0156184460001896,
+              0
+            ],
+            [
+              503,
+              1.011998855999991,
+              0
+            ],
+            [
+              503,
+              1.0107355109998934,
+              0
+            ]
+          ],
+          "lexical_deadlines": 10,
+          "lexical_median_seconds": 1.0121235115000218,
+          "lexical_max_seconds": 1.0156184460001896,
+          "state": "succeeded",
+          "chunks": 1133,
+          "representations": 1133,
+          "tokenization_seconds": 0.25903437000079066,
+          "inference_seconds": 19.364221655997426,
+          "source_reads_seconds": 0.23333223200143038,
+          "heartbeat_seconds": 0.5895294590036428,
+          "publication_seconds": 0.11753396099993552,
+          "processing_seconds": 20.83369201200003,
+          "child_peak_rss_kib": 737088,
+          "worker_peak_rss_kib": 172320,
+          "fictional_idle_query_seconds": 0.00901867900029174,
+          "fictional_interleaved_queries": [
+            {
+              "wait_seconds": 0.19084713800020836,
+              "model_seconds": 0.0029370799998105213,
+              "total_seconds": 0.1940125569999509
+            },
+            {
+              "wait_seconds": 0.1244044049999502,
+              "model_seconds": 0.002937784000096144,
+              "total_seconds": 0.12744458499992106
+            }
+          ]
+        },
+        {
+          "workload": "identifiers",
+          "canonical_codepoints": 962500,
+          "source_bytes": 962500,
+          "enqueue_seconds": 0.024911594000059267,
+          "unrelated_upload_seconds": 0.030231095999624813,
+          "queue_wait_seconds": 0.044955,
+          "db_total_seconds": 131.56948,
+          "observed_seconds": 131.87644505599974,
+          "vectors": 2265,
+          "payload_bytes": 3913920,
+          "cumulative_table_bytes": 7004160,
+          "cumulative_index_bytes": 327680,
+          "lexical_samples": 64,
+          "lexical_idle": [
+            [
+              503,
+              1.007780229999753,
+              0
+            ],
+            [
+              503,
+              1.0066381020001245,
+              0
+            ]
+          ],
+          "lexical_inference": [
+            [
+              503,
+              1.0137148640001215,
+              0
+            ],
+            [
+              503,
+              1.0140888680002718,
+              0
+            ],
+            [
+              503,
+              1.0151385539998046,
+              0
+            ],
+            [
+              503,
+              1.013896473999921,
+              0
+            ],
+            [
+              503,
+              1.0140630579999197,
+              0
+            ],
+            [
+              503,
+              1.014017990999946,
+              0
+            ],
+            [
+              503,
+              1.0130676970002241,
+              0
+            ],
+            [
+              503,
+              1.013110805999986,
+              0
+            ],
+            [
+              503,
+              1.014422192999973,
+              0
+            ],
+            [
+              503,
+              1.0166395759997613,
+              0
+            ],
+            [
+              503,
+              1.0120602439997128,
+              0
+            ],
+            [
+              503,
+              1.0146131829997103,
+              0
+            ],
+            [
+              503,
+              1.0118186909999167,
+              0
+            ],
+            [
+              503,
+              1.0125288449999061,
+              0
+            ],
+            [
+              503,
+              1.0130762110002252,
+              0
+            ],
+            [
+              503,
+              1.0164840590000495,
+              0
+            ],
+            [
+              503,
+              1.016351450000002,
+              0
+            ],
+            [
+              503,
+              1.0190640989999338,
+              0
+            ],
+            [
+              503,
+              1.0146265030002724,
+              0
+            ],
+            [
+              503,
+              1.0150770329996703,
+              0
+            ],
+            [
+              503,
+              1.011130695999782,
+              0
+            ],
+            [
+              503,
+              1.015208805000384,
+              0
+            ],
+            [
+              503,
+              1.016072799000085,
+              0
+            ],
+            [
+              503,
+              1.0119421340000372,
+              0
+            ],
+            [
+              503,
+              1.0140874929998063,
+              0
+            ],
+            [
+              503,
+              1.0131351049999466,
+              0
+            ],
+            [
+              503,
+              1.0140607270000146,
+              0
+            ],
+            [
+              503,
+              1.0130628520000755,
+              0
+            ],
+            [
+              503,
+              1.0227810119999958,
+              0
+            ],
+            [
+              503,
+              1.0214695669997127,
+              0
+            ],
+            [
+              503,
+              1.0216173190001427,
+              0
+            ],
+            [
+              503,
+              1.0216688970003815,
+              0
+            ],
+            [
+              503,
+              1.020625735000067,
+              0
+            ],
+            [
+              503,
+              1.023137639000197,
+              0
+            ],
+            [
+              503,
+              1.0200454129999343,
+              0
+            ],
+            [
+              503,
+              1.0245755309997548,
+              0
+            ],
+            [
+              503,
+              1.0243115809998926,
+              0
+            ],
+            [
+              503,
+              1.013859508999758,
+              0
+            ],
+            [
+              503,
+              1.0135489539998161,
+              0
+            ],
+            [
+              503,
+              1.012132721999933,
+              0
+            ],
+            [
+              503,
+              1.0141063429996393,
+              0
+            ],
+            [
+              503,
+              1.011371562000022,
+              0
+            ],
+            [
+              503,
+              1.0149756989999332,
+              0
+            ],
+            [
+              503,
+              1.0098465490000308,
+              0
+            ],
+            [
+              503,
+              1.0199950040000658,
+              0
+            ],
+            [
+              503,
+              1.008128243000101,
+              0
+            ],
+            [
+              503,
+              1.0118238730001394,
+              0
+            ],
+            [
+              503,
+              1.0146900080003434,
+              0
+            ],
+            [
+              503,
+              1.0135335749996557,
+              0
+            ],
+            [
+              503,
+              1.0163390459997572,
+              0
+            ],
+            [
+              503,
+              1.0111856580001586,
+              0
+            ],
+            [
+              503,
+              1.0119059630001175,
+              0
+            ],
+            [
+              503,
+              1.0164461660001507,
+              0
+            ],
+            [
+              503,
+              1.0178778419999617,
+              0
+            ],
+            [
+              503,
+              1.014442247000261,
+              0
+            ],
+            [
+              503,
+              1.015706827000031,
+              0
+            ],
+            [
+              503,
+              1.015763909999805,
+              0
+            ],
+            [
+              503,
+              1.015035289000025,
+              0
+            ],
+            [
+              503,
+              1.014173554000081,
+              0
+            ],
+            [
+              503,
+              1.0156321940003181,
+              0
+            ],
+            [
+              503,
+              1.0143812709998201,
+              0
+            ],
+            [
+              503,
+              1.0136896149997483,
+              0
+            ],
+            [
+              503,
+              1.0134455479997087,
+              0
+            ],
+            [
+              503,
+              1.0221775869999874,
+              0
+            ]
+          ],
+          "lexical_deadlines": 64,
+          "lexical_median_seconds": 1.0144017319998966,
+          "lexical_max_seconds": 1.0245755309997548,
+          "state": "succeeded",
+          "chunks": 1133,
+          "representations": 2265,
+          "tokenization_seconds": 0.7219597999987855,
+          "inference_seconds": 129.51177172900225,
+          "source_reads_seconds": 0.2616872660014451,
+          "heartbeat_seconds": 0.39176082700032566,
+          "publication_seconds": 0.21794887300029586,
+          "processing_seconds": 131.5293418719998,
+          "child_peak_rss_kib": 896180,
+          "worker_peak_rss_kib": 172320,
+          "fictional_idle_query_seconds": 0.006139698999959364,
+          "fictional_interleaved_queries": [
+            {
+              "wait_seconds": 1.0992261540000072,
+              "model_seconds": 0.003134402999876329,
+              "total_seconds": 1.1025096680000388
+            },
+            {
+              "wait_seconds": 1.2053131289999328,
+              "model_seconds": 0.005636295999920549,
+              "total_seconds": 1.2111483399999088
+            }
+          ]
+        }
+      ],
+      "cancellation": {
+        "terminal_api_seconds": 0.03396947700002784,
+        "worker_observed_seconds": 0.8403805099997044
+      }
+    },
+    "calibration_8": {
+      "threads": 8,
+      "runs": [
+        {
+          "workload": "bilingual",
+          "canonical_codepoints": 27200,
+          "source_bytes": 27588,
+          "enqueue_seconds": 0.013544812999953137,
+          "unrelated_upload_seconds": null,
+          "queue_wait_seconds": 0.512564,
+          "db_total_seconds": 1.15007,
+          "observed_seconds": 2.1282482560000062,
+          "vectors": 32,
+          "payload_bytes": 55296,
+          "cumulative_table_bytes": 311296,
+          "cumulative_index_bytes": 32768,
+          "lexical_samples": 1,
+          "lexical_idle": [
+            [
+              200,
+              0.05257026799972664,
+              1
+            ],
+            [
+              200,
+              0.05081993699968734,
+              1
+            ]
+          ],
+          "lexical_inference": [
+            [
+              200,
+              0.06481736299974727,
+              1
+            ]
+          ],
+          "lexical_deadlines": 0,
+          "lexical_median_seconds": 0.06481736299974727,
+          "lexical_max_seconds": 0.06481736299974727,
+          "state": "succeeded",
+          "chunks": 32,
+          "representations": 32,
+          "tokenization_seconds": 0.009942797000348946,
+          "inference_seconds": 0.575719116000073,
+          "source_reads_seconds": 0.013967261999823677,
+          "heartbeat_seconds": 0.012314717000208475,
+          "publication_seconds": 0.007028199999695062,
+          "processing_seconds": 0.6376103749998947,
+          "child_peak_rss_kib": 707600,
+          "worker_peak_rss_kib": 172892,
+          "fictional_idle_query_seconds": 0.0055704020001030585,
+          "fictional_interleaved_queries": [
+            {
+              "wait_seconds": 0.18046893700011424,
+              "model_seconds": 0.0027806390003206616,
+              "total_seconds": 0.18335572299974956
+            },
+            {
+              "wait_seconds": 0.1171243730000242,
+              "model_seconds": 0.0029333200000110082,
+              "total_seconds": 0.12020262300029572
+            }
+          ]
+        },
+        {
+          "workload": "identifiers",
+          "canonical_codepoints": 27200,
+          "source_bytes": 27200,
+          "enqueue_seconds": 0.012531054000191943,
+          "unrelated_upload_seconds": null,
+          "queue_wait_seconds": 0.498618,
+          "db_total_seconds": 4.420354,
+          "observed_seconds": 4.5709323300002325,
+          "vectors": 64,
+          "payload_bytes": 110592,
+          "cumulative_table_bytes": 319488,
+          "cumulative_index_bytes": 32768,
+          "lexical_samples": 3,
+          "lexical_idle": [
+            [
+              200,
+              0.14974528099992312,
+              1
+            ],
+            [
+              200,
+              0.14953385200033154,
+              1
+            ]
+          ],
+          "lexical_inference": [
+            [
+              200,
+              0.16597778300001664,
+              1
+            ],
+            [
+              200,
+              0.18987130599998636,
+              1
+            ],
+            [
+              200,
+              0.10267272600003707,
+              1
+            ]
+          ],
+          "lexical_deadlines": 0,
+          "lexical_median_seconds": 0.16597778300001664,
+          "lexical_max_seconds": 0.18987130599998636,
+          "state": "succeeded",
+          "chunks": 32,
+          "representations": 64,
+          "tokenization_seconds": 0.028888507998999557,
+          "inference_seconds": 3.84049393100031,
+          "source_reads_seconds": 0.006994663999194017,
+          "heartbeat_seconds": 0.012858631000199239,
+          "publication_seconds": 0.00811627800021597,
+          "processing_seconds": 3.9215796729999965,
+          "child_peak_rss_kib": 828028,
+          "worker_peak_rss_kib": 172892,
+          "fictional_idle_query_seconds": 0.007008969999787951,
+          "fictional_interleaved_queries": [
+            {
+              "wait_seconds": 1.216686750000008,
+              "model_seconds": 0.0030390389997592138,
+              "total_seconds": 1.2199460290003117
+            },
+            {
+              "wait_seconds": 0.8832208339999852,
+              "model_seconds": 0.002929273999598081,
+              "total_seconds": 0.8862972169999921
+            }
+          ]
+        }
+      ],
+      "cancellation": null
+    },
+    "calibration_12": {
+      "threads": 12,
+      "runs": [
+        {
+          "workload": "bilingual",
+          "canonical_codepoints": 27200,
+          "source_bytes": 27588,
+          "enqueue_seconds": 0.01571038400015823,
+          "queue_wait_seconds": 0.438244,
+          "db_total_seconds": 1.015822,
+          "observed_seconds": 1.0376234780001141,
+          "vectors": 32,
+          "payload_bytes": 55296,
+          "cumulative_table_bytes": 10436608,
+          "cumulative_index_bytes": 475136,
+          "lexical_samples": 0,
+          "lexical_idle": [
+            [
+              200,
+              0.05713361799962513,
+              1
+            ],
+            [
+              200,
+              0.055985306999900786,
+              1
+            ]
+          ],
+          "lexical_inference": [],
+          "lexical_deadlines": 0,
+          "lexical_median_seconds": null,
+          "lexical_max_seconds": null,
+          "state": "succeeded",
+          "chunks": 32,
+          "representations": 32,
+          "tokenization_seconds": 0.008988814000076673,
+          "inference_seconds": 0.5277280459995382,
+          "source_reads_seconds": 0.00913116700030514,
+          "heartbeat_seconds": 0.007518848000017897,
+          "publication_seconds": 0.00659316100018259,
+          "processing_seconds": 0.5774107359998197,
+          "child_peak_rss_kib": 708128,
+          "worker_peak_rss_kib": 172112,
+          "fictional_idle_query_seconds": 0.004070522999882087,
+          "fictional_interleaved_queries": [
+            {
+              "wait_seconds": 0.1446276649999163,
+              "model_seconds": 0.003326503000153025,
+              "total_seconds": 0.14805121799963672
+            },
+            {
+              "wait_seconds": 0.11210834000030445,
+              "model_seconds": 0.003176765999796771,
+              "total_seconds": 0.11553315000037401
+            }
+          ]
+        },
+        {
+          "workload": "identifiers",
+          "canonical_codepoints": 27200,
+          "source_bytes": 27200,
+          "enqueue_seconds": 0.012491604999922856,
+          "queue_wait_seconds": 0.058954,
+          "db_total_seconds": 3.697658,
+          "observed_seconds": 4.664676576000147,
+          "vectors": 64,
+          "payload_bytes": 110592,
+          "cumulative_table_bytes": 10567680,
+          "cumulative_index_bytes": 483328,
+          "lexical_samples": 3,
+          "lexical_idle": [
+            [
+              200,
+              0.12283491700009108,
+              1
+            ],
+            [
+              200,
+              0.12243847600029767,
+              1
+            ]
+          ],
+          "lexical_inference": [
+            [
+              200,
+              0.20528192599977046,
+              1
+            ],
+            [
+              200,
+              0.17106094700011454,
+              1
+            ],
+            [
+              200,
+              0.16495540999994773,
+              1
+            ]
+          ],
+          "lexical_deadlines": 0,
+          "lexical_median_seconds": 0.17106094700011454,
+          "lexical_max_seconds": 0.20528192599977046,
+          "state": "succeeded",
+          "chunks": 32,
+          "representations": 64,
+          "tokenization_seconds": 0.026521162000335607,
+          "inference_seconds": 3.5654065040002934,
+          "source_reads_seconds": 0.005025084000408242,
+          "heartbeat_seconds": 0.010189711999828432,
+          "publication_seconds": 0.007089843999892764,
+          "processing_seconds": 3.638368417000038,
+          "child_peak_rss_kib": 829780,
+          "worker_peak_rss_kib": 172112,
+          "fictional_idle_query_seconds": 0.008257783000317431,
+          "fictional_interleaved_queries": [
+            {
+              "wait_seconds": 1.1321612040001128,
+              "model_seconds": 0.0032545640001444553,
+              "total_seconds": 1.1355579669998406
+            },
+            {
+              "wait_seconds": 0.8262446899998395,
+              "model_seconds": 0.0030518970002049173,
+              "total_seconds": 0.8293919879997702
+            }
+          ]
+        }
+      ],
+      "cancellation": null
+    },
+    "model_cache_allocated_mib_observed": 301,
+    "lexical_timeout_ms_unchanged": 1000,
+    "model_frame_ms": 25000,
+    "job_work_budget_ms": 300000
+  },
+  "commands": [
+    {
+      "name": "gate-queue",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py queue",
+      "exit_code": 0,
+      "seconds": 11.693
+    },
+    {
+      "name": "gate-model",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py model",
+      "exit_code": 1,
+      "seconds": 53.723
+    },
+    {
+      "name": "gate-model-final",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py model",
+      "exit_code": 0,
+      "seconds": 54.473
+    },
+    {
+      "name": "backend",
+      "command": "EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_EXTRACTION_TESTS=1 EVIDOC_RUN_BINARY_TESTS=1 EVIDOC_RUN_INDEX_TESTS=1 EVIDOC_RUN_EMBEDDING_TESTS=1 EVIDOC_RUN_REAL_MODEL=1 .venv/bin/python -m pytest --tb=short --junitxml=.cache/p2.3b.1/backend.xml",
+      "exit_code": 1,
+      "seconds": 249.796
+    },
+    {
+      "name": "gate-foundation",
+      "command": ".venv/bin/python scripts/check_integration.py",
+      "exit_code": 0,
+      "seconds": 0.464
+    },
+    {
+      "name": "gate-auth",
+      "command": ".venv/bin/python scripts/check_auth_integration.py",
+      "exit_code": 0,
+      "seconds": 27.652
+    },
+    {
+      "name": "gate-tenant",
+      "command": ".venv/bin/python scripts/check_tenant_integration.py",
+      "exit_code": 0,
+      "seconds": 15.832
+    },
+    {
+      "name": "gate-documents",
+      "command": ".venv/bin/python scripts/check_document_integration.py",
+      "exit_code": 0,
+      "seconds": 38.933
+    },
+    {
+      "name": "gate-extraction",
+      "command": ".venv/bin/python scripts/check_extraction_integration.py",
+      "exit_code": 0,
+      "seconds": 31.719
+    },
+    {
+      "name": "gate-binary",
+      "command": ".venv/bin/python scripts/check_binary_integration.py",
+      "exit_code": 0,
+      "seconds": 15.005
+    },
+    {
+      "name": "gate-index",
+      "command": ".venv/bin/python scripts/check_index_integration.py",
+      "exit_code": 0,
+      "seconds": 49.631
+    },
+    {
+      "name": "backend-final",
+      "command": "env -u EVIDOC_DB_NAME -u EVIDOC_ENVIRONMENT EVIDOC_FOUNDATION_USE_FIXTURE=1 EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_EXTRACTION_TESTS=1 EVIDOC_RUN_BINARY_TESTS=1 EVIDOC_RUN_INDEX_TESTS=1 EVIDOC_RUN_EMBEDDING_TESTS=1 EVIDOC_RUN_REAL_MODEL=1 .venv/bin/python -m pytest --tb=short --junitxml=.cache/p2.3b.1/backend.xml",
+      "exit_code": 0,
+      "seconds": 252.614
+    },
+    {
+      "name": "queue-final",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py queue",
+      "exit_code": 0,
+      "seconds": 14.104
+    },
+    {
+      "name": "model-final",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py model",
+      "exit_code": 0,
+      "seconds": 56.215
+    },
+    {
+      "name": "calibration-8",
+      "command": ".venv/bin/python scripts/measure_embedding_worker.py --threads 8 --calibration --output .cache/p2.3b.1/calibration-8.json",
+      "exit_code": 0,
+      "seconds": 8.477
+    },
+    {
+      "name": "near-final",
+      "command": ".venv/bin/python scripts/measure_embedding_worker.py --threads 8 --near-only --output .cache/p2.3b.1/final-near-8.json",
+      "exit_code": 0,
+      "seconds": 171.243
+    },
+    {
+      "name": "identity-prepare",
+      "command": ".venv/bin/python scripts/prepare_browser_identity.py",
+      "exit_code": 0,
+      "seconds": 0.911
+    },
+    {
+      "name": "workspace-prepare",
+      "command": ".venv/bin/python scripts/prepare_workspace_browser.py",
+      "exit_code": 0,
+      "seconds": 0.479
+    },
+    {
+      "name": "chrome",
+      "command": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix frontend run test:browser",
+      "exit_code": 0,
+      "seconds": 123.187
+    },
+    {
+      "name": "ruff",
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0,
+      "seconds": 0.013
+    },
+    {
+      "name": "format",
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0,
+      "seconds": 0.009
+    },
+    {
+      "name": "mypy",
+      "command": ".venv/bin/mypy",
+      "exit_code": 0,
+      "seconds": 0.176
+    },
+    {
+      "name": "frontend",
+      "command": "npm --prefix frontend test -- --reporter=json --outputFile=../.cache/p2.3b.1/frontend.json",
+      "exit_code": 0,
+      "seconds": 2.489
+    },
+    {
+      "name": "typescript",
+      "command": "npm --prefix frontend run typecheck",
+      "exit_code": 0,
+      "seconds": 0.24
+    },
+    {
+      "name": "web-build",
+      "command": "npm --prefix frontend run build",
+      "exit_code": 0,
+      "seconds": 0.604
+    },
+    {
+      "name": "uv-lock",
+      "command": "UV_CACHE_DIR=$PWD/.cache/uv .cache/bin/uv lock --offline --check",
+      "exit_code": 0,
+      "seconds": 0.053
+    },
+    {
+      "name": "documentation",
+      "command": "python3 scripts/check_docs.py",
+      "exit_code": 0,
+      "seconds": 0.036
+    },
+    {
+      "name": "secrets-source",
+      "command": "python3 scripts/check_secrets.py",
+      "exit_code": 0,
+      "seconds": 0.059
+    },
+    {
+      "name": "whitespace",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "seconds": 0.006
+    },
+    {
+      "name": "frozen-artifacts",
+      "command": "git diff --exit-code HEAD -- evals/p2_3a evals/p2_3b uv.lock frontend/package-lock.json",
+      "exit_code": 0,
+      "seconds": 0.002
+    },
+    {
+      "name": "main-migration",
+      "command": ".venv/bin/python -m alembic upgrade head",
+      "exit_code": 0,
+      "seconds": 0.348
+    },
+    {
+      "name": "main-database",
+      "command": ".venv/bin/python scripts/check_database.py",
+      "exit_code": 0,
+      "seconds": 0.254
+    },
+    {
+      "name": "main-auth",
+      "command": ".venv/bin/python scripts/check_auth_database.py",
+      "exit_code": 0,
+      "seconds": 0.592
+    },
+    {
+      "name": "main-tenant",
+      "command": ".venv/bin/python scripts/check_tenant_database.py",
+      "exit_code": 0,
+      "seconds": 0.254
+    },
+    {
+      "name": "main-documents",
+      "command": ".venv/bin/python scripts/check_document_database.py",
+      "exit_code": 0,
+      "seconds": 0.251
+    },
+    {
+      "name": "main-extraction",
+      "command": ".venv/bin/python scripts/check_extraction_database.py",
+      "exit_code": 0,
+      "seconds": 0.252
+    },
+    {
+      "name": "main-index",
+      "command": ".venv/bin/python scripts/check_index_database.py",
+      "exit_code": 0,
+      "seconds": 0.261
+    },
+    {
+      "name": "main-embedding",
+      "command": ".venv/bin/python scripts/check_embedding_database.py",
+      "exit_code": 0,
+      "seconds": 0.149
+    },
+    {
+      "name": "main-http",
+      "command": ".venv/bin/python /tmp/evidoc-p231-http.py",
+      "exit_code": 0,
+      "seconds": 0.883
+    },
+    {
+      "name": "main-preservation",
+      "command": ".venv/bin/python /tmp/evidoc-p231-snapshot.py after",
+      "exit_code": 0,
+      "seconds": 0.302
+    },
+    {
+      "name": "browser-reset",
+      "command": ".venv/bin/python scripts/workspace_browser_control.py reset",
+      "exit_code": 0,
+      "seconds": 0.237
+    },
+    {
+      "name": "browser-storage-cleanup",
+      "command": ".venv/bin/python scripts/cleanup_document_browser.py",
+      "exit_code": 0,
+      "seconds": 0.04
+    },
+    {
+      "name": "drop-fixture",
+      "command": ".venv/bin/python scripts/auth_test_database.py drop",
+      "exit_code": 0,
+      "seconds": 0.235
+    }
+  ],
+  "preparation_and_benchmark_commands": [
+    {
+      "command": ".venv/bin/python scripts/provision_embedding_role.py",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/auth_test_database.py create",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/provision_embedding_artifacts.py .cache/p2.3b/models/e5-small",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/measure_embedding_worker.py --output .cache/p2.3b.1/benchmark-8.json --threads 8",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/measure_embedding_worker.py --output .cache/p2.3b.1/calibration-12.json --threads 12 --calibration",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python -m evidoc.embeddings.worker --verify-model --python .cache/p2.3b/runtime/bin/python --model-dir .cache/p2.3b/models/e5-small",
+      "exit_code": 0
+    }
+  ],
+  "diagnostics": [
+    {
+      "finding": "Initial before-commit crash trial could commit an autocommit SQL statement after worker death",
+      "resolution": "Explicit final transaction; process interruption proves rollback followed by a fenced retry."
+    },
+    {
+      "finding": "Two configuration tests failed under a global test-database environment override",
+      "resolution": "Only the foundation database fixture now opts into the recorded database; all other tests use their intended environment."
+    },
+    {
+      "finding": "Benchmark encountered CSRF rotation and bootstrap quotas during development",
+      "resolution": "Reuse one fixture CSRF token with distinct intent keys in a private session; production rates unchanged."
+    },
+    {
+      "finding": "Broad record query deadlines in large benchmark corpora",
+      "resolution": "Measure the same lexical query at idle and during inference; its 1-second bound is unchanged."
+    },
+    {
+      "finding": "A regression run was interrupted to include transactional deletion cancellation",
+      "resolution": "Recreated only the recorded disposable database and reran against the final migration."
+    }
+  ],
+  "main": {
+    "before_schema": "0007_lexical_index",
+    "after_schema": "0008_embedding_worker",
+    "same_private_table_digests": true,
+    "counts": {
+      "identity.users": 1,
+      "evidoc.workspaces": 1,
+      "evidoc.memberships": 1,
+      "evidoc.documents": 1,
+      "evidoc.document_versions": 1,
+      "evidoc.ingestion_runs": 1,
+      "evidoc.source_spans": 1,
+      "evidoc.index_runs": 0,
+      "evidoc.chunks": 0
+    },
+    "http": {
+      "checks": {
+        "http://127.0.0.1:18000/api/v1/health/live": 200,
+        "http://127.0.0.1:18000/api/v1/health/ready": 200,
+        "http://127.0.0.1:15173/api/v1/health/ready": 200,
+        "http://127.0.0.1:15173/api/v1/workspaces": 401
+      },
+      "normal_ports_listening": {
+        "8000": false,
+        "5173": false
+      },
+      "owned_ports_closed": true
+    },
+    "original_storage_modified": false
+  },
+  "fixtures": {
+    "recorded_database_removed": true,
+    "remaining_disposable_databases": 0,
+    "fixture_state_absent": true,
+    "browser_credentials_absent": true,
+    "browser_storage_absent": true,
+    "ports_listening": {
+      "15173": false,
+      "18000": false,
+      "8000": false,
+      "5173": false
+    },
+    "existing_main_originals_verified": 1,
+    "main_embedding_jobs": 0,
+    "reused_model_hashes_matched": true,
+    "browser_blob_cleanup": "PASS: 17 generated browser-fixture blobs removed; main storage untouched"
+  },
+  "staged_review": {
+    "exact_manifest": true,
+    "staged_paths": 53,
+    "secrets_scan_exit_code": 0,
+    "whitespace_exit_code": 0,
+    "fixture_credentials_still_present_during_scan": true,
+    "private_or_generated_paths": 0
+  },
+  "not_run": [
+    "Remote GitHub Actions",
+    "historical Docker restart probe",
+    "backup erasure and journal replay",
+    "public deployment",
+    "semantic and hybrid retrieval, relevance evaluation and RAG"
+  ],
+  "deployment_blocker": "Python 3.13.9/Expat 2.6.3 patch review",
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "DECISIONS.md",
+    "PROJECT_STATE.md",
+    "README.md",
+    "backend/migrations/versions/0008_embedding_worker.py",
+    "backend/src/evidoc/api/embeddings.py",
+    "backend/src/evidoc/documents/recovery.py",
+    "backend/src/evidoc/embeddings/__init__.py",
+    "backend/src/evidoc/embeddings/child.py",
+    "backend/src/evidoc/embeddings/coverage.py",
+    "backend/src/evidoc/embeddings/inference.py",
+    "backend/src/evidoc/embeddings/isolation.py",
+    "backend/src/evidoc/embeddings/profile.py",
+    "backend/src/evidoc/embeddings/recovery.py",
+    "backend/src/evidoc/embeddings/service.py",
+    "backend/src/evidoc/embeddings/worker.py",
+    "backend/src/evidoc/main.py",
+    "backend/src/evidoc/persistence/database.py",
+    "backend/tests/embedding/__init__.py",
+    "backend/tests/embedding/conftest.py",
+    "backend/tests/embedding/support.py",
+    "backend/tests/embedding/test_model.py",
+    "backend/tests/embedding/test_queue.py",
+    "backend/tests/test_database.py",
+    "backend/tests/test_embedding_coverage.py",
+    "backend/tests/test_foundation.py",
+    "docs/decisions/P2.3b.1-worker-plan.md",
+    "docs/documents.md",
+    "docs/embedding-worker.md",
+    "docs/indexing.md",
+    "docs/phase-0/07-security-and-privacy.md",
+    "docs/reports/P2.3b.1-durable-worker-report.md",
+    "docs/reports/P2.3b.1-validation.json",
+    "docs/setup.md",
+    "frontend/e2e/embedding.spec.ts",
+    "frontend/e2e/run.mjs",
+    "frontend/playwright.config.ts",
+    "frontend/src/Documents.tsx",
+    "frontend/src/Embedding.test.tsx",
+    "frontend/src/Embedding.tsx",
+    "frontend/src/Indexing.tsx",
+    "frontend/src/api/session.ts",
+    "frontend/src/api/workspaces.ts",
+    "pyproject.toml",
+    "scripts/auth_test_database.py",
+    "scripts/check_embedding_database.py",
+    "scripts/check_embedding_integration.py",
+    "scripts/embedding_cases.json",
+    "scripts/measure_embedding_worker.py",
+    "scripts/provision_embedding_artifacts.py",
+    "scripts/provision_embedding_role.py"
+  ]
+}

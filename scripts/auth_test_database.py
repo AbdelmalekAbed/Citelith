@@ -75,7 +75,8 @@ def main() -> None:
         )
         connection.execute(
             sql.SQL(
-                "GRANT CONNECT ON DATABASE {} TO evidoc_migrator,evidoc_runtime,evidoc_identity"
+                "GRANT CONNECT ON DATABASE {} TO "
+                "evidoc_migrator,evidoc_runtime,evidoc_identity,evidoc_worker"
             ).format(sql.Identifier(name))
         )
         connection.execute("REVOKE ALL ON SCHEMA public FROM PUBLIC")

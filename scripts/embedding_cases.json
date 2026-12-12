@@ -1,0 +1,32 @@
+{
+  "queue": [
+    "backend.tests.embedding.test_queue.test_durable_enqueue_key_and_lexical_availability_without_worker",
+    "backend.tests.embedding.test_queue.test_worker_cannot_read_tables_or_use_foreign_capability",
+    "backend.tests.embedding.test_queue.test_workspace_queue_cap_and_explicit_cancel_retry",
+    "backend.tests.embedding.test_queue.test_same_intent_cannot_select_another_index",
+    "backend.tests.embedding.test_queue.test_member_status_and_foreign_denial",
+    "backend.tests.embedding.test_queue.test_revocation_or_deletion_fences_leased_source[session]",
+    "backend.tests.embedding.test_queue.test_revocation_or_deletion_fences_leased_source[role]",
+    "backend.tests.embedding.test_queue.test_revocation_or_deletion_fences_leased_source[membership]",
+    "backend.tests.embedding.test_queue.test_revocation_or_deletion_fences_leased_source[delete]",
+    "backend.tests.embedding.test_queue.test_expired_lease_new_token_and_attempt_ceiling",
+    "backend.tests.embedding.test_queue.test_bad_publication_rolls_back_without_visible_vectors[gap]",
+    "backend.tests.embedding.test_queue.test_bad_publication_rolls_back_without_visible_vectors[hash]",
+    "backend.tests.embedding.test_queue.test_bad_publication_rolls_back_without_visible_vectors[zero]",
+    "backend.tests.embedding.test_queue.test_bad_publication_rolls_back_without_visible_vectors[dimension]",
+    "backend.tests.embedding.test_queue.test_bad_publication_rolls_back_without_visible_vectors[partial]",
+    "backend.tests.embedding.test_queue.test_global_pending_queue_bound"
+  ],
+  "model": [
+    "backend.tests.embedding.test_model.test_actual_pinned_process_publishes_exact_unicode_ranges_and_purge",
+    "backend.tests.embedding.test_model.test_actual_worker_process_kill_and_restart[after_claim]",
+    "backend.tests.embedding.test_model.test_actual_worker_process_kill_and_restart[before_commit]",
+    "backend.tests.embedding.test_model.test_actual_worker_process_kill_and_restart[after_commit]",
+    "backend.tests.embedding.test_model.test_actual_worker_process_kill_and_restart[during_inference]",
+    "backend.tests.embedding.test_model.test_model_child_failure_retry_and_lease_reconnect",
+    "backend.tests.embedding.test_model.test_real_worker_model_preflight",
+    "backend.tests.embedding.test_model.test_hung_inference_child_hits_frame_deadline_without_staging",
+    "backend.tests.embedding.test_model.test_corrupt_and_missing_pinned_model_do_not_start",
+    "backend.tests.embedding.test_model.test_blocked_native_batch_leaves_unrelated_upload_and_search_available"
+  ]
+}

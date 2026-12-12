@@ -1,5 +1,9 @@
 # Private document originals — P2.1
 
+## P2.3b.1 embedding cleanup
+
+When a parent is logically deleted, embedding jobs and raw vectors immediately become ineligible. The existing manual reconciler now redacts vectors, text hashes, offsets and claim metadata before lexical chunks, spans and original files. Cancellation and in-memory release are bounded by the worker's batch and deadline. The manual 24-hour and backup-deletion limits remain in force. [Worker contract](embedding-worker.md)
+
 ## P2.3b deletion review
 
 The embedding feasibility checkpoint reviewed the logical deletion and offline reconciliation paths. In a future authorized design, vectors and represented-text hashes must become unreadable with their parent in the logical deletion transaction. Offline cleanup must redact them before the lexical chunks they reference. The current operator workflow and manual 24-hour target continue to cover the shipped lexical and extraction data. [Feasibility and lifecycle decision](reports/P2.3b-semantic-hybrid-report.md)

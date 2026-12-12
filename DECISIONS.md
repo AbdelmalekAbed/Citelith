@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## P2.3b.1 — fenced PostgreSQL queue and isolated CPU worker (2026-12-12)
+
+Use a durable queue row as the embedding publication record. Keep no transaction or original-storage flock during CPU work. Claim with database-time fencing, use short exact-source pages and commit the entire vector set and success together. Use explicit final transaction commit so a worker killed while its final statement waits does not inadvertently commit under autocommit. Document lock ordering coordinates cancel, logical delete and final publication.
+
+The distinct worker LOGIN has only narrow function capabilities. A reusable CPU child verifies two pinned artifacts, denies network during initialization, then installs thread-wide syscall filtering before receiving bounded document input. Session context derives only from a live claim and the stored initiating actor. An authorized new session can explicitly retry a failed or cancelled job. Use real PostgreSQL and pinned-model gates and Chrome only with recorded fixtures. [Plan](docs/decisions/P2.3b.1-worker-plan.md) · [Contract](docs/embedding-worker.md)
+
 ## P2.3b — CPU model feasible, processing decision required (2026-12-12)
 
 Use the pinned publisher QInt8 multilingual E5 Small ONNX and matching tokenizer for the feasibility probe. The graph runs with the CPU provider on this host and produces finite 384-dimensional unit vectors. The probe established compatible Python 3.13 wheels and measured resident memory and disk below the 2 GiB targets. Overflow candidates cover exact source ranges through checked token-aware subwindows.

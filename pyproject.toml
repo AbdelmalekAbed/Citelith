@@ -37,6 +37,8 @@ packages = ["backend/src/evidoc"]
 testpaths = ["backend/tests"]
 markers = [
   "index_integration: actual PostgreSQL lexical ranking, provenance and deletion",
+  "embedding_integration: actual PostgreSQL durable embedding queue",
+  "embedding_model: actual pinned isolated model and PostgreSQL worker",
   "extraction_integration: actual PostgreSQL/private-file extraction provenance and deletion",
   "binary_integration: real PostgreSQL and isolated PDF/DOCX parser",
   "document_integration: real PostgreSQL and private filesystem document security",
