@@ -1,5 +1,9 @@
 # Engineering decisions
 
+## P2.3b.2 — versioned annotation corrections (2026-12-12)
+
+Apply the independent annotation findings through a separate v2 question set on the same original bytes. Correct entailment and applicability from the complete sources. Preserve the exposed v1 results and use the existing distinct-evidence-group scoring and selected configuration for any separately authorized v2 evaluation. The revised development set is still exposed by family and no revised scores were measured. [Recorded corrections and source proof](evals/p2_3b_2/comparative/annotation-review-v2.md)
+
 ## P2.3b.2 — scoped exact retrieval and annotation gate (2026-12-12)
 
 Materialize authorized lexical parents once per statement and constrain chunk visibility through the existing exact composite relationships. Apply the same parent-set visibility to completed jobs and vectors under FORCE RLS. Keep profile, scores, deterministic ties, write/deletion controls, final locks and current authorization. The original and optimized plans explain the workload regression and recovery. [Source review](docs/decisions/P2.3b.2-retrieval-plan.md) · [Measured lexical gate](docs/reports/P2.3b.2-lexical-recovery.md)

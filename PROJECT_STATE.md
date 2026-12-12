@@ -1,5 +1,9 @@
 # Evidoc project state
 
+## P2.3b.2 — revised source annotations (2026-12-12)
+
+Independent review approved the engineering implementation for local development. The v2 benchmark preserves the 24 fictional originals, 48 question identities, eight family assignments, selected profile and observed first-run results. Source review changed 25 question wordings, removed one weak alternative and expanded two evidence intervals. Fresh held-out retrieval awaits explicit authorization. [Self-contained annotation review and verification](evals/p2_3b_2/comparative/annotation-review-v2.md) · [Revised freeze manifest](evals/p2_3b_2/comparative/freeze-v2.json)
+
 ## P2.3b.2 — recovered lexical performance and local passage search (2026-12-12)
 
 The user accepted P2.3b.1 and authorized this gated retrieval increment. The reproduced broad lexical workload fell from 40 of 40 query timeouts to zero, with p95 39.7 ms idle and 58.0 ms during the native worker job. The final API with coverage repeated the gate at 31.0 ms idle and 62.0 ms active. The same-row test preserved every ranked row and source locator for 45 large and frozen queries. The local worker now serves bounded interactive E5 queries and the workspace offers explicit Lexical, Semantic and Hybrid modes. [Implementation report](docs/reports/P2.3b.2-retrieval-report.md) · [Lexical evidence](docs/reports/P2.3b.2-lexical-recovery.md) · [Retrieval contract](docs/retrieval.md)

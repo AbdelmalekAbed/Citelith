@@ -1,5 +1,10 @@
 # Changelog
 
+## P2.3b.2 — annotation revision v2 (2026-12-12)
+
+- Closed the requested source-consistency issues and reviewed the remaining questions across all eight fictional families.
+- Froze 48 revised questions and their exact source locators alongside the preserved v1 benchmark. The self-contained review includes all 24 original texts and the 16 unsupported rationales. [Annotation checkpoint](evals/p2_3b_2/comparative/annotation-review-v2.md)
+
 ## P2.3b.2 — lexical recovery and exact local passage search (2026-12-12)
 
 - Recovered broad lexical searches with scoped parent sets and preserved ranking and provenance. Added restricted-role before/after measurements and an exact near-limit regression.
