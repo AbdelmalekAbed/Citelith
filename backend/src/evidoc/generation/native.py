@@ -109,16 +109,9 @@ def serialize(value: object) -> str:
     )
 
 
-class NativeGenerator:
-    def __init__(
-        self, executable: Path, model: Path, system: str = SYSTEM, pin: ModelPin = QWEN25
-    ) -> None:
-        self.executable = executable.absolute()
-        self.model = model.absolute()
-        self.system = system
-        self.pin = pin
+class PipeProcess:
+    def __init__(self) -> None:
         self.child: subprocess.Popen[bytes] | None = None
-        self.template_sha256: str | None = None
 
     def close(self) -> None:
         child, self.child = self.child, None
@@ -165,6 +158,18 @@ class NativeGenerator:
             return received[4:].decode()
         except (OSError, UnicodeError):
             raise GenerationError("model_protocol") from None
+
+
+class NativeGenerator(PipeProcess):
+    def __init__(
+        self, executable: Path, model: Path, system: str = SYSTEM, pin: ModelPin = QWEN25
+    ) -> None:
+        super().__init__()
+        self.executable = executable.absolute()
+        self.model = model.absolute()
+        self.system = system
+        self.pin = pin
+        self.template_sha256: str | None = None
 
     def start(self, deadline: float, check: Callable[[], None]) -> None:
         if self.child is not None:
@@ -214,13 +219,20 @@ class NativeGenerator:
         check: Callable[[], None],
         *,
         count_only: bool = False,
+        focus: Sequence[str] = (),
+        instructions: str | None = None,
+        selection: bool = False,
     ) -> tuple[int, int] | NativeReply:
         data = [{"evidence_id": f"E{i}", "text": text} for i, text in enumerate(evidence, 1)]
         serialized = serialize(data)
+        user: dict[str, object] = {"question": question, "evidence": data}
+        if focus:
+            user["requested_facts"] = list(focus)
+        operation = "T" if count_only else "S" if selection else "G"
         fields = [
-            ("T" if count_only else "G") + self.system,
+            operation + (instructions or self.system),
             serialized,
-            serialize({"question": question, "evidence": data}),
+            serialize(user),
         ]
         self.start(deadline, check)
         try:

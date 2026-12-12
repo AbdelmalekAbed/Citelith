@@ -1,5 +1,10 @@
 # Changelog
 
+## P3.1-R — grounding recovery (2026-12-12)
+
+- Added offline evidence-selection and atomic writing trials, request-scoped exact range checks and a separate CPU-only multilingual NLI process.
+- Recorded the original failure regressions, development calibration, frozen recovery evaluation, real E5 contention and model interruption measurements. P3.1-R remains blocked before QA serving. [Recovery report](docs/reports/P3.1-R-grounding-recovery-report.md)
+
 ## P3.1 — offline generation gate (2026-12-12)
 
 - Evaluated two pinned CPU models through the local pipe-only, seccomp-sealed probe and checked structured output, exact quotes, token bounds, interruption and real E5 contention.

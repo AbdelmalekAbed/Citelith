@@ -1,0 +1,16 @@
+{
+  "questions": [
+    {
+      "id": "capacity-juniper",
+      "question": "On which day is the fictional Juniper cart checked?",
+      "context_builder": "p31_capacity_question",
+      "expected_status": "answered",
+      "expected_facts": [
+        "Tuesday"
+      ],
+      "required_sources": [
+        "E1"
+      ]
+    }
+  ]
+}

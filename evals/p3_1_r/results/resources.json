@@ -1,0 +1,1669 @@
+{
+  "generator_cold_ms": 1229.61654300002,
+  "verifier_cold_ms": 1206.1462249999977,
+  "idle": {
+    "search_ms": 34.53889000002164,
+    "whole_probe_ms": 11073.070948999997,
+    "embedding_job_running_at_completion": false,
+    "peak_sampled_rss_kib": 4683500,
+    "minimum_mem_available_kib": 5926956,
+    "samples": [
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 112932,
+            "cpu_seconds": 2.19
+          },
+          "worker": {
+            "rss_kib": 49284,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 601664,
+            "cpu_seconds": 0.73
+          },
+          "generator": {
+            "rss_kib": 2309012,
+            "cpu_seconds": 1.31
+          },
+          "verifier": {
+            "rss_kib": 1229004,
+            "cpu_seconds": 1.2
+          }
+        },
+        "postgresql_all_visible_rss_kib": 324868,
+        "host": {
+          "MemAvailable_kib": 5926956,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160007,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 112988,
+            "cpu_seconds": 2.21
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 601700,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2331460,
+            "cpu_seconds": 4.27
+          },
+          "verifier": {
+            "rss_kib": 1229004,
+            "cpu_seconds": 1.2
+          }
+        },
+        "postgresql_all_visible_rss_kib": 327232,
+        "host": {
+          "MemAvailable_kib": 5953620,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 112988,
+            "cpu_seconds": 2.21
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 601700,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2331460,
+            "cpu_seconds": 7.33
+          },
+          "verifier": {
+            "rss_kib": 1229004,
+            "cpu_seconds": 1.2
+          }
+        },
+        "postgresql_all_visible_rss_kib": 327360,
+        "host": {
+          "MemAvailable_kib": 5959104,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 112988,
+            "cpu_seconds": 2.21
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 601700,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2355672,
+            "cpu_seconds": 10.38
+          },
+          "verifier": {
+            "rss_kib": 1229004,
+            "cpu_seconds": 1.2
+          }
+        },
+        "postgresql_all_visible_rss_kib": 327424,
+        "host": {
+          "MemAvailable_kib": 5927440,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 112988,
+            "cpu_seconds": 2.22
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 601700,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2355672,
+            "cpu_seconds": 13.44
+          },
+          "verifier": {
+            "rss_kib": 1229004,
+            "cpu_seconds": 1.2
+          }
+        },
+        "postgresql_all_visible_rss_kib": 327424,
+        "host": {
+          "MemAvailable_kib": 5930028,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 112988,
+            "cpu_seconds": 2.22
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 601700,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2359892,
+            "cpu_seconds": 16.49
+          },
+          "verifier": {
+            "rss_kib": 1229004,
+            "cpu_seconds": 1.2
+          }
+        },
+        "postgresql_all_visible_rss_kib": 327552,
+        "host": {
+          "MemAvailable_kib": 5931468,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 112988,
+            "cpu_seconds": 2.22
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 601700,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2359892,
+            "cpu_seconds": 19.54
+          },
+          "verifier": {
+            "rss_kib": 1229004,
+            "cpu_seconds": 1.2
+          }
+        },
+        "postgresql_all_visible_rss_kib": 327620,
+        "host": {
+          "MemAvailable_kib": 5932028,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 112988,
+            "cpu_seconds": 2.22
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 601700,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2359892,
+            "cpu_seconds": 22.6
+          },
+          "verifier": {
+            "rss_kib": 1229004,
+            "cpu_seconds": 1.2
+          }
+        },
+        "postgresql_all_visible_rss_kib": 327684,
+        "host": {
+          "MemAvailable_kib": 5933896,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113288,
+            "cpu_seconds": 2.22
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 602612,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2359892,
+            "cpu_seconds": 25.66
+          },
+          "verifier": {
+            "rss_kib": 1229004,
+            "cpu_seconds": 1.2
+          }
+        },
+        "postgresql_all_visible_rss_kib": 327812,
+        "host": {
+          "MemAvailable_kib": 5972916,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113288,
+            "cpu_seconds": 2.22
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 602612,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2359892,
+            "cpu_seconds": 28.72
+          },
+          "verifier": {
+            "rss_kib": 1229004,
+            "cpu_seconds": 1.2
+          }
+        },
+        "postgresql_all_visible_rss_kib": 327876,
+        "host": {
+          "MemAvailable_kib": 5963920,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113288,
+            "cpu_seconds": 2.23
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 602612,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2359892,
+            "cpu_seconds": 31.78
+          },
+          "verifier": {
+            "rss_kib": 1229004,
+            "cpu_seconds": 1.2
+          }
+        },
+        "postgresql_all_visible_rss_kib": 328004,
+        "host": {
+          "MemAvailable_kib": 5967508,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113288,
+            "cpu_seconds": 2.23
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 602612,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2359892,
+            "cpu_seconds": 34.84
+          },
+          "verifier": {
+            "rss_kib": 1229916,
+            "cpu_seconds": 1.21
+          }
+        },
+        "postgresql_all_visible_rss_kib": 328068,
+        "host": {
+          "MemAvailable_kib": 5970764,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113288,
+            "cpu_seconds": 2.23
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 602612,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2359892,
+            "cpu_seconds": 37.89
+          },
+          "verifier": {
+            "rss_kib": 1229916,
+            "cpu_seconds": 1.21
+          }
+        },
+        "postgresql_all_visible_rss_kib": 328260,
+        "host": {
+          "MemAvailable_kib": 5978348,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113288,
+            "cpu_seconds": 2.23
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 602612,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2359892,
+            "cpu_seconds": 40.95
+          },
+          "verifier": {
+            "rss_kib": 1229916,
+            "cpu_seconds": 1.21
+          }
+        },
+        "postgresql_all_visible_rss_kib": 328324,
+        "host": {
+          "MemAvailable_kib": 5990648,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113288,
+            "cpu_seconds": 2.23
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 602612,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2359896,
+            "cpu_seconds": 44.01
+          },
+          "verifier": {
+            "rss_kib": 1229916,
+            "cpu_seconds": 1.21
+          }
+        },
+        "postgresql_all_visible_rss_kib": 328324,
+        "host": {
+          "MemAvailable_kib": 6006564,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113288,
+            "cpu_seconds": 2.23
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 602612,
+            "cpu_seconds": 0.74
+          },
+          "generator": {
+            "rss_kib": 2359896,
+            "cpu_seconds": 45.33
+          },
+          "verifier": {
+            "rss_kib": 1230028,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 328324,
+        "host": {
+          "MemAvailable_kib": 6006076,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160008,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      }
+    ],
+    "inference": {
+      "question": "Where do visitors obtain temporary badges?",
+      "context": [
+        "Visitors obtain temporary badges at the east reception desk."
+      ],
+      "selection_model": {
+        "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"Visitors obtain temporary badges at the east reception desk.\"\n   \n   ,\n      \"evidence\": [\n       {\n       \"evidence_id\":\"E1\",\n       \"quote\":\"Visitors obtain temporary badges at the east reception desk.\"\n      }\n    ]\n  }\n  ]\n}",
+        "input_tokens": 215,
+        "evidence_tokens": 23,
+        "output_tokens": 77,
+        "prefill_ms": 1609,
+        "generation_ms": 3870,
+        "peak_rss_kib": 2358940
+      },
+      "selection": {
+        "claims": [
+          {
+            "text": "Visitors obtain temporary badges at the east reception desk.",
+            "evidence": [
+              {
+                "evidence_id": "E1",
+                "quote": "Visitors obtain temporary badges at the east reception desk."
+              }
+            ]
+          }
+        ],
+        "status": "answered"
+      },
+      "writing_model": {
+        "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"Visitors obtain temporary badges at the east reception desk.\",\n      \"evidence\": [\n       {\n       \"evidence_id\": \"E1\",\n       \"quote\": \"Visitors obtain temporary badges at the east reception desk.\"\n       }\n      ]\n    }\n  ]\n}",
+        "input_tokens": 215,
+        "evidence_tokens": 23,
+        "output_tokens": 78,
+        "prefill_ms": 1606,
+        "generation_ms": 3875,
+        "peak_rss_kib": 2358940
+      },
+      "evidence_first": {
+        "claims": [
+          {
+            "text": "Visitors obtain temporary badges at the east reception desk.",
+            "evidence": [
+              {
+                "evidence_id": "E1",
+                "quote": "Visitors obtain temporary badges at the east reception desk."
+              }
+            ]
+          }
+        ],
+        "status": "answered"
+      },
+      "verification": {
+        "milliseconds": 39.34764299992821,
+        "peak_rss_kib": 1266108,
+        "scores": [
+          {
+            "claim": 0,
+            "purpose": "cited_entailment",
+            "score": {
+              "entailment": 0.9042522873253281,
+              "neutral": 0.07913888245320916,
+              "contradiction": 0.016608830221462784,
+              "tokens": 35
+            }
+          },
+          {
+            "claim": 0,
+            "purpose": "context_contradiction",
+            "score": {
+              "entailment": 0.9042522873253281,
+              "neutral": 0.07913888245320916,
+              "contradiction": 0.016608830221462784,
+              "tokens": 35
+            }
+          }
+        ],
+        "citation_ranges": [
+          [
+            {
+              "evidence_id": "E1",
+              "start": 0,
+              "end": 60,
+              "quote": "Visitors obtain temporary badges at the east reception desk."
+            }
+          ]
+        ],
+        "exact_fields": [
+          true
+        ],
+        "disjoint_identifiers": false
+      },
+      "status": "semantic_validation_failed",
+      "milliseconds": 11028.75304500003
+    }
+  },
+  "active": {
+    "search_ms": 1131.9773949999217,
+    "whole_probe_ms": 22253.610357999947,
+    "embedding_job_running_at_completion": true,
+    "peak_sampled_rss_kib": 4905236,
+    "minimum_mem_available_kib": 5557372,
+    "samples": [
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113296,
+            "cpu_seconds": 2.33
+          },
+          "worker": {
+            "rss_kib": 49352,
+            "cpu_seconds": 0.12
+          },
+          "e5": {
+            "rss_kib": 602892,
+            "cpu_seconds": 0.75
+          },
+          "generator": {
+            "rss_kib": 2359896,
+            "cpu_seconds": 45.91
+          },
+          "verifier": {
+            "rss_kib": 1230028,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 329568,
+        "host": {
+          "MemAvailable_kib": 5986252,
+          "SwapFree_kib": 1324688,
+          "pswpin": 160010,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.38
+          },
+          "worker": {
+            "rss_kib": 49504,
+            "cpu_seconds": 0.13
+          },
+          "e5": {
+            "rss_kib": 818452,
+            "cpu_seconds": 12.98
+          },
+          "generator": {
+            "rss_kib": 2359896,
+            "cpu_seconds": 48.84
+          },
+          "verifier": {
+            "rss_kib": 1230060,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 329240,
+        "host": {
+          "MemAvailable_kib": 5579944,
+          "SwapFree_kib": 1324696,
+          "pswpin": 160020,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.38
+          },
+          "worker": {
+            "rss_kib": 49644,
+            "cpu_seconds": 0.13
+          },
+          "e5": {
+            "rss_kib": 818532,
+            "cpu_seconds": 18.34
+          },
+          "generator": {
+            "rss_kib": 2359896,
+            "cpu_seconds": 51.91
+          },
+          "verifier": {
+            "rss_kib": 1230060,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 329304,
+        "host": {
+          "MemAvailable_kib": 5599336,
+          "SwapFree_kib": 1324696,
+          "pswpin": 160020,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.38
+          },
+          "worker": {
+            "rss_kib": 49736,
+            "cpu_seconds": 0.14
+          },
+          "e5": {
+            "rss_kib": 818612,
+            "cpu_seconds": 23.68
+          },
+          "generator": {
+            "rss_kib": 2359896,
+            "cpu_seconds": 55.01
+          },
+          "verifier": {
+            "rss_kib": 1230060,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 329368,
+        "host": {
+          "MemAvailable_kib": 5571504,
+          "SwapFree_kib": 1324696,
+          "pswpin": 160020,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.38
+          },
+          "worker": {
+            "rss_kib": 49736,
+            "cpu_seconds": 0.14
+          },
+          "e5": {
+            "rss_kib": 818612,
+            "cpu_seconds": 29.19
+          },
+          "generator": {
+            "rss_kib": 2359896,
+            "cpu_seconds": 58.07
+          },
+          "verifier": {
+            "rss_kib": 1230060,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 329432,
+        "host": {
+          "MemAvailable_kib": 5599592,
+          "SwapFree_kib": 1324696,
+          "pswpin": 160021,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.38
+          },
+          "worker": {
+            "rss_kib": 49828,
+            "cpu_seconds": 0.14
+          },
+          "e5": {
+            "rss_kib": 632148,
+            "cpu_seconds": 34.43
+          },
+          "generator": {
+            "rss_kib": 2359900,
+            "cpu_seconds": 61.13
+          },
+          "verifier": {
+            "rss_kib": 1230060,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 329432,
+        "host": {
+          "MemAvailable_kib": 5616604,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.38
+          },
+          "worker": {
+            "rss_kib": 49932,
+            "cpu_seconds": 0.15
+          },
+          "e5": {
+            "rss_kib": 818716,
+            "cpu_seconds": 39.86
+          },
+          "generator": {
+            "rss_kib": 2359900,
+            "cpu_seconds": 64.2
+          },
+          "verifier": {
+            "rss_kib": 1230060,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 329632,
+        "host": {
+          "MemAvailable_kib": 5584880,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.39
+          },
+          "worker": {
+            "rss_kib": 49932,
+            "cpu_seconds": 0.15
+          },
+          "e5": {
+            "rss_kib": 818716,
+            "cpu_seconds": 45.39
+          },
+          "generator": {
+            "rss_kib": 2359900,
+            "cpu_seconds": 67.28
+          },
+          "verifier": {
+            "rss_kib": 1230060,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 329696,
+        "host": {
+          "MemAvailable_kib": 5640316,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.39
+          },
+          "worker": {
+            "rss_kib": 50024,
+            "cpu_seconds": 0.15
+          },
+          "e5": {
+            "rss_kib": 818744,
+            "cpu_seconds": 50.69
+          },
+          "generator": {
+            "rss_kib": 2359904,
+            "cpu_seconds": 70.36
+          },
+          "verifier": {
+            "rss_kib": 1230060,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 329892,
+        "host": {
+          "MemAvailable_kib": 5582432,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.4
+          },
+          "worker": {
+            "rss_kib": 50112,
+            "cpu_seconds": 0.16
+          },
+          "e5": {
+            "rss_kib": 818756,
+            "cpu_seconds": 55.97
+          },
+          "generator": {
+            "rss_kib": 2359904,
+            "cpu_seconds": 73.42
+          },
+          "verifier": {
+            "rss_kib": 1230060,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330020,
+        "host": {
+          "MemAvailable_kib": 5576272,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.4
+          },
+          "worker": {
+            "rss_kib": 50112,
+            "cpu_seconds": 0.16
+          },
+          "e5": {
+            "rss_kib": 818764,
+            "cpu_seconds": 61.5
+          },
+          "generator": {
+            "rss_kib": 2359904,
+            "cpu_seconds": 76.5
+          },
+          "verifier": {
+            "rss_kib": 1230060,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330020,
+        "host": {
+          "MemAvailable_kib": 5640804,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.4
+          },
+          "worker": {
+            "rss_kib": 50216,
+            "cpu_seconds": 0.16
+          },
+          "e5": {
+            "rss_kib": 818776,
+            "cpu_seconds": 66.78
+          },
+          "generator": {
+            "rss_kib": 2359904,
+            "cpu_seconds": 79.55
+          },
+          "verifier": {
+            "rss_kib": 1230060,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330148,
+        "host": {
+          "MemAvailable_kib": 5583372,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.41
+          },
+          "worker": {
+            "rss_kib": 50316,
+            "cpu_seconds": 0.16
+          },
+          "e5": {
+            "rss_kib": 624144,
+            "cpu_seconds": 72.16
+          },
+          "generator": {
+            "rss_kib": 2359904,
+            "cpu_seconds": 82.64
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330212,
+        "host": {
+          "MemAvailable_kib": 5732668,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.41
+          },
+          "worker": {
+            "rss_kib": 50316,
+            "cpu_seconds": 0.16
+          },
+          "e5": {
+            "rss_kib": 818792,
+            "cpu_seconds": 77.52
+          },
+          "generator": {
+            "rss_kib": 2359904,
+            "cpu_seconds": 85.69
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330212,
+        "host": {
+          "MemAvailable_kib": 5561540,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.41
+          },
+          "worker": {
+            "rss_kib": 50400,
+            "cpu_seconds": 0.17
+          },
+          "e5": {
+            "rss_kib": 818800,
+            "cpu_seconds": 82.9
+          },
+          "generator": {
+            "rss_kib": 2360492,
+            "cpu_seconds": 88.74
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330276,
+        "host": {
+          "MemAvailable_kib": 5557372,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.41
+          },
+          "worker": {
+            "rss_kib": 50400,
+            "cpu_seconds": 0.17
+          },
+          "e5": {
+            "rss_kib": 663952,
+            "cpu_seconds": 88.39
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 91.82
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330340,
+        "host": {
+          "MemAvailable_kib": 5731980,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.42
+          },
+          "worker": {
+            "rss_kib": 50516,
+            "cpu_seconds": 0.17
+          },
+          "e5": {
+            "rss_kib": 818808,
+            "cpu_seconds": 93.57
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 94.86
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330468,
+        "host": {
+          "MemAvailable_kib": 5580520,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.42
+          },
+          "worker": {
+            "rss_kib": 50580,
+            "cpu_seconds": 0.17
+          },
+          "e5": {
+            "rss_kib": 818812,
+            "cpu_seconds": 98.9
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 97.94
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330532,
+        "host": {
+          "MemAvailable_kib": 5601524,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.42
+          },
+          "worker": {
+            "rss_kib": 50684,
+            "cpu_seconds": 0.17
+          },
+          "e5": {
+            "rss_kib": 805492,
+            "cpu_seconds": 104.3
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 101.02
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330672,
+        "host": {
+          "MemAvailable_kib": 5608428,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.42
+          },
+          "worker": {
+            "rss_kib": 50684,
+            "cpu_seconds": 0.17
+          },
+          "e5": {
+            "rss_kib": 818816,
+            "cpu_seconds": 109.65
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 104.08
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330672,
+        "host": {
+          "MemAvailable_kib": 5576552,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.42
+          },
+          "worker": {
+            "rss_kib": 50756,
+            "cpu_seconds": 0.18
+          },
+          "e5": {
+            "rss_kib": 818816,
+            "cpu_seconds": 114.98
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 107.17
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330736,
+        "host": {
+          "MemAvailable_kib": 5568820,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.43
+          },
+          "worker": {
+            "rss_kib": 50756,
+            "cpu_seconds": 0.18
+          },
+          "e5": {
+            "rss_kib": 818816,
+            "cpu_seconds": 120.29
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 110.26
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330736,
+        "host": {
+          "MemAvailable_kib": 5605056,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.43
+          },
+          "worker": {
+            "rss_kib": 50872,
+            "cpu_seconds": 0.18
+          },
+          "e5": {
+            "rss_kib": 818816,
+            "cpu_seconds": 125.44
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 113.32
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 330992,
+        "host": {
+          "MemAvailable_kib": 5590564,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.43
+          },
+          "worker": {
+            "rss_kib": 50932,
+            "cpu_seconds": 0.18
+          },
+          "e5": {
+            "rss_kib": 818816,
+            "cpu_seconds": 130.74
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 116.4
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 331056,
+        "host": {
+          "MemAvailable_kib": 5589116,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.43
+          },
+          "worker": {
+            "rss_kib": 50932,
+            "cpu_seconds": 0.18
+          },
+          "e5": {
+            "rss_kib": 818816,
+            "cpu_seconds": 136.18
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 119.48
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 331120,
+        "host": {
+          "MemAvailable_kib": 5587584,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.44
+          },
+          "worker": {
+            "rss_kib": 51040,
+            "cpu_seconds": 0.18
+          },
+          "e5": {
+            "rss_kib": 818816,
+            "cpu_seconds": 141.54
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 122.55
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 331312,
+        "host": {
+          "MemAvailable_kib": 5623780,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.45
+          },
+          "worker": {
+            "rss_kib": 51040,
+            "cpu_seconds": 0.18
+          },
+          "e5": {
+            "rss_kib": 818816,
+            "cpu_seconds": 147.01
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 125.6
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 331376,
+        "host": {
+          "MemAvailable_kib": 5583832,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.45
+          },
+          "worker": {
+            "rss_kib": 51116,
+            "cpu_seconds": 0.19
+          },
+          "e5": {
+            "rss_kib": 818820,
+            "cpu_seconds": 152.41
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 128.68
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.27
+          }
+        },
+        "postgresql_all_visible_rss_kib": 331440,
+        "host": {
+          "MemAvailable_kib": 5577672,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      },
+      {
+        "processes": {
+          "api_and_probe": {
+            "rss_kib": 113300,
+            "cpu_seconds": 2.45
+          },
+          "worker": {
+            "rss_kib": 51116,
+            "cpu_seconds": 0.19
+          },
+          "e5": {
+            "rss_kib": 818820,
+            "cpu_seconds": 155.15
+          },
+          "generator": {
+            "rss_kib": 2360496,
+            "cpu_seconds": 130.13
+          },
+          "verifier": {
+            "rss_kib": 1230064,
+            "cpu_seconds": 1.44
+          }
+        },
+        "postgresql_all_visible_rss_kib": 331440,
+        "host": {
+          "MemAvailable_kib": 5582632,
+          "SwapFree_kib": 1324700,
+          "pswpin": 160022,
+          "pswpout": 405628,
+          "oom_kill": 0
+        }
+      }
+    ],
+    "inference": {
+      "question": "Where do visitors obtain temporary badges?",
+      "context": [
+        "Visitors obtain temporary badges at the east reception desk."
+      ],
+      "selection_model": {
+        "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"Visitors obtain temporary badges at the east reception desk.\"\n   \n   ,\n      \"evidence\": [\n       {\n       \"evidence_id\":\"E1\",\n       \"quote\":\"Visitors obtain temporary badges at the east reception desk.\"\n      }\n    ]\n  }\n  ]\n}",
+        "input_tokens": 215,
+        "evidence_tokens": 23,
+        "output_tokens": 77,
+        "prefill_ms": 3540,
+        "generation_ms": 7510,
+        "peak_rss_kib": 2359580
+      },
+      "selection": {
+        "claims": [
+          {
+            "text": "Visitors obtain temporary badges at the east reception desk.",
+            "evidence": [
+              {
+                "evidence_id": "E1",
+                "quote": "Visitors obtain temporary badges at the east reception desk."
+              }
+            ]
+          }
+        ],
+        "status": "answered"
+      },
+      "writing_model": {
+        "raw": "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"Visitors obtain temporary badges at the east reception desk.\",\n      \"evidence\": [\n       {\n       \"evidence_id\": \"E1\",\n       \"quote\": \"Visitors obtain temporary badges at the east reception desk.\"\n       }\n      ]\n    }\n  ]\n}",
+        "input_tokens": 215,
+        "evidence_tokens": 23,
+        "output_tokens": 78,
+        "prefill_ms": 2924,
+        "generation_ms": 6981,
+        "peak_rss_kib": 2359580
+      },
+      "evidence_first": {
+        "claims": [
+          {
+            "text": "Visitors obtain temporary badges at the east reception desk.",
+            "evidence": [
+              {
+                "evidence_id": "E1",
+                "quote": "Visitors obtain temporary badges at the east reception desk."
+              }
+            ]
+          }
+        ],
+        "status": "answered"
+      },
+      "verification": {
+        "milliseconds": 107.46441399999185,
+        "peak_rss_kib": 1266108,
+        "scores": [
+          {
+            "claim": 0,
+            "purpose": "cited_entailment",
+            "score": {
+              "entailment": 0.9042522873253281,
+              "neutral": 0.07913888245320916,
+              "contradiction": 0.016608830221462784,
+              "tokens": 35
+            }
+          },
+          {
+            "claim": 0,
+            "purpose": "context_contradiction",
+            "score": {
+              "entailment": 0.9042522873253281,
+              "neutral": 0.07913888245320916,
+              "contradiction": 0.016608830221462784,
+              "tokens": 35
+            }
+          }
+        ],
+        "citation_ranges": [
+          [
+            {
+              "evidence_id": "E1",
+              "start": 0,
+              "end": 60,
+              "quote": "Visitors obtain temporary badges at the east reception desk."
+            }
+          ]
+        ],
+        "exact_fields": [
+          true
+        ],
+        "disjoint_identifiers": false
+      },
+      "status": "semantic_validation_failed",
+      "milliseconds": 21109.022772000004
+    }
+  },
+  "embedding_chunks": 518,
+  "model_cancel": {
+    "result": "cancelled",
+    "overrun_ms": 24.967122999896674,
+    "reaped": true
+  },
+  "model_timeout": {
+    "result": "model_deadline",
+    "overrun_ms": 23.898169000176495,
+    "reaped": true
+  },
+  "nli_cancel": {
+    "overrun_ms": 61.24445399996148,
+    "reaped": true
+  },
+  "nli_timeout": {
+    "overrun_ms": 38.01257399982205,
+    "reaped": true
+  }
+}

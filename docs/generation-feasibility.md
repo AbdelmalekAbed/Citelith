@@ -1,5 +1,7 @@
 # P3.1 offline generation feasibility
 
+The follow-up P3.1-R experiment reused this runtime for two-stage evidence selection and a separate ONNX verifier. Reproduction, frozen settings and actual results are documented in the [recovery report](reports/P3.1-R-grounding-recovery-report.md).
+
 The probe accepts only pinned local weights and fictional test inputs. `create_app` does not load it. Start the probe explicitly from the repository root. No API configuration, server endpoint, automatic artifact provisioning or browser state is involved.
 
 ## Local artifact and CPU build

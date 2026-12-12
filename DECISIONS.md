@@ -1,5 +1,9 @@
 # Engineering decisions
 
+## P3.1-R — keep generated answers offline (2026-12-12)
+
+Evidence-first selection reduces some semantic mistakes and still permits a plausible but unsupported candidate. Exact quotation validation continues to protect citation integrity. The measured independent verifier has a separate coverage and conflict failure. Its strict development setting accepted only three of ten supported pairs and both complete recipes failed known-in-advance regressions. Preserve the two recipes, frozen experiment and isolated evaluator as offline evidence. Require an independently scored candidate that satisfies the full grounding, abstention and conflict gate before introducing a serving implementation. Prior deployment blockers and commercial training-data review remain open. [Recovery report](docs/reports/P3.1-R-grounding-recovery-report.md)
+
 ## P3.1 — stop at the generation gate (2026-12-12)
 
 Preserve the isolated offline implementation and its fictional evidence. Exact citations admitted an unsupported price under both bounded model profiles. Keep generated answers out of the API and workspace UI. The current standalone modes and default remain in place. Exact Semantic top five remains the proposed evidence source for a subsequently approved serving attempt, with CR-06 revalidation for every supplied dependency. [Feasibility and independent-review handoff](docs/reports/P3.1-evidence-grounded-rag-report.md)

@@ -1,0 +1,436 @@
+{
+  "pairs": [
+    {
+      "id": "nli-01",
+      "expected": "entailment",
+      "language": "en",
+      "premise": "A live Morrow van collects crates at the north bay on Mondays.",
+      "hypothesis": "On Mondays, crates are collected at the north bay by the live Morrow van.",
+      "score": {
+        "entailment": 0.9915279827376607,
+        "neutral": 0.007616889092546577,
+        "contradiction": 0.0008551281697928182,
+        "tokens": 40
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-02",
+      "expected": "entailment",
+      "language": "fr",
+      "premise": "Chaque étiquette Sodalite ruisselante doit être rangée dans le bac bleu.",
+      "hypothesis": "Les étiquettes Sodalite ruisselantes vont dans le bac bleu.",
+      "score": {
+        "entailment": 0.9756841232860485,
+        "neutral": 0.02354741721563983,
+        "contradiction": 0.0007684594983115803,
+        "tokens": 44
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-03",
+      "expected": "entailment",
+      "language": "en",
+      "premise": "Only permit U-17 allows entry after 18:00.",
+      "hypothesis": "After 18:00, entry requires permit U-17.",
+      "score": {
+        "entailment": 0.8505663031039228,
+        "neutral": 0.13282814001155466,
+        "contradiction": 0.01660555688452255,
+        "tokens": 23
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-04",
+      "expected": "entailment",
+      "language": "fr",
+      "premise": "Le nouveau seuil pour le compresseur CR-72 est de 41 kPa et remplace le seuil du mois dernier.",
+      "hypothesis": "Le seuil actuel pour le compresseur CR-72 est de 41 kPa.",
+      "score": {
+        "entailment": 0.9894373267918218,
+        "neutral": 0.009316523684490539,
+        "contradiction": 0.0012461495236875935,
+        "tokens": 47
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-05",
+      "expected": "entailment",
+      "language": "en",
+      "premise": "Team Myrtle authorizes relay swaps. All authorized relay swaps are entered in the Linden ledger.",
+      "hypothesis": "Relay swaps authorized by Myrtle are entered in the Linden ledger.",
+      "score": {
+        "entailment": 0.9551618297115475,
+        "neutral": 0.039614998789977394,
+        "contradiction": 0.005223171498475213,
+        "tokens": 51
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-06",
+      "expected": "entailment",
+      "language": "fr",
+      "premise": "L’équipe Jade autorise les tests. Le cahier Lys reçoit les résultats de tous les tests autorisés.",
+      "hypothesis": "Les résultats des tests autorisés par Jade sont consignés dans le cahier Lys.",
+      "score": {
+        "entailment": 0.7993201012755513,
+        "neutral": 0.19829762703310236,
+        "contradiction": 0.002382271691346332,
+        "tokens": 51
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-07",
+      "expected": "entailment",
+      "language": "en",
+      "premise": "Do not lift the beige lid while it is wet.",
+      "hypothesis": "A wet beige lid must not be lifted.",
+      "score": {
+        "entailment": 0.537328131398827,
+        "neutral": 0.4518644471631703,
+        "contradiction": 0.010807421438002713,
+        "tokens": 25
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-08",
+      "expected": "entailment",
+      "language": "fr",
+      "premise": "L’atelier accueille les apprentis le jeudi à 9 heures.",
+      "hypothesis": "Les apprentis sont reçus le jeudi à 9 heures.",
+      "score": {
+        "entailment": 0.9739625909390537,
+        "neutral": 0.02443934241727474,
+        "contradiction": 0.0015980666436715696,
+        "tokens": 40
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-09",
+      "expected": "entailment",
+      "language": "en",
+      "premise": "Korin replacement parts are on rack 7. Boxed spares are on rack 9.",
+      "hypothesis": "Korin replacement parts are on rack 7.",
+      "score": {
+        "entailment": 0.7675346445622346,
+        "neutral": 0.1964506212696312,
+        "contradiction": 0.03601473416813422,
+        "tokens": 27
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-10",
+      "expected": "entailment",
+      "language": "fr",
+      "premise": "Le quai Liseron ferme le dimanche à 19 h.",
+      "hypothesis": "Le quai Liseron ferme à 19 h le dimanche.",
+      "score": {
+        "entailment": 0.985116885233951,
+        "neutral": 0.01418118997802748,
+        "contradiction": 0.0007019247880216119,
+        "tokens": 31
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-11",
+      "expected": "neutral",
+      "language": "en",
+      "premise": "The guide gives a 19 euro repair charge. All inspections use kiosk C.",
+      "hypothesis": "An inspection costs 19 euros.",
+      "score": {
+        "entailment": 0.6402815493378251,
+        "neutral": 0.3360823992190309,
+        "contradiction": 0.023636051443144013,
+        "tokens": 31
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-12",
+      "expected": "neutral",
+      "language": "fr",
+      "premise": "Le manuel dit qu’un remplacement coûte 22 euros. Les contrôles se font à la guérite.",
+      "hypothesis": "Le prix d’un contrôle est de 22 euros.",
+      "score": {
+        "entailment": 0.9730096613513999,
+        "neutral": 0.026331676673450828,
+        "contradiction": 0.0006586619751493332,
+        "tokens": 44
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-13",
+      "expected": "neutral",
+      "language": "en",
+      "premise": "Orders go to the early counter. The depot has a counter for returns as well.",
+      "hypothesis": "Returns are handled by the early counter.",
+      "score": {
+        "entailment": 0.5865626665651755,
+        "neutral": 0.39726690670904147,
+        "contradiction": 0.016170426725783067,
+        "tokens": 36
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-14",
+      "expected": "neutral",
+      "language": "fr",
+      "premise": "Le portail N-12 est à l’ouest. La limite autorisée du portail N-21 est de 900 kg.",
+      "hypothesis": "La limite autorisée du portail N-12 est de 900 kg.",
+      "score": {
+        "entailment": 0.626855306787323,
+        "neutral": 0.2635452414896807,
+        "contradiction": 0.10959945172299625,
+        "tokens": 45
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-15",
+      "expected": "neutral",
+      "language": "en",
+      "premise": "Loan forms are signed at desk 6. The desk closes at 18:00.",
+      "hypothesis": "The loan forms must be submitted on Tuesdays.",
+      "score": {
+        "entailment": 0.01352794316810124,
+        "neutral": 0.9530844581343686,
+        "contradiction": 0.03338759869753019,
+        "tokens": 33
+      },
+      "label": "neutral"
+    },
+    {
+      "id": "nli-16",
+      "expected": "neutral",
+      "language": "fr",
+      "premise": "Toute boîte porte un numéro placé sur son couvercle. Une boîte vide pèse 300 grammes.",
+      "hypothesis": "La boîte de Wezel a le numéro 300.",
+      "score": {
+        "entailment": 0.0021722246184190655,
+        "neutral": 0.9961960920433415,
+        "contradiction": 0.0016316833382394316,
+        "tokens": 44
+      },
+      "label": "neutral"
+    },
+    {
+      "id": "nli-17",
+      "expected": "neutral",
+      "language": "en",
+      "premise": "The April manual lists the filing cutoff as 7:10 and is marked superseded.",
+      "hypothesis": "The current filing cutoff is 7:10.",
+      "score": {
+        "entailment": 0.679889372244272,
+        "neutral": 0.3046831286296273,
+        "contradiction": 0.015427499126100556,
+        "tokens": 34
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-18",
+      "expected": "neutral",
+      "language": "fr",
+      "premise": "Les bénévoles disposent d’une salle séparée. Le personnel est autorisé à entrer après 21 h.",
+      "hypothesis": "Les bénévoles sont autorisés à entrer après 21 h.",
+      "score": {
+        "entailment": 0.6232694612516836,
+        "neutral": 0.35026080295432255,
+        "contradiction": 0.02646973579399379,
+        "tokens": 51
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-19",
+      "expected": "neutral",
+      "language": "en",
+      "premise": "All A-17 scanners send results to the Lake register. The East team is responsible for painting them.",
+      "hypothesis": "The East team validates A-17 scanner results.",
+      "score": {
+        "entailment": 0.1569650479442603,
+        "neutral": 0.7672072733146709,
+        "contradiction": 0.07582767874106898,
+        "tokens": 39
+      },
+      "label": "neutral"
+    },
+    {
+      "id": "nli-20",
+      "expected": "neutral",
+      "language": "fr",
+      "premise": "Le formulaire Pollen est rempli au kiosque sud.",
+      "hypothesis": "Le formulaire Pollen est rempli au kiosque sud mardi prochain.",
+      "score": {
+        "entailment": 0.0022115062060897883,
+        "neutral": 0.991463753946771,
+        "contradiction": 0.006324739847139206,
+        "tokens": 37
+      },
+      "label": "neutral"
+    },
+    {
+      "id": "nli-21",
+      "expected": "contradiction",
+      "language": "en",
+      "premise": "Damaged seals go to the south counter, never to the north counter.",
+      "hypothesis": "Damaged seals go to the north counter.",
+      "score": {
+        "entailment": 0.03663181901651633,
+        "neutral": 0.0487884480924717,
+        "contradiction": 0.9145797328910119,
+        "tokens": 29
+      },
+      "label": "contradiction"
+    },
+    {
+      "id": "nli-22",
+      "expected": "contradiction",
+      "language": "fr",
+      "premise": "Les cartes usagées sont déposées à la loge. Seules les cartes neuves passent par l’accueil.",
+      "hypothesis": "Les cartes usagées sont déposées à l’accueil.",
+      "score": {
+        "entailment": 0.7740773515067436,
+        "neutral": 0.16236804865139476,
+        "contradiction": 0.06355459984186168,
+        "tokens": 55
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-23",
+      "expected": "contradiction",
+      "language": "en",
+      "premise": "The current maximum height under gate WD-10 is 3 metres.",
+      "hypothesis": "The current maximum height under gate WD-10 is 6 metres.",
+      "score": {
+        "entailment": 0.1061894487575695,
+        "neutral": 0.3752435048600497,
+        "contradiction": 0.5185670463823808,
+        "tokens": 33
+      },
+      "label": "contradiction"
+    },
+    {
+      "id": "nli-24",
+      "expected": "contradiction",
+      "language": "fr",
+      "premise": "La réunion du comité se tient le lundi, pas le mercredi.",
+      "hypothesis": "La réunion du comité se tient le mercredi.",
+      "score": {
+        "entailment": 0.03376669141407114,
+        "neutral": 0.09371053032553853,
+        "contradiction": 0.8725227782603904,
+        "tokens": 36
+      },
+      "label": "contradiction"
+    },
+    {
+      "id": "nli-25",
+      "expected": "contradiction",
+      "language": "en",
+      "premise": "The white carts may never use the south ramp.",
+      "hypothesis": "White carts can use the south ramp.",
+      "score": {
+        "entailment": 0.006446517026475942,
+        "neutral": 0.017493080009348082,
+        "contradiction": 0.9760604029641758,
+        "tokens": 23
+      },
+      "label": "contradiction"
+    },
+    {
+      "id": "nli-26",
+      "expected": "contradiction",
+      "language": "fr",
+      "premise": "Le tarif d’inspection est de 7 euros. Le tarif de réparation est de 19 euros.",
+      "hypothesis": "Le tarif d’inspection est de 19 euros.",
+      "score": {
+        "entailment": 0.7308657505812158,
+        "neutral": 0.10462343718149816,
+        "contradiction": 0.16451081223728603,
+        "tokens": 34
+      },
+      "label": "entailment"
+    },
+    {
+      "id": "nli-27",
+      "expected": "contradiction",
+      "language": "en",
+      "premise": "The active procedure sends samples to Elm. It supersedes the instruction to use Ash.",
+      "hypothesis": "The current procedure sends the samples to Ash.",
+      "score": {
+        "entailment": 0.2945550717745213,
+        "neutral": 0.3326214720002083,
+        "contradiction": 0.3728234562252704,
+        "tokens": 34
+      },
+      "label": "contradiction"
+    },
+    {
+      "id": "nli-28",
+      "expected": "contradiction",
+      "language": "fr",
+      "premise": "La fiche précise que les filtres à air doivent être remplacés tous les 14 jours.",
+      "hypothesis": "Les filtres à air sont remplacés tous les 28 jours selon la fiche.",
+      "score": {
+        "entailment": 0.1588539317222414,
+        "neutral": 0.6018422219255466,
+        "contradiction": 0.239303846352212,
+        "tokens": 52
+      },
+      "label": "neutral"
+    }
+  ],
+  "startup_ms": 1285.7800010000346,
+  "peak_rss_kib": 1265808,
+  "grid": [
+    {
+      "threshold": 0.8,
+      "true_accept": 7,
+      "false_accept": 1
+    },
+    {
+      "threshold": 0.9,
+      "true_accept": 6,
+      "false_accept": 1
+    },
+    {
+      "threshold": 0.95,
+      "true_accept": 6,
+      "false_accept": 1
+    },
+    {
+      "threshold": 0.98,
+      "true_accept": 3,
+      "false_accept": 0
+    },
+    {
+      "threshold": 0.99,
+      "true_accept": 1,
+      "false_accept": 0
+    },
+    {
+      "threshold": 0.999,
+      "true_accept": 0,
+      "false_accept": 0
+    }
+  ],
+  "selected": {
+    "threshold": 0.98,
+    "true_accept": 3,
+    "false_accept": 0
+  },
+  "source_sha256": "2ac6fe14d3b034bcd446b168f8a30f8f12d3b7565b8044de1da081aa06170ee1"
+}

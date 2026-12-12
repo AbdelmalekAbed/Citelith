@@ -46,7 +46,10 @@ constexpr int thread_count = 4;
 
 constexpr auto grammar = R"GBNF(
 root ::= "{" ws "\"status\"" ws ":" ws ( answer | abstain ) ws "}"
-answer ::= ( "\"answered\"" | "\"conflicting_evidence\"" ) ws "," ws "\"claims\"" ws ":" ws "[" ws claim ( ws "," ws claim )? ( ws "," ws claim )? ws "]"
+select ::= "{" ws "\"status\"" ws ":" ws ( answer | abstain | partial ) ws "}"
+answer ::= ( "\"answered\"" | "\"conflicting_evidence\"" ) claims
+partial ::= "\"partial_evidence\"" claims
+claims ::= ws "," ws "\"claims\"" ws ":" ws "[" ws claim ( ws "," ws claim )? ( ws "," ws claim )? ws "]"
 abstain ::= "\"insufficient_evidence\"" ws "," ws "\"claims\"" ws ":" ws "[" ws "]"
 claim ::= "{" ws "\"text\"" ws ":" ws string ws "," ws "\"evidence\"" ws ":" ws "[" ws reference ( ws "," ws reference )? ws "]" ws "}"
 reference ::= "{" ws "\"evidence_id\"" ws ":" ws "\"E" [1-5] "\"" ws "," ws "\"quote\"" ws ":" ws string ws "}"
@@ -214,7 +217,7 @@ std::string generate(llama_context *context, const llama_vocab *vocab, const cha
     if (request[0] == 'T') {
         return "count " + std::to_string(tokens.size()) + " " + std::to_string(evidence.size());
     }
-    require(request[0] == 'G');
+    require(request[0] == 'G' || request[0] == 'S');
 
     auto memory = llama_get_memory(context);
     llama_memory_clear(memory, true);
@@ -228,7 +231,7 @@ std::string generate(llama_context *context, const llama_vocab *vocab, const cha
     std::unique_ptr<llama_sampler, decltype(&llama_sampler_free)> sampler(
         llama_sampler_chain_init(llama_sampler_chain_default_params()), llama_sampler_free);
     require(sampler != nullptr);
-    auto *constraint = llama_sampler_init_grammar(vocab, grammar, "root");
+    auto *constraint = llama_sampler_init_grammar(vocab, grammar, request[0] == 'S' ? "select" : "root");
     require(constraint != nullptr);
     llama_sampler_chain_add(sampler.get(), constraint);
     llama_sampler_chain_add(sampler.get(), llama_sampler_init_greedy());

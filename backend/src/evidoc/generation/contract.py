@@ -20,21 +20,24 @@ class Claim(BaseModel):
     evidence: Annotated[list[Reference], Field(min_length=1, max_length=2)]
 
 
-class Answer(BaseModel):
+class Claims(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
-    status: Literal["answered", "conflicting_evidence", "insufficient_evidence"]
     claims: Annotated[list[Claim], Field(max_length=3)]
 
 
-def validate(raw: str, evidence: Sequence[str]) -> Answer:
-    try:
-        answer = Answer.model_validate_json(raw)
-    except ValidationError:
-        raise GenerationError("generation_validation") from None
+class Answer(Claims):
+    status: Literal["answered", "conflicting_evidence", "insufficient_evidence"]
+
+
+class Selection(Claims):
+    status: Literal["answered", "conflicting_evidence", "insufficient_evidence", "partial_evidence"]
+
+
+def validate_claims(answer: Answer | Selection, evidence: Sequence[str]) -> None:
     if answer.status == "insufficient_evidence":
         if answer.claims:
             raise GenerationError("generation_validation")
-        return answer
+        return
     if not answer.claims or (answer.status == "conflicting_evidence" and len(answer.claims) < 2):
         raise GenerationError("generation_validation")
     candidates = {f"E{i}": text for i, text in enumerate(evidence, 1)}
@@ -46,4 +49,18 @@ def validate(raw: str, evidence: Sequence[str]) -> Answer:
                 reference.evidence_id, ""
             ):
                 raise GenerationError("generation_validation")
-    return answer
+
+
+def parse[Result: (Answer, Selection)](
+    schema: type[Result], raw: str, evidence: Sequence[str]
+) -> Result:
+    try:
+        value = schema.model_validate_json(raw)
+    except ValidationError:
+        raise GenerationError("generation_validation") from None
+    validate_claims(value, evidence)
+    return value
+
+
+def validate(raw: str, evidence: Sequence[str]) -> Answer:
+    return parse(Answer, raw, evidence)

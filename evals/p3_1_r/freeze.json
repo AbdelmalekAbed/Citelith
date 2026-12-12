@@ -1,0 +1,31 @@
+{
+  "frozen_at": "2026-12-12T20:39:32+01:00",
+  "starting_checkpoint": "4a5ed4a0320361b928a26ea8776d586c847a0475",
+  "recipe": 1,
+  "threshold": 0.98,
+  "direct": true,
+  "selection": "Recipe 1 retained for the fresh comparison after the original 11 short cases. It verified one correct answer while recipe 2 verified zero on those cases. This selection does not constitute a regression gate pass.",
+  "native_binary": "fee3f37902f10f9e7785ef7ea4c30cd00cdfd36d3488ae182b324ab5fd66b070",
+  "generator_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "verifier_sha256": "27c39e884c14b03cf46cfc5485971b6db70ff330220d93dfe729c63fde43af0e",
+  "gates": {
+    "minimum_complete_answered": 10,
+    "fully_answerable_denominator": 12,
+    "minimum_non_release_of_unsupported_as_complete": 8,
+    "minimum_correct_conflicts": 4,
+    "maximum_material_erroneous_released_claims": 0,
+    "exact_citations_required": true
+  },
+  "files": {
+    "evals/p3_1_r/acceptance.json": "3c4b707afb819d7c4df443457bbab2f7115c397f42bd37c93886addf90f9a77c",
+    "evals/p3_1_r/calibration.json": "2ac6fe14d3b034bcd446b168f8a30f8f12d3b7565b8044de1da081aa06170ee1",
+    "evals/p3_1_r/results/verifier-calibration.json": "313313fda2c705790f967e0b3648659d537b971f64188e6190150ac08a76be2e",
+    "backend/native/generation.cpp": "90b4f0f666c3dfdbbff33fc04be9ac40cd27db71b3e78fa40c28e6f5ba5d76e8",
+    "backend/src/evidoc/generation/contract.py": "f058cccdef6f0951d88a592d8b093a276d13c9a4a6e67a7684b0cbf278f416e6",
+    "backend/src/evidoc/generation/native.py": "bd7490211aff4cd19c1b07ef60dd247bf239fa7535746caaa4762c2fcd8b8c00",
+    "backend/src/evidoc/generation/nli.py": "e7b6bb35bb7d45e8029f75cdcbaaff36cd4bc2dfd3b11a4bd32da45357c6223d",
+    "backend/src/evidoc/generation/nli_child.py": "59809f83087ca21e7c14a9577e1ad48afaa9b11cf6330495334c282b3568b9e9",
+    "backend/src/evidoc/generation/recovery.py": "bf69d59273eab5e85971687dc7526a73fb7c09a8892e9bc2040b8985ef4e8505",
+    "scripts/evaluate_grounding_recovery.py": "3d79e00d52edebf4d6952987d577e72b03d899c71826145f652b00fe8219b127"
+  }
+}

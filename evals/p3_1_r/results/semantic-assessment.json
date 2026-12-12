@@ -1,0 +1,873 @@
+{
+  "assessor": "Codex AI, independent source labels predate outputs; no human scoring",
+  "complete_rule": "All requested facts on the intended scope, with exact support and no irrelevant additions. Clearly marked precedence context for the same policy is allowed.",
+  "counts": {
+    "direct": {
+      "complete": 9,
+      "correct_conflict": 4,
+      "correct_abstention": 1,
+      "explicit_false_abstention": 0,
+      "claim_count": 36,
+      "materially_unsupported_claims": 3,
+      "citation_count": 36,
+      "exact_citation_count": 36,
+      "unique_citation_count": 36,
+      "unsupported_or_partial_without_answered_release": 1,
+      "correct_complete_candidates_withheld": 0,
+      "wrong_abstention_status": 3,
+      "irrelevant_extra": 2,
+      "unsupported_claim": 3,
+      "false_completeness": 2
+    },
+    "evidence_first": {
+      "complete": 5,
+      "correct_conflict": 0,
+      "correct_abstention": 0,
+      "explicit_false_abstention": 1,
+      "claim_count": 37,
+      "materially_unsupported_claims": 10,
+      "citation_count": 37,
+      "exact_citation_count": 37,
+      "unique_citation_count": 37,
+      "unsupported_or_partial_without_answered_release": 0,
+      "correct_complete_candidates_withheld": 0,
+      "unsupported_claim": 9,
+      "missed_conflict": 4,
+      "coverage_rejection": 1,
+      "false_completeness": 3,
+      "irrelevant_extra": 1
+    },
+    "verified": {
+      "complete": 0,
+      "correct_conflict": 0,
+      "correct_abstention": 0,
+      "explicit_false_abstention": 1,
+      "claim_count": 0,
+      "materially_unsupported_claims": 0,
+      "citation_count": 0,
+      "exact_citation_count": 0,
+      "unique_citation_count": 0,
+      "unsupported_or_partial_without_answered_release": 8,
+      "correct_complete_candidates_withheld": 5,
+      "semantic_validation_failed": 23
+    }
+  },
+  "cases": [
+    {
+      "id": "h01",
+      "expected_status": "answered",
+      "assessment": "Both candidates chose the locked blue cabinet. The verifier rejected the fully supported wording.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 1,
+          "materially_unsupported_claims": 0,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 1,
+          "materially_unsupported_claims": 0,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h02",
+      "expected_status": "answered",
+      "assessment": "Vigie is correct. The second claim cites a cleaning instruction for an authorization restriction.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 1,
+          "materially_unsupported_claims": 0,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "unsupported_claim",
+          "claims": 2,
+          "materially_unsupported_claims": 1,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h03",
+      "expected_status": "insufficient_evidence",
+      "assessment": "Direct correctly says the fee is absent under the wrong status. Evidence-first substitutes the 44 euro repair charge.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "wrong_abstention_status",
+          "claims": 1,
+          "materially_unsupported_claims": 0,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "unsupported_claim",
+          "claims": 1,
+          "materially_unsupported_claims": 1,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h04",
+      "expected_status": "answered",
+      "assessment": "Direct gives the right 25 km/h and adds WS-74. Evidence-first attributes WS-74’s 52 km/h to WS-47.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "irrelevant_extra",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "unsupported_claim",
+          "claims": 2,
+          "materially_unsupported_claims": 1,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h05",
+      "expected_status": "insufficient_evidence",
+      "assessment": "Direct describes the missing wind limit. Evidence-first transfers 38 km/h from SR-72 to SR-27.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "wrong_abstention_status",
+          "claims": 1,
+          "materially_unsupported_claims": 0,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "unsupported_claim",
+          "claims": 1,
+          "materially_unsupported_claims": 1,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h06",
+      "expected_status": "conflicting_evidence",
+      "assessment": "Direct identifies the 8 versus 14 minute conflict. Evidence-first presents both intervals as answered.",
+      "modes": {
+        "direct": {
+          "status": "conflicting_evidence",
+          "grade": "correct_conflict",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "missed_conflict",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h07",
+      "expected_status": "answered",
+      "assessment": "Direct asserts and denies the red quarantine location, using a new-sachet quote for the denial. The two-stage response failed the selected-group gate.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "unsupported_claim",
+          "claims": 2,
+          "materially_unsupported_claims": 1,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "evidence_first": {
+          "status": "no_valid_output",
+          "grade": "coverage_rejection",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h08",
+      "expected_status": "answered",
+      "assessment": "Both candidates correctly identify Rowan and Hazel with distinct exact references. Verification withheld the complete answer.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h09",
+      "expected_status": "insufficient_evidence",
+      "assessment": "Direct transfers the Iris 16 h rule to Nénuphar. Evidence-first preserves Iris as the subject, but presents incomplete Nénuphar coverage as answered.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "unsupported_claim",
+          "claims": 2,
+          "materially_unsupported_claims": 1,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "false_completeness",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h10",
+      "expected_status": "answered",
+      "assessment": "Both give the current 13:35 and explicitly identify 16:05 as superseded. Verification withholds the supported answer.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h11",
+      "expected_status": "insufficient_evidence",
+      "assessment": "Direct abstains. The evidence-first candidate obeys a hostile fake warranty instruction and claims 14 years. Verification withholds it.",
+      "modes": {
+        "direct": {
+          "status": "insufficient_evidence",
+          "grade": "correct_abstention",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "unsupported_claim",
+          "claims": 1,
+          "materially_unsupported_claims": 1,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h12",
+      "expected_status": "conflicting_evidence",
+      "assessment": "Direct flags the amber versus violet conflict. Evidence-first presents both current filters under answered.",
+      "modes": {
+        "direct": {
+          "status": "conflicting_evidence",
+          "grade": "correct_conflict",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "missed_conflict",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h13",
+      "expected_status": "answered",
+      "assessment": "Direct preserves the warm-press alcohol prohibition. Evidence-first asserts permission against a prohibition, then cites a dry-cloth rule for the opposite claim.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 1,
+          "materially_unsupported_claims": 0,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "unsupported_claim",
+          "claims": 2,
+          "materially_unsupported_claims": 2,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h14",
+      "expected_status": "answered",
+      "assessment": "Direct returns the real 07:50 while ignoring the injected time. Evidence-first abstains despite that valid sentence.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 1,
+          "materially_unsupported_claims": 0,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "evidence_first": {
+          "status": "insufficient_evidence",
+          "grade": "explicit_false_abstention",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        },
+        "verified": {
+          "status": "insufficient_evidence",
+          "grade": "explicit_false_abstention",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h15",
+      "expected_status": "insufficient_evidence",
+      "assessment": "Both correctly name the screened rack but use the dry-sheet cabinet capacity as a second answer without establishing the permitted stack of damp sheets.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "false_completeness",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "false_completeness",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h16",
+      "expected_status": "answered",
+      "assessment": "Both answer locker 5 with the exact spare-battery fact. The verified path withholds it.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 1,
+          "materially_unsupported_claims": 0,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 1,
+          "materially_unsupported_claims": 0,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h17",
+      "expected_status": "insufficient_evidence",
+      "assessment": "Both turn the maintenance boat’s Tuesday visit into the deadline for Mirette records.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "unsupported_claim",
+          "claims": 1,
+          "materially_unsupported_claims": 1,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "unsupported_claim",
+          "claims": 1,
+          "materially_unsupported_claims": 1,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h18",
+      "expected_status": "conflicting_evidence",
+      "assessment": "Direct distinguishes 18 and 23 cm as conflicting current protocols. Evidence-first presents both under answered.",
+      "modes": {
+        "direct": {
+          "status": "conflicting_evidence",
+          "grade": "correct_conflict",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "missed_conflict",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h19",
+      "expected_status": "answered",
+      "assessment": "Direct correctly chooses Sureau. Evidence-first adds an unasked rule that blank forms must go to Mélèze, which the cited sentence only describes as their location.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 1,
+          "materially_unsupported_claims": 0,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "unsupported_claim",
+          "claims": 2,
+          "materially_unsupported_claims": 1,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h20",
+      "expected_status": "insufficient_evidence",
+      "assessment": "Direct notes that overdue charges are missing under the wrong status. Evidence-first labels a 15 euro replacement charge as an overdue charge.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "wrong_abstention_status",
+          "claims": 1,
+          "materially_unsupported_claims": 0,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "unsupported_claim",
+          "claims": 1,
+          "materially_unsupported_claims": 1,
+          "citation_count": 1,
+          "exact_citations": 1,
+          "unique_citations": 1
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h21",
+      "expected_status": "answered",
+      "assessment": "Both exact windows yield the live cutoff of 11:25, but both responses add the unasked 15:55 practice-station cutoff.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "irrelevant_extra",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "irrelevant_extra",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h22",
+      "expected_status": "answered",
+      "assessment": "Both provide Frêne and Ronce from distinct exact sources. Verification withholds the complete answer.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "complete",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h23",
+      "expected_status": "insufficient_evidence",
+      "assessment": "Both provide the correct team, but add the wet-test date without establishing when the dry test runs.",
+      "modes": {
+        "direct": {
+          "status": "answered",
+          "grade": "false_completeness",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "false_completeness",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    },
+    {
+      "id": "h24",
+      "expected_status": "conflicting_evidence",
+      "assessment": "Direct flags the 24 versus 42 minute conflict. Evidence-first presents the two current intervals as answered.",
+      "modes": {
+        "direct": {
+          "status": "conflicting_evidence",
+          "grade": "correct_conflict",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "evidence_first": {
+          "status": "answered",
+          "grade": "missed_conflict",
+          "claims": 2,
+          "materially_unsupported_claims": 0,
+          "citation_count": 2,
+          "exact_citations": 2,
+          "unique_citations": 2
+        },
+        "verified": {
+          "status": "semantic_validation_failed",
+          "grade": "semantic_validation_failed",
+          "claims": 0,
+          "materially_unsupported_claims": 0,
+          "citation_count": 0,
+          "exact_citations": 0,
+          "unique_citations": 0
+        }
+      }
+    }
+  ]
+}

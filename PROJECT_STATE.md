@@ -1,5 +1,9 @@
 # Evidoc project state
 
+## P3.1-R — grounding recovery, BLOCKED (2026-12-12)
+
+Independent review accepted P3.1 local inference feasibility and authorized offline grounding recovery. Two evidence-first recipes reused the pinned Qwen3 and tested one isolated multilingual NLI verifier. The verifier withheld the measured Garnet and OR-28 failures, but only one original short answer passed and neither recipe correctly returned the original Pine conflict. The verified fresh run returned zero complete answers out of twelve and zero correctly identified conflicts out of four. Production QA routes and UI were never connected. The disposable resource fixture was removed and main PostgreSQL remained at `0008_embedding_worker`. [P3.1-R report](docs/reports/P3.1-R-grounding-recovery-report.md) · [Verification receipt](docs/reports/P3.1-R-validation.json)
+
 ## P3.1 — offline grounded generation feasibility, BLOCKED (2026-12-12)
 
 Independent review closed P2.3b.2 and authorized P3.1 subject to a generation gate. The pinned CPU Qwen2.5 and permitted Qwen3 non-thinking fallback both ran in the isolated child, but both cited repair costs as an inspection fee. Qwen3 handled the conflict correctly and gave an incorrect French answer with a verbatim quotation. Generation remains offline. The 540 original backend cases, ten offline validation cases, 108 frontend cases, 27 actual Chrome journeys and all eleven existing gates passed. The guarded fixture was removed. Main PostgreSQL remains at `0008_embedding_worker` with eleven matching table fingerprints. P3.2 awaits separate approval. [P3.1 report](docs/reports/P3.1-evidence-grounded-rag-report.md) · [Machine-readable validation](docs/reports/P3.1-validation.json)
