@@ -1,5 +1,11 @@
 # Evidoc project state
 
+## P2.3b — semantic and hybrid retrieval feasibility (2026-12-12)
+
+The user approved the P2.3a lexical checkpoint for local development. The pinned multilingual E5 Small CPU runtime passed offline encoding, artifact integrity and host resource checks. Full document encoding exceeded the current request budget on eligible near-limit input. **BLOCKED pending a separate durable processing decision.** Findings, reproduction and the proposed minimum architecture are in the [feasibility report](docs/reports/P2.3b-semantic-hybrid-report.md) and [validation evidence](docs/reports/P2.3b-validation.json).
+
+Alembic 0007 and the approved lexical feature remain the serving baseline. The archived P2.3a dataset is exposed regression data. Semantic and hybrid evaluation, production changes and downstream RAG are pending. The Python/Expat patch review still blocks public deployment.
+
 ## P2.3a — deterministic chunks and lexical retrieval (2026-12-11)
 
 P2.2b approved locally by the user; P2.3a implemented, awaiting independent ChatGPT review. [Report](docs/reports/P2.3a-chunking-lexical-report.md), [machine-derived validation](docs/reports/P2.3a-validation.json), [contract](docs/indexing.md), [source review](docs/decisions/P2.3a-indexing-plan.md) and [frozen evaluation](evals/p2_3a/README.md).

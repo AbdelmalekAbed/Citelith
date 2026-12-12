@@ -1,5 +1,9 @@
 # Deterministic chunks and workspace lexical search
 
+## P2.3b feasibility status
+
+The source-bound lexical profile below is the serving contract. The separate [CPU feasibility report](reports/P2.3b-semantic-hybrid-report.md) records the synchronous processing blocker. The P2.3a study is frozen as exposed regression evidence. Model representations and their proposed deletion dependencies require a reviewed processing decision before implementation.
+
 P2.3a is a local lexical baseline authorized after P2.2b approval. It adds no embeddings, semantic/vector/hybrid retrieval, model reranking, generated answers, workers or additional formats. Phase 0's BM25 and model-token chunking requirements remain future work: PostgreSQL `ts_rank_cd` is not BM25. Stable chunk identities are independent of any future model representation.
 
 ## Source and exact provenance

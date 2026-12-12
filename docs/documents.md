@@ -1,5 +1,9 @@
 # Private document originals — P2.1
 
+## P2.3b deletion review
+
+The embedding feasibility checkpoint reviewed the logical deletion and offline reconciliation paths. In a future authorized design, vectors and represented-text hashes must become unreadable with their parent in the logical deletion transaction. Offline cleanup must redact them before the lexical chunks they reference. The current operator workflow and manual 24-hour target continue to cover the shipped lexical and extraction data. [Feasibility and lifecycle decision](reports/P2.3b-semantic-hybrid-report.md)
+
 ## P2.3a derived indexing extension
 
 The [indexing contract](indexing.md) adds exact canonical chunks and native lexical vectors under the same source-generation, session and parent eligibility rules. Original/extraction provenance remains immutable. Logical deletion denies all new derived reads immediately; the existing offline reconciliation now redacts chunk text, terms, offsets and hashes before span redaction and original purge. Committed source health is not an instantaneous filesystem oracle. Existing manual24h purge and backup/media limits remain. No original reparsing, model calls, embeddings or generated answers are introduced.

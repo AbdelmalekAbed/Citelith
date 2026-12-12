@@ -1,5 +1,9 @@
 # Local setup and verification
 
+## P2.3b feasibility probe
+
+The serving setup uses the approved lexical migration 0007. P2.3b stopped after measuring full-document CPU processing. The isolated [provisioning and reproduction instructions](embedding-feasibility.md) explain how to run the probe with pinned artifacts outside the application database.
+
 ## P2.3a local lexical baseline
 
 P2.2b was approved locally. P2.3a adds exact deterministic chunks and bounded workspace-native lexical search. Read the [indexing contract](indexing.md), [report](reports/P2.3a-chunking-lexical-report.md) and [evaluation reproduction](../evals/p2_3a/README.md). Existing [binary isolation](binary-sources.md), [TXT/Markdown provenance](extraction.md) and [private originals](documents.md) remain unchanged. Python3.13.9/Expat2.6.3 patch review is an explicit **public-deployment blocker**; no deployment is authorized.

@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## P2.3b — CPU model feasible, processing decision required (2026-12-12)
+
+Use the pinned publisher QInt8 multilingual E5 Small ONNX and matching tokenizer for the feasibility probe. The graph runs with the CPU provider on this host and produces finite 384-dimensional unit vectors. The probe established compatible Python 3.13 wheels and measured resident memory and disk below the 2 GiB targets. Overflow candidates cover exact source ranges through checked token-aware subwindows.
+
+Near-limit inference exceeds the existing 8-second client and 10-second indexing envelopes even before publication. Stop at the gate. A separately authorized bounded worker with claim leases, cancellation and atomic publication would let the API acknowledge work without holding the request or storage lock open. [Feasibility plan](docs/decisions/P2.3b-embedding-feasibility-plan.md) · [Measured decision](docs/reports/P2.3b-semantic-hybrid-report.md)
+
 ## P2.3a — fixed canonical chunks and native FTS baseline (2026-12-11)
 
 Explicit user authorization overrides historical token/model/BM25 scope for this bounded milestone. After the [source review](docs/decisions/P2.3a-indexing-plan.md), compare fixed and source-boundary strategies plus native FTS configurations only on frozen development families. Both strategies tie; choose simpler fixed1000/150 with explicit English/plain/ts_rank_cd32. Preserve canonical source slices, derive all overlapping locators and separate stable chunk identity from future model representations. No dependency or lock change.

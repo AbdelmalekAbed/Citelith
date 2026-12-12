@@ -1,5 +1,11 @@
 # Changelog
 
+## P2.3b — feasibility checkpoint (2026-12-12)
+
+- Added reproducible CPU-only model and tokenizer provisioning with binary wheel hashes and a standalone offline probe.
+- Verified masked pooling, 384-dimensional normalization, asymmetric prefixes, repeatability and split coverage on fictional input.
+- Stopped at the lifecycle gate after measuring near-limit indexing above the current synchronous request envelope. Recorded the blocked decision and durable processing proposal. [P2.3b report](docs/reports/P2.3b-semantic-hybrid-report.md)
+
 ## P2.3a — deterministic chunking and lexical retrieval (2026-12-11)
 
 - Added exact immutable extraction-bound chunk publication, migration0007, forced RLS, restricted-role enforcement, resource limits, explicit retry/recovery and chunk/vector redaction in existing offline maintenance.

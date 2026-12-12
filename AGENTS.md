@@ -1,6 +1,10 @@
 # Evidoc engineering guidance
 
-## Current authorization — P2.3a (2026-12-11)
+## Current authorization — P2.3b feasibility stop (2026-12-12)
+
+The user approved P2.3a locally and authorized a gated semantic and hybrid milestone. The local CPU model passed its artifact and encoding probes. Full near-limit inputs exceeded the current synchronous request envelope. P2.3b is blocked pending a separate lifecycle architecture decision. Retain the approved lexical checkpoint behavior and the frozen P2.3a artifacts. Review the [feasibility report](docs/reports/P2.3b-semantic-hybrid-report.md) before any proposed schema, worker or API work. The public-deployment Python/Expat blocker remains.
+
+## Historical authorization — P2.3a (2026-12-11)
 
 The user's explicit P2.3a authorization supersedes older scope notices below: P2.2b is approved for local development. Deterministic chunks, PostgreSQL native lexical indexing/search, bounded UI and fictional retrieval evaluation are authorized. No embeddings, vector/hybrid retrieval, neural reranking, LLM/RAG, workers, OCR, new formats, member administration or deployment is authorized. Stop after the P2.3a report and local checkpoint for independent review.
 

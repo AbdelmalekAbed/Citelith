@@ -1,0 +1,538 @@
+{
+  "phase": "P2.3b",
+  "report_date": "2026-12-12",
+  "timezone": "Africa/Tunis",
+  "starting_checkpoint": "e54be378e0578b643a1d2f5d2e1ef7cf134ecff2",
+  "final_checkpoint": "Local commit containing this validation. Obtain hash with git rev-parse HEAD.",
+  "initial_tree_clean": true,
+  "recommendation": "BLOCKED",
+  "model_runtime_probe_status": "PASS",
+  "synchronous_lifecycle_status": "BLOCKED",
+  "deadline_ms": {
+    "client": 8000,
+    "existing_index_processing": 10000
+  },
+  "blocker": "Near-limit eligible documents exceed the synchronous budget during encoding alone.",
+  "host": {
+    "cpu": "Intel Core i7-13650HX",
+    "architecture": "x86_64",
+    "logical_cpus": 20,
+    "avx2": true,
+    "avx_vnni": true,
+    "avx512f": false,
+    "ram_mib": 15157,
+    "preflight_available_disk_mib": 39167,
+    "glibc": "2.43",
+    "python": "3.13.9",
+    "expat": "2.6.3"
+  },
+  "model": {
+    "repository": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "license": "MIT",
+    "files": {
+      "model_qint8_avx512_vnni.onnx": {
+        "bytes": 118346824,
+        "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88"
+      },
+      "tokenizer.json": {
+        "bytes": 17082730,
+        "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+      }
+    }
+  },
+  "artifact_checksums_matched": true,
+  "advisory_lookup": {
+    "service": "https://api.osv.dev/v1/querybatch",
+    "packages": [
+      {
+        "package": "anyio",
+        "version": "4.16.0",
+        "advisories": []
+      },
+      {
+        "package": "click",
+        "version": "8.5.1",
+        "advisories": []
+      },
+      {
+        "package": "filelock",
+        "version": "4.5.1",
+        "advisories": []
+      },
+      {
+        "package": "flatbuffers",
+        "version": "25.12.19",
+        "advisories": []
+      },
+      {
+        "package": "fsspec",
+        "version": "2026.9.0",
+        "advisories": []
+      },
+      {
+        "package": "h11",
+        "version": "0.16.0",
+        "advisories": []
+      },
+      {
+        "package": "hf-xet",
+        "version": "1.8.2",
+        "advisories": []
+      },
+      {
+        "package": "httpcore2",
+        "version": "2.18.1",
+        "advisories": []
+      },
+      {
+        "package": "httpx2",
+        "version": "2.18.1",
+        "advisories": []
+      },
+      {
+        "package": "huggingface-hub",
+        "version": "2.7.0",
+        "advisories": []
+      },
+      {
+        "package": "idna",
+        "version": "3.22",
+        "advisories": []
+      },
+      {
+        "package": "numpy",
+        "version": "2.5.5",
+        "advisories": []
+      },
+      {
+        "package": "onnxruntime",
+        "version": "1.32.0",
+        "advisories": []
+      },
+      {
+        "package": "packaging",
+        "version": "26.4",
+        "advisories": []
+      },
+      {
+        "package": "protobuf",
+        "version": "7.37.0",
+        "advisories": []
+      },
+      {
+        "package": "pyyaml",
+        "version": "6.0.4",
+        "advisories": []
+      },
+      {
+        "package": "tokenizers",
+        "version": "0.23.3",
+        "advisories": []
+      },
+      {
+        "package": "tqdm",
+        "version": "4.70.1",
+        "advisories": []
+      },
+      {
+        "package": "truststore",
+        "version": "0.10.5",
+        "advisories": []
+      },
+      {
+        "package": "typing-extensions",
+        "version": "4.16.0",
+        "advisories": []
+      }
+    ]
+  },
+  "measurements": {
+    "prose": {
+      "runtime": "1.32.0",
+      "numpy": "2.5.5",
+      "provider": [
+        "CPUExecutionProvider"
+      ],
+      "input_names": [
+        "attention_mask",
+        "input_ids",
+        "token_type_ids"
+      ],
+      "output_names": [
+        "last_hidden_state"
+      ],
+      "startup_seconds": 1.0057022390000157,
+      "cpu_threads": 12,
+      "batch_size": 8,
+      "workload": "bilingual_prose",
+      "network_socket_filter_passed": true,
+      "missing_artifact_rejected": true,
+      "corrupt_artifact_rejected": true,
+      "vector_dimensions": 384,
+      "finite_nonzero_unit_norm": true,
+      "repeat_max_abs_delta": 0.0,
+      "query_passage_max_abs_deltas_en_fr": [
+        0.057328641414642334,
+        0.06561587005853653
+      ],
+      "stress_chunk_codepoints": 968,
+      "stress_full_tokens_with_prefix_and_specials": 968,
+      "stress_subwindows": [
+        {
+          "start": 0,
+          "end": 476,
+          "tokens": 481
+        },
+        {
+          "start": 476,
+          "end": 968,
+          "tokens": 492
+        }
+      ],
+      "warm_query_ms": {
+        "samples": [
+          5.431133999991289,
+          7.688199999961398,
+          6.681986999979017,
+          5.4587770000011915,
+          5.774910000013733,
+          5.65961399996695,
+          3.798560000007001,
+          3.5896789999583234,
+          3.650462000052812,
+          6.182609000006778,
+          5.054267999980766,
+          7.443750999982512,
+          7.2852569999781736,
+          5.428993999998966,
+          5.845454999985122,
+          5.1508799999737676,
+          6.8652620000193565,
+          4.659731999993255,
+          6.817802999989908,
+          5.276592999962304
+        ],
+        "median": 5.559195499984071,
+        "p95_nearest_rank": 7.443750999982512
+      },
+      "documents": [
+        {
+          "canonical_codepoints": 155,
+          "input_utf8_bytes": 157,
+          "source_lines": 1,
+          "lexical_chunks": 1,
+          "representations": 1,
+          "max_tokens_with_prefix_and_specials": 41,
+          "tokenization_and_window_seconds": 0.0005958360000022367,
+          "inference_seconds": 0.007614649000004192,
+          "total_seconds": 0.008210485000006429,
+          "process_peak_rss_kib": 709060
+        },
+        {
+          "canonical_codepoints": 108500,
+          "input_utf8_bytes": 110050,
+          "source_lines": 259,
+          "lexical_chunks": 128,
+          "representations": 128,
+          "max_tokens_with_prefix_and_specials": 242,
+          "tokenization_and_window_seconds": 0.028741100999980063,
+          "inference_seconds": 2.5461646580000092,
+          "total_seconds": 2.5749057589999893,
+          "process_peak_rss_kib": 730500
+        },
+        {
+          "canonical_codepoints": 962500,
+          "input_utf8_bytes": 976250,
+          "source_lines": 2292,
+          "lexical_chunks": 1133,
+          "representations": 1133,
+          "max_tokens_with_prefix_and_specials": 242,
+          "tokenization_and_window_seconds": 0.17429709999998977,
+          "inference_seconds": 16.528366731000006,
+          "total_seconds": 16.702663830999995,
+          "process_peak_rss_kib": 748684
+        }
+      ],
+      "process_peak_rss_kib": 748684
+    },
+    "dense": {
+      "runtime": "1.32.0",
+      "numpy": "2.5.5",
+      "provider": [
+        "CPUExecutionProvider"
+      ],
+      "input_names": [
+        "attention_mask",
+        "input_ids",
+        "token_type_ids"
+      ],
+      "output_names": [
+        "last_hidden_state"
+      ],
+      "startup_seconds": 0.5752902110000377,
+      "cpu_threads": 12,
+      "batch_size": 8,
+      "workload": "identifier_dense",
+      "network_socket_filter_passed": true,
+      "missing_artifact_rejected": true,
+      "corrupt_artifact_rejected": true,
+      "vector_dimensions": 384,
+      "finite_nonzero_unit_norm": true,
+      "repeat_max_abs_delta": 0.0,
+      "query_passage_max_abs_deltas_en_fr": [
+        0.057328641414642334,
+        0.06561587005853653
+      ],
+      "stress_chunk_codepoints": 968,
+      "stress_full_tokens_with_prefix_and_specials": 968,
+      "stress_subwindows": [
+        {
+          "start": 0,
+          "end": 476,
+          "tokens": 481
+        },
+        {
+          "start": 476,
+          "end": 968,
+          "tokens": 492
+        }
+      ],
+      "warm_query_ms": {
+        "samples": [
+          4.020610999987184,
+          3.422617000012451,
+          3.0059830000368493,
+          2.9703870000048482,
+          2.99175500003912,
+          3.017091000003802,
+          2.97336300002371,
+          2.9717049999931078,
+          2.8969079999683345,
+          2.881683999987672,
+          2.8299069999775384,
+          2.830750999976317,
+          2.8217340000082913,
+          2.9075580000039736,
+          2.935676000049625,
+          2.935417999992751,
+          2.9116830000361915,
+          2.880473000004713,
+          2.8952540000091176,
+          2.9118269999912627
+        ],
+        "median": 2.923622499992007,
+        "p95_nearest_rank": 3.422617000012451
+      },
+      "documents": [
+        {
+          "canonical_codepoints": 155,
+          "input_utf8_bytes": 155,
+          "source_lines": 1,
+          "lexical_chunks": 1,
+          "representations": 1,
+          "max_tokens_with_prefix_and_specials": 147,
+          "tokenization_and_window_seconds": 0.00016423800002485223,
+          "inference_seconds": 0.010023943000021518,
+          "total_seconds": 0.01018818100004637,
+          "process_peak_rss_kib": 709620
+        },
+        {
+          "canonical_codepoints": 108500,
+          "input_utf8_bytes": 108500,
+          "source_lines": 237,
+          "lexical_chunks": 128,
+          "representations": 255,
+          "max_tokens_with_prefix_and_specials": 510,
+          "tokenization_and_window_seconds": 0.05853220000000192,
+          "inference_seconds": 14.022403613999984,
+          "total_seconds": 14.080935813999986,
+          "process_peak_rss_kib": 945968
+        },
+        {
+          "canonical_codepoints": 962500,
+          "input_utf8_bytes": 962500,
+          "source_lines": 2097,
+          "lexical_chunks": 1133,
+          "representations": 2265,
+          "max_tokens_with_prefix_and_specials": 481,
+          "tokenization_and_window_seconds": 0.5704405110000152,
+          "inference_seconds": 123.29245241200005,
+          "total_seconds": 123.86289292300006,
+          "process_peak_rss_kib": 1003496
+        }
+      ],
+      "process_peak_rss_kib": 1003496
+    }
+  },
+  "calibration_27200_codepoints": {
+    "4": 0.6307099049999465,
+    "8": 0.5502554860000259,
+    "12": 0.5099744710000209
+  },
+  "resource_observations": {
+    "accounting": "Apparent environment/cache counts can double-count hard links.",
+    "published_artifact_bytes": 135429554,
+    "installed_environment_apparent_bytes": 167463973,
+    "uv_cache_apparent_bytes": 169755946,
+    "probe_allocated_disk_bytes": 315277312,
+    "max_process_peak_rss_kib": 1003496
+  },
+  "commands": [
+    {
+      "command": "curl -fsS --max-time 12 https://huggingface.co/api/models/intfloat/multilingual-e5-small -o /tmp/evidoc-e5-meta.json",
+      "exit_code": 6
+    },
+    {
+      "command": "curl -fsS --max-time 20 'https://huggingface.co/api/models/intfloat/multilingual-e5-small?blobs=true' -o /tmp/evidoc-e5-meta.json",
+      "exit_code": 0
+    },
+    {
+      "command": "UV_CACHE_DIR=$PWD/.cache/p2.3b/uv .cache/bin/uv pip compile .cache/p2.3b/runtime.in --only-binary :all: --python .venv/bin/python --generate-hashes --output-file .cache/p2.3b/runtime.txt --no-emit-index-url",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python -m venv --without-pip .cache/p2.3b/runtime",
+      "exit_code": 0
+    },
+    {
+      "command": "UV_CACHE_DIR=$PWD/.cache/p2.3b/uv .cache/bin/uv pip sync --only-binary :all: --require-hashes --python .cache/p2.3b/runtime/bin/python .cache/p2.3b/runtime.txt",
+      "exit_code": 0
+    },
+    {
+      "command": "UV_CACHE_DIR=$PWD/.cache/p2.3b/uv .cache/bin/uv pip check --python .cache/p2.3b/runtime/bin/python",
+      "exit_code": 0
+    },
+    {
+      "command": "curl --fail --location --silent --show-error --retry 2 --max-time 100 https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx/model_qint8_avx512_vnni.onnx -o .cache/p2.3b/models/e5-small/model_qint8_avx512_vnni.onnx.part",
+      "exit_code": 0
+    },
+    {
+      "command": "curl --fail --location --silent --show-error --retry 2 --max-time 100 https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3/onnx/tokenizer.json -o .cache/p2.3b/models/e5-small/tokenizer.json.part",
+      "exit_code": 0
+    },
+    {
+      "command": "sha256sum --check (publisher checksums passed on stdin for both staged artifacts)",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 240s env -i PATH=/usr/bin:/bin TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 .cache/p2.3b/runtime/bin/python -I evals/p2_3b/feasibility/probe.py --model-dir .cache/p2.3b/models/e5-small --output .cache/p2.3b/prose-eligible.json --threads 12",
+      "exit_code": 0
+    },
+    {
+      "command": "timeout 240s env -i PATH=/usr/bin:/bin TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 .cache/p2.3b/runtime/bin/python -I evals/p2_3b/feasibility/probe.py --model-dir .cache/p2.3b/models/e5-small --output .cache/p2.3b/dense-eligible.json --threads 12 --dense",
+      "exit_code": 0
+    }
+  ],
+  "quality_checks": [
+    {
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0,
+      "output": "All checks passed!"
+    },
+    {
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0,
+      "output": "223 files already formatted"
+    },
+    {
+      "command": ".venv/bin/mypy",
+      "exit_code": 0,
+      "output": "Success: no issues found in 152 source files"
+    },
+    {
+      "command": "env MYPYPATH=backend/src .venv/bin/mypy --python-executable .cache/p2.3b/runtime/bin/python evals/p2_3b/feasibility/probe.py",
+      "exit_code": 0,
+      "output": "Success: no issues found in 1 source file"
+    },
+    {
+      "command": "python3 scripts/check_docs.py",
+      "exit_code": 0,
+      "output": "PASS: 48 Markdown documents; 345 relative links; balanced fences"
+    },
+    {
+      "command": "python3 scripts/check_secrets.py",
+      "exit_code": 0,
+      "output": "PASS: 311 source candidates; 14 staged blobs; actual local secrets/identity and key/URL scan"
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "git diff --exit-code HEAD -- backend frontend uv.lock pyproject.toml .github evals/p2_3a",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "baseline": {
+    "revision": "0007_lexical_index",
+    "backend_passed_prior_phase": 495,
+    "postgresql_passed_prior_phase": 355,
+    "frontend_passed_prior_phase": 103,
+    "chrome_passed_prior_phase": 23,
+    "integration_gates_passed_prior_phase": [
+      9,
+      60,
+      65,
+      80,
+      54,
+      21,
+      66
+    ]
+  },
+  "not_run": [
+    "Application backend/frontend test suites and Chrome",
+    "Database migration, role audits and regression gates",
+    "Real vector/hybrid integration gate",
+    "Historical semantic regression",
+    "New corpus/annotation review/held-out comparison",
+    "Remote GitHub Actions",
+    "Docker restart probe",
+    "Deployment and P3"
+  ],
+  "preservation": {
+    "application_and_eval_p2_3a_git_scope_diff_empty": true,
+    "application_db_connections": 0,
+    "created_database_fixtures": 0,
+    "started_user_services": 0,
+    "touched_main_originals": false,
+    "weights_ignored": true
+  },
+  "diagnostics": [
+    {
+      "observation": "Sandboxed public metadata fetch could not resolve DNS",
+      "resolution": "Sanctioned public download completed and pinned hashes verified."
+    },
+    {
+      "observation": "Initial prose generator exceeded the line limit near maximum input",
+      "resolution": "Grouped records into lines, excluded that run and measured two eligible full workloads."
+    },
+    {
+      "observation": "ORT printed a local telemetry identifier initialization warning",
+      "resolution": "Telemetry API disabled and socket creation denied before native import and inference."
+    }
+  ],
+  "changed_files": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "DECISIONS.md",
+    "PROJECT_STATE.md",
+    "docs/decisions/P2.3b-embedding-feasibility-plan.md",
+    "docs/documents.md",
+    "docs/embedding-feasibility.md",
+    "docs/indexing.md",
+    "docs/reports/P2.3b-semantic-hybrid-report.md",
+    "docs/reports/P2.3b-validation.json",
+    "docs/setup.md",
+    "evals/p2_3b/feasibility/artifacts.json",
+    "evals/p2_3b/feasibility/probe.py",
+    "evals/p2_3b/feasibility/runtime.txt"
+  ]
+}
