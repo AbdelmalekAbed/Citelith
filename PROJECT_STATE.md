@@ -1,5 +1,9 @@
 # Evidoc project state
 
+## P3.1-R2 — final local generation recovery, BLOCKED (2026-12-12)
+
+The one authorized Qwen3-4B-Instruct-2507 Q4_K_M GGUF ran offline within the resource limits. The second direct prompt answered 21 of 22 supported regressions and identified all five conflicts, but still returned `answered` for the incomplete Aster dry-test question. The critical gate blocked fresh evaluation, QA serving and subsequent milestone work. The 24 targeted tests passed. The fixture was removed and main PostgreSQL remains at `0008_embedding_worker`. The local generator experiments are closed. Evidence discovery with canonical citations is proposed for separate approval. [Report](docs/reports/P3.1-R2-local-generation-report.md)
+
 ## P3.1-R — grounding recovery, BLOCKED (2026-12-12)
 
 Independent review accepted P3.1 local inference feasibility and authorized offline grounding recovery. Two evidence-first recipes reused the pinned Qwen3 and tested one isolated multilingual NLI verifier. The verifier withheld the measured Garnet and OR-28 failures, but only one original short answer passed and neither recipe correctly returned the original Pine conflict. The verified fresh run returned zero complete answers out of twelve and zero correctly identified conflicts out of four. Production QA routes and UI were never connected. The disposable resource fixture was removed and main PostgreSQL remained at `0008_embedding_worker`. [P3.1-R report](docs/reports/P3.1-R-grounding-recovery-report.md) · [Verification receipt](docs/reports/P3.1-R-validation.json)

@@ -1,5 +1,9 @@
 # Engineering decisions
 
+## P3.1-R2 — close local generator experiments (2026-12-12)
+
+The final 4B direct-generation experiment met the resource limits and improved the exposed comparisons, but both allowed prompts failed the required abstention behavior on a partly supported question. Leave generated QA unavailable. The proposed separate product scope is natural-language Semantic search with authorized exact passages and canonical source navigation. [Final recovery decision and evidence](docs/reports/P3.1-R2-local-generation-report.md)
+
 ## P3.1-R — keep generated answers offline (2026-12-12)
 
 Evidence-first selection reduces some semantic mistakes and still permits a plausible but unsupported candidate. Exact quotation validation continues to protect citation integrity. The measured independent verifier has a separate coverage and conflict failure. Its strict development setting accepted only three of ten supported pairs and both complete recipes failed known-in-advance regressions. Preserve the two recipes, frozen experiment and isolated evaluator as offline evidence. Require an independently scored candidate that satisfies the full grounding, abstention and conflict gate before introducing a serving implementation. Prior deployment blockers and commercial training-data review remain open. [Recovery report](docs/reports/P3.1-R-grounding-recovery-report.md)

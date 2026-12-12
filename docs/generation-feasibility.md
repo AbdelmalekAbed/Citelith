@@ -2,6 +2,8 @@
 
 The follow-up P3.1-R experiment reused this runtime for two-stage evidence selection and a separate ONNX verifier. Reproduction, frozen settings and actual results are documented in the [recovery report](reports/P3.1-R-grounding-recovery-report.md).
 
+P3.1-R2 reused the runtime for the final direct Qwen3-4B experiment. The [final recovery report](reports/P3.1-R2-local-generation-report.md) records the model pin, the no-repack CPU setting and the blocked partial-evidence gate.
+
 The probe accepts only pinned local weights and fictional test inputs. `create_app` does not load it. Start the probe explicitly from the repository root. No API configuration, server endpoint, automatic artifact provisioning or browser state is involved.
 
 ## Local artifact and CPU build

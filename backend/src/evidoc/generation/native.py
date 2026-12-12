@@ -162,13 +162,20 @@ class PipeProcess:
 
 class NativeGenerator(PipeProcess):
     def __init__(
-        self, executable: Path, model: Path, system: str = SYSTEM, pin: ModelPin = QWEN25
+        self,
+        executable: Path,
+        model: Path,
+        system: str = SYSTEM,
+        pin: ModelPin = QWEN25,
+        *,
+        repack: bool = True,
     ) -> None:
         super().__init__()
         self.executable = executable.absolute()
         self.model = model.absolute()
         self.system = system
         self.pin = pin
+        self.repack = repack
         self.template_sha256: str | None = None
 
     def start(self, deadline: float, check: Callable[[], None]) -> None:
@@ -186,8 +193,11 @@ class NativeGenerator(PipeProcess):
                 ):
                     raise GenerationError("model_artifact")
                 check()
+                args = [str(self.executable), str(model.fileno()), str(os.getpid())]
+                if not self.repack:
+                    args.append("--no-repack")
                 self.child = subprocess.Popen(
-                    [str(self.executable), str(model.fileno()), str(os.getpid())],
+                    args,
                     env={},
                     cwd="/",
                     stdin=subprocess.PIPE,

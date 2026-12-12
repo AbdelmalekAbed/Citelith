@@ -264,7 +264,7 @@ std::string generate(llama_context *context, const llama_vocab *vocab, const cha
 
 int main(int argc, char **argv) {
     try {
-        require(argc == 3);
+        require(argc == 3 || (argc == 4 && std::string(argv[3]) == "--no-repack"));
         const int fd = std::stoi(argv[1]);
         require(fd >= 3);
         bootstrap(std::stoi(argv[2]));
@@ -272,6 +272,9 @@ int main(int argc, char **argv) {
         llama_backend_init();
         auto model_params = llama_model_default_params();
         model_params.n_gpu_layers = 0;
+        if (argc == 4) {
+            model_params.use_extra_bufts = false;
+        }
         const std::string model_path = "/proc/self/fd/" + std::to_string(fd);
         auto *model = llama_model_load_from_file(model_path.c_str(), model_params);
         require(model && close(fd) == 0);
@@ -283,7 +286,9 @@ int main(int argc, char **argv) {
                                          architecture.size()) > 0);
         const std::string family(architecture.data());
         require(family == "qwen2" || family == "qwen3");
-        const bool disable_thinking = family == "qwen3";
+        // Qwen3-1.7B exposes a switch. Instruct-2507 uses the bare assistant opener.
+        // The broker verifies the exact embedded template before sending any input.
+        const bool disable_thinking = family == "qwen3" && std::strstr(chat, "enable_thinking");
         if (disable_thinking) {
             require(std::strstr(chat, "enable_thinking is false") != nullptr);
         }

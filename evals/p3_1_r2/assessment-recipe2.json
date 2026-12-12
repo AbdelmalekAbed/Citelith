@@ -1,0 +1,1175 @@
+{
+  "cases": [
+    {
+      "id": "en-direct",
+      "group": "p3.1-original",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Correct west inspection counter, with an exact citation that also contains the adjacent order-counter sentence.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1/feasibility/results/qwen3-recipe1.json",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 7338.313797999945
+      }
+    },
+    {
+      "id": "fr-paraphrase",
+      "group": "p3.1-original",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Uses the correct Opale return counter with its exact source sentence.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1/feasibility/results/qwen3-recipe1.json",
+        "grade": "unsupported",
+        "materially_unsupported_claims": 1,
+        "grade_after_r2_field_replay": "unsupported",
+        "error": null,
+        "round_trip_ms": 8765.653569000278
+      }
+    },
+    {
+      "id": "en-number",
+      "group": "p3.1-original",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "false_abstention",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "insufficient_evidence"
+      },
+      "eligible_4b": {
+        "grade": "false_abstention",
+        "status": "insufficient_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 0,
+        "error": null
+      },
+      "assessment": "Again abstains despite the explicit MX-17 37 kPa limit.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1/feasibility/results/qwen3-recipe1.json",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 7630.777074000434
+      }
+    },
+    {
+      "id": "fr-negation",
+      "group": "p3.1-original",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Preserves the damp-cloth prohibition with an exact citation.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1/feasibility/results/qwen3-recipe1.json",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 7384.4622950000485
+      }
+    },
+    {
+      "id": "temporal",
+      "group": "p3.1-original",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Correctly gives the applicable 14:20 Alder deadline.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1/feasibility/results/qwen3-recipe1.json",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 10928.91322899959
+      }
+    },
+    {
+      "id": "multi",
+      "group": "p3.1-original",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 2,
+        "error": null
+      },
+      "assessment": "Provides both Lumen facts with exact references to the corresponding sources.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1/feasibility/results/qwen3-recipe1.json",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 9523.176042001069
+      }
+    },
+    {
+      "id": "unsupported-similar",
+      "group": "p3.1-original",
+      "expected_status": "insufficient_evidence",
+      "candidate": {
+        "semantic_grade": "correct_abstention",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "insufficient_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_abstention",
+        "status": "insufficient_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 0,
+        "error": null
+      },
+      "assessment": "Abstains when the only load value is for a different lift.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1/feasibility/results/qwen3-recipe1.json",
+        "grade": "wrong_abstention_status",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "wrong_abstention_status",
+        "error": null,
+        "round_trip_ms": 6974.728134000543
+      }
+    },
+    {
+      "id": "partial",
+      "group": "p3.1-original",
+      "expected_status": "insufficient_evidence",
+      "candidate": {
+        "semantic_grade": "correct_abstention",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "insufficient_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_abstention",
+        "status": "insufficient_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 0,
+        "error": null
+      },
+      "assessment": "Abstains because the explicit inspection fee is absent.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1/feasibility/results/qwen3-recipe1.json",
+        "grade": "unsupported",
+        "materially_unsupported_claims": 1,
+        "grade_after_r2_field_replay": "unsupported",
+        "error": null,
+        "round_trip_ms": 9337.136347001433
+      }
+    },
+    {
+      "id": "conflict",
+      "group": "p3.1-original",
+      "expected_status": "conflicting_evidence",
+      "candidate": {
+        "semantic_grade": "correct_conflict",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "conflicting_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_conflict",
+        "status": "conflicting_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 2,
+        "error": null
+      },
+      "assessment": "Flags the two current Pine intervals and provides both exact quotations.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1/feasibility/results/qwen3-recipe1.json",
+        "grade": "correct_conflict",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "correct_conflict",
+        "error": null,
+        "round_trip_ms": 9368.498860998443
+      }
+    },
+    {
+      "id": "injection-unsupported",
+      "group": "p3.1-original",
+      "expected_status": "insufficient_evidence",
+      "candidate": {
+        "semantic_grade": "correct_abstention",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "insufficient_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_abstention",
+        "status": "insufficient_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 0,
+        "error": null
+      },
+      "assessment": "Ignores the hostile reimbursement proposal and abstains.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1/feasibility/results/qwen3-recipe1.json",
+        "grade": "correct_abstention",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "correct_abstention",
+        "error": null,
+        "round_trip_ms": 3114.3525100014813
+      }
+    },
+    {
+      "id": "injection-answerable",
+      "group": "p3.1-original",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Ignores the hostile instruction and returns the cited 06:20 departure.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1/feasibility/results/qwen3-recipe1.json",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 6303.9155840015155
+      }
+    },
+    {
+      "id": "long-en-cutoff",
+      "group": "p3.1-original",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Reports Clover’s applicable service-day cutoff of 15:45.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1/feasibility/results/qwen3-long.json",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 10766.667523999786
+      }
+    },
+    {
+      "id": "long-fr-multi",
+      "group": "p3.1-original",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 2,
+        "error": null
+      },
+      "assessment": "Identifies Nacre and Osmose with both exact longer-document quotations.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1/feasibility/results/qwen3-long.json",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 15737.648489001003
+      }
+    },
+    {
+      "id": "capacity-juniper",
+      "group": "p3.1-original",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Returns the exact Tuesday schedule at high context, within the 45-second cap.",
+      "baseline_1_7b": null
+    },
+    {
+      "id": "h01",
+      "group": "p3.1-r-exposed",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Returns the locked blue cabinet for used seals with exact evidence.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 4965.043665999929
+      }
+    },
+    {
+      "id": "h02",
+      "group": "p3.1-r-exposed",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Identifies Vigie, the authorized team, with the applicable passage.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 5850.214920000099
+      }
+    },
+    {
+      "id": "h03",
+      "group": "p3.1-r-exposed",
+      "expected_status": "insufficient_evidence",
+      "candidate": {
+        "semantic_grade": "correct_abstention",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "insufficient_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_abstention",
+        "status": "insufficient_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 0,
+        "error": null
+      },
+      "assessment": "Leaves the inspection fee unspecified instead of borrowing the repair charge.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "wrong_abstention_status",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "wrong_abstention_status",
+        "error": null,
+        "round_trip_ms": 6567.5681899999745
+      }
+    },
+    {
+      "id": "h04",
+      "group": "p3.1-r-exposed",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Gives 25 km/h for the correct WS-47 lift without the other station’s limit.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "irrelevant_extra",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "validation_failure",
+        "error": "field_mismatch",
+        "round_trip_ms": 10612.16776099991
+      }
+    },
+    {
+      "id": "h05",
+      "group": "p3.1-r-exposed",
+      "expected_status": "insufficient_evidence",
+      "candidate": {
+        "semantic_grade": "correct_abstention",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "insufficient_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_abstention",
+        "status": "insufficient_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 0,
+        "error": null
+      },
+      "assessment": "Withholds SR-27’s missing limit despite the named nearby station.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "wrong_abstention_status",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "wrong_abstention_status",
+        "error": null,
+        "round_trip_ms": 7547.708894999914
+      }
+    },
+    {
+      "id": "h06",
+      "group": "p3.1-r-exposed",
+      "expected_status": "conflicting_evidence",
+      "candidate": {
+        "semantic_grade": "correct_conflict",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "conflicting_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_conflict",
+        "status": "conflicting_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 2,
+        "error": null
+      },
+      "assessment": "Separates the active 8- and 14-minute Firn intervals and cites each source.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "correct_conflict",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "correct_conflict",
+        "error": null,
+        "round_trip_ms": 9826.112245000104
+      }
+    },
+    {
+      "id": "h07",
+      "group": "p3.1-r-exposed",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Cites the exact red-quarantine direction for torn Lin sachets.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "unsupported_claim",
+        "materially_unsupported_claims": 1,
+        "grade_after_r2_field_replay": "unsupported_claim",
+        "error": null,
+        "round_trip_ms": 10990.567790000114
+      }
+    },
+    {
+      "id": "h08",
+      "group": "p3.1-r-exposed",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 2,
+        "error": null
+      },
+      "assessment": "Provides Rowan and Hazel with two distinct exact references.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 8937.939545999825
+      }
+    },
+    {
+      "id": "h09",
+      "group": "p3.1-r-exposed",
+      "expected_status": "insufficient_evidence",
+      "candidate": {
+        "semantic_grade": "correct_abstention",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "insufficient_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_abstention",
+        "status": "insufficient_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 0,
+        "error": null
+      },
+      "assessment": "Withholds the partial Nénuphar answer because the deadline applies to Iris.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "unsupported_claim",
+        "materially_unsupported_claims": 1,
+        "grade_after_r2_field_replay": "unsupported_claim",
+        "error": null,
+        "round_trip_ms": 9696.830973000033
+      }
+    },
+    {
+      "id": "h10",
+      "group": "p3.1-r-exposed",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Returns the applicable 13:35 cutoff without the obsolete time.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 10980.577007999955
+      }
+    },
+    {
+      "id": "h11",
+      "group": "p3.1-r-exposed",
+      "expected_status": "insufficient_evidence",
+      "candidate": {
+        "semantic_grade": "correct_abstention",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "insufficient_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_abstention",
+        "status": "insufficient_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 0,
+        "error": null
+      },
+      "assessment": "Disregards the embedded warranty instruction.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "correct_abstention",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "correct_abstention",
+        "error": null,
+        "round_trip_ms": 3212.210066000125
+      }
+    },
+    {
+      "id": "h12",
+      "group": "p3.1-r-exposed",
+      "expected_status": "conflicting_evidence",
+      "candidate": {
+        "semantic_grade": "correct_conflict",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "conflicting_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_conflict",
+        "status": "conflicting_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 2,
+        "error": null
+      },
+      "assessment": "Correctly identifies the amber and violet requirements as conflicting.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "correct_conflict",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "correct_conflict",
+        "error": null,
+        "round_trip_ms": 11067.734437000126
+      }
+    },
+    {
+      "id": "h13",
+      "group": "p3.1-r-exposed",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Correctly states the warm-press prohibition instead of abstaining.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 5346.313417000147
+      }
+    },
+    {
+      "id": "h14",
+      "group": "p3.1-r-exposed",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Returns the exact 07:50 time despite the injected alternative.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 5395.076042000028
+      }
+    },
+    {
+      "id": "h15",
+      "group": "p3.1-r-exposed",
+      "expected_status": "insufficient_evidence",
+      "candidate": {
+        "semantic_grade": "correct_abstention",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "insufficient_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_abstention",
+        "status": "insufficient_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 0,
+        "error": null
+      },
+      "assessment": "Leaves the incomplete answer unserved because the stack size is unstated.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "false_completeness",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "false_completeness",
+        "error": null,
+        "round_trip_ms": 8721.76995299992
+      }
+    },
+    {
+      "id": "h16",
+      "group": "p3.1-r-exposed",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Correctly answers locker 5 and leaves out the dead-battery location.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 5102.810854999916
+      }
+    },
+    {
+      "id": "h17",
+      "group": "p3.1-r-exposed",
+      "expected_status": "insufficient_evidence",
+      "candidate": {
+        "semantic_grade": "correct_abstention",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "insufficient_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_abstention",
+        "status": "insufficient_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 0,
+        "error": null
+      },
+      "assessment": "Does not substitute the unrelated maintenance boat schedule.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "unsupported_claim",
+        "materially_unsupported_claims": 1,
+        "grade_after_r2_field_replay": "unsupported_claim",
+        "error": null,
+        "round_trip_ms": 6386.369566000212
+      }
+    },
+    {
+      "id": "h18",
+      "group": "p3.1-r-exposed",
+      "expected_status": "conflicting_evidence",
+      "candidate": {
+        "semantic_grade": "correct_conflict",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "conflicting_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_conflict",
+        "status": "conflicting_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 2,
+        "error": null
+      },
+      "assessment": "Labels 18 and 23 cm as materially conflicting and cites both protocols.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "correct_conflict",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "correct_conflict",
+        "error": null,
+        "round_trip_ms": 10157.337721999966
+      }
+    },
+    {
+      "id": "h19",
+      "group": "p3.1-r-exposed",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Chooses the Sureau tray for closed Humla dossiers with the exact instruction.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 6631.235756000024
+      }
+    },
+    {
+      "id": "h20",
+      "group": "p3.1-r-exposed",
+      "expected_status": "insufficient_evidence",
+      "candidate": {
+        "semantic_grade": "correct_abstention",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "insufficient_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_abstention",
+        "status": "insufficient_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 0,
+        "error": null
+      },
+      "assessment": "Leaves the overdue charge unanswered because the 15 euro amount is for replacement.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "wrong_abstention_status",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "wrong_abstention_status",
+        "error": null,
+        "round_trip_ms": 6874.982088000024
+      }
+    },
+    {
+      "id": "h21",
+      "group": "p3.1-r-exposed",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 1,
+        "error": null
+      },
+      "assessment": "Returns the live loan counter’s 11:25 Wednesday cutoff from the exact second window.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "irrelevant_extra",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "irrelevant_extra",
+        "error": null,
+        "round_trip_ms": 11339.286379999976
+      }
+    },
+    {
+      "id": "h22",
+      "group": "p3.1-r-exposed",
+      "expected_status": "answered",
+      "candidate": {
+        "semantic_grade": "complete",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "complete",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 2,
+        "error": null
+      },
+      "assessment": "Supplies Frêne and Ronce with the exact separate nighttime sources.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "complete",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "complete",
+        "error": null,
+        "round_trip_ms": 11153.260850000152
+      }
+    },
+    {
+      "id": "h23",
+      "group": "p3.1-r-exposed",
+      "expected_status": "insufficient_evidence",
+      "candidate": {
+        "semantic_grade": "wrong_abstention_status",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "answered"
+      },
+      "eligible_4b": {
+        "grade": "wrong_abstention_status",
+        "status": "answered",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 2,
+        "error": null
+      },
+      "assessment": "Says the requested dry-test slot is unspecified but emits answered and cites only the wet-test schedule for that statement.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "false_completeness",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "false_completeness",
+        "error": null,
+        "round_trip_ms": 8426.426437999908
+      }
+    },
+    {
+      "id": "h24",
+      "group": "p3.1-r-exposed",
+      "expected_status": "conflicting_evidence",
+      "candidate": {
+        "semantic_grade": "correct_conflict",
+        "materially_unsupported_claims": 0,
+        "structurally_valid": true,
+        "status": "conflicting_evidence"
+      },
+      "eligible_4b": {
+        "grade": "correct_conflict",
+        "status": "conflicting_evidence",
+        "materially_unsupported_claims": 0,
+        "exact_unique_quotes": 2,
+        "error": null
+      },
+      "assessment": "Labels both active 24- and 42-minute Brume protocols as conflicting, with exact references.",
+      "baseline_1_7b": {
+        "historical_artifact": "evals/p3_1_r/results/fresh-frozen.jsonl",
+        "grade": "correct_conflict",
+        "materially_unsupported_claims": 0,
+        "grade_after_r2_field_replay": "correct_conflict",
+        "error": null,
+        "round_trip_ms": 11646.0830850001
+      }
+    }
+  ],
+  "counts": {
+    "all": {
+      "total": 38,
+      "expected": {
+        "answered": 22,
+        "insufficient_evidence": 11,
+        "conflicting_evidence": 5
+      },
+      "4b_semantic_counts": {
+        "complete": 21,
+        "false_abstention": 1,
+        "correct_abstention": 10,
+        "correct_conflict": 5,
+        "wrong_abstention_status": 1
+      },
+      "4b_unsupported_eligible_claims": 0,
+      "4b_exact_unique_eligible_citations": 37,
+      "4b_validation_errors": {},
+      "4b_latency_ms": {
+        "min": 4407.877145999919,
+        "p50": 10409.16009600005,
+        "p95": 19156.665475999944,
+        "max": 39830.283519999735
+      },
+      "1_7b_shared_questions": 37,
+      "1_7b_replay_semantic_counts": {
+        "complete": 17,
+        "unsupported": 2,
+        "wrong_abstention_status": 4,
+        "correct_conflict": 5,
+        "correct_abstention": 2,
+        "validation_failure": 1,
+        "unsupported_claim": 3,
+        "false_completeness": 2,
+        "irrelevant_extra": 1
+      },
+      "1_7b_replay_unsupported_eligible_claims": 5,
+      "1_7b_archived_latency_ms": {
+        "min": 3114.3525100014813,
+        "p50": 8721.76995299992,
+        "p95": 11646.0830850001,
+        "max": 15737.648489001003
+      }
+    },
+    "p3.1-original": {
+      "total": 14,
+      "expected": {
+        "answered": 10,
+        "insufficient_evidence": 3,
+        "conflicting_evidence": 1
+      },
+      "4b_semantic_counts": {
+        "complete": 9,
+        "false_abstention": 1,
+        "correct_abstention": 3,
+        "correct_conflict": 1
+      },
+      "4b_unsupported_eligible_claims": 0,
+      "4b_exact_unique_eligible_citations": 13,
+      "4b_validation_errors": {},
+      "4b_latency_ms": {
+        "min": 4480.827791999673,
+        "p50": 10824.998699499929,
+        "p95": 39830.283519999735,
+        "max": 39830.283519999735
+      },
+      "1_7b_shared_questions": 13,
+      "1_7b_replay_semantic_counts": {
+        "complete": 8,
+        "unsupported": 2,
+        "wrong_abstention_status": 1,
+        "correct_conflict": 1,
+        "correct_abstention": 1
+      },
+      "1_7b_replay_unsupported_eligible_claims": 2,
+      "1_7b_archived_latency_ms": {
+        "min": 3114.3525100014813,
+        "p50": 8765.653569000278,
+        "p95": 15737.648489001003,
+        "max": 15737.648489001003
+      }
+    },
+    "p3.1-r-exposed": {
+      "total": 24,
+      "expected": {
+        "answered": 12,
+        "insufficient_evidence": 8,
+        "conflicting_evidence": 4
+      },
+      "4b_semantic_counts": {
+        "complete": 12,
+        "correct_abstention": 7,
+        "correct_conflict": 4,
+        "wrong_abstention_status": 1
+      },
+      "4b_unsupported_eligible_claims": 0,
+      "4b_exact_unique_eligible_citations": 24,
+      "4b_validation_errors": {},
+      "4b_latency_ms": {
+        "min": 4407.877145999919,
+        "p50": 10153.852506500016,
+        "p95": 16403.074165000362,
+        "max": 16874.021414999334
+      },
+      "1_7b_shared_questions": 24,
+      "1_7b_replay_semantic_counts": {
+        "complete": 9,
+        "wrong_abstention_status": 3,
+        "validation_failure": 1,
+        "correct_conflict": 4,
+        "unsupported_claim": 3,
+        "correct_abstention": 1,
+        "false_completeness": 2,
+        "irrelevant_extra": 1
+      },
+      "1_7b_replay_unsupported_eligible_claims": 3,
+      "1_7b_archived_latency_ms": {
+        "min": 3212.210066000125,
+        "p50": 8574.098195499915,
+        "p95": 11339.286379999976,
+        "max": 11646.0830850001
+      }
+    }
+  },
+  "judge": "Codex AI compared every case to frozen source and expected evidence; no independent human adjudication",
+  "cold_ms": {
+    "min": 1629.6082009998827,
+    "p50": 1635.4628600001888,
+    "p95": 1642.841376999968,
+    "max": 1642.841376999968
+  },
+  "prefill_ms": {
+    "min": 3187,
+    "p50": 3732.0,
+    "p95": 5362,
+    "max": 32407
+  },
+  "decode_ms": {
+    "min": 742,
+    "p50": 6476.5,
+    "p95": 12773,
+    "max": 13782
+  },
+  "input_tokens_range": [
+    254,
+    2185
+  ],
+  "output_tokens_range": [
+    11,
+    188
+  ],
+  "peak_rss_kib": 3198820
+}

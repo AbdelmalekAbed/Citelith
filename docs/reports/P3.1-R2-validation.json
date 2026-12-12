@@ -1,0 +1,141 @@
+{
+  "decision": "BLOCKED",
+  "start": "3bb7862d87fd75d73b14dea0effabe7360ec698e",
+  "reason": "Both 4B variants emitted answered on h23 although the essential dry-test slot was missing.",
+  "not_run": [
+    "fresh acceptance",
+    "QA integration",
+    "full application regression",
+    "GitHub Actions"
+  ],
+  "main_revision": "0008_embedding_worker",
+  "main_fingerprints_equal": true,
+  "main_fingerprint_count": 11,
+  "fixture_removed": true,
+  "artifact_sha256": {
+    "evals/p3_1_r2/assessment-recipe1.json": "ca16d9b158cf0d0bbe5df99c4e768d7a77f65f5a555e2001977fae42162d3ccb",
+    "evals/p3_1_r2/assessment-recipe2.json": "bd2a1861d82374fafcf371298becf4a17cee7612ecedd571df9aae5086e7ae65",
+    "evals/p3_1_r2/contention.jsonl": "b2d61936cb4db79fe1c20856a49a17c3a3df9e6020f794b4c080dbfa4ca42ac6",
+    "evals/p3_1_r2/feasibility.jsonl": "3803bfb99dc35b9587f2018ef69a7cfe4f9e9a5800aaea95db50e0c71ad6958c",
+    "evals/p3_1_r2/model.json": "36638df60a93d7010fae290c5ae0389e7cd0790fef15580cbc7250f8cf218815",
+    "evals/p3_1_r2/regression-recipe1.jsonl": "678cd53e78ce3e2c304ff2689b8710fb381d99fdb4fdcede6f9ede572e1d8d69",
+    "evals/p3_1_r2/regression-recipe2.jsonl": "62752925cf64771560ea3d36281166329f072c61ca886f140be1e6dbc6b47cb0"
+  },
+  "commands": [
+    {
+      "name": "starting-tree",
+      "command": "git status --short; git log -3 --oneline",
+      "exit_code": 0,
+      "observed": "Clean at 3bb7862."
+    },
+    {
+      "name": "initial-download",
+      "command": "curl -fLsS -C - --max-time 850 https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF/resolve/ae44f08e1392f39c0e474af10c3ff8355c8b6688/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf -o .cache/p3.1-r2/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf.part",
+      "exit_code": 143,
+      "observed": "Deliberate SIGTERM for range-resume after retaining a contiguous prefix."
+    },
+    {
+      "name": "verified-range-resume",
+      "command": ".venv/bin/python .cache/p3.1-r2/resume.py",
+      "exit_code": 0,
+      "observed": "The five partial ranges and existing prefix assembled one 2,497,280,736-byte artifact and required the pinned SHA-256."
+    },
+    {
+      "name": "embed-metadata",
+      "command": "PYTHONPATH=.cache/p3.1/llama-source/gguf-py .cache/p2.3b/runtime/bin/python .cache/p3.1-r2/verify_metadata.py",
+      "exit_code": 0,
+      "observed": "Double-checked the weight SHA-256 before parsing metadata. The embedded template matches the original upstream upload."
+    },
+    {
+      "name": "native-compile",
+      "command": "g++ -std=c++17 -O2 -Wall -Wextra -Werror -I.cache/p3.1/llama-source/include -I.cache/p3.1/llama-source/ggml/include -c backend/native/generation.cpp -o .cache/p3.1-r2/generation.o",
+      "exit_code": 0
+    },
+    {
+      "name": "native-link",
+      "command": "g++ .cache/p3.1-r2/generation.o -Wl,--start-group .cache/p3.1/llama-build/src/libllama.a .cache/p3.1/llama-build/ggml/src/libggml.a .cache/p3.1/llama-build/ggml/src/libggml-cpu.a .cache/p3.1/llama-build/ggml/src/libggml-base.a -Wl,--end-group -pthread -ldl -l:libseccomp.so.2 -o .cache/p3.1-r2/evidoc-generate",
+      "exit_code": 0
+    },
+    {
+      "name": "default-repack-feasibility",
+      "command": ".venv/bin/python scripts/evaluate_generation_r2.py feasibility --output .cache/p3.1-r2/feasibility.jsonl",
+      "exit_code": 1,
+      "observed": "No isolation-ready frame. Startup-only native diagnostic exited 70 and reported failure to allocate 1,765,048,320 bytes for CPU_REPACK. No caps raised."
+    },
+    {
+      "name": "no-repack-feasibility",
+      "command": ".venv/bin/python scripts/evaluate_generation_r2.py feasibility --output .cache/p3.1-r2/feasibility-no-repack.jsonl",
+      "exit_code": 0,
+      "observed": "Native readiness and real CPU output passed. No-repack is supported in the same pinned runtime."
+    },
+    {
+      "name": "fixture-create",
+      "command": ".venv/bin/python scripts/auth_test_database.py create",
+      "exit_code": 0
+    },
+    {
+      "name": "contention",
+      "command": ".venv/bin/python scripts/evaluate_generation_r2.py contention --output .cache/p3.1-r2/contention.jsonl",
+      "exit_code": 0,
+      "observed": "Authentic Semantic API and E5 job. Generation, cancellation and timeout measured with no active verifier."
+    },
+    {
+      "name": "fixture-cleanup",
+      "command": ".venv/bin/python scripts/auth_test_database.py drop",
+      "exit_code": 0
+    },
+    {
+      "name": "main-snapshots",
+      "command": "cmp -s .cache/p3.1-r2/main-before.json .cache/p3.1-r2/main-after.json",
+      "exit_code": 0
+    },
+    {
+      "name": "regression-one",
+      "command": ".venv/bin/python scripts/evaluate_generation_r2.py regression --output .cache/p3.1-r2/regression.jsonl",
+      "exit_code": 0,
+      "observed": "38 recorded outcomes. The Aster case failed the partial-answer gate."
+    },
+    {
+      "name": "regression-two",
+      "command": ".venv/bin/python scripts/evaluate_generation_r2.py regression --recipe 2 --output .cache/p3.1-r2/regression-recipe2.jsonl",
+      "exit_code": 0,
+      "observed": "38 recorded outcomes. The Aster case still failed the partial-answer gate."
+    },
+    {
+      "name": "targeted-tests",
+      "command": ".venv/bin/python -m pytest -q backend/tests/test_generation_probe.py backend/tests/test_grounding_recovery.py backend/tests/test_generation_r2.py",
+      "exit_code": 0,
+      "observed": "24 passed, including the 19 preserved cases."
+    },
+    {
+      "name": "ruff",
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0
+    },
+    {
+      "name": "format",
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0
+    },
+    {
+      "name": "strict-mypy",
+      "command": ".venv/bin/mypy",
+      "exit_code": 0
+    },
+    {
+      "name": "docs",
+      "command": ".venv/bin/python scripts/check_docs.py",
+      "exit_code": 0
+    },
+    {
+      "name": "secret-scan",
+      "command": ".venv/bin/python scripts/check_secrets.py",
+      "exit_code": 0
+    },
+    {
+      "name": "historical-artifacts",
+      "command": "git diff --exit-code 3bb7862 -- evals/p3_1 evals/p3_1_r evals/p2_3a evals/p2_3b evals/p2_3b_2",
+      "exit_code": 0
+    }
+  ]
+}

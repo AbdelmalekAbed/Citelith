@@ -1,5 +1,10 @@
 # Changelog
 
+## P3.1-R2 — final local generator experiment (2026-12-12)
+
+- Pin the single 4B GGUF, support its non-thinking template and measure direct generation with local CPU isolation.
+- Record both complete exposed regression runs and the failed partial-evidence gate. Preserve the existing retrieval product and stop before a fresh run or generated QA integration. [Report](docs/reports/P3.1-R2-local-generation-report.md)
+
 ## P3.1-R — grounding recovery (2026-12-12)
 
 - Added offline evidence-selection and atomic writing trials, request-scoped exact range checks and a separate CPU-only multilingual NLI process.

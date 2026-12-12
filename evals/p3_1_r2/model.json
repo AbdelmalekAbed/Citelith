@@ -1,0 +1,21 @@
+{
+  "bytes": 2497280736,
+  "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+  "gguf": {
+    "general.name": "Qwen3 4B Instruct 2507",
+    "general.architecture": "qwen3",
+    "general.file_type": 15,
+    "general.quantized_by": null,
+    "general.license": "apache-2.0",
+    "general.base_model.0.repo_url": null,
+    "quantize.imatrix.dataset": "/training_dir/calibration_datav3.txt"
+  },
+  "templates": {
+    "embedded_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+    "upstream_release_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+    "upstream_reviewed_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+    "embedded_matches_release": true,
+    "embedded_matches_reviewed": false,
+    "appends_thinking_prefix": false
+  }
+}
