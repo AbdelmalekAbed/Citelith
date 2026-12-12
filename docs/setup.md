@@ -242,4 +242,4 @@ The recorded database must be the only target of fixture code. With the pinned o
 .venv/bin/python scripts/auth_test_database.py drop
 ```
 
-Read the [evaluation manifest and annotation review](../evals/p2_3b_2/comparative/annotation-review.md) before any fresh held-out work. The current evaluation CLI only exposes the historical and development runs. GitHub Actions execution is a separate check from the local commands above.
+The authorized v2 held-out comparison used the [approved annotations](../evals/p2_3b_2/comparative/annotation-review-v2.md) and the fixed `held-out-v2` evaluator. See the [final report](reports/P2.3b.2-final-evaluation-report.md) for exact commands and the first-run result. A repeat uses exposed data. GitHub Actions execution is a separate check from the local commands above.

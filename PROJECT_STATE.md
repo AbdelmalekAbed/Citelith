@@ -1,5 +1,9 @@
 # Evidoc project state
 
+## P2.3b.2 — final held-out v2 evaluation (2026-12-12)
+
+Independent review approved annotations v2 and authorized the single held-out comparison. All 72 requests succeeded against the frozen configuration on real PostgreSQL and the pinned CPU model. Semantic and Hybrid both recovered all required evidence by rank 3 and returned identical ranked passages, including 80 irrelevant hits each across eight unsupported cases. Recommend Semantic for the next separately authorized experiment. The local evaluation is PASS recommended and awaits final independent review. The main database and fixture cleanup were verified. Python/Expat patch review, backup-deletion replay and production operational security remain deployment blockers. [Final report](docs/reports/P2.3b.2-final-evaluation-report.md) · [Complete held-out v2 results](docs/reports/P2.3b.2-held-out-v2.json)
+
 ## P2.3b.2 — revised source annotations (2026-12-12)
 
 Independent review approved the engineering implementation for local development. The v2 benchmark preserves the 24 fictional originals, 48 question identities, eight family assignments, selected profile and observed first-run results. Source review changed 25 question wordings, removed one weak alternative and expanded two evidence intervals. Fresh held-out retrieval awaits explicit authorization. [Self-contained annotation review and verification](evals/p2_3b_2/comparative/annotation-review-v2.md) · [Revised freeze manifest](evals/p2_3b_2/comparative/freeze-v2.json)

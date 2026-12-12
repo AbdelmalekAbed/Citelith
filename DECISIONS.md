@@ -1,5 +1,9 @@
 # Engineering decisions
 
+## P2.3b.2 — v2 held-out decision (2026-12-12)
+
+Recommend Semantic as the candidate evidence retrieval mode for separately authorized P3.1. It matched Hybrid on every held-out v2 ranking and had lower measured p50 and p95. Four two-group questions needed two passages. Both dense modes surfaced irrelevant passages on every unsupported case, so answerability needs separate evaluation. Keep the existing product default and preserve the exposed development results as v1. [Evaluation and limits](docs/reports/P2.3b.2-final-evaluation-report.md)
+
 ## P2.3b.2 — versioned annotation corrections (2026-12-12)
 
 Apply the independent annotation findings through a separate v2 question set on the same original bytes. Correct entailment and applicability from the complete sources. Preserve the exposed v1 results and use the existing distinct-evidence-group scoring and selected configuration for any separately authorized v2 evaluation. The revised development set is still exposed by family and no revised scores were measured. [Recorded corrections and source proof](evals/p2_3b_2/comparative/annotation-review-v2.md)

@@ -1,5 +1,10 @@
 # Changelog
 
+## P2.3b.2 — final held-out evaluation v2 (2026-12-12)
+
+- Ran the authorized 24-question comparison once through the authenticated retrieval API with the immutable v2 labels and selected configuration.
+- Recorded all 72 successful outcomes, paired relevance and unsupported behavior, timings and fixture cleanup. Recommended Semantic for separately authorized P3.1 review. [Final evaluation](docs/reports/P2.3b.2-final-evaluation-report.md)
+
 ## P2.3b.2 — annotation revision v2 (2026-12-12)
 
 - Closed the requested source-consistency issues and reviewed the remaining questions across all eight fictional families.
