@@ -1,0 +1,852 @@
+[
+  {
+    "id": "Q01",
+    "query": "Where does Vellum file the signed practice log?",
+    "language": "en",
+    "category": "direct",
+    "family": "vellum",
+    "tags": [
+      "en-en",
+      "location"
+    ]
+  },
+  {
+    "id": "Q02",
+    "query": "Chez Vellum, comment remettre à plat une couverture déformée sans abîmer sa surface ?",
+    "language": "fr",
+    "category": "paraphrase",
+    "family": "vellum",
+    "tags": [
+      "fr-en"
+    ]
+  },
+  {
+    "id": "Q03",
+    "query": "Which Vellum stock code should I quote to replace a folding guide?",
+    "language": "en",
+    "category": "identifier",
+    "family": "vellum",
+    "tags": [
+      "en-en",
+      "alternative"
+    ]
+  },
+  {
+    "id": "Q04",
+    "query": "Combien d’heures de polissage figurent au bilan annuel du banc Swift ?",
+    "language": "fr",
+    "category": "numeric_date",
+    "family": "vellum",
+    "tags": [
+      "fr-en"
+    ]
+  },
+  {
+    "id": "Q05",
+    "query": "At Vellum, where do I get linen thread and what must I bring to earn the brass stamp?",
+    "language": "en",
+    "category": "multi",
+    "family": "vellum",
+    "tags": [
+      "en-en",
+      "within_source",
+      "location",
+      "pricing"
+    ]
+  },
+  {
+    "id": "Q06",
+    "query": "Quelle est la date limite pour rendre les livres de la bibliothèque de Vellum ?",
+    "language": "fr",
+    "category": "unsupported",
+    "family": "vellum",
+    "tags": [
+      "fr-en"
+    ]
+  },
+  {
+    "id": "Q07",
+    "query": "Qui garde la clé de l’armoire en cèdre chez Vellum ?",
+    "language": "fr",
+    "category": "direct",
+    "family": "vellum",
+    "tags": [
+      "fr-en"
+    ]
+  },
+  {
+    "id": "Q08",
+    "query": "How do the two Vellum circulars differ on Friday closing time for the student lending shelf?",
+    "language": "en",
+    "category": "conflict",
+    "family": "vellum",
+    "tags": [
+      "en-en",
+      "across_sources"
+    ]
+  },
+  {
+    "id": "Q09",
+    "query": "Où déposer les pinces après le démontage chez Jonc ?",
+    "language": "fr",
+    "category": "direct",
+    "family": "jonc",
+    "tags": [
+      "fr-fr",
+      "location"
+    ]
+  },
+  {
+    "id": "Q10",
+    "query": "At Jonc, what can hold a split seam together until wardrobe staff arrive?",
+    "language": "en",
+    "category": "paraphrase",
+    "family": "jonc",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q11",
+    "query": "Sur quel sol le chariot JC-19 est-il autorisé ?",
+    "language": "fr",
+    "category": "identifier",
+    "family": "jonc",
+    "tags": [
+      "fr-fr",
+      "literal_digits"
+    ]
+  },
+  {
+    "id": "Q12",
+    "query": "What is the overnight transport charge per trip at Jonc?",
+    "language": "en",
+    "category": "numeric_date",
+    "family": "jonc",
+    "tags": [
+      "en-fr",
+      "pricing"
+    ]
+  },
+  {
+    "id": "Q13",
+    "query": "Pour une toile peinte chez Jonc, quel justificatif faut-il au départ et où sèchent les housses humides au retour ?",
+    "language": "fr",
+    "category": "multi",
+    "family": "jonc",
+    "tags": [
+      "fr-fr",
+      "within_source",
+      "location"
+    ]
+  },
+  {
+    "id": "Q14",
+    "query": "What extra amount does Jonc charge for a vehicle for long packages?",
+    "language": "en",
+    "category": "unsupported",
+    "family": "jonc",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q15",
+    "query": "Which entrance do the vans with blue triangles use under the revised Jonc schedule?",
+    "language": "en",
+    "category": "direct",
+    "family": "jonc",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q16",
+    "query": "Quels prix de livraison en matinée figurent sur les deux grilles de mars de Jonc ?",
+    "language": "fr",
+    "category": "conflict",
+    "family": "jonc",
+    "tags": [
+      "fr-fr",
+      "across_sources"
+    ]
+  },
+  {
+    "id": "Q17",
+    "query": "Which lid mark identifies a filled tasting jar at Brine Kitchen?",
+    "language": "en",
+    "category": "direct",
+    "family": "brine",
+    "tags": [
+      "en-en"
+    ]
+  },
+  {
+    "id": "Q18",
+    "query": "À Brine Kitchen, comment retrouver le numéro du lot devenu illisible sur une caisse ?",
+    "language": "fr",
+    "category": "paraphrase",
+    "family": "brine",
+    "tags": [
+      "fr-en"
+    ]
+  },
+  {
+    "id": "Q19",
+    "query": "À quoi sert le lot BR-070 chez Brine Kitchen ?",
+    "language": "fr",
+    "category": "identifier",
+    "family": "brine",
+    "tags": [
+      "fr-en",
+      "literal_digits"
+    ]
+  },
+  {
+    "id": "Q20",
+    "query": "How many tokens cover the Brine promotional banner deposit?",
+    "language": "en",
+    "category": "numeric_date",
+    "family": "brine",
+    "tags": [
+      "en-en"
+    ]
+  },
+  {
+    "id": "Q21",
+    "query": "Chez Brine Kitchen, où placer les produits de présentation ouverts et comment marquer les lots cadeaux ?",
+    "language": "fr",
+    "category": "multi",
+    "family": "brine",
+    "tags": [
+      "fr-en",
+      "within_source",
+      "location"
+    ]
+  },
+  {
+    "id": "Q22",
+    "query": "What time does the Brine corner stall open to the public on its first day?",
+    "language": "en",
+    "category": "unsupported",
+    "family": "brine",
+    "tags": [
+      "en-en"
+    ]
+  },
+  {
+    "id": "Q23",
+    "query": "Où range-t-on le poinçon chez Brine Kitchen ?",
+    "language": "fr",
+    "category": "direct",
+    "family": "brine",
+    "tags": [
+      "fr-en",
+      "location"
+    ]
+  },
+  {
+    "id": "Q24",
+    "query": "Which two dates are given for the corner stall to start taking Brine stock in spring?",
+    "language": "en",
+    "category": "conflict",
+    "family": "brine",
+    "tags": [
+      "en-en",
+      "across_sources"
+    ]
+  },
+  {
+    "id": "Q25",
+    "query": "Quels essayages sont suspendus par le groupe Tissel ?",
+    "language": "fr",
+    "category": "direct",
+    "family": "tissel",
+    "tags": [
+      "fr-fr"
+    ]
+  },
+  {
+    "id": "Q26",
+    "query": "How can Tissel check shoulder fit for a customer who cannot come in?",
+    "language": "en",
+    "category": "paraphrase",
+    "family": "tissel",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q27",
+    "query": "What is the Tissel dye code for Violet de nuit?",
+    "language": "en",
+    "category": "identifier",
+    "family": "tissel",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q28",
+    "query": "Quel est le montant de la consigne des supports en bois chez Tissel ?",
+    "language": "fr",
+    "category": "numeric_date",
+    "family": "tissel",
+    "tags": [
+      "fr-fr",
+      "pricing"
+    ]
+  },
+  {
+    "id": "Q29",
+    "query": "At Tissel what triggers remeasurement and who signs off an urgent supply slip?",
+    "language": "en",
+    "category": "multi",
+    "family": "tissel",
+    "tags": [
+      "en-fr",
+      "across_sources"
+    ]
+  },
+  {
+    "id": "Q30",
+    "query": "À quelle heure exacte le magasin de fournitures Tissel ouvre-t-il son rideau intérieur ?",
+    "language": "fr",
+    "category": "unsupported",
+    "family": "tissel",
+    "tags": [
+      "fr-fr"
+    ]
+  },
+  {
+    "id": "Q31",
+    "query": "Que faut-il mettre de côté avant de recolorer une pièce passée chez Tissel ?",
+    "language": "fr",
+    "category": "paraphrase",
+    "family": "tissel",
+    "tags": [
+      "fr-fr"
+    ]
+  },
+  {
+    "id": "Q32",
+    "query": "How long is Tissel's warranty on alterations?",
+    "language": "en",
+    "category": "unsupported",
+    "family": "tissel",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q33",
+    "query": "Where are Orbit rehearsal room keys collected?",
+    "language": "en",
+    "category": "direct",
+    "family": "orbit",
+    "tags": [
+      "en-en",
+      "location"
+    ]
+  },
+  {
+    "id": "Q34",
+    "query": "Quelle première intervention tenter chez Orbit si le câble du piano provoque un bourdonnement ?",
+    "language": "fr",
+    "category": "paraphrase",
+    "family": "orbit",
+    "tags": [
+      "fr-en"
+    ]
+  },
+  {
+    "id": "Q35",
+    "query": "What item does OH-52 designate at Orbit Halls?",
+    "language": "en",
+    "category": "identifier",
+    "family": "orbit",
+    "tags": [
+      "en-en",
+      "literal_digits"
+    ]
+  },
+  {
+    "id": "Q36",
+    "query": "Pendant combien de jours le bureau du son d’Orbit garde-t-il une copie ?",
+    "language": "fr",
+    "category": "numeric_date",
+    "family": "orbit",
+    "tags": [
+      "fr-en"
+    ]
+  },
+  {
+    "id": "Q37",
+    "query": "What does Orbit provide for every rehearsal and what must an ensemble submit to request a recording?",
+    "language": "en",
+    "category": "multi",
+    "family": "orbit",
+    "tags": [
+      "en-en",
+      "within_source",
+      "pricing"
+    ]
+  },
+  {
+    "id": "Q38",
+    "query": "Chez Orbit, combien coûte la location des retours de scène ?",
+    "language": "fr",
+    "category": "unsupported",
+    "family": "orbit",
+    "tags": [
+      "fr-en",
+      "pricing"
+    ]
+  },
+  {
+    "id": "Q39",
+    "query": "What is the memory capacity of the numbered recording cards at Orbit?",
+    "language": "en",
+    "category": "unsupported",
+    "family": "orbit",
+    "tags": [
+      "en-en"
+    ]
+  },
+  {
+    "id": "Q40",
+    "query": "Combien de places assises offre la salle de répétition d’Orbit ?",
+    "language": "fr",
+    "category": "unsupported",
+    "family": "orbit",
+    "tags": [
+      "fr-en"
+    ]
+  },
+  {
+    "id": "Q41",
+    "query": "Que désigne le témoin rouge dans la réserve Dune Claire ?",
+    "language": "fr",
+    "category": "direct",
+    "family": "dune",
+    "tags": [
+      "fr-fr"
+    ]
+  },
+  {
+    "id": "Q42",
+    "query": "How can a school party at Dune Claire still get to the lookout while the trail is buried?",
+    "language": "en",
+    "category": "paraphrase",
+    "family": "dune",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q43",
+    "query": "Where may a visitor go with pass DC-44?",
+    "language": "en",
+    "category": "identifier",
+    "family": "dune",
+    "tags": [
+      "en-fr",
+      "literal_digits",
+      "location"
+    ]
+  },
+  {
+    "id": "Q44",
+    "query": "Combien de temps dure l’atelier des herbiers à Dune Claire ?",
+    "language": "fr",
+    "category": "numeric_date",
+    "family": "dune",
+    "tags": [
+      "fr-fr"
+    ]
+  },
+  {
+    "id": "Q45",
+    "query": "À Dune Claire, depuis quel endroit faut-il lire les piquets et quel document exige la pépinière pour les plants ?",
+    "language": "fr",
+    "category": "multi",
+    "family": "dune",
+    "tags": [
+      "fr-fr",
+      "within_source"
+    ]
+  },
+  {
+    "id": "Q46",
+    "query": "What date was the second Dune Claire observation campaign conducted?",
+    "language": "en",
+    "category": "unsupported",
+    "family": "dune",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q47",
+    "query": "Where does Dune Claire store the loan chairs?",
+    "language": "en",
+    "category": "direct",
+    "family": "dune",
+    "tags": [
+      "en-fr",
+      "location"
+    ]
+  },
+  {
+    "id": "Q48",
+    "query": "Quels horaires du samedi donnent les deux calendriers pour le départ de la visite des graines à Dune Claire ?",
+    "language": "fr",
+    "category": "conflict",
+    "family": "dune",
+    "tags": [
+      "fr-fr",
+      "across_sources"
+    ]
+  },
+  {
+    "id": "Q49",
+    "query": "Where are donated lamps routed at Blue Sedge?",
+    "language": "en",
+    "category": "direct",
+    "family": "sedge",
+    "tags": [
+      "en-en",
+      "location",
+      "pricing"
+    ]
+  },
+  {
+    "id": "Q50",
+    "query": "À Blue Sedge, où mettre les objets tachés par la pluie en attendant leur validation ?",
+    "language": "fr",
+    "category": "paraphrase",
+    "family": "sedge",
+    "tags": [
+      "fr-en",
+      "location"
+    ]
+  },
+  {
+    "id": "Q51",
+    "query": "Which Blue Sedge scan code records a returned lamp?",
+    "language": "en",
+    "category": "identifier",
+    "family": "sedge",
+    "tags": [
+      "en-en"
+    ]
+  },
+  {
+    "id": "Q52",
+    "query": "Quelle est la capacité de la grande tente de Blue Sedge ?",
+    "language": "fr",
+    "category": "numeric_date",
+    "family": "sedge",
+    "tags": [
+      "fr-en"
+    ]
+  },
+  {
+    "id": "Q53",
+    "query": "At Blue Sedge, where do ordinary non-lamp donations enter and what happens to the tokens for reclaimed goods?",
+    "language": "en",
+    "category": "multi",
+    "family": "sedge",
+    "tags": [
+      "en-en",
+      "within_source",
+      "location",
+      "pricing"
+    ]
+  },
+  {
+    "id": "Q54",
+    "query": "Quel est le prix d’un deuxième plat chaud à Blue Sedge ?",
+    "language": "fr",
+    "category": "unsupported",
+    "family": "sedge",
+    "tags": [
+      "fr-en",
+      "pricing"
+    ]
+  },
+  {
+    "id": "Q55",
+    "query": "Que peut réserver le coordinateur de Blue Sedge aux bénévoles sans casier ?",
+    "language": "fr",
+    "category": "direct",
+    "family": "sedge",
+    "tags": [
+      "fr-en"
+    ]
+  },
+  {
+    "id": "Q56",
+    "query": "Which Sunday voucher pickup locations appear in the two Blue Sedge circulars?",
+    "language": "en",
+    "category": "conflict",
+    "family": "sedge",
+    "tags": [
+      "en-en",
+      "across_sources"
+    ]
+  },
+  {
+    "id": "Q57",
+    "query": "Que signifie la lune blanche de Luciole ?",
+    "language": "fr",
+    "category": "direct",
+    "family": "luciole",
+    "tags": [
+      "fr-fr"
+    ]
+  },
+  {
+    "id": "Q58",
+    "query": "What adjustment does Luciole suggest for a direction sign obscured by glare from below the stairs?",
+    "language": "en",
+    "category": "paraphrase",
+    "family": "luciole",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q59",
+    "query": "Quel film Luciole faut-il choisir pour une plaque mate ?",
+    "language": "fr",
+    "category": "identifier",
+    "family": "luciole",
+    "tags": [
+      "fr-fr"
+    ]
+  },
+  {
+    "id": "Q60",
+    "query": "How wide is the outer Luciole frame in millimetres?",
+    "language": "en",
+    "category": "numeric_date",
+    "family": "luciole",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q61",
+    "query": "Pour les essais Luciole, quand les commentaires sont-ils enregistrés et qui reçoit les photos des maquettes ?",
+    "language": "fr",
+    "category": "multi",
+    "family": "luciole",
+    "tags": [
+      "fr-fr",
+      "within_source"
+    ]
+  },
+  {
+    "id": "Q62",
+    "query": "How many litres are in one bucket of Luciole background paint?",
+    "language": "en",
+    "category": "unsupported",
+    "family": "luciole",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q63",
+    "query": "Which Luciole panel stays vertical as a control?",
+    "language": "en",
+    "category": "direct",
+    "family": "luciole",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q64",
+    "query": "Pour la série azur de Luciole, à quelles dates la pose commence-t-elle selon la commande et son avenant ?",
+    "language": "fr",
+    "category": "conflict",
+    "family": "luciole",
+    "tags": [
+      "fr-fr",
+      "across_sources"
+    ]
+  },
+  {
+    "id": "Q65",
+    "query": "At which Spool counter can a customer request a paper notification?",
+    "language": "en",
+    "category": "direct",
+    "family": "spool",
+    "tags": [
+      "en-en"
+    ]
+  },
+  {
+    "id": "Q66",
+    "query": "Quel détour les livreurs de Spool peuvent-ils prendre pour rejoindre la galerie quand la passerelle est fermée ?",
+    "language": "fr",
+    "category": "paraphrase",
+    "family": "spool",
+    "tags": [
+      "fr-en"
+    ]
+  },
+  {
+    "id": "Q67",
+    "query": "Que signifie l’étiquette violette SD-820 ?",
+    "language": "fr",
+    "category": "identifier",
+    "family": "spool",
+    "tags": [
+      "fr-en",
+      "literal_digits"
+    ]
+  },
+  {
+    "id": "Q68",
+    "query": "How many parcels did Spool deliver to the Haven doorstep during the first twelve trading days?",
+    "language": "en",
+    "category": "numeric_date",
+    "family": "spool",
+    "tags": [
+      "en-en"
+    ]
+  },
+  {
+    "id": "Q69",
+    "query": "Pour Spool, où récupérer les cartons au retour et quel document comparer avec le numéro du scellé en cas de livraison incomplète ?",
+    "language": "fr",
+    "category": "multi",
+    "family": "spool",
+    "tags": [
+      "fr-en",
+      "within_source",
+      "location",
+      "pricing"
+    ]
+  },
+  {
+    "id": "Q70",
+    "query": "How many days does Spool promise for the written update on a shortage?",
+    "language": "en",
+    "category": "unsupported",
+    "family": "spool",
+    "tags": [
+      "en-en"
+    ]
+  },
+  {
+    "id": "Q71",
+    "query": "At Spool, what can I get by handing in a collapsed box at the garden stall?",
+    "language": "en",
+    "category": "paraphrase",
+    "family": "spool",
+    "tags": [
+      "en-en"
+    ]
+  },
+  {
+    "id": "Q72",
+    "query": "Quel est le tarif du premier échec de livraison chez Spool ?",
+    "language": "fr",
+    "category": "unsupported",
+    "family": "spool",
+    "tags": [
+      "fr-en",
+      "pricing"
+    ]
+  },
+  {
+    "id": "Q73",
+    "query": "Où les patineurs débutants de Givre se rassemblent-ils ?",
+    "language": "fr",
+    "category": "direct",
+    "family": "givre",
+    "tags": [
+      "fr-fr",
+      "location"
+    ]
+  },
+  {
+    "id": "Q74",
+    "query": "How can staff at Givre recognise pairs that are waiting for mending?",
+    "language": "en",
+    "category": "paraphrase",
+    "family": "givre",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q75",
+    "query": "Quel casier de Givre correspond à GI-202 ?",
+    "language": "fr",
+    "category": "identifier",
+    "family": "givre",
+    "tags": [
+      "fr-fr",
+      "literal_digits"
+    ]
+  },
+  {
+    "id": "Q76",
+    "query": "How many monthly admissions come with Givre's family pass?",
+    "language": "en",
+    "category": "numeric_date",
+    "family": "givre",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q77",
+    "query": "Chez Givre, où le ballet reçoit-il ses accessoires et comment transmet-il sa musique ?",
+    "language": "fr",
+    "category": "multi",
+    "family": "givre",
+    "tags": [
+      "fr-fr",
+      "across_sources",
+      "location"
+    ]
+  },
+  {
+    "id": "Q78",
+    "query": "How many judges sit in the front row at the Givre ballet?",
+    "language": "en",
+    "category": "unsupported",
+    "family": "givre",
+    "tags": [
+      "en-fr"
+    ]
+  },
+  {
+    "id": "Q79",
+    "query": "Où se trouve le registre des prêts de la piste des enfants de Givre ?",
+    "language": "fr",
+    "category": "unsupported",
+    "family": "givre",
+    "tags": [
+      "fr-fr",
+      "location",
+      "pricing"
+    ]
+  },
+  {
+    "id": "Q80",
+    "query": "Which size padlock fits a Givre locker?",
+    "language": "en",
+    "category": "unsupported",
+    "family": "givre",
+    "tags": [
+      "en-fr"
+    ]
+  }
+]
