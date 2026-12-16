@@ -1,5 +1,9 @@
 # Engineering decisions
 
+## P3.3b — lexical coverage profile v2 is a development candidate (2026-12-16)
+
+Keep strict-match results exactly as in v1, then append partial matches ranked by distinct matched lexemes. This fixes empty Lexical results for natural questions without changing stored vectors, index identity, fusion or Semantic search. Version the query profile separately from the immutable index config SHA. The v1 profile stays reproducible at `3da7068`. The candidate met all development acceptance criteria on a fresh fixture. One run on a reused fixture with stale planner statistics is preserved and excluded. Known costs: higher Lexical latency, nonempty Lexical results for unsupported questions, and one Hybrid MRR regression (Q31). It has no unseen-data evidence. Adoption beyond local development requires independent review. [Evidence](docs/reports/P3.3b-lexical-correction-report.md)
+
 ## P3.2-E — held-out result is final and not tuned against (2026-12-16)
 
 The single held-out run on CR-01 v2 is the reported result. Q41–80 are now exposed and must not be treated as unseen again. A repeat would be a replication only. The held-out run confirms the development pattern: dense retrieval is complete for same-language questions and weaker across languages, and Hybrid adds no measurable ranking value while natural questions rarely match Lexical. Keep Semantic for discovery and Lexical as the standalone default. Any change to cross-language retrieval or fusion requires new authorization and a fresh evaluation set. [Evidence](docs/reports/P3.2-E-held-out-report.md)

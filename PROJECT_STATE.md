@@ -1,5 +1,13 @@
 # Evidoc project state
 
+## P3.3b — lexical retrieval correction, awaiting independent review (2026-12-16)
+
+The P3.3a diagnosis is approved, and the starting checkpoint is `3da7068`. Lexical query profile v2 (`english-coverage-ts_rank_cd32`) keeps v1 strict matches exactly and appends any-lexeme partial matches. On development Q01–Q40 with a fresh fixture, Lexical Recall@5 rose from .031 to .625 and MRR@5 from .031 to .609. All 40 Semantic rankings were identical. Hybrid Recall@5 (.656) and complete coverage (21/32) were unchanged, and its MRR@5 rose from .594 to .635. There were no failures or timeouts. Lexical p50 rose from 86 to 310 ms. Strict-prefix identity held for 40/40 development and 5/5 broad queries. The 17 new tests passed, as did the 67-case index gate and the 11 + 2 retrieval gates. The frozen P3.2-E validators and the historical P2.3a equivalence check now fail by design; v1 remains reproducible at `3da7068`. Main stays at `0008_embedding_worker` with an identical before/after snapshot, and the fixture was removed.
+
+[Report](docs/reports/P3.3b-lexical-correction-report.md) · [Validation](evals/p3_3b/validation.json) · [Comparison](evals/p3_3b/comparison.json)
+
+Stop here. No held-out execution, fusion change, model, migration, reindex, generation, P4 or push is authorized.
+
 ## P3.2-E — final held-out evaluation, awaiting independent review (2026-12-16)
 
 Independent review passed CR-01 at `b1c38ee` and authorized one held-out run on the v2 freeze (SHA-256 `2ff8c73c…1beb84`). Q41–80 were searched once: 120 quality, 240 timing and 1 cold request, all successful, with no reruns. Semantic and Hybrid returned identical rankings on 40/40 questions. Both recovered every group for 26/32 supported questions (Recall@5 .812, 95% CI .710–.914). Lexical did so for 2/32. Same-language questions were complete on 18/18, cross-language on 8/14. All six misses were cross-language. Lexical returned results on only 2/40 questions, so fusion was effectively untested. No product configuration changed. The disposable fixture was removed, and main stays at `0008_embedding_worker` with an identical before/after snapshot.

@@ -1,0 +1,5448 @@
+{
+  "checkpoint": "3da7068",
+  "candidate_profile": "english-coverage-ts_rank_cd32",
+  "repeats": 20,
+  "development": {
+    "Q01": {
+      "query_chars": 47,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 6,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 6
+      },
+      "counts": {
+        "lexemes": 5,
+        "strict_rows": 0,
+        "candidate_rows": 6,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.552,
+          "execution_ms": 143.888,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "CTE Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 51,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.72,
+          "execution_ms": 304.157,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "CTE Scan",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 6.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 45,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 288.01321649734746,
+          "p95_ms": 295.0570789980702,
+          "max_ms": 296.04928199842107,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 333.0562185001327,
+          "p95_ms": 340.8657249965472,
+          "max_ms": 342.83214199967915,
+          "n": 20
+        }
+      }
+    },
+    "Q02": {
+      "query_chars": 85,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 13,
+        "strict_rows": 0,
+        "candidate_rows": 13,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.524,
+          "execution_ms": 144.717,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "CTE Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 51,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.698,
+          "execution_ms": 323.835,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "CTE Scan",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 13.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 38,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 291.687061497214,
+          "p95_ms": 301.7222869966645,
+          "max_ms": 302.4575780000305,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 373.5013950026769,
+          "p95_ms": 379.94408800295787,
+          "max_ms": 380.9576709973044,
+          "n": 20
+        }
+      }
+    },
+    "Q03": {
+      "query_chars": 66,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 9,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 9
+      },
+      "counts": {
+        "lexemes": 7,
+        "strict_rows": 0,
+        "candidate_rows": 9,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.57,
+          "execution_ms": 144.28,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "CTE Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 51,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 1.081,
+          "execution_ms": 308.126,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "CTE Scan",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 9.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 42,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 294.85380299956887,
+          "p95_ms": 302.4196539990953,
+          "max_ms": 304.77951200009556,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 350.1808950022678,
+          "p95_ms": 351.9540289998986,
+          "max_ms": 352.2338650000165,
+          "n": 20
+        }
+      }
+    },
+    "Q04": {
+      "query_chars": 70,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 12,
+        "strict_rows": 0,
+        "candidate_rows": 20,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.581,
+          "execution_ms": 143.496,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "CTE Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 51,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.729,
+          "execution_ms": 330.902,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "CTE Scan",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 20.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 31,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 292.4792744961451,
+          "p95_ms": 298.96010100492276,
+          "max_ms": 301.9709319996764,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 373.13125249784207,
+          "p95_ms": 383.19197799864924,
+          "max_ms": 388.1419620011002,
+          "n": 20
+        }
+      }
+    },
+    "Q05": {
+      "query_chars": 85,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 9,
+        "strict_rows": 0,
+        "candidate_rows": 11,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.541,
+          "execution_ms": 281.179,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.714,
+          "execution_ms": 375.864,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.69,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 287.9824260016903,
+          "p95_ms": 292.6437909991364,
+          "max_ms": 293.40250699897297,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 376.7243864967895,
+          "p95_ms": 383.5871900009806,
+          "max_ms": 385.8214979991317,
+          "n": 20
+        }
+      }
+    },
+    "Q06": {
+      "query_chars": 79,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 12,
+        "strict_rows": 0,
+        "candidate_rows": 18,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.548,
+          "execution_ms": 283.741,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.737,
+          "execution_ms": 365.662,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1.12,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 289.50934349995805,
+          "p95_ms": 293.2316520018503,
+          "max_ms": 294.82194800220896,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 371.23092299952987,
+          "p95_ms": 377.431400003843,
+          "max_ms": 378.4652329995879,
+          "n": 20
+        }
+      }
+    },
+    "Q07": {
+      "query_chars": 52,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 11,
+        "strict_rows": 0,
+        "candidate_rows": 19,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.539,
+          "execution_ms": 283.94,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.681,
+          "execution_ms": 360.047,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1.19,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 288.9800694974838,
+          "p95_ms": 292.43791200133273,
+          "max_ms": 292.8074369992828,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 368.7587339991296,
+          "p95_ms": 371.9370100006927,
+          "max_ms": 376.6201379985432,
+          "n": 20
+        }
+      }
+    },
+    "Q08": {
+      "query_chars": 92,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 10,
+        "strict_rows": 0,
+        "candidate_rows": 11,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.566,
+          "execution_ms": 284.755,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.666,
+          "execution_ms": 346.496,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.69,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 285.6955999995989,
+          "p95_ms": 288.64101199724246,
+          "max_ms": 289.0322780003771,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 359.9548464990221,
+          "p95_ms": 369.84989199845586,
+          "max_ms": 370.9509220061591,
+          "n": 20
+        }
+      }
+    },
+    "Q09": {
+      "query_chars": 52,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 9,
+        "strict_rows": 0,
+        "candidate_rows": 15,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.561,
+          "execution_ms": 280.34,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.7,
+          "execution_ms": 356.426,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.94,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 282.66934500061325,
+          "p95_ms": 284.1541320012766,
+          "max_ms": 286.93837500031805,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 364.00688649882795,
+          "p95_ms": 370.3606170020066,
+          "max_ms": 374.99314599699574,
+          "n": 20
+        }
+      }
+    },
+    "Q10": {
+      "query_chars": 73,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "counts": {
+        "lexemes": 8,
+        "strict_rows": 0,
+        "candidate_rows": 5,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.65,
+          "execution_ms": 280.07,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.694,
+          "execution_ms": 323.199,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.31,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 283.6109960007889,
+          "p95_ms": 289.2188360056025,
+          "max_ms": 294.9902070031385,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 332.06136949957,
+          "p95_ms": 338.07134599919664,
+          "max_ms": 338.27612300228793,
+          "n": 20
+        }
+      }
+    },
+    "Q11": {
+      "query_chars": 47,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 11,
+        "strict_rows": 0,
+        "candidate_rows": 14,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.596,
+          "execution_ms": 280.595,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.734,
+          "execution_ms": 355.149,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.88,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.9599979999766,
+          "p95_ms": 293.4132869995665,
+          "max_ms": 295.270383998286,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 363.76102750364225,
+          "p95_ms": 378.1687750015408,
+          "max_ms": 379.3792830038001,
+          "n": 20
+        }
+      }
+    },
+    "Q12": {
+      "query_chars": 56,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 6,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 6
+      },
+      "counts": {
+        "lexemes": 6,
+        "strict_rows": 0,
+        "candidate_rows": 6,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.555,
+          "execution_ms": 279.698,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.739,
+          "execution_ms": 335.491,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.38,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 285.0054270020337,
+          "p95_ms": 289.52243299863767,
+          "max_ms": 290.9618710036739,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 345.0585740029055,
+          "p95_ms": 350.02442299446557,
+          "max_ms": 353.7554040012765,
+          "n": 20
+        }
+      }
+    },
+    "Q13": {
+      "query_chars": 114,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 20,
+        "strict_rows": 0,
+        "candidate_rows": 14,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.571,
+          "execution_ms": 279.93,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.714,
+          "execution_ms": 356.748,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.88,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.9953254990396,
+          "p95_ms": 291.2367470053141,
+          "max_ms": 313.3437279975624,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 365.142658498371,
+          "p95_ms": 369.9265169998398,
+          "max_ms": 370.5891130011878,
+          "n": 20
+        }
+      }
+    },
+    "Q14": {
+      "query_chars": 67,
+      "limit5": {
+        "original": 0,
+        "candidate": 4,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 4
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 4,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 4
+      },
+      "counts": {
+        "lexemes": 7,
+        "strict_rows": 0,
+        "candidate_rows": 4,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.528,
+          "execution_ms": 280.791,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.751,
+          "execution_ms": 319.036,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.25,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 285.04954249729053,
+          "p95_ms": 290.6843460004893,
+          "max_ms": 293.234406002739,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 325.69272050022846,
+          "p95_ms": 333.1535140023334,
+          "max_ms": 333.3868949994212,
+          "n": 20
+        }
+      }
+    },
+    "Q15": {
+      "query_chars": 83,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 8,
+        "strict_rows": 0,
+        "candidate_rows": 14,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.615,
+          "execution_ms": 280.007,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.753,
+          "execution_ms": 358.766,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.88,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 283.7247900024522,
+          "p95_ms": 286.5440819950891,
+          "max_ms": 292.9889439983526,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 365.33227800100576,
+          "p95_ms": 373.8440829984029,
+          "max_ms": 374.99781099904794,
+          "n": 20
+        }
+      }
+    },
+    "Q16": {
+      "query_chars": 82,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 13,
+        "strict_rows": 0,
+        "candidate_rows": 24,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.567,
+          "execution_ms": 280.089,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.73,
+          "execution_ms": 355.468,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1.5,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.0757294979994,
+          "p95_ms": 288.3232579988544,
+          "max_ms": 294.1985170036787,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 365.4076119964884,
+          "p95_ms": 372.76183500216575,
+          "max_ms": 380.6579540032544,
+          "n": 20
+        }
+      }
+    },
+    "Q17": {
+      "query_chars": 64,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 8,
+        "strict_rows": 0,
+        "candidate_rows": 14,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.578,
+          "execution_ms": 282.043,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.719,
+          "execution_ms": 328.968,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.88,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.5426644998952,
+          "p95_ms": 286.5337679977529,
+          "max_ms": 288.1823650022852,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 335.11047199499444,
+          "p95_ms": 342.24967200134415,
+          "max_ms": 345.77621599601116,
+          "n": 20
+        }
+      }
+    },
+    "Q18": {
+      "query_chars": 85,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 14,
+        "strict_rows": 0,
+        "candidate_rows": 19,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.552,
+          "execution_ms": 277.129,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.707,
+          "execution_ms": 352.873,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1.19,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.10422800152446,
+          "p95_ms": 292.40252599993255,
+          "max_ms": 293.2915750061511,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 360.46350550168427,
+          "p95_ms": 366.9033420010237,
+          "max_ms": 387.6576969996677,
+          "n": 20
+        }
+      }
+    },
+    "Q19": {
+      "query_chars": 46,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 10,
+        "strict_rows": 0,
+        "candidate_rows": 19,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.545,
+          "execution_ms": 278.509,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.696,
+          "execution_ms": 352.543,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1.19,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.8389729988412,
+          "p95_ms": 289.5801679987926,
+          "max_ms": 290.15279300074326,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 361.6400499995507,
+          "p95_ms": 369.64796199754346,
+          "max_ms": 373.91889500577236,
+          "n": 20
+        }
+      }
+    },
+    "Q20": {
+      "query_chars": 59,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 9,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 9
+      },
+      "counts": {
+        "lexemes": 7,
+        "strict_rows": 0,
+        "candidate_rows": 9,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.619,
+          "execution_ms": 285.055,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.658,
+          "execution_ms": 340.98,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.56,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.0170399977069,
+          "p95_ms": 290.95839700312354,
+          "max_ms": 292.2277970064897,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 348.2385280003655,
+          "p95_ms": 354.35224199318327,
+          "max_ms": 357.5034409950604,
+          "n": 20
+        }
+      }
+    },
+    "Q21": {
+      "query_chars": 104,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 15,
+        "strict_rows": 0,
+        "candidate_rows": 20,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.618,
+          "execution_ms": 279.073,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.767,
+          "execution_ms": 353.897,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1.25,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.31261949663167,
+          "p95_ms": 289.2476230044849,
+          "max_ms": 292.7952099998947,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 362.9470199957723,
+          "p95_ms": 369.5461890019942,
+          "max_ms": 370.21767900296254,
+          "n": 20
+        }
+      }
+    },
+    "Q22": {
+      "query_chars": 74,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 8,
+        "strict_rows": 0,
+        "candidate_rows": 10,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.607,
+          "execution_ms": 282.69,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.746,
+          "execution_ms": 363.117,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.62,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 285.662266498548,
+          "p95_ms": 289.1014089982491,
+          "max_ms": 290.39206800371176,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 368.68314550520154,
+          "p95_ms": 376.43401899549644,
+          "max_ms": 379.94337899726816,
+          "n": 20
+        }
+      }
+    },
+    "Q23": {
+      "query_chars": 45,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 8,
+        "strict_rows": 0,
+        "candidate_rows": 17,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.544,
+          "execution_ms": 279.156,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.693,
+          "execution_ms": 347.404,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1.06,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.5821704977425,
+          "p95_ms": 289.1613949977909,
+          "max_ms": 290.1174790022196,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 356.0387090037693,
+          "p95_ms": 366.142401995603,
+          "max_ms": 371.2264870046056,
+          "n": 20
+        }
+      }
+    },
+    "Q24": {
+      "query_chars": 85,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 10,
+        "strict_rows": 0,
+        "candidate_rows": 13,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.533,
+          "execution_ms": 279.432,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.768,
+          "execution_ms": 344.091,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.81,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 285.221617003117,
+          "p95_ms": 288.0487570000696,
+          "max_ms": 289.29464699467644,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 352.1402999976999,
+          "p95_ms": 353.21615299471887,
+          "max_ms": 353.61261799698696,
+          "n": 20
+        }
+      }
+    },
+    "Q25": {
+      "query_chars": 53,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 8,
+        "strict_rows": 0,
+        "candidate_rows": 15,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.613,
+          "execution_ms": 279.72,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.645,
+          "execution_ms": 359.438,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.94,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.96569599883514,
+          "p95_ms": 290.05597899958957,
+          "max_ms": 291.667821998999,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 364.5217075027176,
+          "p95_ms": 369.9792749976041,
+          "max_ms": 373.7453979993006,
+          "n": 20
+        }
+      }
+    },
+    "Q26": {
+      "query_chars": 68,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 9,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 9
+      },
+      "counts": {
+        "lexemes": 7,
+        "strict_rows": 0,
+        "candidate_rows": 9,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.535,
+          "execution_ms": 281.233,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.667,
+          "execution_ms": 350.041,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.56,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 283.6501340025279,
+          "p95_ms": 289.58040499855997,
+          "max_ms": 298.5696239993558,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 355.7096270014881,
+          "p95_ms": 362.75960100465454,
+          "max_ms": 371.0396039969055,
+          "n": 20
+        }
+      }
+    },
+    "Q27": {
+      "query_chars": 47,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 6,
+        "strict_rows": 0,
+        "candidate_rows": 17,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.584,
+          "execution_ms": 280.292,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.642,
+          "execution_ms": 362.411,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1.06,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 283.17502250138205,
+          "p95_ms": 290.73181100102374,
+          "max_ms": 294.46055999869714,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 365.2899049957341,
+          "p95_ms": 369.953497996903,
+          "max_ms": 374.8179690010147,
+          "n": 20
+        }
+      }
+    },
+    "Q28": {
+      "query_chars": 69,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 13,
+        "strict_rows": 0,
+        "candidate_rows": 17,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.623,
+          "execution_ms": 281.039,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.718,
+          "execution_ms": 354.011,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1.06,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 283.28903750298196,
+          "p95_ms": 284.70154499518685,
+          "max_ms": 289.1883449992747,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 363.71920500096167,
+          "p95_ms": 369.93859299400356,
+          "max_ms": 373.31451900536194,
+          "n": 20
+        }
+      }
+    },
+    "Q29": {
+      "query_chars": 78,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 7,
+        "strict_rows": 0,
+        "candidate_rows": 10,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.595,
+          "execution_ms": 279.424,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.76,
+          "execution_ms": 355.785,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.62,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.3974600036745,
+          "p95_ms": 287.62879699934274,
+          "max_ms": 289.40388599585276,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 364.5462194981519,
+          "p95_ms": 372.4811639986001,
+          "max_ms": 376.99306799913757,
+          "n": 20
+        }
+      }
+    },
+    "Q30": {
+      "query_chars": 88,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 15,
+        "strict_rows": 0,
+        "candidate_rows": 15,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.63,
+          "execution_ms": 280.718,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.673,
+          "execution_ms": 358.746,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.94,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.37385099823587,
+          "p95_ms": 289.51106000022264,
+          "max_ms": 293.15982700063614,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 365.7739734990173,
+          "p95_ms": 367.65300600382034,
+          "max_ms": 371.06802700145636,
+          "n": 20
+        }
+      }
+    },
+    "Q31": {
+      "query_chars": 76,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 14,
+        "strict_rows": 0,
+        "candidate_rows": 15,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.618,
+          "execution_ms": 278.806,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.765,
+          "execution_ms": 355.839,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.94,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.8360464995494,
+          "p95_ms": 289.74166899570264,
+          "max_ms": 292.24717099714326,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 366.20644299910055,
+          "p95_ms": 372.5005419983063,
+          "max_ms": 374.69315100315725,
+          "n": 20
+        }
+      }
+    },
+    "Q32": {
+      "query_chars": 45,
+      "limit5": {
+        "original": 0,
+        "candidate": 4,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 4
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 4,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 4
+      },
+      "counts": {
+        "lexemes": 4,
+        "strict_rows": 0,
+        "candidate_rows": 4,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.608,
+          "execution_ms": 280.348,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.73,
+          "execution_ms": 314.484,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.25,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 283.93368050456047,
+          "p95_ms": 288.2553360032034,
+          "max_ms": 289.4174619941623,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 322.11334150269977,
+          "p95_ms": 328.57479299855186,
+          "max_ms": 329.0649510017829,
+          "n": 20
+        }
+      }
+    },
+    "Q33": {
+      "query_chars": 46,
+      "limit5": {
+        "original": 1,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 4
+      },
+      "limit10": {
+        "original": 1,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 9
+      },
+      "counts": {
+        "lexemes": 5,
+        "strict_rows": 1,
+        "candidate_rows": 12,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.605,
+          "execution_ms": 305.778,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.06,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.654,
+          "execution_ms": 368.554,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.75,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 306.2475950027874,
+          "p95_ms": 315.0838340006885,
+          "max_ms": 320.91642600425985,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 378.3866100020532,
+          "p95_ms": 381.28273399343016,
+          "max_ms": 386.6578160013887,
+          "n": 20
+        }
+      }
+    },
+    "Q34": {
+      "query_chars": 95,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 14,
+        "strict_rows": 0,
+        "candidate_rows": 18,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.54,
+          "execution_ms": 277.021,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.676,
+          "execution_ms": 355.951,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1.12,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.2869954984053,
+          "p95_ms": 285.96438899694476,
+          "max_ms": 289.83578799670795,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 364.7837200005597,
+          "p95_ms": 373.2142160006333,
+          "max_ms": 378.8618280013907,
+          "n": 20
+        }
+      }
+    },
+    "Q35": {
+      "query_chars": 46,
+      "limit5": {
+        "original": 0,
+        "candidate": 4,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 4
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 4,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 4
+      },
+      "counts": {
+        "lexemes": 6,
+        "strict_rows": 0,
+        "candidate_rows": 4,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.628,
+          "execution_ms": 278.628,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.698,
+          "execution_ms": 336.191,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.25,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 283.820097498392,
+          "p95_ms": 285.02702900004806,
+          "max_ms": 289.2662369995378,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 344.3108339997707,
+          "p95_ms": 360.2833870027098,
+          "max_ms": 362.4374520004494,
+          "n": 20
+        }
+      }
+    },
+    "Q36": {
+      "query_chars": 72,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 15,
+        "strict_rows": 0,
+        "candidate_rows": 19,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.606,
+          "execution_ms": 277.002,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.764,
+          "execution_ms": 354.207,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1.19,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.59073799604084,
+          "p95_ms": 287.8614959990955,
+          "max_ms": 297.5729660029174,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 362.5845699971251,
+          "p95_ms": 367.98844800068764,
+          "max_ms": 371.876624005381,
+          "n": 20
+        }
+      }
+    },
+    "Q37": {
+      "query_chars": 100,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 9,
+        "strict_rows": 0,
+        "candidate_rows": 14,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.575,
+          "execution_ms": 279.726,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.689,
+          "execution_ms": 380.831,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.88,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.1144669982896,
+          "p95_ms": 287.2584270007792,
+          "max_ms": 290.8589509970625,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 390.01337249646895,
+          "p95_ms": 394.55243699921994,
+          "max_ms": 396.9119059984223,
+          "n": 20
+        }
+      }
+    },
+    "Q38": {
+      "query_chars": 60,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 10,
+        "strict_rows": 0,
+        "candidate_rows": 18,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.575,
+          "execution_ms": 278.182,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.746,
+          "execution_ms": 355.214,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1.12,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.03954000532394,
+          "p95_ms": 286.47472000011476,
+          "max_ms": 287.58016399660846,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 365.2090009964013,
+          "p95_ms": 369.8332610001671,
+          "max_ms": 370.21725899830926,
+          "n": 20
+        }
+      }
+    },
+    "Q39": {
+      "query_chars": 69,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 6,
+        "strict_rows": 0,
+        "candidate_rows": 11,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.561,
+          "execution_ms": 281.197,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.711,
+          "execution_ms": 388.386,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.69,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 284.3168965046061,
+          "p95_ms": 292.78196900122566,
+          "max_ms": 293.55326399672776,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 395.32310150025296,
+          "p95_ms": 399.7406139969826,
+          "max_ms": 403.9536929994938,
+          "n": 20
+        }
+      }
+    },
+    "Q40": {
+      "query_chars": 64,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 10,
+        "strict_rows": 0,
+        "candidate_rows": 18,
+        "chunks": 51
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.553,
+          "execution_ms": 279.217,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 3,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.749,
+          "execution_ms": 357.0,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1.12,
+              "Actual Loops": 16,
+              "Rows Removed by Filter": 2,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 287.0433179959946,
+          "p95_ms": 292.403175997606,
+          "max_ms": 295.4658250018838,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 365.25995550255175,
+          "p95_ms": 368.3391769955051,
+          "max_ms": 370.45633399975486,
+          "n": 20
+        }
+      }
+    }
+  },
+  "large": {
+    "broad-single": {
+      "query_chars": 6,
+      "limit5": {
+        "original": 5,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 0
+      },
+      "limit10": {
+        "original": 10,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 0
+      },
+      "counts": {
+        "lexemes": 1,
+        "strict_rows": 1133,
+        "candidate_rows": 1133,
+        "chunks": 1133
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.463,
+          "execution_ms": 6.831,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Materialize",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1133.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 0,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.545,
+          "execution_ms": 10.538,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1133.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 0,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 7.575706997158704,
+          "p95_ms": 8.66737800242845,
+          "max_ms": 9.488430005148984,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 12.532230000942945,
+          "p95_ms": 13.909667999541853,
+          "max_ms": 14.550120002240874,
+          "n": 20
+        }
+      }
+    },
+    "broad-strict": {
+      "query_chars": 36,
+      "limit5": {
+        "original": 5,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 0
+      },
+      "limit10": {
+        "original": 10,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 0
+      },
+      "counts": {
+        "lexemes": 4,
+        "strict_rows": 1133,
+        "candidate_rows": 1133,
+        "chunks": 1133
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.477,
+          "execution_ms": 29.747,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Materialize",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1133.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 0,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.578,
+          "execution_ms": 34.953,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1133.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 0,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 31.170417496468872,
+          "p95_ms": 31.45275200222386,
+          "max_ms": 31.57226800249191,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 43.405121003161184,
+          "p95_ms": 44.61720000108471,
+          "max_ms": 45.01257299853023,
+          "n": 20
+        }
+      }
+    },
+    "broad-partial": {
+      "query_chars": 12,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 2,
+        "strict_rows": 0,
+        "candidate_rows": 1133,
+        "chunks": 1133
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.481,
+          "execution_ms": 1.644,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 1133,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.589,
+          "execution_ms": 12.478,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1133.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 0,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 2.3423769962391816,
+          "p95_ms": 2.423968995572068,
+          "max_ms": 2.451288004522212,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 15.05064600132755,
+          "p95_ms": 15.279341998393647,
+          "max_ms": 15.348171000368893,
+          "n": 20
+        }
+      }
+    },
+    "broad-longest": {
+      "query_chars": 166,
+      "limit5": {
+        "original": 0,
+        "candidate": 5,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 5
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 10,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 10
+      },
+      "counts": {
+        "lexemes": 32,
+        "strict_rows": 0,
+        "candidate_rows": 1133,
+        "chunks": 1133
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.506,
+          "execution_ms": 1.824,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 1133,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.623,
+          "execution_ms": 110.0,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 1133.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 0,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 2.476465502695646,
+          "p95_ms": 2.5845350028248504,
+          "max_ms": 2.6963220007019117,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 137.885231502878,
+          "p95_ms": 139.0989069986972,
+          "max_ms": 142.1824849967379,
+          "n": 20
+        }
+      }
+    },
+    "absent": {
+      "query_chars": 18,
+      "limit5": {
+        "original": 0,
+        "candidate": 0,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 0
+      },
+      "limit10": {
+        "original": 0,
+        "candidate": 0,
+        "strict_prefix_equal": true,
+        "strict_flags": true,
+        "partial_after_strict": 0
+      },
+      "counts": {
+        "lexemes": 1,
+        "strict_rows": 0,
+        "candidate_rows": 0,
+        "chunks": 1133
+      },
+      "plans": {
+        "original": {
+          "planning_ms": 0.457,
+          "execution_ms": 1.664,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 1133,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        },
+        "candidate": {
+          "planning_ms": 0.552,
+          "execution_ms": 2.121,
+          "nodes": [
+            "Nested Loop",
+            "Seq Scan",
+            "Limit",
+            "Function Scan",
+            "Function Scan",
+            "Function Scan",
+            "Result",
+            "Sort",
+            "Result",
+            "Nested Loop",
+            "Aggregate",
+            "CTE Scan",
+            "Index Scan",
+            "Seq Scan",
+            "Result",
+            "Aggregate",
+            "Function Scan",
+            "Function Scan",
+            "Nested Loop",
+            "Nested Loop",
+            "CTE Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Seq Scan",
+            "Index Scan",
+            "Index Scan"
+          ],
+          "chunk_scans": [
+            {
+              "Node Type": "Index Scan",
+              "Index Name": "ix_chunks_workspace",
+              "Actual Rows": 0.0,
+              "Actual Loops": 1,
+              "Rows Removed by Filter": 1133,
+              "Rows Removed by Index Recheck": 0
+            }
+          ],
+          "sequential_chunk_scan": false,
+          "gin": false
+        }
+      },
+      "sql_latency": {
+        "original": {
+          "p50_ms": 2.6652665001165587,
+          "p95_ms": 2.7569329977268353,
+          "max_ms": 2.883555003791116,
+          "n": 20
+        },
+        "candidate": {
+          "p50_ms": 2.3531404985988047,
+          "p95_ms": 2.4018170006456785,
+          "max_ms": 2.4047550032264553,
+          "n": 20
+        }
+      }
+    }
+  }
+}

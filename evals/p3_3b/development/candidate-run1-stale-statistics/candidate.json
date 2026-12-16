@@ -1,0 +1,69 @@
+{
+  "checkpoint": "3da7068",
+  "lexical_profile": "english-coverage-ts_rank_cd32",
+  "lexical_version": "2.0.0",
+  "original_profile": "english-plain-ts_rank_cd32",
+  "index_config_sha": "715c629254447ff246c656a013ee027c8b0f8507d20264291754466e0fe16fd9",
+  "hashes": {
+    "../../backend/src/evidoc/indexing/search.py": {
+      "frozen": "890481b24f5d468f4108608f38071f0221734a1dda85e47f9184f12af4bdaa8a",
+      "checkpoint": "890481b24f5d468f4108608f38071f0221734a1dda85e47f9184f12af4bdaa8a",
+      "candidate": "cc20ed97d3cff543861bdecaa609b793a9f5642b4ac2b0846673c4317e14bcdc",
+      "changed": true
+    },
+    "../../backend/src/evidoc/indexing/citations.py": {
+      "frozen": "c7b5163833d79d26bfc12431e696373da6c887b9202213e786f133f7e767e7d3",
+      "checkpoint": "c7b5163833d79d26bfc12431e696373da6c887b9202213e786f133f7e767e7d3",
+      "candidate": "c7b5163833d79d26bfc12431e696373da6c887b9202213e786f133f7e767e7d3",
+      "changed": false
+    },
+    "../../backend/src/evidoc/indexing/chunking.py": {
+      "frozen": "13be80309f4ff7df129afde04e793638aff5c06bee6e31e147834bc173fc341e",
+      "checkpoint": "13be80309f4ff7df129afde04e793638aff5c06bee6e31e147834bc173fc341e",
+      "candidate": "13be80309f4ff7df129afde04e793638aff5c06bee6e31e147834bc173fc341e",
+      "changed": false
+    },
+    "../../backend/src/evidoc/indexing/profile.py": {
+      "frozen": "cbe57a3c1fe60680183fc45f5c068a4cafe57305ed5f14cbf90d927a1ea24b76",
+      "checkpoint": "cbe57a3c1fe60680183fc45f5c068a4cafe57305ed5f14cbf90d927a1ea24b76",
+      "candidate": "f5a299c6b8fdfac070de295b81cbf6ffe878433def0d98271d08ba8e27d681f6",
+      "changed": true
+    },
+    "../../backend/src/evidoc/indexing/retrieval.py": {
+      "frozen": "0e7a4d518a357bbdc2f9ea0a139ade08601bfcc89f0664f0644ec39ba3e8d481",
+      "checkpoint": "0e7a4d518a357bbdc2f9ea0a139ade08601bfcc89f0664f0644ec39ba3e8d481",
+      "candidate": "7a80210c72c5045e8116f5ddb18aac0d8d78ad298c9e7e4bf67e0bcc3893b9da",
+      "changed": true
+    },
+    "../../backend/src/evidoc/indexing/locators.py": {
+      "frozen": "7ca79e3eeaad96360ce90eadbdeb1f449bd8b4c1a62d070543406bc3396bbdda",
+      "checkpoint": "7ca79e3eeaad96360ce90eadbdeb1f449bd8b4c1a62d070543406bc3396bbdda",
+      "candidate": "7ca79e3eeaad96360ce90eadbdeb1f449bd8b4c1a62d070543406bc3396bbdda",
+      "changed": false
+    },
+    "../../backend/src/evidoc/indexing/service.py": {
+      "frozen": "2fed33da5fdaf04efb693c0ff421329fe2660a872f60f0f682cd840f4a1144e5",
+      "checkpoint": "2fed33da5fdaf04efb693c0ff421329fe2660a872f60f0f682cd840f4a1144e5",
+      "candidate": "2fed33da5fdaf04efb693c0ff421329fe2660a872f60f0f682cd840f4a1144e5",
+      "changed": false
+    },
+    "../../backend/src/evidoc/embeddings/profile.py": {
+      "frozen": "4804fa8d552484061be13f3fb57e423ebd188bec5717163deb5f29c740e1801f",
+      "checkpoint": "4804fa8d552484061be13f3fb57e423ebd188bec5717163deb5f29c740e1801f",
+      "candidate": "4804fa8d552484061be13f3fb57e423ebd188bec5717163deb5f29c740e1801f",
+      "changed": false
+    },
+    "../../backend/src/evidoc/api/indexing.py": {
+      "frozen": "21e651fad87a42b421416068083052f45b49c92820575585925430fa57c95f7b",
+      "checkpoint": "21e651fad87a42b421416068083052f45b49c92820575585925430fa57c95f7b",
+      "candidate": "21e651fad87a42b421416068083052f45b49c92820575585925430fa57c95f7b",
+      "changed": false
+    },
+    "../../backend/src/evidoc/extraction/service.py": {
+      "frozen": "94bb88431099a68b4d391fb17e5b7b9772fbce64b478d499f8df7f51515e0359",
+      "checkpoint": "94bb88431099a68b4d391fb17e5b7b9772fbce64b478d499f8df7f51515e0359",
+      "candidate": "94bb88431099a68b4d391fb17e5b7b9772fbce64b478d499f8df7f51515e0359",
+      "changed": false
+    }
+  }
+}

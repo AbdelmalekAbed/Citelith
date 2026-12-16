@@ -1,0 +1,10 @@
+{
+  "formats": [
+    "docx",
+    "md",
+    "pdf",
+    "txt"
+  ],
+  "after_deletion": 12,
+  "remaining_denied_after_revocation": 37
+}

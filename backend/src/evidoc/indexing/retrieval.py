@@ -13,12 +13,23 @@ from evidoc.auth.context import Actor
 from evidoc.embeddings.profile import PROFILE
 from evidoc.embeddings.query_ipc import QUERY_SECONDS, QueryError, get_vector
 from evidoc.indexing.chunking import IndexFailure
-from evidoc.indexing.profile import CONFIG, TOP_K
+from evidoc.indexing.profile import CONFIG, LEXICAL_PROFILE, TOP_K
 from evidoc.indexing.search import deliver, lexical_rows, query_text
 from evidoc.workspaces.context import tenant_transaction
 
+__all__ = [
+    "LEXICAL_PROFILE",
+    "Fusion",
+    "Mode",
+    "bounded_statement",
+    "coverage",
+    "reciprocal_rank",
+    "response",
+    "retrieve",
+    "semantic_rows",
+]
+
 Mode = Literal["lexical", "semantic", "hybrid"]
-LEXICAL_PROFILE = "english-plain-ts_rank_cd32"
 
 SEMANTIC_SQL = """
 WITH eligible_jobs AS MATERIALIZED (

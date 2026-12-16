@@ -13,13 +13,26 @@ from evidoc.embeddings.profile import PROFILE
 from evidoc.indexing.chunking import IndexFailure
 from evidoc.indexing.citations import verified_chunk
 from evidoc.indexing.locators import intersections
-from evidoc.indexing.profile import CONFIG, QUERY_CHARS, QUERY_TERMS, TOP_K
+from evidoc.indexing.profile import CONFIG, LEXICAL_PROFILE, QUERY_CHARS, QUERY_TERMS, TOP_K
 from evidoc.workspaces.context import tenant_transaction
 
 # Chunk and index RLS verify the exact immutable source tuple before ranking.
 # Fetch provenance only for ranked rows. The caller still locks and rechecks each source.
-SEARCH_SQL = """
-WITH query AS (SELECT plainto_tsquery('pg_catalog.english',:query) AS q),
+# Profile v2 (LEXICAL_PROFILE). PostgreSQL normalizes the bound query once with the stored
+# English configuration. Each distinct lexeme becomes one quoted literal tsquery operand, with
+# quotes and backslashes doubled. Raw user text never enters tsquery syntax. Strict v1
+# plainto_tsquery matches keep their exact v1 scores and order, first. Partial matches on any
+# lexeme follow, ranked by matched lexeme count, then ts_rank_cd32, then stable identifiers.
+SEARCH_SQL = r"""
+WITH query AS (
+ SELECT terms.q,terms.lexemes,
+  CAST(array_to_string(CAST(terms.lexemes AS text[]),' | ') AS tsquery) AS any_q
+ FROM (SELECT plainto_tsquery('pg_catalog.english',:query) AS q,
+  ARRAY(SELECT CAST(chr(39) || replace(replace(l,'\','\\'),chr(39),chr(39) || chr(39))
+   || chr(39) AS tsquery)
+   FROM unnest(tsvector_to_array(to_tsvector('pg_catalog.english',:query))) AS l) AS lexemes
+ ) terms
+),
 eligible_indexes AS MATERIALIZED (
  SELECT id FROM evidoc.index_runs
  WHERE workspace_id=:w AND status='succeeded' AND config_sha=:config
@@ -27,11 +40,16 @@ eligible_indexes AS MATERIALIZED (
 ranked AS MATERIALIZED (
  SELECT ch.id,ch.workspace_id,ch.document_id,ch.version_id,ch.extraction_id,ch.index_id,
   ch.ordinal,ch.start_offset,ch.end_offset,ch.body,ch.sha256,ch.span_id,ch.source_generation,
-  ts_rank_cd(ch.terms,query.q,32) AS score
+  ts_rank_cd(ch.terms,CASE WHEN m.strict THEN query.q ELSE query.any_q END,32) AS score,
+  m.strict,m.matched
  FROM evidoc.chunks ch CROSS JOIN query
+ CROSS JOIN LATERAL (
+  SELECT ch.terms @@ query.q AS strict,
+   (SELECT count(*) FROM unnest(query.lexemes) AS lexeme(q) WHERE ch.terms @@ lexeme.q) AS matched
+ ) m
  WHERE ch.workspace_id=:w AND ch.index_id IN (SELECT id FROM eligible_indexes)
-  AND ch.status='published' AND ch.terms @@ query.q AND numnode(query.q)>0
- ORDER BY score DESC,ch.document_id,ch.ordinal,ch.id LIMIT :limit
+  AND ch.status='published' AND cardinality(query.lexemes)>0 AND ch.terms @@ query.any_q
+ ORDER BY m.strict DESC,m.matched DESC,score DESC,ch.document_id,ch.ordinal,ch.id LIMIT :limit
 )
 SELECT ranked.*,v.original_filename,v.content_type,sp.canonical_starts,
  sp.byte_starts,sp.byte_ends,sp.format_locators,ir.char_count
@@ -40,7 +58,8 @@ FROM ranked JOIN evidoc.source_spans sp ON sp.workspace_id=ranked.workspace_id
 JOIN evidoc.ingestion_runs ir ON ir.workspace_id=ranked.workspace_id
  AND ir.id=ranked.extraction_id
 JOIN evidoc.document_versions v ON v.workspace_id=ranked.workspace_id AND v.id=ranked.version_id
-ORDER BY ranked.score DESC,ranked.document_id,ranked.ordinal,ranked.id
+ORDER BY ranked.strict DESC,ranked.matched DESC,ranked.score DESC,ranked.document_id,
+ ranked.ordinal,ranked.id
 """
 
 
@@ -168,7 +187,7 @@ def search(
             connection.execute(text("SET LOCAL statement_timeout='1000ms'"))
             rows = lexical_rows(connection, workspace, value, limit)
             items = deliver(connection, workspace, rows)
-        return {"items": items, "profile": "english-plain-ts_rank_cd32", "limit": limit}
+        return {"items": items, "profile": LEXICAL_PROFILE, "limit": limit}
     except DBAPIError as error:
         if getattr(error.orig, "sqlstate", None) == "57014":
             raise IndexFailure(503, "query_deadline") from None

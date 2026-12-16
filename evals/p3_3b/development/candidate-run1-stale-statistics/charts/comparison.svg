@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 765" role="img" aria-labelledby="t d">
+<title id="t">Development · Ranking and passage retrieval</title>
+<desc id="d">Supported queries · 95% family bootstrap intervals · 4,000 draws · development</desc>
+<rect width="100%" height="100%" fill="#fafbf9"/>
+<g font-family="system-ui,sans-serif" fill="#152e42">
+<text x="25" y="27" font-size="13" font-weight="700" fill="#00745e">EVIDOC     /     DEVELOPMENT ONLY     /     P3.2-E</text>
+<text x="25" y="62" font-size="26" font-weight="700" fill="#152e42">Ranking and passage retrieval</text>
+<text x="25" y="89" font-size="14" font-weight="400" fill="#152e42">Supported queries · 95% family bootstrap intervals · 4,000 draws · development</text>
+<path d="M259 127 L259 737" stroke="#ccd7db" stroke-width="1" fill="none"/>
+<text x="254" y="119" font-size="12" font-weight="400" fill="#152e42">0.00</text>
+<path d="M355 127 L355 737" stroke="#ccd7db" stroke-width="1" fill="none"/>
+<text x="350" y="119" font-size="12" font-weight="400" fill="#152e42">0.25</text>
+<path d="M451 127 L451 737" stroke="#ccd7db" stroke-width="1" fill="none"/>
+<text x="446" y="119" font-size="12" font-weight="400" fill="#152e42">0.50</text>
+<path d="M547 127 L547 737" stroke="#ccd7db" stroke-width="1" fill="none"/>
+<text x="542" y="119" font-size="12" font-weight="400" fill="#152e42">0.75</text>
+<path d="M643 127 L643 737" stroke="#ccd7db" stroke-width="1" fill="none"/>
+<text x="638" y="119" font-size="12" font-weight="400" fill="#152e42">1.00</text>
+<text x="25" y="165" font-size="16" font-weight="650" fill="#152e42">Recall@5</text>
+<text x="25" y="190" font-size="14" font-weight="400" fill="#152e42">n = 32</text>
+<text x="151" y="153" font-size="14" font-weight="600" fill="#174977">Lexical</text>
+<path d="M259 148 L505.0 148" stroke="#174977" stroke-width="10" fill="none"/>
+<path d="M479.2352941176471 148 L549.9090909090909 148" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M479.2352941176471 143 L479.2352941176471 153" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M549.9090909090909 143 L549.9090909090909 153" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="505.0" cy="148" r="5" fill="#174977" stroke="white"/>
+<text x="661" y="153" font-size="14" font-weight="550" fill="#152e42">0.641  [0.574, 0.758]</text>
+<text x="151" y="184" font-size="14" font-weight="600" fill="#00745e">Semantic</text>
+<path d="M259 179 L487.0 179" stroke="#00745e" stroke-width="10" fill="none"/>
+<path d="M417.11764705882354 179 L549.9090909090909 179" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M417.11764705882354 174 L417.11764705882354 184" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M549.9090909090909 174 L549.9090909090909 184" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="487.0" cy="179" r="5" fill="#00745e" stroke="white"/>
+<text x="661" y="184" font-size="14" font-weight="550" fill="#152e42">0.594  [0.412, 0.758]</text>
+<text x="151" y="215" font-size="14" font-weight="600" fill="#9e4714">Hybrid</text>
+<path d="M259 210 L487.0 210" stroke="#9e4714" stroke-width="10" fill="none"/>
+<path d="M417.11764705882354 210 L549.9090909090909 210" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M417.11764705882354 205 L417.11764705882354 215" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M549.9090909090909 205 L549.9090909090909 215" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="487.0" cy="210" r="5" fill="#9e4714" stroke="white"/>
+<text x="661" y="215" font-size="14" font-weight="550" fill="#152e42">0.594  [0.412, 0.758]</text>
+<path d="M22 237 L878 237" stroke="#dde5e6" stroke-width="1" fill="none"/>
+<text x="25" y="286" font-size="16" font-weight="650" fill="#152e42">Precision@5</text>
+<text x="25" y="311" font-size="14" font-weight="400" fill="#152e42">n = 32</text>
+<text x="151" y="274" font-size="14" font-weight="600" fill="#174977">Lexical</text>
+<path d="M259 269 L323.8 269" stroke="#174977" stroke-width="10" fill="none"/>
+<path d="M313.5032258064516 269 L335.8 269" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M313.5032258064516 264 L313.5032258064516 274" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M335.8 264 L335.8 274" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="323.8" cy="269" r="5" fill="#174977" stroke="white"/>
+<text x="661" y="274" font-size="14" font-weight="550" fill="#152e42">0.169  [0.142, 0.200]</text>
+<text x="151" y="305" font-size="14" font-weight="600" fill="#00745e">Semantic</text>
+<path d="M259 300 L319.0 300" stroke="#00745e" stroke-width="10" fill="none"/>
+<path d="M307.8727272727273 300 L335.8 300" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M307.8727272727273 295 L307.8727272727273 305" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M335.8 295 L335.8 305" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="319.0" cy="300" r="5" fill="#00745e" stroke="white"/>
+<text x="661" y="305" font-size="14" font-weight="550" fill="#152e42">0.156  [0.127, 0.200]</text>
+<text x="151" y="336" font-size="14" font-weight="600" fill="#9e4714">Hybrid</text>
+<path d="M259 331 L319.0 331" stroke="#9e4714" stroke-width="10" fill="none"/>
+<path d="M307.8727272727273 331 L335.8 331" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M307.8727272727273 326 L307.8727272727273 336" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M335.8 326 L335.8 336" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="319.0" cy="331" r="5" fill="#9e4714" stroke="white"/>
+<text x="661" y="336" font-size="14" font-weight="550" fill="#152e42">0.156  [0.127, 0.200]</text>
+<path d="M22 358 L878 358" stroke="#dde5e6" stroke-width="1" fill="none"/>
+<text x="25" y="407" font-size="16" font-weight="650" fill="#152e42">MRR@5</text>
+<text x="25" y="432" font-size="14" font-weight="400" fill="#152e42">n = 32</text>
+<text x="151" y="395" font-size="14" font-weight="600" fill="#174977">Lexical</text>
+<path d="M259 390 L496.0 390" stroke="#174977" stroke-width="10" fill="none"/>
+<path d="M462.6363636363636 390 L549.9090909090909 390" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M462.6363636363636 385 L462.6363636363636 395" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M549.9090909090909 385 L549.9090909090909 395" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="496.0" cy="390" r="5" fill="#174977" stroke="white"/>
+<text x="661" y="395" font-size="14" font-weight="550" fill="#152e42">0.617  [0.530, 0.758]</text>
+<text x="151" y="426" font-size="14" font-weight="600" fill="#00745e">Semantic</text>
+<path d="M259 421 L463.0 421" stroke="#00745e" stroke-width="10" fill="none"/>
+<path d="M411.2758620689655 421 L513.1176470588235 421" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M411.2758620689655 416 L411.2758620689655 426" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M513.1176470588235 416 L513.1176470588235 426" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="463.0" cy="421" r="5" fill="#00745e" stroke="white"/>
+<text x="661" y="426" font-size="14" font-weight="550" fill="#152e42">0.531  [0.397, 0.662]</text>
+<text x="151" y="457" font-size="14" font-weight="600" fill="#9e4714">Hybrid</text>
+<path d="M259 452 L473.0 452" stroke="#9e4714" stroke-width="10" fill="none"/>
+<path d="M407.0 452 L544.0909090909091 452" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M407.0 447 L407.0 457" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M544.0909090909091 447 L544.0909090909091 457" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="473.0" cy="452" r="5" fill="#9e4714" stroke="white"/>
+<text x="661" y="457" font-size="14" font-weight="550" fill="#152e42">0.557  [0.385, 0.742]</text>
+<path d="M22 479 L878 479" stroke="#dde5e6" stroke-width="1" fill="none"/>
+<text x="25" y="528" font-size="16" font-weight="650" fill="#152e42">nDCG@5</text>
+<text x="25" y="553" font-size="14" font-weight="400" fill="#152e42">n = 32</text>
+<text x="151" y="516" font-size="14" font-weight="600" fill="#174977">Lexical</text>
+<path d="M259 511 L496.77662398350685 511" stroke="#174977" stroke-width="10" fill="none"/>
+<path d="M466.0108596629888 511 L547.1066166393549 511" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M466.0108596629888 506 L466.0108596629888 516" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M547.1066166393549 506 L547.1066166393549 516" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="496.77662398350685" cy="511" r="5" fill="#174977" stroke="white"/>
+<text x="661" y="516" font-size="14" font-weight="550" fill="#152e42">0.619  [0.539, 0.750]</text>
+<text x="151" y="547" font-size="14" font-weight="600" fill="#00745e">Semantic</text>
+<path d="M259 542 L470.0345879719797 542" stroke="#00745e" stroke-width="10" fill="none"/>
+<path d="M412.9493242756306 542 L523.4687993411787 542" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M412.9493242756306 537 L412.9493242756306 547" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M523.4687993411787 537 L523.4687993411787 547" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="470.0345879719797" cy="542" r="5" fill="#00745e" stroke="white"/>
+<text x="661" y="547" font-size="14" font-weight="550" fill="#152e42">0.550  [0.401, 0.689]</text>
+<text x="151" y="578" font-size="14" font-weight="600" fill="#9e4714">Hybrid</text>
+<path d="M259 573 L475.60780651263576 573" stroke="#9e4714" stroke-width="10" fill="none"/>
+<path d="M408.03664946977824 573 L544.680297224374 573" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M408.03664946977824 568 L408.03664946977824 578" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M544.680297224374 568 L544.680297224374 578" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="475.60780651263576" cy="573" r="5" fill="#9e4714" stroke="white"/>
+<text x="661" y="578" font-size="14" font-weight="550" fill="#152e42">0.564  [0.388, 0.744]</text>
+<path d="M22 600 L878 600" stroke="#dde5e6" stroke-width="1" fill="none"/>
+<text x="25" y="649" font-size="16" font-weight="650" fill="#152e42">Hit rate@5</text>
+<text x="25" y="674" font-size="14" font-weight="400" fill="#152e42">n = 32</text>
+<text x="151" y="637" font-size="14" font-weight="600" fill="#174977">Lexical</text>
+<path d="M259 632 L511.0 632" stroke="#174977" stroke-width="10" fill="none"/>
+<path d="M480.0909090909091 632 L552.6470588235294 632" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M480.0909090909091 627 L480.0909090909091 637" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M552.6470588235294 627 L552.6470588235294 637" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="511.0" cy="632" r="5" fill="#174977" stroke="white"/>
+<text x="661" y="637" font-size="14" font-weight="550" fill="#152e42">0.656  [0.576, 0.765]</text>
+<text x="151" y="668" font-size="14" font-weight="600" fill="#00745e">Semantic</text>
+<path d="M259 663 L487.0 663" stroke="#00745e" stroke-width="10" fill="none"/>
+<path d="M417.11764705882354 663 L549.9090909090909 663" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M417.11764705882354 658 L417.11764705882354 668" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M549.9090909090909 658 L549.9090909090909 668" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="487.0" cy="663" r="5" fill="#00745e" stroke="white"/>
+<text x="661" y="668" font-size="14" font-weight="550" fill="#152e42">0.594  [0.412, 0.758]</text>
+<text x="151" y="699" font-size="14" font-weight="600" fill="#9e4714">Hybrid</text>
+<path d="M259 694 L487.0 694" stroke="#9e4714" stroke-width="10" fill="none"/>
+<path d="M417.11764705882354 694 L549.9090909090909 694" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M417.11764705882354 689 L417.11764705882354 699" stroke="#162835" stroke-width="2" fill="none"/>
+<path d="M549.9090909090909 689 L549.9090909090909 699" stroke="#162835" stroke-width="2" fill="none"/>
+<circle cx="487.0" cy="694" r="5" fill="#9e4714" stroke="white"/>
+<text x="661" y="699" font-size="14" font-weight="550" fill="#152e42">0.594  [0.412, 0.758]</text>
+<path d="M22 721 L878 721" stroke="#dde5e6" stroke-width="1" fill="none"/>
+</g></svg>

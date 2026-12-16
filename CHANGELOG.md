@@ -1,5 +1,11 @@
 # Changelog
 
+## P3.3b — lexical retrieval correction (2026-12-16)
+
+- Lexical query profile `english-coverage-ts_rank_cd32` v2.0.0. Strict `plainto_tsquery` matches keep their exact v1 order and scores, first. Chunks matching any other distinct normalized query lexeme follow, ranked by matched-lexeme count, then `ts_rank_cd32`, then stable identifiers. Raw query text stays a bound parameter. The index identity is unchanged, with no migration and no reindex.
+- Add 17 real-PostgreSQL lexical coverage tests outside the reviewed 67-case gate, a development-only candidate runner pinned to checkpoint `3da7068`, SQL equality and query-plan capture, and a baseline comparison.
+- Development Q01–Q40: Lexical Recall@5 .031 → .625, MRR@5 .031 → .609. Semantic is unchanged. Hybrid Recall@5 and complete coverage are unchanged and its MRR@5 rises from .594 to .635. Lexical p50 rises from 86 to 310 ms. [Report](docs/reports/P3.3b-lexical-correction-report.md)
+
 ## P3.2-E — final held-out evaluation (2026-12-16)
 
 - Add a separate held-out runner (`heldout.py`) that reuses the frozen benchmark helpers. It adds v2 manifest pinning, Q68 and selection gates, and exclusive fsynced intent and result journals.

@@ -1,0 +1,935 @@
+{
+  "scope": "development Q01–Q40 only; held-out Q41–Q80 not executed",
+  "baseline": "evals/p3_3b/development/baseline",
+  "candidate": "evals/p3_3b/development/candidate",
+  "supported_queries": 32,
+  "aggregate": {
+    "lexical": {
+      "supported_n": 32,
+      "unsupported_n": 8,
+      "quality": {
+        "recall1": {
+          "baseline": 0.03125,
+          "candidate": 0.5
+        },
+        "recall3": {
+          "baseline": 0.03125,
+          "candidate": 0.625
+        },
+        "recall5": {
+          "baseline": 0.03125,
+          "candidate": 0.640625
+        },
+        "mrr5": {
+          "baseline": 0.03125,
+          "candidate": 0.6171875
+        },
+        "ndcg5": {
+          "baseline": 0.03125,
+          "candidate": 0.6192099582903824
+        },
+        "precision5": {
+          "baseline": 0.00625,
+          "candidate": 0.16875
+        },
+        "complete5": {
+          "baseline": 0.03125,
+          "candidate": 0.625
+        },
+        "zero": {
+          "baseline": 0.96875,
+          "candidate": 0.0
+        }
+      },
+      "complete_coverage": {
+        "baseline": 1,
+        "candidate": 20,
+        "n": 32
+      },
+      "micro_coverage": {
+        "baseline": [
+          1,
+          40
+        ],
+        "candidate": [
+          27,
+          40
+        ]
+      },
+      "unsupported": {
+        "zero": {
+          "baseline": 8,
+          "candidate": 0
+        },
+        "nonempty": {
+          "baseline": 0,
+          "candidate": 8
+        },
+        "count": {
+          "baseline": 0,
+          "candidate": 38
+        },
+        "distractor": {
+          "baseline": 0,
+          "candidate": 5
+        },
+        "distractor_passages": {
+          "baseline": 0,
+          "candidate": 7
+        }
+      },
+      "latency": {
+        "p50": {
+          "baseline": 85.9662059956463,
+          "candidate": 1212.0984024986683
+        },
+        "p95": {
+          "baseline": 99.13825180628919,
+          "candidate": 1245.7474875507614
+        },
+        "maximum": {
+          "baseline": 161.02622899779817,
+          "candidate": 1252.1024349989602
+        },
+        "failures": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "timeouts": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "n": {
+          "baseline": 80,
+          "candidate": 80
+        }
+      }
+    },
+    "semantic": {
+      "supported_n": 32,
+      "unsupported_n": 8,
+      "quality": {
+        "recall1": {
+          "baseline": 0.453125,
+          "candidate": 0.390625
+        },
+        "recall3": {
+          "baseline": 0.65625,
+          "candidate": 0.59375
+        },
+        "recall5": {
+          "baseline": 0.65625,
+          "candidate": 0.59375
+        },
+        "mrr5": {
+          "baseline": 0.59375,
+          "candidate": 0.53125
+        },
+        "ndcg5": {
+          "baseline": 0.6120692395103638,
+          "candidate": 0.5495692395103638
+        },
+        "precision5": {
+          "baseline": 0.16875,
+          "candidate": 0.15625
+        },
+        "complete5": {
+          "baseline": 0.65625,
+          "candidate": 0.59375
+        },
+        "zero": {
+          "baseline": 0.0,
+          "candidate": 0.0
+        }
+      },
+      "complete_coverage": {
+        "baseline": 21,
+        "candidate": 19,
+        "n": 32
+      },
+      "micro_coverage": {
+        "baseline": [
+          27,
+          40
+        ],
+        "candidate": [
+          25,
+          40
+        ]
+      },
+      "unsupported": {
+        "zero": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "nonempty": {
+          "baseline": 8,
+          "candidate": 8
+        },
+        "count": {
+          "baseline": 40,
+          "candidate": 40
+        },
+        "distractor": {
+          "baseline": 7,
+          "candidate": 7
+        },
+        "distractor_passages": {
+          "baseline": 9,
+          "candidate": 9
+        }
+      },
+      "latency": {
+        "p50": {
+          "baseline": 583.4780039986072,
+          "candidate": 2423.852241001441
+        },
+        "p95": {
+          "baseline": 616.1030202463735,
+          "candidate": 2469.10264045473
+        },
+        "maximum": {
+          "baseline": 654.0425490020425,
+          "candidate": 2533.317300003546
+        },
+        "failures": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "timeouts": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "n": {
+          "baseline": 80,
+          "candidate": 80
+        }
+      }
+    },
+    "hybrid": {
+      "supported_n": 32,
+      "unsupported_n": 8,
+      "quality": {
+        "recall1": {
+          "baseline": 0.453125,
+          "candidate": 0.4375
+        },
+        "recall3": {
+          "baseline": 0.65625,
+          "candidate": 0.59375
+        },
+        "recall5": {
+          "baseline": 0.65625,
+          "candidate": 0.59375
+        },
+        "mrr5": {
+          "baseline": 0.59375,
+          "candidate": 0.5572916666666666
+        },
+        "ndcg5": {
+          "baseline": 0.6120692395103638,
+          "candidate": 0.5640828294599889
+        },
+        "precision5": {
+          "baseline": 0.16875,
+          "candidate": 0.15625
+        },
+        "complete5": {
+          "baseline": 0.65625,
+          "candidate": 0.59375
+        },
+        "zero": {
+          "baseline": 0.0,
+          "candidate": 0.0
+        }
+      },
+      "complete_coverage": {
+        "baseline": 21,
+        "candidate": 19,
+        "n": 32
+      },
+      "micro_coverage": {
+        "baseline": [
+          27,
+          40
+        ],
+        "candidate": [
+          25,
+          40
+        ]
+      },
+      "unsupported": {
+        "zero": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "nonempty": {
+          "baseline": 8,
+          "candidate": 8
+        },
+        "count": {
+          "baseline": 40,
+          "candidate": 40
+        },
+        "distractor": {
+          "baseline": 7,
+          "candidate": 4
+        },
+        "distractor_passages": {
+          "baseline": 9,
+          "candidate": 6
+        }
+      },
+      "latency": {
+        "p50": {
+          "baseline": 676.2851650019002,
+          "candidate": 2722.800687497511
+        },
+        "p95": {
+          "baseline": 716.3091400518169,
+          "candidate": 2849.2457927484793
+        },
+        "maximum": {
+          "baseline": 730.4922680050367,
+          "candidate": 2886.394298002415
+        },
+        "failures": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "timeouts": {
+          "baseline": 0,
+          "candidate": 0
+        },
+        "n": {
+          "baseline": 80,
+          "candidate": 80
+        }
+      }
+    }
+  },
+  "per_query": {
+    "lexical": {
+      "gains": [
+        {
+          "id": "Q01",
+          "recall5": 1.0,
+          "mrr5": 0.5,
+          "ndcg5": 0.6309297535714575
+        },
+        {
+          "id": "Q03",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q05",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q08",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q09",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q11",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q12",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q13",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q15",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q16",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 0.9197207891481876
+        },
+        {
+          "id": "Q17",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q19",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q20",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q24",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q25",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q27",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q28",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q29",
+          "recall5": 0.5,
+          "mrr5": 0.25,
+          "ndcg5": 0.26406812257259094
+        },
+        {
+          "id": "Q35",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        },
+        {
+          "id": "Q37",
+          "recall5": 1.0,
+          "mrr5": 1.0,
+          "ndcg5": 1.0
+        }
+      ],
+      "regressions": [],
+      "identical_rankings": 0,
+      "changed": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24",
+        "Q25",
+        "Q26",
+        "Q27",
+        "Q28",
+        "Q29",
+        "Q30",
+        "Q31",
+        "Q32",
+        "Q33",
+        "Q34",
+        "Q35",
+        "Q36",
+        "Q37",
+        "Q38",
+        "Q39",
+        "Q40"
+      ]
+    },
+    "semantic": {
+      "gains": [],
+      "regressions": [
+        {
+          "id": "Q01",
+          "recall5": -1.0,
+          "mrr5": -1.0,
+          "ndcg5": -1.0
+        },
+        {
+          "id": "Q03",
+          "recall5": -1.0,
+          "mrr5": -1.0,
+          "ndcg5": -1.0
+        }
+      ],
+      "identical_rankings": 36,
+      "changed": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04"
+      ]
+    },
+    "hybrid": {
+      "gains": [
+        {
+          "id": "Q09",
+          "recall5": 0.0,
+          "mrr5": 0.5,
+          "ndcg5": 0.36907024642854247
+        },
+        {
+          "id": "Q15",
+          "recall5": 0.0,
+          "mrr5": 0.5,
+          "ndcg5": 0.36907024642854247
+        },
+        {
+          "id": "Q37",
+          "recall5": 0.0,
+          "mrr5": 0.5,
+          "ndcg5": 0.22629438553091674
+        }
+      ],
+      "regressions": [
+        {
+          "id": "Q01",
+          "recall5": -1.0,
+          "mrr5": -1.0,
+          "ndcg5": -1.0
+        },
+        {
+          "id": "Q03",
+          "recall5": -1.0,
+          "mrr5": -1.0,
+          "ndcg5": -1.0
+        },
+        {
+          "id": "Q31",
+          "recall5": 0.0,
+          "mrr5": -0.6666666666666667,
+          "ndcg5": -0.5
+        }
+      ],
+      "identical_rankings": 0,
+      "changed": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24",
+        "Q25",
+        "Q26",
+        "Q27",
+        "Q28",
+        "Q29",
+        "Q30",
+        "Q31",
+        "Q32",
+        "Q33",
+        "Q34",
+        "Q35",
+        "Q36",
+        "Q37",
+        "Q38",
+        "Q39",
+        "Q40"
+      ]
+    }
+  },
+  "strict_prefix": {
+    "checked": 1,
+    "equal": 1
+  },
+  "hybrid_contribution": {
+    "differs": 36,
+    "lexical_only_hits": 61,
+    "per_query": [
+      {
+        "id": "Q01",
+        "hybrid_differs_from_semantic": false,
+        "lexical_only_hits_in_hybrid": 0,
+        "from_lexical": 0,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q02",
+        "hybrid_differs_from_semantic": false,
+        "lexical_only_hits_in_hybrid": 0,
+        "from_lexical": 0,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q03",
+        "hybrid_differs_from_semantic": false,
+        "lexical_only_hits_in_hybrid": 0,
+        "from_lexical": 0,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q04",
+        "hybrid_differs_from_semantic": false,
+        "lexical_only_hits_in_hybrid": 0,
+        "from_lexical": 0,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q05",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 1,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q06",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 4,
+        "from_lexical": 2,
+        "recall5_delta_vs_semantic": null
+      },
+      {
+        "id": "Q07",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 3,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q08",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 1,
+        "from_lexical": 0,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q09",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 1,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q10",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 2,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q11",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 0,
+        "from_lexical": 0,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q12",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 0,
+        "from_lexical": 0,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q13",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 1,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q14",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 1,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": null
+      },
+      {
+        "id": "Q15",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 2,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q16",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q17",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 1,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q18",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q19",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 3,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q20",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 1,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q21",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 3,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q22",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": null
+      },
+      {
+        "id": "Q23",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 2,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q24",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 0,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q25",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 0,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q26",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 4,
+        "from_lexical": 2,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q27",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 2,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q28",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 3,
+        "from_lexical": 2,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q29",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q30",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 1,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": null
+      },
+      {
+        "id": "Q31",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 0,
+        "from_lexical": 0,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q32",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 1,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": null
+      },
+      {
+        "id": "Q33",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 1,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q34",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 2,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q35",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 1,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q36",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q37",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 1,
+        "from_lexical": 1,
+        "recall5_delta_vs_semantic": 0.0
+      },
+      {
+        "id": "Q38",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 2,
+        "recall5_delta_vs_semantic": null
+      },
+      {
+        "id": "Q39",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 1,
+        "from_lexical": 0,
+        "recall5_delta_vs_semantic": null
+      },
+      {
+        "id": "Q40",
+        "hybrid_differs_from_semantic": true,
+        "lexical_only_hits_in_hybrid": 2,
+        "from_lexical": 2,
+        "recall5_delta_vs_semantic": null
+      }
+    ]
+  },
+  "cold": {
+    "baseline": {
+      "id": "Q01",
+      "mode": "semantic",
+      "status": "ok",
+      "ms": 1194.30965599895,
+      "http": 200,
+      "spawn_to_response_ms": 1329.5906580024166
+    },
+    "candidate": {
+      "id": "Q01",
+      "mode": "semantic",
+      "status": "ok",
+      "ms": 2885.7231799993315,
+      "http": 200,
+      "spawn_to_response_ms": 3020.226027001627
+    }
+  },
+  "navigation_checks": {
+    "baseline": 47,
+    "candidate": 49
+  },
+  "denials": {
+    "baseline": {
+      "formats": [
+        "docx",
+        "md",
+        "pdf",
+        "txt"
+      ],
+      "after_deletion": 11,
+      "remaining_denied_after_revocation": 36
+    },
+    "candidate": {
+      "formats": [
+        "docx",
+        "md",
+        "pdf",
+        "txt"
+      ],
+      "after_deletion": 12,
+      "remaining_denied_after_revocation": 37
+    }
+  },
+  "criteria": {
+    "lexical_recall5_improves": true,
+    "lexical_mrr5_improves": true,
+    "strict_matches_retain_ordering": true,
+    "hybrid_recall5_not_decreased": false,
+    "hybrid_complete_coverage_not_decreased": false,
+    "semantic_unchanged": false,
+    "no_new_timeouts": false,
+    "security_checks_unchanged": true
+  },
+  "accepted": false
+}

@@ -1,0 +1,672 @@
+{
+  "starting_checkpoint": "3da7068",
+  "scope": "P3.3b lexical retrieval correction; development Q01–Q40 only; held-out Q41–Q80 not executed",
+  "profile": {
+    "original": "english-plain-ts_rank_cd32",
+    "candidate": "english-coverage-ts_rank_cd32",
+    "candidate_version": "2.0.0",
+    "index_config_sha": "715c629254447ff246c656a013ee027c8b0f8507d20264291754466e0fe16fd9",
+    "index_identity_unchanged": true,
+    "migration": false,
+    "reindex": false
+  },
+  "hashes": {
+    "indexing/search.py": {
+      "checkpoint": "890481b24f5d468f4108608f38071f0221734a1dda85e47f9184f12af4bdaa8a",
+      "candidate": "cc20ed97d3cff543861bdecaa609b793a9f5642b4ac2b0846673c4317e14bcdc",
+      "changed": true,
+      "frozen_equals_checkpoint": true
+    },
+    "indexing/citations.py": {
+      "checkpoint": "c7b5163833d79d26bfc12431e696373da6c887b9202213e786f133f7e767e7d3",
+      "candidate": "c7b5163833d79d26bfc12431e696373da6c887b9202213e786f133f7e767e7d3",
+      "changed": false,
+      "frozen_equals_checkpoint": true
+    },
+    "indexing/chunking.py": {
+      "checkpoint": "13be80309f4ff7df129afde04e793638aff5c06bee6e31e147834bc173fc341e",
+      "candidate": "13be80309f4ff7df129afde04e793638aff5c06bee6e31e147834bc173fc341e",
+      "changed": false,
+      "frozen_equals_checkpoint": true
+    },
+    "indexing/profile.py": {
+      "checkpoint": "cbe57a3c1fe60680183fc45f5c068a4cafe57305ed5f14cbf90d927a1ea24b76",
+      "candidate": "f5a299c6b8fdfac070de295b81cbf6ffe878433def0d98271d08ba8e27d681f6",
+      "changed": true,
+      "frozen_equals_checkpoint": true
+    },
+    "indexing/retrieval.py": {
+      "checkpoint": "0e7a4d518a357bbdc2f9ea0a139ade08601bfcc89f0664f0644ec39ba3e8d481",
+      "candidate": "7a80210c72c5045e8116f5ddb18aac0d8d78ad298c9e7e4bf67e0bcc3893b9da",
+      "changed": true,
+      "frozen_equals_checkpoint": true
+    },
+    "indexing/locators.py": {
+      "checkpoint": "7ca79e3eeaad96360ce90eadbdeb1f449bd8b4c1a62d070543406bc3396bbdda",
+      "candidate": "7ca79e3eeaad96360ce90eadbdeb1f449bd8b4c1a62d070543406bc3396bbdda",
+      "changed": false,
+      "frozen_equals_checkpoint": true
+    },
+    "indexing/service.py": {
+      "checkpoint": "2fed33da5fdaf04efb693c0ff421329fe2660a872f60f0f682cd840f4a1144e5",
+      "candidate": "2fed33da5fdaf04efb693c0ff421329fe2660a872f60f0f682cd840f4a1144e5",
+      "changed": false,
+      "frozen_equals_checkpoint": true
+    },
+    "embeddings/profile.py": {
+      "checkpoint": "4804fa8d552484061be13f3fb57e423ebd188bec5717163deb5f29c740e1801f",
+      "candidate": "4804fa8d552484061be13f3fb57e423ebd188bec5717163deb5f29c740e1801f",
+      "changed": false,
+      "frozen_equals_checkpoint": true
+    },
+    "api/indexing.py": {
+      "checkpoint": "21e651fad87a42b421416068083052f45b49c92820575585925430fa57c95f7b",
+      "candidate": "21e651fad87a42b421416068083052f45b49c92820575585925430fa57c95f7b",
+      "changed": false,
+      "frozen_equals_checkpoint": true
+    },
+    "extraction/service.py": {
+      "checkpoint": "94bb88431099a68b4d391fb17e5b7b9772fbce64b478d499f8df7f51515e0359",
+      "candidate": "94bb88431099a68b4d391fb17e5b7b9772fbce64b478d499f8df7f51515e0359",
+      "changed": false,
+      "frozen_equals_checkpoint": true
+    }
+  },
+  "runs": {
+    "baseline": {
+      "path": "evals/p3_3b/development/baseline",
+      "code": "frozen evals/p3_2_e/bench.py at clean 3da7068; freeze.validate PASS",
+      "fixture": "freshly created"
+    },
+    "candidate": {
+      "path": "evals/p3_3b/development/candidate",
+      "code": "evals/p3_3b/run.py development (frozen bench.run with candidate_validate)",
+      "fixture": "freshly created"
+    },
+    "candidate_run1_stale_statistics": {
+      "path": "evals/p3_3b/development/candidate-run1-stale-statistics",
+      "disposition": "preserved, excluded from acceptance",
+      "reason": "ran on a reused fixture after the gate suites. Autoanalyze had recorded every table as empty (reltuples 0, against -1 in a fresh fixture). Every mode, including unchanged Semantic and ingestion-independent requests, slowed about fourfold, with 8 Semantic/Hybrid deadline timeouts on Q01–Q04. The identical code was rerun once on a fresh fixture, matching the baseline."
+    }
+  },
+  "development": {
+    "supported_queries": 32,
+    "unsupported_queries": 8,
+    "quality_baseline_candidate": {
+      "lexical": {
+        "recall1": [
+          0.0312,
+          0.5
+        ],
+        "recall3": [
+          0.0312,
+          0.625
+        ],
+        "recall5": [
+          0.0312,
+          0.625
+        ],
+        "mrr5": [
+          0.0312,
+          0.6094
+        ],
+        "ndcg5": [
+          0.0312,
+          0.611
+        ],
+        "precision5": [
+          0.0063,
+          0.1625
+        ],
+        "complete5": [
+          0.0312,
+          0.625
+        ],
+        "zero": [
+          0.9688,
+          0.0
+        ]
+      },
+      "semantic": {
+        "recall1": [
+          0.4531,
+          0.4531
+        ],
+        "recall3": [
+          0.6562,
+          0.6562
+        ],
+        "recall5": [
+          0.6562,
+          0.6562
+        ],
+        "mrr5": [
+          0.5938,
+          0.5938
+        ],
+        "ndcg5": [
+          0.6121,
+          0.6121
+        ],
+        "precision5": [
+          0.1688,
+          0.1688
+        ],
+        "complete5": [
+          0.6562,
+          0.6562
+        ],
+        "zero": [
+          0.0,
+          0.0
+        ]
+      },
+      "hybrid": {
+        "recall1": [
+          0.4531,
+          0.5312
+        ],
+        "recall3": [
+          0.6562,
+          0.6562
+        ],
+        "recall5": [
+          0.6562,
+          0.6562
+        ],
+        "mrr5": [
+          0.5938,
+          0.6354
+        ],
+        "ndcg5": [
+          0.6121,
+          0.6381
+        ],
+        "precision5": [
+          0.1688,
+          0.1688
+        ],
+        "complete5": [
+          0.6562,
+          0.6562
+        ],
+        "zero": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "complete_coverage": {
+      "lexical": [
+        1,
+        20
+      ],
+      "semantic": [
+        21,
+        21
+      ],
+      "hybrid": [
+        21,
+        21
+      ]
+    },
+    "unsupported": {
+      "lexical": {
+        "zero": [
+          8,
+          0
+        ],
+        "nonempty": [
+          0,
+          8
+        ],
+        "count": [
+          0,
+          38
+        ],
+        "distractor": [
+          0,
+          5
+        ],
+        "distractor_passages": [
+          0,
+          7
+        ]
+      },
+      "semantic": {
+        "zero": [
+          0,
+          0
+        ],
+        "nonempty": [
+          8,
+          8
+        ],
+        "count": [
+          40,
+          40
+        ],
+        "distractor": [
+          7,
+          7
+        ],
+        "distractor_passages": [
+          9,
+          9
+        ]
+      },
+      "hybrid": {
+        "zero": [
+          0,
+          0
+        ],
+        "nonempty": [
+          8,
+          8
+        ],
+        "count": [
+          40,
+          40
+        ],
+        "distractor": [
+          7,
+          4
+        ],
+        "distractor_passages": [
+          9,
+          6
+        ]
+      }
+    },
+    "per_query": {
+      "lexical": {
+        "gains": [
+          "Q01",
+          "Q03",
+          "Q05",
+          "Q08",
+          "Q09",
+          "Q11",
+          "Q12",
+          "Q13",
+          "Q15",
+          "Q16",
+          "Q17",
+          "Q19",
+          "Q20",
+          "Q24",
+          "Q25",
+          "Q27",
+          "Q28",
+          "Q35",
+          "Q37"
+        ],
+        "regressions": [],
+        "identical_rankings": 0
+      },
+      "semantic": {
+        "gains": [],
+        "regressions": [],
+        "identical_rankings": 40
+      },
+      "hybrid": {
+        "gains": [
+          "Q09",
+          "Q15",
+          "Q17",
+          "Q37"
+        ],
+        "regressions": [
+          "Q31"
+        ],
+        "identical_rankings": 0
+      }
+    },
+    "strict_prefix_in_benchmark": {
+      "checked": 1,
+      "equal": 1
+    },
+    "hybrid_contribution": {
+      "queries_differing_from_semantic": 39,
+      "hits_not_in_semantic_top5": 63,
+      "of_which_in_lexical_top5": 42
+    },
+    "http_latency_ms_baseline_candidate": {
+      "lexical": {
+        "p50": [
+          86.0,
+          309.7
+        ],
+        "p95": [
+          99.1,
+          331.2
+        ],
+        "maximum": [
+          161.0,
+          343.7
+        ],
+        "failures": [
+          0,
+          0
+        ],
+        "timeouts": [
+          0,
+          0
+        ],
+        "n": [
+          80,
+          80
+        ]
+      },
+      "semantic": {
+        "p50": [
+          583.5,
+          575.5
+        ],
+        "p95": [
+          616.1,
+          605.8
+        ],
+        "maximum": [
+          654.0,
+          629.5
+        ],
+        "failures": [
+          0,
+          0
+        ],
+        "timeouts": [
+          0,
+          0
+        ],
+        "n": [
+          80,
+          80
+        ]
+      },
+      "hybrid": {
+        "p50": [
+          676.3,
+          783.1
+        ],
+        "p95": [
+          716.3,
+          852.9
+        ],
+        "maximum": [
+          730.5,
+          884.3
+        ],
+        "failures": [
+          0,
+          0
+        ],
+        "timeouts": [
+          0,
+          0
+        ],
+        "n": [
+          80,
+          80
+        ]
+      }
+    },
+    "cold_semantic_ms": [
+      1194.3,
+      1183.4
+    ],
+    "attempts_per_run": {
+      "quality": 120,
+      "timing": 240,
+      "cold": 1,
+      "failures": 0,
+      "timeouts": 0
+    }
+  },
+  "sql_equivalence_and_plans": {
+    "path": "evals/p3_3b/plans.json",
+    "fixture": "freshly created",
+    "repeats": 20,
+    "development": {
+      "queries": 40,
+      "chunks": 51,
+      "strict_prefix_scores_ties_flags_equal": 40,
+      "original": {
+        "p50_median_ms": 57.52,
+        "p95_max_ms": 73.7,
+        "seq_chunk_scans": 0,
+        "gin_scans": 0
+      },
+      "candidate": {
+        "p50_median_ms": 165.97,
+        "p95_max_ms": 204.9,
+        "seq_chunk_scans": 0,
+        "gin_scans": 0
+      }
+    },
+    "large": {
+      "queries": 5,
+      "chunks": 1133,
+      "strict_prefix_scores_ties_flags_equal": 5,
+      "per_query": {
+        "broad-single": {
+          "counts": {
+            "lexemes": 1,
+            "strict_rows": 1133,
+            "candidate_rows": 1133,
+            "chunks": 1133
+          },
+          "original_p50_p95_ms": [
+            4.9,
+            5.6
+          ],
+          "candidate_p50_p95_ms": [
+            9.2,
+            9.5
+          ],
+          "candidate_chunk_scan": [
+            [
+              "Index Scan",
+              "ix_chunks_workspace"
+            ]
+          ]
+        },
+        "broad-strict": {
+          "counts": {
+            "lexemes": 4,
+            "strict_rows": 1133,
+            "candidate_rows": 1133,
+            "chunks": 1133
+          },
+          "original_p50_p95_ms": [
+            28.3,
+            28.8
+          ],
+          "candidate_p50_p95_ms": [
+            40.3,
+            41.3
+          ],
+          "candidate_chunk_scan": [
+            [
+              "Index Scan",
+              "ix_chunks_workspace"
+            ]
+          ]
+        },
+        "broad-partial": {
+          "counts": {
+            "lexemes": 2,
+            "strict_rows": 0,
+            "candidate_rows": 1133,
+            "chunks": 1133
+          },
+          "original_p50_p95_ms": [
+            2.0,
+            2.2
+          ],
+          "candidate_p50_p95_ms": [
+            12.6,
+            13.3
+          ],
+          "candidate_chunk_scan": [
+            [
+              "Index Scan",
+              "ix_chunks_workspace"
+            ]
+          ]
+        },
+        "broad-longest": {
+          "counts": {
+            "lexemes": 32,
+            "strict_rows": 0,
+            "candidate_rows": 1133,
+            "chunks": 1133
+          },
+          "original_p50_p95_ms": [
+            2.2,
+            2.6
+          ],
+          "candidate_p50_p95_ms": [
+            135.2,
+            143.3
+          ],
+          "candidate_chunk_scan": [
+            [
+              "Index Scan",
+              "ix_chunks_workspace"
+            ]
+          ]
+        },
+        "absent": {
+          "counts": {
+            "lexemes": 1,
+            "strict_rows": 0,
+            "candidate_rows": 0,
+            "chunks": 1133
+          },
+          "original_p50_p95_ms": [
+            2.3,
+            3.6
+          ],
+          "candidate_p50_p95_ms": [
+            2.0,
+            2.0
+          ],
+          "candidate_chunk_scan": [
+            [
+              "Index Scan",
+              "ix_chunks_workspace"
+            ]
+          ]
+        }
+      }
+    },
+    "note": "The planner chose the ix_chunks_workspace B-tree for both SQL versions in every case. No sequential chunk scan and no GIN scan was selected. Every broad case matched the whole workspace."
+  },
+  "acceptance": {
+    "criteria": {
+      "lexical_recall5_improves": true,
+      "lexical_mrr5_improves": true,
+      "strict_matches_retain_ordering": true,
+      "hybrid_recall5_not_decreased": true,
+      "hybrid_complete_coverage_not_decreased": true,
+      "semantic_unchanged": true,
+      "no_new_timeouts": true,
+      "security_checks_unchanged": true
+    },
+    "accepted": true
+  },
+  "checks": [
+    {
+      "command": ".venv/bin/ruff check . ; .venv/bin/ruff format --check . ; .venv/bin/mypy",
+      "result": "pass (205 source files)"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -m 'not integration'",
+      "passed": 171,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "EVIDOC_RUN_INDEX_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 .venv/bin/python -m pytest backend/tests/indexing/test_lexical_coverage.py",
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "note": "new real-PostgreSQL cases with the integration marker only, outside the 67-case reviewed gate"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_index_integration.py",
+      "passed": 67,
+      "failed": 0,
+      "skipped": 0,
+      "note": "includes the broad near-limit search regression; no existing test or gate changed"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_embedding_integration.py retrieval",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/check_embedding_integration.py retrieval-model",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": ".venv/bin/python -m pytest evals/p3_2_e/test_metrics.py evals/p3_2_e/test_heldout.py",
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": ".venv/bin/python evals/p3_3b/run.py validate",
+      "result": "pass: every frozen non-backend file matches; each frozen backend hash equals its 3da7068 bytes"
+    },
+    {
+      "command": ".venv/bin/python evals/p3_2_e/freeze.py ; .venv/bin/python evals/p3_2_e/freeze_v2.py",
+      "result": "FAIL (expected)",
+      "note": "unchanged frozen validators pin the v1 backend hashes and lexical profile; they pass at 3da7068"
+    },
+    {
+      "command": ".venv/bin/python scripts/evaluate_lexical.py --compare-baseline --output <scratch>",
+      "result": "FAIL (expected): Frozen corpus changed rank, score, identity or provenance",
+      "note": "historical full-row equivalence of P2.3a lexical rows across 0009. v2 adds strict and matched columns and appends partial rows. Script unchanged; only exposed P2.3a cases ran."
+    }
+  ],
+  "not_run": [
+    "frontend unit tests and Chrome journeys (no frontend change)",
+    "full opt-in backend suite beyond the listed gates",
+    "remote CI",
+    "held-out Q41–Q80"
+  ],
+  "main_database": {
+    "revision_before": "0008_embedding_worker",
+    "revision_after": "0008_embedding_worker",
+    "tables": 15,
+    "row_counts": {
+      "evidoc.chunks": 0,
+      "evidoc.document_operations": 2,
+      "evidoc.document_versions": 1,
+      "evidoc.documents": 1,
+      "evidoc.embedding_jobs": 0,
+      "evidoc.embedding_vectors": 0,
+      "evidoc.embedding_worker_health": 0,
+      "evidoc.index_runs": 0,
+      "evidoc.ingestion_runs": 1,
+      "evidoc.memberships": 1,
+      "evidoc.source_spans": 1,
+      "evidoc.workspaces": 1,
+      "identity.auth_sessions": 2,
+      "identity.preauth_sessions": 0,
+      "identity.users": 1
+    },
+    "ordered_row_text_sha256_identical": true,
+    "method": "read-only transaction as the local postgres administrator. For each table: row count, and SHA-256 of row text joined by newlines after ordering by row text. Covers all 15 evidoc and identity tables, a superset of the 11 previously reported. Digests are omitted because they derive from private data."
+  },
+  "fixture": {
+    "final_drop": "PASS",
+    "evidoc_test_databases_remaining": 0,
+    "worker_processes_remaining": 0
+  }
+}
