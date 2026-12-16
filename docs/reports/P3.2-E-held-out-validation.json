@@ -1,0 +1,117 @@
+{
+  "starting_checkpoint": "b1c38ee",
+  "scope": "P3.2-E held-out evaluation Q41–80, CR-01 v2, single exposure",
+  "manifest": "evals/p3_2_e/freeze-v2.json",
+  "manifest_sha256": "2ff8c73c930523b9ca1cbceccc9ddabec4a40461c5a575a01e6005d3411beb84",
+  "q68_accepted_only": {
+    "document": "spool-a",
+    "start": 3415,
+    "end": 3524
+  },
+  "selection": {
+    "questions": 40,
+    "documents": 15,
+    "production_chunks": 44,
+    "supported": 32,
+    "unsupported": 8
+  },
+  "fixture_revision": "0010_semantic_visibility",
+  "main_revision": "0008_embedding_worker",
+  "main_snapshot_tables": 11,
+  "main_snapshot_identical": true,
+  "recorded_fixture_removed": true,
+  "worker_processes_remaining": 0,
+  "attempts": {
+    "quality": {
+      "intents": 120,
+      "results": 120,
+      "ok": 120,
+      "failures": 0,
+      "timeouts": 0
+    },
+    "timing": {
+      "intents": 240,
+      "results": 240,
+      "ok": 240,
+      "failures": 0,
+      "timeouts": 0
+    },
+    "cold": {
+      "rows": 1,
+      "ok": 1
+    }
+  },
+  "reruns_or_replacements": 0,
+  "offline_tests": {
+    "file": "evals/p3_2_e/test_heldout.py + test_metrics.py",
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "note": "14 new synthetic-fixture tests and 18 existing metric tests; no database or inference"
+  },
+  "checks": [
+    {
+      "command": ".venv/bin/python evals/p3_2_e/heldout.py gate",
+      "result": "pass before exposure"
+    },
+    {
+      "command": ".venv/bin/python evals/p3_2_e/freeze_v2.py",
+      "result": "v1 and v2 validate after run"
+    },
+    {
+      "command": ".venv/bin/python evals/p3_2_e/check_results.py",
+      "result": "development results unchanged"
+    },
+    {
+      "command": ".venv/bin/ruff check evals/p3_2_e && .venv/bin/ruff format --check evals/p3_2_e",
+      "result": "pass"
+    },
+    {
+      "command": "MYPYPATH=backend/src:backend/tests:scripts .venv/bin/mypy evals/p3_2_e/*.py",
+      "result": "pass, 10 files"
+    },
+    {
+      "command": "report_heldout.py replay on copied journals",
+      "result": "all JSON, Markdown and 8 SVG outputs byte-identical"
+    }
+  ],
+  "not_run": [
+    "backend/frontend/Chrome regression suites (no application code changed)",
+    "integration gates",
+    "remote CI"
+  ],
+  "runner_sha256": {
+    "heldout.py": "71e21fb8787dd1fd57db09cc85eb2ee2562cfe2e47de373ae7a73bd90ae3c39a",
+    "report_heldout.py": "0f19416556cf33606203c7106656a2cb201d09d00d1373ea88abb2388147cb9c",
+    "test_heldout.py": "d2b4de0bd04bae03d3d1b5dc0f4608ba16e4394dd02f7625d7293b0a3ececfd7"
+  },
+  "result_sha256": {
+    "held-out-v2/EXPOSED": "2b7b7a86629b7288f6562664e04e7998cb43b6603141bcb957d0226868ef0ad1",
+    "held-out-v2/charts/category.svg": "c7f3061099c31002d0dd0006dfbd5c788f0cf35e05753f8164bc71432404148b",
+    "held-out-v2/charts/comparison.svg": "934fd965602bcf97e15c6216661d69a7f1e1678d9d8a7d3789023b145ac09494",
+    "held-out-v2/charts/coverage.svg": "c8dd6853af1907fc8588f3f629cd8e80e504756fb82c111ba6a998ff71f6eac8",
+    "held-out-v2/charts/development-vs-held-out.svg": "f7077269c0d713db513182fff6731f894be4d78497a7a2d35429f3fc59a0f433",
+    "held-out-v2/charts/direction.svg": "14aeb38ffee4d31d86ecf718cb1d88677b4a2bc1a6d2cd59890f101d0f84fde8",
+    "held-out-v2/charts/language.svg": "f612d2661b8647563dc5ef9e5b946f885af74de21f3a87571a95c5fdb722dd2c",
+    "held-out-v2/charts/latency.svg": "f018e43e140770dd82dbfcaa66503c3184d784bb13cf6b4daf80774db271df97",
+    "held-out-v2/charts/recall.svg": "062e9f19458584fdf9c2a5efcd4d6e7a722b18558fbadf903548214ea81adbed",
+    "held-out-v2/cold.json": "def15c55d9c1ffbc75c96bf43db91cf80997d5e70c50e8c62505d57267d64498",
+    "held-out-v2/comparison.json": "023cd3a4266a39fc641e6dd7ec609b796f3e63bb6c099d7504d2a2cb0f05a114",
+    "held-out-v2/denials.json": "b7d681c252d2ed703455ee35d20247a7e918eae0cf7c239b33c4cbcd42fc30bb",
+    "held-out-v2/equality.json": "7a12bdc9827b3a2b916b4ce4cfcff282d665941e55c295e1efebe48333877d7c",
+    "held-out-v2/exposure.json": "4c1ca71d4d326597038cdb8e5d854f4dd01df4f53fa120256bab371415a53865",
+    "held-out-v2/latency.json": "f02a633c8fa56f4ad0110da3a581b328ebe6ba670a9161364f61cea7132b7972",
+    "held-out-v2/memory.json": "2a1f71895e0e643d355b416eb2505b70b5d8d8c770098bbfff5c7191def94283",
+    "held-out-v2/navigation.json": "24836670883e397437c52513bcb9a816592562b89f73a96e0bc1b7bfb92e1f5e",
+    "held-out-v2/paired.json": "05e4089d610281e06df06fd3ffb5a703d7183db57f63a1c8133b35cfd2c5045c",
+    "held-out-v2/per-question.md": "49f38fd9723039be5b13dcbbab3288881b289044f875f1ec4f6e1c20e786e5f8",
+    "held-out-v2/preparation.json": "f48d3a30bf45af456e2db09655ab6382f333e2a80cbdbb62137939124ff1894e",
+    "held-out-v2/quality-intents.jsonl": "ac095e79bd8aa8bb6585df6bfcf65b1a409005db77b30f186d17fc5c2181622b",
+    "held-out-v2/quality.jsonl": "dae31339e752b312cff1dcdb95228828cbe97b75ca6286c76a5de34eafb26eee",
+    "held-out-v2/scored.json": "ce57ba2680ceca08551a6ef3b68de94ffcb5b0f77acbee25bca4f056c5cd84db",
+    "held-out-v2/strata.md": "fb544f45ec8e828d3dbcd69f3b48b943cd5a2593fbe9405c3231a5e6c2b4e41a",
+    "held-out-v2/summary.json": "35880e1016fa98602a0f26d63f60263794685778793ff6c597380e80c55876b4",
+    "held-out-v2/timing-intents.jsonl": "603aa82b854ffd0e4fccd146918f287b93351b713f5a0859b8b2229fb86b7e91",
+    "held-out-v2/timing.jsonl": "5eb7ccc8b0a5125c43739c3da77399ef4529648466947a5e238502a0e9fd06ff"
+  }
+}

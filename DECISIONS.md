@@ -1,5 +1,9 @@
 # Engineering decisions
 
+## P3.2-E — held-out result is final and not tuned against (2026-12-16)
+
+The single held-out run on CR-01 v2 is the reported result. Q41–80 are now exposed and must not be treated as unseen again. A repeat would be a replication only. The held-out run confirms the development pattern: dense retrieval is complete for same-language questions and weaker across languages, and Hybrid adds no measurable ranking value while natural questions rarely match Lexical. Keep Semantic for discovery and Lexical as the standalone default. Any change to cross-language retrieval or fusion requires new authorization and a fresh evaluation set. [Evidence](docs/reports/P3.2-E-held-out-report.md)
+
 ## P3.2-E — independent retrieval evaluation protocol (2026-12-16)
 
 Independent review accepted P3.1-E for local development. Preserve V1 search, evidence discovery and source comparison. Evaluate the existing three methods with no threshold, model, policy or ranking change. The new collection separates ten families, with development and held-out halves isolated by source, entity and question. Grade full source intervals, credit alternatives once, and measure multi-group completeness separately from mean recall. Use paired family resampling. Review must precede any held-out execution.

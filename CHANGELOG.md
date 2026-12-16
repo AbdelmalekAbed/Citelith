@@ -1,5 +1,11 @@
 # Changelog
 
+## P3.2-E — final held-out evaluation (2026-12-16)
+
+- Add a separate held-out runner (`heldout.py`) that reuses the frozen benchmark helpers. It adds v2 manifest pinning, Q68 and selection gates, and exclusive fsynced intent and result journals.
+- Add an offline reporter with development comparison, direction slices, ranking-equality analysis, per-question outcomes and eight SVGs, plus 14 synthetic-fixture tests.
+- Record the single held-out run (120 quality requests, all successful) and its [report](docs/reports/P3.2-E-held-out-report.md). Frozen v1/v2 files, development results, application code and the main database are unchanged.
+
 ## P3.2-E — development retrieval evaluation (2026-12-16)
 
 - Freeze 30 fictional documents and 80 bilingual questions, validate production provenance and provide a standalone [annotation review](evals/p3_2_e/annotation-review.md).

@@ -2,7 +2,7 @@
 
 [Self-contained annotation review](annotation-review.md) · [Protocol and formulas](methodology.md) · [Freeze manifest](freeze.json) · [Development strata](development/strata.md) · [Engineering report](../../docs/reports/P3.2-E-retrieval-evaluation-report.md)
 
-**Only development retrieval is authorized.** To review, upload annotation-review.md alone. It contains every question, rationale, gold alternative, named distractor, locator and complete extracted source text. Use freeze.json for its digest. For exact offsets use the fenced text without the Markdown separator newline. The four JSON files questions, annotations, partitions and canonical provide the same material for programmatic inspection. The source originals are under sources. The approved checkpoint and all older exposed data are separate.
+**Held-out Q41–80 were evaluated once on CR-01 v2 (2026-12-16); see [held-out-v2](held-out-v2/) and the [held-out report](../../docs/reports/P3.2-E-held-out-report.md). Do not rerun `heldout.py`: those questions are exposed.** Development retrieval results remain below. To review, upload annotation-review.md alone. It contains every question, rationale, gold alternative, named distractor, locator and complete extracted source text. Use freeze.json for its digest. For exact offsets use the fenced text without the Markdown separator newline. The four JSON files questions, annotations, partitions and canonical provide the same material for programmatic inspection. The source originals are under sources. The approved checkpoint and all older exposed data are separate.
 
 ## Offline verification
 

@@ -1,5 +1,13 @@
 # Evidoc project state
 
+## P3.2-E — final held-out evaluation, awaiting independent review (2026-12-16)
+
+Independent review passed CR-01 at `b1c38ee` and authorized one held-out run on the v2 freeze (SHA-256 `2ff8c73c…1beb84`). Q41–80 were searched once: 120 quality, 240 timing and 1 cold request, all successful, with no reruns. Semantic and Hybrid returned identical rankings on 40/40 questions. Both recovered every group for 26/32 supported questions (Recall@5 .812, 95% CI .710–.914). Lexical did so for 2/32. Same-language questions were complete on 18/18, cross-language on 8/14. All six misses were cross-language. Lexical returned results on only 2/40 questions, so fusion was effectively untested. No product configuration changed. The disposable fixture was removed, and main stays at `0008_embedding_worker` with an identical before/after snapshot.
+
+[Held-out report](docs/reports/P3.2-E-held-out-report.md) · [Results](evals/p3_2_e/held-out-v2/) · [Validation](docs/reports/P3.2-E-held-out-validation.json)
+
+Stop here. No optimization, P4, main migration, deployment or push is authorized.
+
 ## P3.2-E — development benchmark, pending independent annotation review (2026-12-16)
 
 P3.1-E is independently approved for local development. The V1 benchmark has 30 source originals, 94 production chunks and 80 questions. Only Q01–40 were searched. Semantic and Hybrid each recovered every group for 21/32 supported development queries, including 17/17 same-language but only 4/15 cross-language cases. Lexical returned one nonempty list in 40 requests. These are development results only. No product configuration changed.
