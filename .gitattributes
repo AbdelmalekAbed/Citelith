@@ -9,3 +9,9 @@ evals/p2_3a/corpus/*.md whitespace=-blank-at-eol
 evals/p2_3b_2/** -text
 evals/p2_3b_2/comparative/corpus/*.pdf binary
 evals/p2_3b_2/comparative/corpus/*.docx binary
+
+# P3.2-E freezes exact fixture bytes, including CRLF text and PDF streams.
+evals/p3_2_e/** -text
+evals/p3_2_e/sources/*.txt whitespace=cr-at-eol
+evals/p3_2_e/sources/*.pdf binary
+evals/p3_2_e/sources/*.docx binary

@@ -1,0 +1,58 @@
+Jonc / Location de décors / carnet de tournée
+Le dépôt Jonc livre les panneaux de scène debout. Les rideaux voyagent dans des housses grises, jamais avec les pieds de projecteurs. Pour retirer une toile peinte, présenter le bon rose au quai des artistes. Une copie numérique convient pour les accessoires. Le service de tournée compte les sorties de matériel par salle et par mois civil. Les répétitions sur place sont exclues.
+Mémo du chauffeur. Le camion court ne tourne pas dans la cour du théâtre d’été. Il faut avancer jusqu’à la fontaine, décharger sur les dalles puis emprunter le passage couvert. La mairie a prêté une plate-forme sur roulettes pour cette traversée. Le soir de la générale, les artistes occupent le passage à partir de la pause.
+Salles fixes
+Salle / élément loué — janvier à décembre
+Bambou / voile de fond
+jan 40  ;  fév 43  ;  mar 37  ;  avr 39  ;  mai 36  ;  jun 48  ;  jul 56  ;  aoû 41  ;  sep 63  ;  oct 56  ;  nov 42  ;  déc 46
+Sureau / rampe basse
+jan 49  ;  fév 51  ;  mar 45  ;  avr 48  ;  mai 38  ;  jun 61  ;  jul 48  ;  aoû 64  ;  sep 43  ;  oct 66  ;  nov 46  ;  déc 52
+Fusain / petits cubes
+jan 41  ;  fév 42  ;  mar 45  ;  avr 63  ;  mai 55  ;  jun 34  ;  jul 39  ;  aoû 49  ;  sep 63  ;  oct 62  ;  nov 41  ;  déc 49
+Tilleul / estrade
+jan 50  ;  fév 50  ;  mar 63  ;  avr 54  ;  mai 41  ;  jun 56  ;  jul 39  ;  aoû 64  ;  sep 39  ;  oct 58  ;  nov 37  ;  déc 45
+Santal / loge mobile
+jan 32  ;  fév 37  ;  mar 42  ;  avr 37  ;  mai 35  ;  jun 30  ;  jul 42  ;  aoû 32  ;  sep 37  ;  oct 53  ;  nov 45  ;  déc 28
+Ronce / miroirs
+jan 31  ;  fév 35  ;  mar 34  ;  avr 39  ;  mai 48  ;  jun 46  ;  jul 43  ;  aoû 48  ;  sep 31  ;  oct 37  ;  nov 36  ;  déc 40
+Osier / horizon bleu
+jan 41  ;  fév 29  ;  mar 35  ;  avr 38  ;  mai 20  ;  jun 37  ;  jul 36  ;  aoû 21  ;  sep 35  ;  oct 45  ;  nov 27  ;  déc 29
+Banian / draps noirs
+jan 52  ;  fév 52  ;  mar 36  ;  avr 53  ;  mai 31  ;  jun 48  ;  jul 36  ;  aoû 56  ;  sep 49  ;  oct 51  ;  nov 49  ;  déc 48
+Saule / rideau double
+jan 27  ;  fév 28  ;  mar 36  ;  avr 52  ;  mai 52  ;  jun 46  ;  jul 34  ;  aoû 23  ;  sep 51  ;  oct 30  ;  nov 23  ;  déc 31
+Myrte / fenêtres
+jan 63  ;  fév 37  ;  mar 45  ;  avr 58  ;  mai 53  ;  jun 56  ;  jul 55  ;  aoû 64  ;  sep 37  ;  oct 50  ;  nov 47  ;  déc 46
+Lin / fausse pierre
+jan 44  ;  fév 39  ;  mar 41  ;  avr 50  ;  mai 65  ;  jun 51  ;  jul 58  ;  aoû 42  ;  sep 54  ;  oct 35  ;  nov 58  ;  déc 45
+Hêtre / cheminée
+jan 48  ;  fév 35  ;  mar 38  ;  avr 38  ;  mai 38  ;  jun 37  ;  jul 42  ;  aoû 34  ;  sep 54  ;  oct 58  ;  nov 53  ;  déc 41
+Incident en tournée. Si une couture lâche pendant le montage, poser une pince de scène et appeler la costumerie. La colle laisse une trace sous les lumières rasantes. Un raccord provisoire doit être signalé sur la fiche de retour. Photographier la toile encore tendue pour montrer le sens du défaut.
+Scènes itinérantes
+Salle / élément loué — janvier à décembre
+Orme / portes
+jan 56  ;  fév 38  ;  mar 65  ;  avr 44  ;  mai 61  ;  jun 46  ;  jul 49  ;  aoû 55  ;  sep 63  ;  oct 58  ;  nov 47  ;  déc 50
+Genêt / balustrade
+jan 33  ;  fév 28  ;  mar 22  ;  avr 15  ;  mai 39  ;  jun 29  ;  jul 24  ;  aoû 15  ;  sep 45  ;  oct 32  ;  nov 36  ;  déc 22
+Cèdre / forêt
+jan 49  ;  fév 59  ;  mar 54  ;  avr 45  ;  mai 44  ;  jun 49  ;  jul 60  ;  aoû 61  ;  sep 72  ;  oct 42  ;  nov 50  ;  déc 64
+Aulne / colonne pliante
+jan 76  ;  fév 66  ;  mar 53  ;  avr 71  ;  mai 73  ;  jun 51  ;  jul 57  ;  aoû 54  ;  sep 76  ;  oct 51  ;  nov 55  ;  déc 60
+Frêne / horloge murale
+jan 60  ;  fév 64  ;  mar 74  ;  avr 73  ;  mai 63  ;  jun 58  ;  jul 70  ;  aoû 73  ;  sep 51  ;  oct 75  ;  nov 63  ;  déc 71
+Chêne / bancs
+jan 57  ;  fév 39  ;  mar 59  ;  avr 40  ;  mai 57  ;  jun 33  ;  jul 35  ;  aoû 33  ;  sep 49  ;  oct 32  ;  nov 55  ;  déc 37
+Érable / arche bois
+jan 28  ;  fév 32  ;  mar 51  ;  avr 49  ;  mai 52  ;  jun 28  ;  jul 41  ;  aoû 55  ;  sep 55  ;  oct 52  ;  nov 51  ;  déc 49
+Sapin / galets
+jan 59  ;  fév 58  ;  mar 66  ;  avr 62  ;  mai 62  ;  jun 71  ;  jul 66  ;  aoû 56  ;  sep 62  ;  oct 56  ;  nov 66  ;  déc 62
+Troène / rosaces
+jan 73  ;  fév 77  ;  mar 58  ;  avr 69  ;  mai 53  ;  jun 81  ;  jul 54  ;  aoû 71  ;  sep 80  ;  oct 69  ;  nov 81  ;  déc 65
+If / totem tissu
+jan 69  ;  fév 46  ;  mar 46  ;  avr 74  ;  mai 56  ;  jun 74  ;  jul 66  ;  aoû 74  ;  sep 58  ;  oct 66  ;  nov 60  ;  déc 56
+Houx / filets
+jan 60  ;  fév 34  ;  mar 40  ;  avr 55  ;  mai 39  ;  jun 33  ;  jul 43  ;  aoû 49  ;  sep 49  ;  oct 35  ;  nov 40  ;  déc 48
+Noyer / feuillages
+jan 34  ;  fév 55  ;  mar 34  ;  avr 35  ;  mai 48  ;  jun 43  ;  jul 42  ;  aoû 34  ;  sep 46  ;  oct 35  ;  nov 40  ;  déc 55
+On a retrouvé dans une housse de fond de scène trois accessoires de la dernière création. Les éléments de petite taille doivent être regroupés dans une malle portant le nom du spectacle. La feuille de chargement comporte une colonne réservée aux malles. Une copie est conservée dans la cabine du camion.
+Après le démontage, déposer les pinces dans le casier des machinistes. Les housses humides sèchent sur la galerie nord. Le lendemain, transmettre le relevé de pliage au bureau des tournées. La tournée ne se termine que lorsque le régisseur a rendu le jeu de plans. Les plans anciens sont conservés pour les reprises.

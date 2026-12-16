@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## P3.2-E — independent retrieval evaluation protocol (2026-12-16)
+
+Independent review accepted P3.1-E for local development. Preserve V1 search, evidence discovery and source comparison. Evaluate the existing three methods with no threshold, model, policy or ranking change. The new collection separates ten families, with development and held-out halves isolated by source, entity and question. Grade full source intervals, credit alternatives once, and measure multi-group completeness separately from mean recall. Use paired family resampling. Review must precede any held-out execution.
+
+The development run supplies no evidence of incremental ranking value from fusion. Retain Semantic for discovery and Lexical as the standalone default. Treat weak cross-language retrieval and low natural-question lexical coverage as open findings. No general multilingual reliability, answerability or generation claim follows. [Evidence](docs/reports/P3.2-E-retrieval-evaluation-report.md)
+
 ## P3.1-E — V1 is evidence discovery (2026-12-16)
 
 The owner accepted closure of P3.1-R2 and revised V1 to secure semantic document search and evidence discovery. This supersedes the Phase 0 generated QA and conversation scope for V1. The original P3.1, R and R2 gates remain blocked. Keep Qwen3-4B, earlier generators, verifier and frozen evaluations offline. A V2 answer product requires separate authorization and a new acceptance decision.

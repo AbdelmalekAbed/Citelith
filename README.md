@@ -4,6 +4,8 @@
 
 Evidence-first document intelligence. Internal working name; public branding and licensing remain undecided.
 
+**P3.2-E development benchmark.** [Methods and review package](evals/p3_2_e/README.md) · [Development findings](docs/reports/P3.2-E-retrieval-evaluation-report.md). The benchmark documents cross-language retrieval failures. Held-out execution awaits independent annotation review and authorization.
+
 **P2.3b.2 local passage retrieval.** The workspace offers Lexical, Semantic and Hybrid search with exact source previews and indexing coverage. Lexical is the default. The [approved v2 comparison](docs/reports/P2.3b.2-final-evaluation-report.md) is complete. [Search contract](docs/retrieval.md) · [Comparative evidence](evals/p2_3b_2/comparative/README.md)
 
 **P2.3b.1 durable local embeddings.** After indexing a document, an Owner or Admin can queue embedding generation, track real progress and cancel work. A separately started CPU worker publishes complete vectors tied to their original passages. [Worker setup and operation](docs/embedding-worker.md) · [Implementation report](docs/reports/P2.3b.1-durable-worker-report.md)

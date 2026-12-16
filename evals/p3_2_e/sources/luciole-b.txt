@@ -1,0 +1,29 @@
+Somme des réponses correctes sur les douze séances. Les lignes ne sont pas des pourcentages.
+Boussole   hall principal   513
+Grille   sortie   650
+Triangle   ascenseur   791
+Escalier   passage bas   429
+Flèche   quai   755
+Cabine   appel   539
+Vélo   garage   728
+Couloir   navette   830
+Train   express   359
+Carré   taxi   578
+Losange   tramway   670
+Voiture   parking   495
+Goutte   point eau   778
+Tasse   buffet   414
+Fauteuil   attente   755
+Loupe   objets trouvés   321
+Livre   kiosque   807
+Lune   repos   322
+Panier   consigne   707
+Nuage   abri   741
+Enveloppe   courrier   328
+Fourchette   restaurant   328
+Étoile   accueil   759
+Cercle   point de rencontre   464
+Luciole / commande de juin
+Le cadre intérieur mesure 720 mm de large. Le cadre extérieur mesure 760 mm de large. La peinture de fond est livrée par seaux.
+La pose de la série azur commence le 12 octobre. Pour les panneaux mats choisir le film LU-8M. Le film LU-8N est brillant. Avant application, laisser les plaques une journée dans le local technique pour les mettre à température. Prévoir un rouleau supplémentaire pour les échantillons de contrôle.
+Pour le prochain essai, remplacer le carton blanc par une plaque de verre dépoli. Conserver la hauteur des caractères et les espacements du premier tirage. L’équipe du matin préparera le parcours dans l’ordre inverse pour distinguer les erreurs de lecture des hésitations liées à la découverte du hall.

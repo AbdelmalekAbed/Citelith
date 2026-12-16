@@ -1,0 +1,2914 @@
+{
+  "Q01": {
+    "groups": [
+      [
+        {
+          "document": "vellum-a",
+          "start": 5215,
+          "end": 5265,
+          "text": "File the signed practice log in the cedar cabinet.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 93,
+              "start": 5197,
+              "end": 5484,
+              "original_line_byte_start": 5209,
+              "original_line_byte_end": 5496,
+              "intersection_start": 5215,
+              "intersection_end": 5265
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The filing instruction names the cabinet."
+  },
+  "Q02": {
+    "groups": [
+      [
+        {
+          "document": "vellum-a",
+          "start": 2724,
+          "end": 2790,
+          "text": "For a warped cover, lay the boards between dry blotters overnight.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 48,
+              "start": 2684,
+              "end": 3019,
+              "original_line_byte_start": 2694,
+              "original_line_byte_end": 3029,
+              "intersection_start": 2724,
+              "intersection_end": 2790
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The blotter treatment addresses warping."
+  },
+  "Q03": {
+    "groups": [
+      [
+        {
+          "document": "vellum-b",
+          "start": 221,
+          "end": 275,
+          "text": "For replacement folding guides use stock code VG-204B.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 3,
+              "start": 221,
+              "end": 462,
+              "original_line_byte_start": 221,
+              "original_line_byte_end": 463,
+              "intersection_start": 221,
+              "intersection_end": 275
+            }
+          ],
+          "grade": 3
+        },
+        {
+          "document": "vellum-c",
+          "start": 208,
+          "end": 257,
+          "text": "Replacement folding guides are listed as\nVG-204B.",
+          "locations": [
+            {
+              "end": 257,
+              "kind": "page",
+              "page": 1,
+              "start": 0,
+              "intersection_start": 208,
+              "intersection_end": 257
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Both versions identify the guide rather than the mat."
+  },
+  "Q04": {
+    "groups": [
+      [
+        {
+          "document": "vellum-b",
+          "start": 1108,
+          "end": 1131,
+          "text": "Swift   polishing   409",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 26,
+              "start": 1108,
+              "end": 1132,
+              "original_line_byte_start": 1131,
+              "original_line_byte_end": 1156,
+              "intersection_start": 1108,
+              "intersection_end": 1131
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Annual total on the named bench line."
+  },
+  "Q05": {
+    "groups": [
+      [
+        {
+          "document": "vellum-a",
+          "start": 199,
+          "end": 241,
+          "text": "Only the folding room issues linen thread.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 3,
+              "start": 62,
+              "end": 448,
+              "original_line_byte_start": 64,
+              "original_line_byte_end": 453,
+              "intersection_start": 199,
+              "intersection_end": 241
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "vellum-a",
+          "start": 2833,
+          "end": 2913,
+          "text": "To qualify for the brass stamp, bring two sewn notebooks to the finishing tutor.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 48,
+              "start": 2684,
+              "end": 3019,
+              "original_line_byte_start": 2694,
+              "original_line_byte_end": 3029,
+              "intersection_start": 2833,
+              "intersection_end": 2913
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Supply point and qualifying work are separate rules."
+  },
+  "Q06": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "vellum-b",
+        "start": 353,
+        "end": 410,
+        "text": "The course office accepts expense claims through 19 June.",
+        "locations": [
+          {
+            "kind": "line",
+            "number": 3,
+            "start": 221,
+            "end": 462,
+            "original_line_byte_start": 221,
+            "original_line_byte_end": 463,
+            "intersection_start": 353,
+            "intersection_end": 410
+          }
+        ],
+        "grade": 1
+      },
+      {
+        "document": "vellum-b",
+        "start": 38,
+        "end": 91,
+        "text": "The student lending shelf closes at 16:15 on Fridays.",
+        "locations": [
+          {
+            "kind": "line",
+            "number": 2,
+            "start": 38,
+            "end": 221,
+            "original_line_byte_start": 38,
+            "original_line_byte_end": 221,
+            "intersection_start": 38,
+            "intersection_end": 91
+          }
+        ],
+        "grade": 1
+      },
+      {
+        "document": "vellum-c",
+        "start": 38,
+        "end": 91,
+        "text": "The student lending shelf closes at 17:15 on Fridays.",
+        "locations": [
+          {
+            "end": 257,
+            "kind": "page",
+            "page": 1,
+            "start": 0,
+            "intersection_start": 38,
+            "intersection_end": 91
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "A claim deadline and changing shelf hours give no loan return date."
+  },
+  "Q07": {
+    "groups": [
+      [
+        {
+          "document": "vellum-a",
+          "start": 5215,
+          "end": 5310,
+          "text": "File the signed practice log in the cedar cabinet. The cabinet key stays with the night porter.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 93,
+              "start": 5197,
+              "end": 5484,
+              "original_line_byte_start": 5209,
+              "original_line_byte_end": 5496,
+              "intersection_start": 5215,
+              "intersection_end": 5310
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The porter is assigned custody immediately after the cabinet instruction."
+  },
+  "Q08": {
+    "groups": [
+      [
+        {
+          "document": "vellum-b",
+          "start": 38,
+          "end": 91,
+          "text": "The student lending shelf closes at 16:15 on Fridays.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 2,
+              "start": 38,
+              "end": 221,
+              "original_line_byte_start": 38,
+              "original_line_byte_end": 221,
+              "intersection_start": 38,
+              "intersection_end": 91
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "vellum-c",
+          "start": 38,
+          "end": 91,
+          "text": "The student lending shelf closes at 17:15 on Fridays.",
+          "locations": [
+            {
+              "end": 257,
+              "kind": "page",
+              "page": 1,
+              "start": 0,
+              "intersection_start": 38,
+              "intersection_end": 91
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "conflicting",
+    "rationale": "Both posted hours are needed, one from each edition."
+  },
+  "Q09": {
+    "groups": [
+      [
+        {
+          "document": "jonc-a",
+          "start": 4995,
+          "end": 5065,
+          "text": "Après le démontage, déposer les pinces dans le casier des machinistes.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 58,
+              "start": 4995,
+              "end": 5311,
+              "original_line_byte_start": 5172,
+              "original_line_byte_end": 5497,
+              "intersection_start": 4995,
+              "intersection_end": 5065
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The return step specifies a locker."
+  },
+  "Q10": {
+    "groups": [
+      [
+        {
+          "document": "jonc-a",
+          "start": 2605,
+          "end": 2696,
+          "text": "Si une couture lâche pendant le montage, poser une pince de scène et appeler la costumerie.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 30,
+              "start": 2584,
+              "end": 2884,
+              "original_line_byte_start": 2675,
+              "original_line_byte_end": 2983,
+              "intersection_start": 2605,
+              "intersection_end": 2696
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Temporary mechanical repair during setup."
+  },
+  "Q11": {
+    "groups": [
+      [
+        {
+          "document": "jonc-b",
+          "start": 382,
+          "end": 421,
+          "text": "Le modèle JC-19 est réservé au parquet.",
+          "locations": [
+            {
+              "end": 485,
+              "kind": "paragraph",
+              "block": 4,
+              "start": 345,
+              "paragraph": 4,
+              "intersection_start": 382,
+              "intersection_end": 421
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Parquet is specific to this model."
+  },
+  "Q12": {
+    "groups": [
+      [
+        {
+          "document": "jonc-b",
+          "start": 219,
+          "end": 266,
+          "text": "Le transport de nuit coûte 68 euros par trajet.",
+          "locations": [
+            {
+              "end": 345,
+              "kind": "paragraph",
+              "block": 3,
+              "start": 168,
+              "paragraph": 3,
+              "intersection_start": 219,
+              "intersection_end": 266
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Night rate is distinct from either morning rate."
+  },
+  "Q13": {
+    "groups": [
+      [
+        {
+          "document": "jonc-a",
+          "start": 180,
+          "end": 254,
+          "text": "Pour retirer une toile peinte, présenter le bon rose au quai des artistes.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 2,
+              "start": 46,
+              "end": 428,
+              "original_line_byte_start": 49,
+              "original_line_byte_end": 441,
+              "intersection_start": 180,
+              "intersection_end": 254
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "jonc-a",
+          "start": 5066,
+          "end": 5114,
+          "text": "Les housses humides sèchent sur la galerie nord.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 58,
+              "start": 4995,
+              "end": 5311,
+              "original_line_byte_start": 5172,
+              "original_line_byte_end": 5497,
+              "intersection_start": 5066,
+              "intersection_end": 5114
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Pickup and drying rules occur at opposite ends."
+  },
+  "Q14": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "jonc-b",
+        "start": 267,
+        "end": 344,
+        "text": "Pour les colis longs, demander un véhicule adapté avant de valider le trajet.",
+        "locations": [
+          {
+            "end": 345,
+            "kind": "paragraph",
+            "block": 3,
+            "start": 168,
+            "paragraph": 3,
+            "intersection_start": 267,
+            "intersection_end": 344
+          }
+        ],
+        "grade": 1
+      },
+      {
+        "document": "jonc-b",
+        "start": 168,
+        "end": 218,
+        "text": "La livraison en matinée coûte 42 euros par trajet.",
+        "locations": [
+          {
+            "end": 345,
+            "kind": "paragraph",
+            "block": 3,
+            "start": 168,
+            "paragraph": 3,
+            "intersection_start": 168,
+            "intersection_end": 218
+          }
+        ],
+        "grade": 1
+      },
+      {
+        "document": "jonc-c",
+        "start": 871,
+        "end": 921,
+        "text": "La livraison en matinée coûte 46 euros par trajet.",
+        "locations": [
+          {
+            "end": 1060,
+            "kind": "page",
+            "page": 2,
+            "start": 839,
+            "intersection_start": 871,
+            "intersection_end": 921
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "An adapted vehicle is required but neither ordinary fare specifies its surcharge."
+  },
+  "Q15": {
+    "groups": [
+      [
+        {
+          "document": "jonc-c",
+          "start": 922,
+          "end": 995,
+          "text": "Les fourgons marqués d’un triangle bleu passent par le portail extérieur.",
+          "locations": [
+            {
+              "end": 1060,
+              "kind": "page",
+              "page": 2,
+              "start": 839,
+              "intersection_start": 922,
+              "intersection_end": 995
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The revised grid includes the routing instruction."
+  },
+  "Q16": {
+    "groups": [
+      [
+        {
+          "document": "jonc-b",
+          "start": 168,
+          "end": 218,
+          "text": "La livraison en matinée coûte 42 euros par trajet.",
+          "locations": [
+            {
+              "end": 345,
+              "kind": "paragraph",
+              "block": 3,
+              "start": 168,
+              "paragraph": 3,
+              "intersection_start": 168,
+              "intersection_end": 218
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "jonc-c",
+          "start": 871,
+          "end": 921,
+          "text": "La livraison en matinée coûte 46 euros par trajet.",
+          "locations": [
+            {
+              "end": 1060,
+              "kind": "page",
+              "page": 2,
+              "start": 839,
+              "intersection_start": 871,
+              "intersection_end": 921
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "conflicting",
+    "rationale": "The two March grids disagree on the same journey."
+  },
+  "Q17": {
+    "groups": [
+      [
+        {
+          "document": "brine-a",
+          "start": 54,
+          "end": 106,
+          "text": "A filled tasting jar carries a green dot on the lid.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 2,
+              "start": 54,
+              "end": 407,
+              "original_line_byte_start": 55,
+              "original_line_byte_end": 409,
+              "intersection_start": 54,
+              "intersection_end": 106
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Green marks tasting stock."
+  },
+  "Q18": {
+    "groups": [
+      [
+        {
+          "document": "brine-a",
+          "start": 1982,
+          "end": 2056,
+          "text": "A faded lot mark can be recovered from the packing strip inside the crate.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 29,
+              "start": 1968,
+              "end": 2290,
+              "original_line_byte_start": 1984,
+              "original_line_byte_end": 2307,
+              "intersection_start": 1982,
+              "intersection_end": 2056
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Packing strip is the recovery method."
+  },
+  "Q19": {
+    "groups": [
+      [
+        {
+          "document": "brine-b",
+          "start": 205,
+          "end": 238,
+          "text": "BR-070 stays in the photo studio.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 3,
+              "start": 168,
+              "end": 401,
+              "original_line_byte_start": 168,
+              "original_line_byte_end": 401,
+              "intersection_start": 205,
+              "intersection_end": 238
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The photo studio allocation is explicit."
+  },
+  "Q20": {
+    "groups": [
+      [
+        {
+          "document": "brine-b",
+          "start": 292,
+          "end": 333,
+          "text": "A deposit of 29 tokens covers the banner.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 3,
+              "start": 168,
+              "end": 401,
+              "original_line_byte_start": 168,
+              "original_line_byte_end": 401,
+              "intersection_start": 292,
+              "intersection_end": 333
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Deposit is specified for the banner."
+  },
+  "Q21": {
+    "groups": [
+      [
+        {
+          "document": "brine-a",
+          "start": 253,
+          "end": 304,
+          "text": "Move opened display stock to the photography shelf.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 2,
+              "start": 54,
+              "end": 407,
+              "original_line_byte_start": 55,
+              "original_line_byte_end": 409,
+              "intersection_start": 253,
+              "intersection_end": 304
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "brine-a",
+          "start": 4217,
+          "end": 4259,
+          "text": "Mark gift bundles with the crescent punch.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 58,
+              "start": 4163,
+              "end": 4453,
+              "original_line_byte_start": 4195,
+              "original_line_byte_end": 4485,
+              "intersection_start": 4217,
+              "intersection_end": 4259
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Display handling and promotional marking are independent."
+  },
+  "Q22": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "brine-b",
+        "start": 40,
+        "end": 82,
+        "text": "The corner stall takes stock from 8 April.",
+        "locations": [
+          {
+            "kind": "line",
+            "number": 2,
+            "start": 40,
+            "end": 168,
+            "original_line_byte_start": 40,
+            "original_line_byte_end": 168,
+            "intersection_start": 40,
+            "intersection_end": 82
+          }
+        ],
+        "grade": 1
+      },
+      {
+        "document": "brine-b",
+        "start": 83,
+        "end": 167,
+        "text": "Staff at the centre stall may collect stock from 6 April, before the public opening.",
+        "locations": [
+          {
+            "kind": "line",
+            "number": 2,
+            "start": 40,
+            "end": 168,
+            "original_line_byte_start": 40,
+            "original_line_byte_end": 168,
+            "intersection_start": 83,
+            "intersection_end": 167
+          }
+        ],
+        "grade": 1
+      },
+      {
+        "document": "brine-c",
+        "start": 54,
+        "end": 96,
+        "text": "The corner stall takes stock from 9 April.",
+        "locations": [
+          {
+            "end": 97,
+            "row": 1,
+            "cell": 2,
+            "kind": "cell",
+            "block": 2,
+            "start": 54,
+            "table": 1,
+            "paragraph": 1,
+            "intersection_start": 54,
+            "intersection_end": 96
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "Stock acceptance dates give no public opening hour."
+  },
+  "Q23": {
+    "groups": [
+      [
+        {
+          "document": "brine-a",
+          "start": 4260,
+          "end": 4318,
+          "text": "The punch is kept in the blue tin under the label printer.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 58,
+              "start": 4163,
+              "end": 4453,
+              "original_line_byte_start": 4195,
+              "original_line_byte_end": 4485,
+              "intersection_start": 4260,
+              "intersection_end": 4318
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The storage place follows the bundle instruction."
+  },
+  "Q24": {
+    "groups": [
+      [
+        {
+          "document": "brine-b",
+          "start": 40,
+          "end": 82,
+          "text": "The corner stall takes stock from 8 April.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 2,
+              "start": 40,
+              "end": 168,
+              "original_line_byte_start": 40,
+              "original_line_byte_end": 168,
+              "intersection_start": 40,
+              "intersection_end": 82
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "brine-c",
+          "start": 54,
+          "end": 96,
+          "text": "The corner stall takes stock from 9 April.",
+          "locations": [
+            {
+              "end": 97,
+              "row": 1,
+              "cell": 2,
+              "kind": "cell",
+              "block": 2,
+              "start": 54,
+              "table": 1,
+              "paragraph": 1,
+              "intersection_start": 54,
+              "intersection_end": 96
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "conflicting",
+    "rationale": "The amendment changes the date for the same stall."
+  },
+  "Q25": {
+    "groups": [
+      [
+        {
+          "document": "tissel-a",
+          "start": 134,
+          "end": 193,
+          "text": "Le groupe décide de suspendre les essayages du lundi matin.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 3,
+              "start": 75,
+              "end": 428,
+              "original_line_byte_start": 79,
+              "original_line_byte_end": 443,
+              "intersection_start": 134,
+              "intersection_end": 193
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The suspension concerns a named morning."
+  },
+  "Q26": {
+    "groups": [
+      [
+        {
+          "document": "tissel-a",
+          "start": 2923,
+          "end": 3016,
+          "text": "Si le client ne peut pas venir, utiliser la veste témoin pour repérer les écarts aux épaules.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 48,
+              "start": 2843,
+              "end": 3132,
+              "original_line_byte_start": 2875,
+              "original_line_byte_end": 3173,
+              "intersection_start": 2923,
+              "intersection_end": 3016
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "A reference jacket substitutes for the visit."
+  },
+  "Q27": {
+    "groups": [
+      [
+        {
+          "document": "tissel-c",
+          "start": 33,
+          "end": 53,
+          "text": "Violet de nuit\nV-332",
+          "locations": [
+            {
+              "end": 48,
+              "row": 1,
+              "cell": 2,
+              "kind": "cell",
+              "block": 2,
+              "start": 33,
+              "table": 1,
+              "paragraph": 1,
+              "intersection_start": 33,
+              "intersection_end": 48
+            },
+            {
+              "end": 54,
+              "row": 1,
+              "cell": 3,
+              "kind": "cell",
+              "block": 2,
+              "start": 48,
+              "table": 1,
+              "paragraph": 1,
+              "intersection_start": 48,
+              "intersection_end": 53
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The adjacent table cells bind colour and code."
+  },
+  "Q28": {
+    "groups": [
+      [
+        {
+          "document": "tissel-a",
+          "start": 5640,
+          "end": 5705,
+          "text": "Les supports en bois sont remis contre une consigne de 18 jetons.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 93,
+              "start": 5577,
+              "end": 5882,
+              "original_line_byte_start": 5632,
+              "original_line_byte_end": 5943,
+              "intersection_start": 5640,
+              "intersection_end": 5705
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The wooden supports have their own deposit."
+  },
+  "Q29": {
+    "groups": [
+      [
+        {
+          "document": "tissel-a",
+          "start": 2843,
+          "end": 2922,
+          "text": "Une erreur de taille sur un bon imprimé entraîne une nouvelle prise de mesures.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 48,
+              "start": 2843,
+              "end": 3132,
+              "original_line_byte_start": 2875,
+              "original_line_byte_end": 3173,
+              "intersection_start": 2843,
+              "intersection_end": 2922
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "tissel-b",
+          "start": 944,
+          "end": 1003,
+          "text": "Pour une demande urgente faire viser la fiche par la coupe.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 27,
+              "start": 739,
+              "end": 1004,
+              "original_line_byte_start": 772,
+              "original_line_byte_end": 1045,
+              "intersection_start": 944,
+              "intersection_end": 1003
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Two departments handle these decisions."
+  },
+  "Q30": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "tissel-b",
+        "start": 1004,
+        "end": 1077,
+        "text": "Le magasin ouvre le rideau intérieur dix minutes avant la première pause.",
+        "locations": [
+          {
+            "kind": "line",
+            "number": 28,
+            "start": 1004,
+            "end": 1160,
+            "original_line_byte_start": 1045,
+            "original_line_byte_end": 1206,
+            "intersection_start": 1004,
+            "intersection_end": 1077
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "The relative opening time lacks a clock time for the first break."
+  },
+  "Q31": {
+    "groups": [
+      [
+        {
+          "document": "tissel-c",
+          "start": 54,
+          "end": 122,
+          "text": "Pour un article décoloré, conserver un carré du tissu avant le bain.",
+          "locations": [
+            {
+              "end": 162,
+              "kind": "paragraph",
+              "block": 3,
+              "start": 54,
+              "paragraph": 2,
+              "intersection_start": 54,
+              "intersection_end": 122
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "A fabric sample must survive the dye bath."
+  },
+  "Q32": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "tissel-b",
+        "start": 85,
+        "end": 134,
+        "text": "Le retour sous garantie ouvre un nouveau dossier.",
+        "locations": [
+          {
+            "kind": "line",
+            "number": 1,
+            "start": 0,
+            "end": 135,
+            "original_line_byte_start": 0,
+            "original_line_byte_end": 140,
+            "intersection_start": 85,
+            "intersection_end": 134
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "A new file on warranty return is mentioned without a period."
+  },
+  "Q33": {
+    "groups": [
+      [
+        {
+          "document": "orbit-c",
+          "start": 28,
+          "end": 94,
+          "text": "The caretaker collects rehearsal room keys at the south staircase.",
+          "locations": [
+            {
+              "end": 193,
+              "kind": "page",
+              "page": 1,
+              "start": 0,
+              "intersection_start": 28,
+              "intersection_end": 94
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The stair location is specified."
+  },
+  "Q34": {
+    "groups": [
+      [
+        {
+          "document": "orbit-a",
+          "start": 2837,
+          "end": 2948,
+          "text": "For a hum that follows the piano cable, swap the lead at the stage end before escalating to the recording team.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 48,
+              "start": 2719,
+              "end": 2994,
+              "original_line_byte_start": 2721,
+              "original_line_byte_end": 2996,
+              "intersection_start": 2837,
+              "intersection_end": 2948
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Changing the lead precedes escalation."
+  },
+  "Q35": {
+    "groups": [
+      [
+        {
+          "document": "orbit-b",
+          "start": 941,
+          "end": 971,
+          "text": "OH-52 is the spare windscreen.",
+          "locations": [
+            {
+              "end": 1154,
+              "kind": "paragraph",
+              "block": 28,
+              "start": 906,
+              "paragraph": 28,
+              "intersection_start": 941,
+              "intersection_end": 971
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The adjacent bodypack has a different final character."
+  },
+  "Q36": {
+    "groups": [
+      [
+        {
+          "document": "orbit-a",
+          "start": 5404,
+          "end": 5510,
+          "text": "Deliver approved recordings on a numbered memory card. The sound office keeps a duplicate for eleven days.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 93,
+              "start": 5335,
+              "end": 5631,
+              "original_line_byte_start": 5337,
+              "original_line_byte_end": 5633,
+              "intersection_start": 5404,
+              "intersection_end": 5510
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Retention is given in days."
+  },
+  "Q37": {
+    "groups": [
+      [
+        {
+          "document": "orbit-a",
+          "start": 46,
+          "end": 115,
+          "text": "The hall operator supplies a talkback microphone for every rehearsal.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 3,
+              "start": 46,
+              "end": 404,
+              "original_line_byte_start": 48,
+              "original_line_byte_end": 406,
+              "intersection_start": 46,
+              "intersection_end": 115
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "orbit-a",
+          "start": 5335,
+          "end": 5403,
+          "text": "A recording request must include a signed release from the ensemble.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 93,
+              "start": 5335,
+              "end": 5631,
+              "original_line_byte_start": 5337,
+              "original_line_byte_end": 5633,
+              "intersection_start": 5335,
+              "intersection_end": 5403
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Included equipment and release are separate clauses."
+  },
+  "Q38": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "orbit-a",
+        "start": 116,
+        "end": 152,
+        "text": "Stage monitors are hired separately.",
+        "locations": [
+          {
+            "kind": "line",
+            "number": 3,
+            "start": 46,
+            "end": 404,
+            "original_line_byte_start": 48,
+            "original_line_byte_end": 406,
+            "intersection_start": 116,
+            "intersection_end": 152
+          }
+        ],
+        "grade": 1
+      },
+      {
+        "document": "orbit-b",
+        "start": 790,
+        "end": 862,
+        "text": "The rehearsal room costs 37 credits per hour and includes a music stand.",
+        "locations": [
+          {
+            "end": 906,
+            "kind": "paragraph",
+            "block": 27,
+            "start": 724,
+            "paragraph": 27,
+            "intersection_start": 790,
+            "intersection_end": 862
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "Separate hire and a room price do not specify a monitor price."
+  },
+  "Q39": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "orbit-a",
+        "start": 5404,
+        "end": 5458,
+        "text": "Deliver approved recordings on a numbered memory card.",
+        "locations": [
+          {
+            "kind": "line",
+            "number": 93,
+            "start": 5335,
+            "end": 5631,
+            "original_line_byte_start": 5337,
+            "original_line_byte_end": 5633,
+            "intersection_start": 5404,
+            "intersection_end": 5458
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "Numbering identifies media without stating storage size."
+  },
+  "Q40": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "orbit-b",
+        "start": 790,
+        "end": 862,
+        "text": "The rehearsal room costs 37 credits per hour and includes a music stand.",
+        "locations": [
+          {
+            "end": 906,
+            "kind": "paragraph",
+            "block": 27,
+            "start": 724,
+            "paragraph": 27,
+            "intersection_start": 790,
+            "intersection_end": 862
+          }
+        ],
+        "grade": 1
+      },
+      {
+        "document": "orbit-b",
+        "start": 724,
+        "end": 789,
+        "text": "Small ensembles can reserve a technician for 73 credits per hour.",
+        "locations": [
+          {
+            "end": 906,
+            "kind": "paragraph",
+            "block": 27,
+            "start": 724,
+            "paragraph": 27,
+            "intersection_start": 724,
+            "intersection_end": 789
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "Hourly charges indicate neither floor area nor seating capacity."
+  },
+  "Q41": {
+    "groups": [
+      [
+        {
+          "document": "dune-a",
+          "start": 207,
+          "end": 270,
+          "text": "Le témoin rouge désigne la limite de la parcelle expérimentale.",
+          "locations": [
+            {
+              "end": 457,
+              "kind": "paragraph",
+              "block": 2,
+              "start": 54,
+              "paragraph": 2,
+              "intersection_start": 207,
+              "intersection_end": 270
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Marks the experimental plot limit."
+  },
+  "Q42": {
+    "groups": [
+      [
+        {
+          "document": "dune-a",
+          "start": 2899,
+          "end": 2991,
+          "text": "En attendant la remise en état, les classes rejoignent le belvédère par le chemin du moulin.",
+          "locations": [
+            {
+              "end": 3151,
+              "kind": "paragraph",
+              "block": 47,
+              "start": 2849,
+              "paragraph": 26,
+              "intersection_start": 2899,
+              "intersection_end": 2991
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "A temporary route bypasses the sand."
+  },
+  "Q43": {
+    "groups": [
+      [
+        {
+          "document": "dune-b",
+          "start": 1005,
+          "end": 1056,
+          "text": "Le laissez-passer DC-44 ouvre le jardin des essais.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 53,
+              "start": 1005,
+              "end": 1200,
+              "original_line_byte_start": 1025,
+              "original_line_byte_end": 1223,
+              "intersection_start": 1005,
+              "intersection_end": 1056
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The garden entitlement is attached to this pass."
+  },
+  "Q44": {
+    "groups": [
+      [
+        {
+          "document": "dune-b",
+          "start": 924,
+          "end": 1004,
+          "text": "L’atelier des herbiers dure 55 minutes, dont une courte présentation du séchoir.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 52,
+              "start": 791,
+              "end": 1005,
+              "original_line_byte_start": 799,
+              "original_line_byte_end": 1025,
+              "intersection_start": 924,
+              "intersection_end": 1004
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Includes the dryer presentation."
+  },
+  "Q45": {
+    "groups": [
+      [
+        {
+          "document": "dune-a",
+          "start": 125,
+          "end": 206,
+          "text": "Lire les piquets depuis la passerelle pour éviter de piétiner les jeunes pousses.",
+          "locations": [
+            {
+              "end": 457,
+              "kind": "paragraph",
+              "block": 2,
+              "start": 54,
+              "paragraph": 2,
+              "intersection_start": 125,
+              "intersection_end": 206
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "dune-a",
+          "start": 4036,
+          "end": 4139,
+          "text": "Pour recevoir les plants, la pépinière demande la carte de provenance et non le ticket du transporteur.",
+          "locations": [
+            {
+              "end": 4251,
+              "kind": "paragraph",
+              "block": 59,
+              "start": 3951,
+              "paragraph": 33,
+              "intersection_start": 4036,
+              "intersection_end": 4139
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Field practice and transfer paperwork are independent."
+  },
+  "Q46": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "dune-a",
+        "start": 404,
+        "end": 456,
+        "text": "La seconde campagne a eu lieu après la grande pluie.",
+        "locations": [
+          {
+            "end": 457,
+            "kind": "paragraph",
+            "block": 2,
+            "start": 54,
+            "paragraph": 2,
+            "intersection_start": 404,
+            "intersection_end": 456
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "Rain supplies relative chronology without a calendar date."
+  },
+  "Q47": {
+    "groups": [
+      [
+        {
+          "document": "dune-c",
+          "start": 832,
+          "end": 886,
+          "text": "Les fauteuils de prêt\nsont rangés au pied de la rampe.",
+          "locations": [
+            {
+              "end": 886,
+              "kind": "page",
+              "page": 2,
+              "start": 688,
+              "intersection_start": 832,
+              "intersection_end": 886
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The new notice specifies the foot of the ramp."
+  },
+  "Q48": {
+    "groups": [
+      [
+        {
+          "document": "dune-b",
+          "start": 791,
+          "end": 845,
+          "text": "La visite guidée des graines part à 09 h 20 le samedi.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 52,
+              "start": 791,
+              "end": 1005,
+              "original_line_byte_start": 799,
+              "original_line_byte_end": 1025,
+              "intersection_start": 791,
+              "intersection_end": 845
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "dune-c",
+          "start": 720,
+          "end": 774,
+          "text": "La visite guidée des graines part à 10 h 20 le samedi.",
+          "locations": [
+            {
+              "end": 886,
+              "kind": "page",
+              "page": 2,
+              "start": 688,
+              "intersection_start": 720,
+              "intersection_end": 774
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "conflicting",
+    "rationale": "The two announcements give incompatible start times."
+  },
+  "Q49": {
+    "groups": [
+      [
+        {
+          "document": "sedge-a",
+          "start": 122,
+          "end": 161,
+          "text": "Donated lamps go to the window counter.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 2,
+              "start": 56,
+              "end": 453,
+              "original_line_byte_start": 59,
+              "original_line_byte_end": 457,
+              "intersection_start": 122,
+              "intersection_end": 161
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Separate receiving point for lamps."
+  },
+  "Q50": {
+    "groups": [
+      [
+        {
+          "document": "sedge-a",
+          "start": 3435,
+          "end": 3518,
+          "text": "Items with water marks should be moved to the drying rack behind the stage curtain.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 45,
+              "start": 3379,
+              "end": 3659,
+              "original_line_byte_start": 3408,
+              "original_line_byte_end": 3689,
+              "intersection_start": 3435,
+              "intersection_end": 3518
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Drying rack location is prescribed."
+  },
+  "Q51": {
+    "groups": [
+      [
+        {
+          "document": "sedge-b",
+          "start": 781,
+          "end": 822,
+          "text": "To register a returned lamp, scan BS-348.",
+          "locations": [
+            {
+              "end": 951,
+              "kind": "paragraph",
+              "block": 27,
+              "start": 697,
+              "paragraph": 27,
+              "intersection_start": 781,
+              "intersection_end": 822
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The new donation has a transposed code."
+  },
+  "Q52": {
+    "groups": [
+      [
+        {
+          "document": "sedge-b",
+          "start": 859,
+          "end": 902,
+          "text": "The main tent can take 64 visitors at once.",
+          "locations": [
+            {
+              "end": 951,
+              "kind": "paragraph",
+              "block": 27,
+              "start": 697,
+              "paragraph": 27,
+              "intersection_start": 859,
+              "intersection_end": 902
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The smaller tent has a different capacity."
+  },
+  "Q53": {
+    "groups": [
+      [
+        {
+          "document": "sedge-a",
+          "start": 122,
+          "end": 206,
+          "text": "Donated lamps go to the window counter. All other items enter through the side door.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 2,
+              "start": 56,
+              "end": 453,
+              "original_line_byte_start": 59,
+              "original_line_byte_end": 457,
+              "intersection_start": 122,
+              "intersection_end": 206
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "sedge-a",
+          "start": 4625,
+          "end": 4673,
+          "text": "The exchange tokens for returned goods are void.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 58,
+              "start": 4479,
+              "end": 4790,
+              "original_line_byte_start": 4515,
+              "original_line_byte_end": 4826,
+              "intersection_start": 4625,
+              "intersection_end": 4673
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Intake and cancellation are separate stages."
+  },
+  "Q54": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "sedge-b",
+        "start": 697,
+        "end": 741,
+        "text": "The Sunday meal voucher covers one hot dish.",
+        "locations": [
+          {
+            "end": 951,
+            "kind": "paragraph",
+            "block": 27,
+            "start": 697,
+            "paragraph": 27,
+            "intersection_start": 697,
+            "intersection_end": 741
+          }
+        ],
+        "grade": 1
+      },
+      {
+        "document": "sedge-b",
+        "start": 1099,
+        "end": 1133,
+        "text": "Extra servings depend on supplies.",
+        "locations": [
+          {
+            "end": 1134,
+            "kind": "paragraph",
+            "block": 28,
+            "start": 951,
+            "paragraph": 28,
+            "intersection_start": 1099,
+            "intersection_end": 1133
+          }
+        ],
+        "grade": 1
+      },
+      {
+        "document": "sedge-c",
+        "start": 87,
+        "end": 127,
+        "text": "The meal still consists of one hot dish.",
+        "locations": [
+          {
+            "end": 188,
+            "kind": "page",
+            "page": 1,
+            "start": 0,
+            "intersection_start": 87,
+            "intersection_end": 127
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "One dish and conditional extras are described without a price."
+  },
+  "Q55": {
+    "groups": [
+      [
+        {
+          "document": "sedge-a",
+          "start": 207,
+          "end": 282,
+          "text": "For volunteers without a locker, the coordinator can reserve a canvas sack.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 2,
+              "start": 56,
+              "end": 453,
+              "original_line_byte_start": 59,
+              "original_line_byte_end": 457,
+              "intersection_start": 207,
+              "intersection_end": 282
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The alternative storage is explicit."
+  },
+  "Q56": {
+    "groups": [
+      [
+        {
+          "document": "sedge-b",
+          "start": 742,
+          "end": 780,
+          "text": "Pick up a voucher at the garden kiosk.",
+          "locations": [
+            {
+              "end": 951,
+              "kind": "paragraph",
+              "block": 27,
+              "start": 697,
+              "paragraph": 27,
+              "intersection_start": 742,
+              "intersection_end": 780
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "sedge-c",
+          "start": 36,
+          "end": 86,
+          "text": "Pick up a Sunday meal voucher at the school porch.",
+          "locations": [
+            {
+              "end": 188,
+              "kind": "page",
+              "page": 1,
+              "start": 0,
+              "intersection_start": 36,
+              "intersection_end": 86
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "conflicting",
+    "rationale": "The kiosk and school porch are distinct locations."
+  },
+  "Q57": {
+    "groups": [
+      [
+        {
+          "document": "luciole-a",
+          "start": 194,
+          "end": 236,
+          "text": "La lune blanche indique le salon de repos.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 3,
+              "start": 55,
+              "end": 447,
+              "original_line_byte_start": 58,
+              "original_line_byte_end": 457,
+              "intersection_start": 194,
+              "intersection_end": 236
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The legend identifies the rest lounge."
+  },
+  "Q58": {
+    "groups": [
+      [
+        {
+          "document": "luciole-a",
+          "start": 3537,
+          "end": 3632,
+          "text": "Quand un reflet masque une flèche depuis le bas de l’escalier, incliner la plaque vers le quai.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 70,
+              "start": 3537,
+              "end": 3827,
+              "original_line_byte_start": 3565,
+              "original_line_byte_end": 3866,
+              "intersection_start": 3537,
+              "intersection_end": 3632
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Tilt addresses reflection."
+  },
+  "Q59": {
+    "groups": [
+      [
+        {
+          "document": "luciole-b",
+          "start": 879,
+          "end": 924,
+          "text": "Pour les panneaux mats choisir le film LU-8M.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 28,
+              "start": 830,
+              "end": 1128,
+              "original_line_byte_start": 865,
+              "original_line_byte_end": 1172,
+              "intersection_start": 879,
+              "intersection_end": 924
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The reference is for a matte finish."
+  },
+  "Q60": {
+    "groups": [
+      [
+        {
+          "document": "luciole-b",
+          "start": 745,
+          "end": 787,
+          "text": "Le cadre extérieur mesure 760 mm de large.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 27,
+              "start": 702,
+              "end": 830,
+              "original_line_byte_start": 734,
+              "original_line_byte_end": 865,
+              "intersection_start": 745,
+              "intersection_end": 787
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Excludes internal dimensions."
+  },
+  "Q61": {
+    "groups": [
+      [
+        {
+          "document": "luciole-a",
+          "start": 237,
+          "end": 342,
+          "text": "Les commentaires sont enregistrés après le parcours pour éviter que les consignes ne donnent des indices.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 3,
+              "start": 55,
+              "end": 447,
+              "original_line_byte_start": 58,
+              "original_line_byte_end": 457,
+              "intersection_start": 237,
+              "intersection_end": 342
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "luciole-a",
+          "start": 4723,
+          "end": 4803,
+          "text": "Au terme des essais, les photos des maquettes sont confiées au studio graphique.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 90,
+              "start": 4723,
+              "end": 5018,
+              "original_line_byte_start": 4763,
+              "original_line_byte_end": 5064,
+              "intersection_start": 4723,
+              "intersection_end": 4803
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Timing and recipient come from different stages."
+  },
+  "Q62": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "luciole-b",
+        "start": 788,
+        "end": 829,
+        "text": "La peinture de fond est livrée par seaux.",
+        "locations": [
+          {
+            "kind": "line",
+            "number": 27,
+            "start": 702,
+            "end": 830,
+            "original_line_byte_start": 734,
+            "original_line_byte_end": 865,
+            "intersection_start": 788,
+            "intersection_end": 829
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "A bucket is mentioned without its volume."
+  },
+  "Q63": {
+    "groups": [
+      [
+        {
+          "document": "luciole-a",
+          "start": 3633,
+          "end": 3700,
+          "text": "Le panneau placé sur la mezzanine sert de témoin et reste vertical.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 70,
+              "start": 3537,
+              "end": 3827,
+              "original_line_byte_start": 3565,
+              "original_line_byte_end": 3866,
+              "intersection_start": 3633,
+              "intersection_end": 3700
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Mezzanine control stays upright."
+  },
+  "Q64": {
+    "groups": [
+      [
+        {
+          "document": "luciole-b",
+          "start": 830,
+          "end": 878,
+          "text": "La pose de la série azur commence le 12 octobre.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 28,
+              "start": 830,
+              "end": 1128,
+              "original_line_byte_start": 865,
+              "original_line_byte_end": 1172,
+              "intersection_start": 830,
+              "intersection_end": 878
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "luciole-c",
+          "start": 49,
+          "end": 97,
+          "text": "La pose de la série azur commence le 15 octobre.",
+          "locations": [
+            {
+              "end": 98,
+              "row": 1,
+              "cell": 2,
+              "kind": "cell",
+              "block": 2,
+              "start": 49,
+              "table": 1,
+              "paragraph": 1,
+              "intersection_start": 49,
+              "intersection_end": 97
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "conflicting",
+    "rationale": "Two distinct October dates for the same installation."
+  },
+  "Q65": {
+    "groups": [
+      [
+        {
+          "document": "spool-a",
+          "start": 129,
+          "end": 195,
+          "text": "A customer can request a paper notification at the bakery counter.",
+          "locations": [
+            {
+              "end": 440,
+              "kind": "paragraph",
+              "block": 2,
+              "start": 53,
+              "paragraph": 2,
+              "intersection_start": 129,
+              "intersection_end": 195
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Specifies the bakery."
+  },
+  "Q66": {
+    "groups": [
+      [
+        {
+          "document": "spool-a",
+          "start": 948,
+          "end": 1042,
+          "text": "Drivers who find the pedestrian bridge closed can reach the arcade through the old dairy yard.",
+          "locations": [
+            {
+              "end": 1243,
+              "kind": "paragraph",
+              "block": 13,
+              "start": 948,
+              "paragraph": 8,
+              "intersection_start": 948,
+              "intersection_end": 1042
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The dairy yard is the alternate path."
+  },
+  "Q67": {
+    "groups": [
+      [
+        {
+          "document": "spool-b",
+          "start": 205,
+          "end": 253,
+          "text": "The purple label SD-820 means collect in person.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 3,
+              "start": 205,
+              "end": 462,
+              "original_line_byte_start": 205,
+              "original_line_byte_end": 462,
+              "intersection_start": 205,
+              "intersection_end": 253
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Collection instruction is tied to the exact code."
+  },
+  "Q68": {
+    "groups": [
+      [
+        {
+          "document": "spool-a",
+          "start": 3415,
+          "end": 3524,
+          "text": "Haven / doorstep\nD1 29\nD2 57\nD3 29\nD4 55\nD5 53\nD6 35\nD7 37\nD8 55\nD9 37\nD10 35\nD11 40\nD12 55\nTotal parcels 517",
+          "locations": [
+            {
+              "end": 3432,
+              "kind": "paragraph",
+              "block": 54,
+              "start": 3415,
+              "paragraph": 29,
+              "intersection_start": 3415,
+              "intersection_end": 3432
+            },
+            {
+              "end": 3438,
+              "row": 1,
+              "cell": 1,
+              "kind": "cell",
+              "block": 55,
+              "start": 3432,
+              "table": 26,
+              "paragraph": 1,
+              "intersection_start": 3432,
+              "intersection_end": 3438
+            },
+            {
+              "end": 3444,
+              "row": 1,
+              "cell": 2,
+              "kind": "cell",
+              "block": 55,
+              "start": 3438,
+              "table": 26,
+              "paragraph": 1,
+              "intersection_start": 3438,
+              "intersection_end": 3444
+            },
+            {
+              "end": 3450,
+              "row": 1,
+              "cell": 3,
+              "kind": "cell",
+              "block": 55,
+              "start": 3444,
+              "table": 26,
+              "paragraph": 1,
+              "intersection_start": 3444,
+              "intersection_end": 3450
+            },
+            {
+              "end": 3456,
+              "row": 1,
+              "cell": 4,
+              "kind": "cell",
+              "block": 55,
+              "start": 3450,
+              "table": 26,
+              "paragraph": 1,
+              "intersection_start": 3450,
+              "intersection_end": 3456
+            },
+            {
+              "end": 3462,
+              "row": 1,
+              "cell": 5,
+              "kind": "cell",
+              "block": 55,
+              "start": 3456,
+              "table": 26,
+              "paragraph": 1,
+              "intersection_start": 3456,
+              "intersection_end": 3462
+            },
+            {
+              "end": 3468,
+              "row": 1,
+              "cell": 6,
+              "kind": "cell",
+              "block": 55,
+              "start": 3462,
+              "table": 26,
+              "paragraph": 1,
+              "intersection_start": 3462,
+              "intersection_end": 3468
+            },
+            {
+              "end": 3474,
+              "row": 1,
+              "cell": 7,
+              "kind": "cell",
+              "block": 55,
+              "start": 3468,
+              "table": 26,
+              "paragraph": 1,
+              "intersection_start": 3468,
+              "intersection_end": 3474
+            },
+            {
+              "end": 3480,
+              "row": 1,
+              "cell": 8,
+              "kind": "cell",
+              "block": 55,
+              "start": 3474,
+              "table": 26,
+              "paragraph": 1,
+              "intersection_start": 3474,
+              "intersection_end": 3480
+            },
+            {
+              "end": 3486,
+              "row": 1,
+              "cell": 9,
+              "kind": "cell",
+              "block": 55,
+              "start": 3480,
+              "table": 26,
+              "paragraph": 1,
+              "intersection_start": 3480,
+              "intersection_end": 3486
+            },
+            {
+              "end": 3493,
+              "row": 1,
+              "cell": 10,
+              "kind": "cell",
+              "block": 55,
+              "start": 3486,
+              "table": 26,
+              "paragraph": 1,
+              "intersection_start": 3486,
+              "intersection_end": 3493
+            },
+            {
+              "end": 3500,
+              "row": 1,
+              "cell": 11,
+              "kind": "cell",
+              "block": 55,
+              "start": 3493,
+              "table": 26,
+              "paragraph": 1,
+              "intersection_start": 3493,
+              "intersection_end": 3500
+            },
+            {
+              "end": 3507,
+              "row": 1,
+              "cell": 12,
+              "kind": "cell",
+              "block": 55,
+              "start": 3500,
+              "table": 26,
+              "paragraph": 1,
+              "intersection_start": 3500,
+              "intersection_end": 3507
+            },
+            {
+              "end": 3525,
+              "row": 1,
+              "cell": 13,
+              "kind": "cell",
+              "block": 55,
+              "start": 3507,
+              "table": 26,
+              "paragraph": 1,
+              "intersection_start": 3507,
+              "intersection_end": 3524
+            }
+          ],
+          "grade": 3
+        },
+        {
+          "document": "spool-b",
+          "start": 1439,
+          "end": 1461,
+          "text": "Haven   doorstep   517",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 55,
+              "start": 1439,
+              "end": 1461,
+              "original_line_byte_start": 1442,
+              "original_line_byte_end": 1464,
+              "intersection_start": 1439,
+              "intersection_end": 1461
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The detailed row and the summary attachment for the closure period agree."
+  },
+  "Q69": {
+    "groups": [
+      [
+        {
+          "document": "spool-a",
+          "start": 1130,
+          "end": 1189,
+          "text": "On the return leg pick up folded cartons at the cycle shed.",
+          "locations": [
+            {
+              "end": 1243,
+              "kind": "paragraph",
+              "block": 13,
+              "start": 948,
+              "paragraph": 8,
+              "intersection_start": 1130,
+              "intersection_end": 1189
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "spool-a",
+          "start": 3833,
+          "end": 3910,
+          "text": "To reconcile a short delivery, compare the seal number with the shop receipt.",
+          "locations": [
+            {
+              "end": 4145,
+              "kind": "paragraph",
+              "block": 58,
+              "start": 3833,
+              "paragraph": 32,
+              "intersection_start": 3833,
+              "intersection_end": 3910
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Return route and incident reporting occur in separate sections."
+  },
+  "Q70": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "spool-a",
+        "start": 4058,
+        "end": 4145,
+        "text": "The service manager records the case under the shop account and sends a written update.",
+        "locations": [
+          {
+            "end": 4145,
+            "kind": "paragraph",
+            "block": 58,
+            "start": 3833,
+            "paragraph": 32,
+            "intersection_start": 4058,
+            "intersection_end": 4145
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "An update is promised with no response time."
+  },
+  "Q71": {
+    "groups": [
+      [
+        {
+          "document": "spool-c",
+          "start": 30,
+          "end": 102,
+          "text": "A folded carton can be exchanged for wrapping paper at the garden stall.",
+          "locations": [
+            {
+              "end": 162,
+              "kind": "page",
+              "page": 1,
+              "start": 0,
+              "intersection_start": 30,
+              "intersection_end": 102
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The stall exchanges cartons for wrapping paper."
+  },
+  "Q72": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "spool-b",
+        "start": 34,
+        "end": 84,
+        "text": "The fee for a failed second delivery is 13 crowns.",
+        "locations": [
+          {
+            "kind": "line",
+            "number": 2,
+            "start": 34,
+            "end": 205,
+            "original_line_byte_start": 34,
+            "original_line_byte_end": 205,
+            "intersection_start": 34,
+            "intersection_end": 84
+          }
+        ],
+        "grade": 1
+      },
+      {
+        "document": "spool-b",
+        "start": 85,
+        "end": 126,
+        "text": "A successful redirection costs 31 crowns.",
+        "locations": [
+          {
+            "kind": "line",
+            "number": 2,
+            "start": 34,
+            "end": 205,
+            "original_line_byte_start": 34,
+            "original_line_byte_end": 205,
+            "intersection_start": 85,
+            "intersection_end": 126
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "Second failure and redirection have prices but the first failure does not."
+  },
+  "Q73": {
+    "groups": [
+      [
+        {
+          "document": "givre-a",
+          "start": 118,
+          "end": 181,
+          "text": "Les patineurs débutants se rassemblent autour du fanion orange.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 2,
+              "start": 53,
+              "end": 441,
+              "original_line_byte_start": 56,
+              "original_line_byte_end": 452,
+              "intersection_start": 118,
+              "intersection_end": 181
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Orange pennant marks the gathering point."
+  },
+  "Q74": {
+    "groups": [
+      [
+        {
+          "document": "givre-a",
+          "start": 4135,
+          "end": 4200,
+          "text": "Une attache bleue signale une paire mise de côté pour réparation.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 45,
+              "start": 3984,
+              "end": 4278,
+              "original_line_byte_start": 4042,
+              "original_line_byte_end": 4348,
+              "intersection_start": 4135,
+              "intersection_end": 4200
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Blue tie identifies the repair set."
+  },
+  "Q75": {
+    "groups": [
+      [
+        {
+          "document": "givre-b",
+          "start": 899,
+          "end": 939,
+          "text": "Le casier bas porte la référence GI-202.",
+          "locations": [
+            {
+              "end": 1102,
+              "kind": "paragraph",
+              "block": 28,
+              "start": 849,
+              "paragraph": 28,
+              "intersection_start": 899,
+              "intersection_end": 939
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Lower locker is explicitly coded."
+  },
+  "Q76": {
+    "groups": [
+      [
+        {
+          "document": "givre-b",
+          "start": 687,
+          "end": 741,
+          "text": "La carte familiale donne droit à six entrées par mois.",
+          "locations": [
+            {
+              "end": 849,
+              "kind": "paragraph",
+              "block": 27,
+              "start": 687,
+              "paragraph": 27,
+              "intersection_start": 687,
+              "intersection_end": 741
+            }
+          ],
+          "grade": 3
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "The discovery pass uses a different period."
+  },
+  "Q77": {
+    "groups": [
+      [
+        {
+          "document": "givre-c",
+          "start": 25,
+          "end": 80,
+          "text": "Les accessoires du ballet sont remis au vestiaire rond.",
+          "locations": [
+            {
+              "end": 198,
+              "kind": "page",
+              "page": 1,
+              "start": 0,
+              "intersection_start": 25,
+              "intersection_end": 80
+            }
+          ],
+          "grade": 2
+        }
+      ],
+      [
+        {
+          "document": "givre-a",
+          "start": 5498,
+          "end": 5576,
+          "text": "La musique est transmise à la régie sur une clé numérotée avant la répétition.",
+          "locations": [
+            {
+              "kind": "line",
+              "number": 58,
+              "start": 5309,
+              "end": 5629,
+              "original_line_byte_start": 5386,
+              "original_line_byte_end": 5721,
+              "intersection_start": 5498,
+              "intersection_end": 5576
+            }
+          ],
+          "grade": 2
+        }
+      ]
+    ],
+    "distractors": [],
+    "expected": "sufficient",
+    "rationale": "Handout location and delivery medium come from two sources."
+  },
+  "Q78": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "givre-a",
+        "start": 5440,
+        "end": 5497,
+        "text": "Les sièges du premier rang restent libres pour les juges.",
+        "locations": [
+          {
+            "kind": "line",
+            "number": 58,
+            "start": 5309,
+            "end": 5629,
+            "original_line_byte_start": 5386,
+            "original_line_byte_end": 5721,
+            "intersection_start": 5440,
+            "intersection_end": 5497
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "Reserved seating gives no count."
+  },
+  "Q79": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "givre-a",
+        "start": 388,
+        "end": 440,
+        "text": "La piste des enfants dispose de son propre registre.",
+        "locations": [
+          {
+            "kind": "line",
+            "number": 2,
+            "start": 53,
+            "end": 441,
+            "original_line_byte_start": 56,
+            "original_line_byte_end": 452,
+            "intersection_start": 388,
+            "intersection_end": 440
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "The separate register has no specified storage location."
+  },
+  "Q80": {
+    "groups": [],
+    "distractors": [
+      {
+        "document": "givre-b",
+        "start": 940,
+        "end": 991,
+        "text": "Prévoir un cadenas personnel pour les deux modèles.",
+        "locations": [
+          {
+            "end": 1102,
+            "kind": "paragraph",
+            "block": 28,
+            "start": 849,
+            "paragraph": 28,
+            "intersection_start": 940,
+            "intersection_end": 991
+          }
+        ],
+        "grade": 1
+      }
+    ],
+    "expected": "insufficient",
+    "rationale": "Both require personal locks but no dimensions appear."
+  }
+}

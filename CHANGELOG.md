@@ -1,5 +1,11 @@
 # Changelog
 
+## P3.2-E — development retrieval evaluation (2026-12-16)
+
+- Freeze 30 fictional documents and 80 bilingual questions, validate production provenance and provide a standalone [annotation review](evals/p3_2_e/annotation-review.md).
+- Add a guarded development-only runner, deterministic evidence-group metrics, 18 checks, paired cluster estimates, performance logs, six SVGs and [case analysis](evals/p3_2_e/error-analysis.md).
+- Preserve the P3.1-E product and prior experiments. Keep the held-out questions unexecuted pending review.
+
 ## P3.1-E — evidence discovery (2026-12-16)
 
 - Add natural-language Semantic discovery with ranked, expandable passages, temporary comparison and keyboard focus on the authorized source preview.

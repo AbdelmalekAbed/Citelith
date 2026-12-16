@@ -1,0 +1,242 @@
+[
+  {
+    "id": "vellum-a",
+    "family": "vellum",
+    "language": "en",
+    "format": "md",
+    "path": "sources/vellum-a.md",
+    "split": "development"
+  },
+  {
+    "id": "vellum-b",
+    "family": "vellum",
+    "language": "en",
+    "format": "txt",
+    "path": "sources/vellum-b.txt",
+    "split": "development"
+  },
+  {
+    "id": "vellum-c",
+    "family": "vellum",
+    "language": "en",
+    "format": "pdf",
+    "path": "sources/vellum-c.pdf",
+    "split": "development"
+  },
+  {
+    "id": "jonc-a",
+    "family": "jonc",
+    "language": "fr",
+    "format": "txt",
+    "path": "sources/jonc-a.txt",
+    "split": "development"
+  },
+  {
+    "id": "jonc-b",
+    "family": "jonc",
+    "language": "fr",
+    "format": "docx",
+    "path": "sources/jonc-b.docx",
+    "split": "development"
+  },
+  {
+    "id": "jonc-c",
+    "family": "jonc",
+    "language": "fr",
+    "format": "pdf",
+    "path": "sources/jonc-c.pdf",
+    "split": "development"
+  },
+  {
+    "id": "brine-a",
+    "family": "brine",
+    "language": "en",
+    "format": "txt",
+    "path": "sources/brine-a.txt",
+    "split": "development"
+  },
+  {
+    "id": "brine-b",
+    "family": "brine",
+    "language": "en",
+    "format": "md",
+    "path": "sources/brine-b.md",
+    "split": "development"
+  },
+  {
+    "id": "brine-c",
+    "family": "brine",
+    "language": "en",
+    "format": "docx",
+    "path": "sources/brine-c.docx",
+    "split": "development"
+  },
+  {
+    "id": "tissel-a",
+    "family": "tissel",
+    "language": "fr",
+    "format": "md",
+    "path": "sources/tissel-a.md",
+    "split": "development"
+  },
+  {
+    "id": "tissel-b",
+    "family": "tissel",
+    "language": "fr",
+    "format": "txt",
+    "path": "sources/tissel-b.txt",
+    "split": "development"
+  },
+  {
+    "id": "tissel-c",
+    "family": "tissel",
+    "language": "fr",
+    "format": "docx",
+    "path": "sources/tissel-c.docx",
+    "split": "development"
+  },
+  {
+    "id": "orbit-a",
+    "family": "orbit",
+    "language": "en",
+    "format": "md",
+    "path": "sources/orbit-a.md",
+    "split": "development"
+  },
+  {
+    "id": "orbit-b",
+    "family": "orbit",
+    "language": "en",
+    "format": "docx",
+    "path": "sources/orbit-b.docx",
+    "split": "development"
+  },
+  {
+    "id": "orbit-c",
+    "family": "orbit",
+    "language": "en",
+    "format": "pdf",
+    "path": "sources/orbit-c.pdf",
+    "split": "development"
+  },
+  {
+    "id": "dune-a",
+    "family": "dune",
+    "language": "fr",
+    "format": "docx",
+    "path": "sources/dune-a.docx",
+    "split": "held_out"
+  },
+  {
+    "id": "dune-b",
+    "family": "dune",
+    "language": "fr",
+    "format": "md",
+    "path": "sources/dune-b.md",
+    "split": "held_out"
+  },
+  {
+    "id": "dune-c",
+    "family": "dune",
+    "language": "fr",
+    "format": "pdf",
+    "path": "sources/dune-c.pdf",
+    "split": "held_out"
+  },
+  {
+    "id": "sedge-a",
+    "family": "sedge",
+    "language": "en",
+    "format": "txt",
+    "path": "sources/sedge-a.txt",
+    "split": "held_out"
+  },
+  {
+    "id": "sedge-b",
+    "family": "sedge",
+    "language": "en",
+    "format": "docx",
+    "path": "sources/sedge-b.docx",
+    "split": "held_out"
+  },
+  {
+    "id": "sedge-c",
+    "family": "sedge",
+    "language": "en",
+    "format": "pdf",
+    "path": "sources/sedge-c.pdf",
+    "split": "held_out"
+  },
+  {
+    "id": "luciole-a",
+    "family": "luciole",
+    "language": "fr",
+    "format": "md",
+    "path": "sources/luciole-a.md",
+    "split": "held_out"
+  },
+  {
+    "id": "luciole-b",
+    "family": "luciole",
+    "language": "fr",
+    "format": "txt",
+    "path": "sources/luciole-b.txt",
+    "split": "held_out"
+  },
+  {
+    "id": "luciole-c",
+    "family": "luciole",
+    "language": "fr",
+    "format": "docx",
+    "path": "sources/luciole-c.docx",
+    "split": "held_out"
+  },
+  {
+    "id": "spool-a",
+    "family": "spool",
+    "language": "en",
+    "format": "docx",
+    "path": "sources/spool-a.docx",
+    "split": "held_out"
+  },
+  {
+    "id": "spool-b",
+    "family": "spool",
+    "language": "en",
+    "format": "md",
+    "path": "sources/spool-b.md",
+    "split": "held_out"
+  },
+  {
+    "id": "spool-c",
+    "family": "spool",
+    "language": "en",
+    "format": "pdf",
+    "path": "sources/spool-c.pdf",
+    "split": "held_out"
+  },
+  {
+    "id": "givre-a",
+    "family": "givre",
+    "language": "fr",
+    "format": "txt",
+    "path": "sources/givre-a.txt",
+    "split": "held_out"
+  },
+  {
+    "id": "givre-b",
+    "family": "givre",
+    "language": "fr",
+    "format": "docx",
+    "path": "sources/givre-b.docx",
+    "split": "held_out"
+  },
+  {
+    "id": "givre-c",
+    "family": "givre",
+    "language": "fr",
+    "format": "pdf",
+    "path": "sources/givre-c.pdf",
+    "split": "held_out"
+  }
+]

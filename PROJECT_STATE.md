@@ -1,5 +1,13 @@
 # Evidoc project state
 
+## P3.2-E — development benchmark, pending independent annotation review (2026-12-16)
+
+P3.1-E is independently approved for local development. The V1 benchmark has 30 source originals, 94 production chunks and 80 questions. Only Q01–40 were searched. Semantic and Hybrid each recovered every group for 21/32 supported development queries, including 17/17 same-language but only 4/15 cross-language cases. Lexical returned one nonempty list in 40 requests. These are development results only. No product configuration changed.
+
+[Report](docs/reports/P3.2-E-retrieval-evaluation-report.md) · [Independent review file](evals/p3_2_e/annotation-review.md) · [Freeze](evals/p3_2_e/freeze.json) · [Validation](docs/reports/P3.2-E-validation.json)
+
+Stop before held-out retrieval or P4. Generated QA remains blocked and disabled. Main stays at 0008 awaiting separate operator approval. Retain the existing deployment, native loader and licensing blockers.
+
 ## P3.1-E — V1 evidence discovery, local PASS recommended (2026-12-16)
 
 The owner revised V1 to secure semantic search and evidence discovery. Compare up to five exact passages and open a server-verified citation in the authorized preview. Standalone search retains its Lexical default. Generated QA remains blocked and disabled. The offline experiments and models are preserved for separately authorized V2 work.
