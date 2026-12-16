@@ -44,8 +44,8 @@ function saveIntent(account: string, workspace: string, doc: Original, value: In
   history.replaceState(null, '', location.pathname + location.search + (hash ? '#' + hash : ''));
 }
 
-export function EmbeddingPanel({ session, workspace, document: doc }: {
-  session: SessionClient; workspace: Workspace; document: Original;
+export function EmbeddingPanel({ session, workspace, document: doc, onDenied }: {
+  session: SessionClient; workspace: Workspace; document: Original; onDenied?: () => void;
 }) {
   const auth = useSyncExternalStore(session.subscribe, session.getSnapshot);
   const account = auth.identity?.id ?? '';
@@ -88,8 +88,9 @@ export function EmbeddingPanel({ session, workspace, document: doc }: {
       const current = parse(await response.json());
       if (valid(ticket)) setJob(current);
       return current;
-    } catch {
+    } catch (error) {
       if (valid(ticket)) {
+        if (error instanceof HttpFailure && [403, 404].includes(error.status)) onDenied?.();
         setJob(null);
         setMessage('Embedding status is unavailable. Check again.');
       }
@@ -151,7 +152,7 @@ export function EmbeddingPanel({ session, workspace, document: doc }: {
       }
     } catch (error) {
       if (valid(ticket)) {
-        if (error instanceof HttpFailure && [401, 403, 404].includes(error.status)) setJob(null);
+        if (error instanceof HttpFailure && [401, 403, 404].includes(error.status)) { setJob(null); onDenied?.(); }
         setMessage(error instanceof HttpFailure && error.status === 429 ?
           'The embedding queue is full. Check status before retrying.' :
           'Request outcome is unconfirmed. Check status or retry explicitly.');

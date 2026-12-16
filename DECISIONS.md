@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## P3.1-E — V1 is evidence discovery (2026-12-16)
+
+The owner accepted closure of P3.1-R2 and revised V1 to secure semantic document search and evidence discovery. This supersedes the Phase 0 generated QA and conversation scope for V1. The original P3.1, R and R2 gates remain blocked. Keep Qwen3-4B, earlier generators, verifier and frozen evaluations offline. A V2 answer product requires separate authorization and a new acceptance decision.
+
+Use the existing Semantic top five for discovery. In the [frozen evaluation](docs/reports/P2.3b.2-final-evaluation-report.md) it matched Hybrid rankings, including irrelevant hits on unsupported questions. Show verbatim sources and let people compare them. No automatic sufficiency or contradiction judgment. Preserve Lexical as the standalone default. Reconstruct published chunks under the existing source locks and recheck cited chunks at preview. No new persistence, inference path or migration. [Implementation report](docs/reports/P3.1-E-evidence-discovery-report.md)
+
 ## P3.1-R2 — close local generator experiments (2026-12-12)
 
 The final 4B direct-generation experiment met the resource limits and improved the exposed comparisons, but both allowed prompts failed the required abstention behavior on a partly supported question. Leave generated QA unavailable. The proposed separate product scope is natural-language Semantic search with authorized exact passages and canonical source navigation. [Final recovery decision and evidence](docs/reports/P3.1-R2-local-generation-report.md)

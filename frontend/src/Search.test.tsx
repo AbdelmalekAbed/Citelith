@@ -140,3 +140,57 @@ describe('explicit ranked search modes (mock HTTP)', () => {
     await screen.findByText('No documents have completed semantic indexing.');
   });
 });
+
+describe('evidence discovery (mock HTTP)', () => {
+  function discover() {
+    fireEvent.click(screen.getByRole('button', {name: 'Evidence discovery'}));
+    fireEvent.change(screen.getByLabelText('Question or query'), {target: {value: 'Private question'}});
+    fireEvent.click(screen.getByRole('button', {name: 'Find evidence'}));
+  }
+  const answer = {
+    requested_mode: 'semantic', executed_mode: 'semantic', state: 'searched',
+    coverage: { lexical_documents: 3, semantic_documents: 2 },
+    items: [1,2].map(i => ({...hit(), extraction_id: doc.id,
+      generation: 1, index_id: doc.id, span_id: doc.id, sha256: 'a'.repeat(64),
+      offset_unit: 'unicode_code_points',
+      locations: [{kind:'line', number:3, start:850, end:900, intersection_start:850, intersection_end:hit().end}],
+      chunk_id: '50000000-0000-4000-8000-80000000000' + i,
+      representation: {start: 852, end: 854, locations: [{kind: 'line', number: 3}]}})),
+  };
+  it('rejects an inconsistent source intersection before rendering', async () => {
+    const invalid = {...answer.items[0], locations:[{...answer.items[0].locations[0], intersection_start:851}]};
+    await setup([me(), csrf(), respond(200, {...answer, items:[invalid]})]);
+    discover();
+    await screen.findByText(/Search access could not be verified/);
+    expect(document.querySelector('.evidence-grid')).toBeNull();
+  });
+  it('uses Semantic, compares inert excerpts and clears selections on edits', async () => {
+    const {fetch, inspect} = await setup([me(), csrf(), respond(200, answer)]);
+    discover();
+    await screen.findByText(/Partial coverage/);
+    expect(JSON.parse(posts(fetch)[0][1].body)).toEqual({query:'Private question', limit:5, mode:'semantic'});
+    for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box);
+    fireEvent.click(screen.getByText('Compare selected (2)'));
+    expect(document.querySelectorAll('.comparing pre')).toHaveLength(2);
+    expect(document.querySelector('.comparing script')).toBeNull();
+    fireEvent.click(screen.getByRole('button', {name:'Open source rank 1'}));
+    expect(inspect).toHaveBeenCalledWith(doc.id, doc.version_id, 850,
+      {chunk_id: answer.items[0].chunk_id, extraction_id:doc.id, span_id:doc.id, generation:1});
+    fireEvent.change(screen.getByLabelText('Question or query'), {target:{value:'new'}});
+    expect(document.querySelector('.comparing')).toBeNull();
+    expect(localStorage.length + sessionStorage.length).toBe(0);
+    expect(location.href).not.toContain('Private');
+  });
+  it.each([
+    [503, 'model_unavailable', /embedding worker is unavailable/],
+    [503, 'query_deadline', /timed out/],
+    [503, 'source_unavailable', /Source verification failed/],
+    [404, '', /access is no longer available/],
+    [200, '', /No matching passages/],
+  ] as const)('reports %s %s without answer claims', async (status, code, message) => {
+    await setup([me(), csrf(), respond(status, status === 200 ? {...answer,items:[]} : {code})]);
+    discover();
+    await screen.findByText(message);
+    expect(document.querySelector('.evidence-grid')).toBeNull();
+  });
+});

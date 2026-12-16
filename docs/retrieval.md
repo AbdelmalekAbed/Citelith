@@ -2,6 +2,18 @@
 
 Lexical is the default. It uses the existing English text search profile and remains available with the worker stopped. Semantic and Hybrid are explicit choices. The same session, origin and CSRF checks apply to all three modes.
 
+## Evidence discovery
+
+1. Select a workspace. An Owner or Admin uploads a supported fictional document, chooses **Inspect text**, then **Extract text**, **Index document** and **Generate embeddings**. Wait for completion with the [local worker](embedding-worker.md) running. Members can search without write access.
+2. Below Documents, choose **Evidence discovery**. Enter a question or keywords and select **Find evidence**. This sends a Semantic search for up to five passages. The coverage count includes indexed documents only. An unindexed upload is outside that count. When coverage is partial, finish embedding the remaining documents before relying on the search.
+3. Expand a filename to read the exact canonical excerpt. The range starts at zero and excludes the end. TXT and Markdown show lines, PDF uses physical pages and DOCX uses structural positions. Expand **All source locations** for intermediate locations on longer cards. **Open source** focuses the existing preview at the passage start. **Back to search** returns focus to the card when it is still present. The preview may include more context or require **Continue text**.
+4. Check **Compare** on two or more cards, then **Compare selected**. The selected passages stay in rank order and stack on narrow screens. **All passages** returns to the results. Editing the question, submitting a new search or leaving discovery clears the comparison. Selections are held in memory only.
+5. Check the documents yourself. A related date, price or policy can describe a different event. Rankings do not indicate truth or completeness. The interface makes no conflict or answerability judgment. No matches only describes this search. If the model is unavailable, check the worker or explicitly switch to **Search workspace** for Lexical.
+
+### Citation contract
+
+For all modes, delivery re-reads each published chunk with its exact span in the restricted transaction. It checks the UTF-8 SHA-256 and the canonical Unicode slice. A reconstruction mismatch fails closed with HTTP 503 `source_unavailable`. Discovery uses the existing version-scoped GET extraction preview with the `X-Evidoc-Chunk` UUID header and the exact chunk start as `offset`. This optional header binds the first navigation to a still-visible published chunk. An unknown or mismatched reference is denied. Ordinary source browsing and subsequent preview pages use the original authorization checks. Identifiers grant no access. Only the initial preview starts at the cited range. Questions, excerpts and comparison state never enter the address bar.
+
 ## API
 
 Send a JSON POST to `/api/v1/workspaces/{workspace}/search` with `query`, optional `limit` 1–10 and optional `mode` (`lexical`, `semantic` or `hybrid`). The engine binds the query as a SQL parameter or passes it over private local IPC. The query belongs in the request body. Results are actual bounded canonical chunk passages with exact interval and location metadata. A dense hit also includes its best matching representation's source interval, ordinal, cosine distance and locations. Inspect source opens the existing authorized preview at the match offset when present.

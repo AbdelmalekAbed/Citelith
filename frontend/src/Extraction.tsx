@@ -1,3 +1,4 @@
+import type { Citation } from './Search';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { HttpFailure, SessionClient } from './api/session';
 import { type Workspace } from './api/workspaces';
@@ -92,7 +93,12 @@ function preview(value:unknown,doc:Original):Preview {
   });return {lines,next_offset:row.next_offset as number|null,run_id:row.run_id};
 }
 
-export function ExtractionPanel({session,workspace,document:doc,onUnavailable,onExtracted,initialOffset=0}:{session:SessionClient;workspace:Workspace;document:Original;onUnavailable:()=>void;onExtracted?:()=>void;initialOffset?:number}) {
+export function ExtractionPanel({
+  session, workspace, document: doc, onUnavailable, onExtracted, citation, initialOffset = 0,
+}: {
+  session: SessionClient; workspace: Workspace; document: Original; onUnavailable: () => void;
+  onExtracted?: () => void; citation?: Citation; initialOffset?: number;
+}) {
   const auth=useSyncExternalStore(session.subscribe,session.getSnapshot),account=auth.identity?.id ?? '';
   const [state,setState]=useState<Run>(blank),[view,setView]=useState<Preview|null>(null),[notice,setNotice]=useState('Checking extraction…'),[busy,setBusy]=useState(false);
   const [pending,setPending]=useState<string|null>(()=>extractionIntent(account,workspace.id,doc)),[ack,setAck]=useState(false);
@@ -100,27 +106,48 @@ export function ExtractionPanel({session,workspace,document:doc,onUnavailable,on
   const url=`/api/v1/workspaces/${workspace.id}/documents/${doc.id}/versions/${doc.version_id}/extraction`;
   const writer=workspace.role==='owner'||workspace.role==='admin';
   const valid=(g:number)=>g===active.current&&session.getSnapshot().phase==='authenticated'&&!session.getSnapshot().busy&&session.getSnapshot().identity?.id===account;
-  const fail=(error:unknown,g:number)=>{if(!valid(g))return;setView(null);setNotice('Extraction access could not be verified. Check again.');if(error instanceof HttpFailure&&[401,404].includes(error.status))onUnavailable();};
+  function fail(error: unknown, g: number) {
+    if (!valid(g)) return;
+    setView(null);
+    setNotice('Extraction access could not be verified. Check again.');
+    if (citation || (error instanceof HttpFailure && [401,403,404].includes(error.status))) onUnavailable();
+  }
   async function read(offset=0,g=active.current) {
-    const response=await session.workspaceRequest(url+'/preview?offset='+offset+'&limit=4096');if(!response.ok)throw new HttpFailure(response.status);
-    const data=preview(await response.json(),doc);if(data.next_offset!==null&&data.next_offset<=offset)throw new Error('Repeated preview cursor');if(valid(g)){setView(data);setNotice('Canonical plain text. Locations use the immutable original.');}
+    const response=await session.workspaceRequest(url+'/preview?offset='+offset+'&limit=4096',
+      citation && offset === initialOffset ? {headers:{'X-Evidoc-Chunk':citation.chunk_id}} : {});
+    if (!response.ok) throw new HttpFailure(response.status);
+    const raw = await response.json() as Record<string,unknown>;
+    const data = preview(raw,doc);
+    if (citation && (data.run_id !== citation.extraction_id || raw.span_id !== citation.span_id ||
+        raw.start !== offset || raw.offset_unit !== 'unicode_code_points')) throw new Error('Source changed');
+    if(data.next_offset!==null&&data.next_offset<=offset)throw new Error('Repeated preview cursor');if(valid(g)){setView(data);setNotice('Canonical plain text. Locations use the immutable original.');}
   }
   async function check() {
     if(working.current)return;const g=active.current;working.current=true;setBusy(true);setView(null);
-    try{const response=await session.workspaceRequest(url);if(!response.ok)throw new HttpFailure(response.status);const data=run(await response.json(),doc);if(!valid(g))return;setState(data);
+    try {
+      const response = await session.workspaceRequest(url);
+      if (!response.ok) throw new HttpFailure(response.status);
+      const raw = await response.json() as Record<string,unknown>;
+      const data = run(raw,doc);
+      if (!valid(g)) return;
+      if (citation && (data.status !== 'succeeded' || data.id !== citation.extraction_id ||
+          raw.generation !== citation.generation)) throw new Error('Source unavailable');
+      setState(data);
       if(data.status==='succeeded')await read(initialOffset,g);else setNotice(data.status==='not_requested'?'Text has not been extracted.':data.status==='running'?'Extraction is pending. Check its status before retrying.':failedMessage(data.error_code));
     }catch(error){fail(error,g);}finally{if(valid(g)){working.current=false;setBusy(false);}}
   }
-  useEffect(()=>{boundAccount.current=account;setView(null);setState(blank);setPending(extractionIntent(account,workspace.id,doc));void check();return()=>{++active.current;working.current=false;};},[session,doc.id,doc.version_id,account,initialOffset]);
+  useEffect(()=>{boundAccount.current=account;setView(null);setState(blank);setPending(extractionIntent(account,workspace.id,doc));void check();return()=>{++active.current;working.current=false;};},[session,doc.id,doc.version_id,account,initialOffset,citation]);
   async function request() {
     if(working.current||!writer)return;
     const params=new URLSearchParams(location.hash.slice(1));
     if(validID(params.get('extraction_request'))&&!pending){setNotice('Review the other pending extraction before starting another.');return;}
     const key=pending??crypto.randomUUID();setPending(key);remember(account,workspace.id,doc,key);const g=active.current;working.current=true;setBusy(true);setView(null);setNotice('Extracting and checking source locations…');
     try{const response=await session.workspaceRequest(url,{method:'POST',headers:{'Idempotency-Key':key}});if(!response.ok)throw new HttpFailure(response.status);const result=run(await response.json(),doc);if(!valid(g))return;setState(result);setPending(null);remember(account,workspace.id,doc,null);await read(initialOffset,g);onExtracted?.();
-    }catch(error){if(valid(g)){setView(null);setNotice('Extraction could not be confirmed. Check its status or explicitly retry the same extraction.');if(error instanceof HttpFailure&&[401,404].includes(error.status))onUnavailable();}}
+    }catch(error){if(valid(g)){setView(null);setNotice('Extraction could not be confirmed. Check its status or explicitly retry the same extraction.');if(citation || (error instanceof HttpFailure&&[401,403,404].includes(error.status)))onUnavailable();}}
     finally{if(valid(g)){working.current=false;setBusy(false);}}
   }
+  const previewRegion = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (view && citation) previewRegion.current?.focus(); }, [view, citation]);
   async function more(){if(working.current||view?.next_offset==null)return;const offset=view.next_offset,g=active.current;working.current=true;setBusy(true);setView(null);try{await read(offset,g);}catch(error){fail(error,g);}finally{if(valid(g)){working.current=false;setBusy(false);}}}
   if(auth.phase!=='authenticated'||auth.busy||account!==boundAccount.current)return null;
   return <section className="text-extraction" aria-label="Text extraction" aria-busy={busy}>
@@ -128,7 +155,14 @@ export function ExtractionPanel({session,workspace,document:doc,onUnavailable,on
     <button type="button" disabled={busy} onClick={()=>void check()}>Check extraction</button>
     {writer&&(state.status!=='succeeded'||pending)&&<button type="button" disabled={busy} onClick={()=>void request()}>{busy?'Checking extraction…':pending?'Retry same extraction':'Extract text'}</button>}
     {pending&&<div className="workspace-recovery"><p>Previous extraction needs confirmation. Retrying retains the original request.</p><details><summary>Finish reviewing extraction</summary><label className="check-label"><input type="checkbox" checked={ack} onChange={e=>setAck(e.target.checked)}/>I have checked the extraction outcome</label><button type="button" disabled={busy||!ack} onClick={()=>{remember(account,workspace.id,doc,null);setPending(null);setAck(false);}}>Clear reviewed extraction</button></details></div>}
-    {view&&<div aria-label="Extracted plain text">{view.lines && <><ol className="source-lines">{view.lines.map((line,index)=><li key={index} value={line.number} aria-label={`Line ${line.number}`}><pre>{line.text}</pre></li>)}</ol><p>Line numbers refer to normalized text.</p></>}
+    {view&&<div ref={previewRegion} tabIndex={-1} aria-label="Extracted plain text">
+      {citation && <div className="citation-heading">
+        <strong><bdi>{doc.original_filename}</bdi></strong>
+        <button type="button" className="text-button" onClick={() =>
+          (document.getElementById('passage-' + citation.chunk_id) ?? document.getElementById('workspace-query'))?.focus()
+        }>Back to search</button>
+      </div>}
+      {view.lines && <><ol className="source-lines">{view.lines.map((line,index)=><li key={index} value={line.number} aria-label={`Line ${line.number}`}><pre>{line.text}</pre></li>)}</ol><p>Line numbers refer to normalized text.</p></>}
       {view.locations && <><ul className="source-lines">{view.locations.map((location, index) =>
         <li key={index}><strong>{location.label}</strong><pre>{location.text}</pre></li>
       )}</ul><p>This preview covers the supported text profile. Use the original for visual layout and other content.</p></>}{view.next_offset!==null&&<button type="button" disabled={busy} onClick={()=>void more()}>Continue text</button>}</div>}

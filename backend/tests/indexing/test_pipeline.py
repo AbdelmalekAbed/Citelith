@@ -42,6 +42,13 @@ async def test_exact_chunks_lexical_search_provenance_and_idempotency(
     assert hits[0]["document_id"] == doc["id"] and hits[0]["locations"][0]["kind"] == "line"
     assert raw.decode()[hits[0]["start"] : hits[0]["end"]] == hits[0]["text"]
     assert hits[0]["locations"][0]["original_line_byte_start"] == 0
+    preview = url.removesuffix("/index") + "/extraction/preview"
+    second = next(hit for hit in hits if hit["start"] == 850)
+    reference = {"X-Evidoc-Chunk": second["chunk_id"]}
+    opened = await api.get(preview + "?offset=850", headers=reference)
+    assert opened.status_code == 200 and opened.json()["run_id"] == second["extraction_id"]
+    assert (await api.get(preview + "?offset=0", headers=reference)).status_code == 404
+    assert (await api.get(preview, headers={"X-Evidoc-Chunk": str(uuid4())})).status_code == 404
     assert "storage_key" not in response.text and "canonical_text" not in response.text
     assert len((await find(api, indexing, "absentgalacticterm")).json()["items"]) == 0
 
@@ -81,9 +88,16 @@ async def test_delete_denies_index_and_lexemes_then_cleanup_preserves_other_sour
     other = await extracted(api, indexing, b"Unrelated remaining policy.")
     for doc in (target, other):
         assert (await api.post(path(indexing, doc), headers=await headers(api))).status_code == 201
+    hit = (await find(api, indexing, "pump")).json()["items"][0]
+    citation = {"X-Evidoc-Chunk": hit["chunk_id"]}
+    preview = "/extraction/preview"
+    other_url = path(indexing, other).removesuffix("/index") + preview
+    assert (await api.get(other_url, headers=citation)).status_code == 404
     assert (
         await api.delete(route(indexing) + "/" + str(target["id"]), headers=await headers(api))
     ).status_code == 202
+    deleted = path(indexing, target).removesuffix("/index") + preview
+    assert (await api.get(deleted, headers=citation)).status_code == 404
     assert (await api.get(path(indexing, target))).status_code == 404
     assert (await find(api, indexing, "pump")).json()["items"] == []
     with tenant_transaction(indexing.runtime, indexing.actors[0], indexing.spaces[0]) as c:

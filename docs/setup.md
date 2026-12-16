@@ -2,6 +2,8 @@
 
 ## Current retrieval checkpoint
 
+V1 [evidence discovery](retrieval.md#evidence-discovery) uses the same restricted roles and E5 worker. For an existing 0008 installation follow [the operator procedure](#advancing-a-local-main-database-from-0008).
+
 The current API expects Alembic `0010_semantic_visibility`. Read [setup and reproduction](#p23b2-local-passage-retrieval) before starting the worker and API.
 
 ## P2.3b.1 worker
@@ -20,7 +22,7 @@ P1.1 is approved by the user's 2026-11-30 authorization. Its local verification 
 
 Recommended Windows environment: WSL2 Ubuntu, VS Code Remote WSL, checkout in the Linux filesystem (for example `~/src/evidoc`), Docker Desktop WSL integration. All project commands below run in Bash inside WSL/Linux, from repository root unless stated otherwise. Windows setup of WSL/Docker Desktop itself is outside these commands. Do not start a second Docker daemon inside WSL when using Docker Desktop.
 
-Required: Python 3.13, uv >=0.13.8,<1, Node 24.16.0 (see `.nvmrc`), npm, Git, Docker Engine and Compose v2+. Confirm version availability/security patches before installing; no ML model/GPU is required. The assessed environment was native Ubuntu 24.04 with only Python 3.12.3 initially available, default Node 22.16.0 and an additional Node 24.16.0 installation. It was not WSL. Initial uv 0.9.13 had a stale Python download catalogue; uv 0.13.8 was subsequently installed in the ignored project tool cache. Use an updated uv and refresh the Python patch rather than assuming an old install is current.
+Required: Python 3.13, uv >=0.13.8,<1, Node 24.16.0 (see `.nvmrc`), npm, Git, Docker Engine and Compose v2+. Confirm version availability/security patches before installing; Lexical works without a model. Evidence discovery needs the pinned CPU E5 runtime and weights. The assessed environment was native Ubuntu 24.04 with only Python 3.12.3 initially available, default Node 22.16.0 and an additional Node 24.16.0 installation. It was not WSL. Initial uv 0.9.13 had a stale Python download catalogue; uv 0.13.8 was subsequently installed in the ignored project tool cache. Use an updated uv and refresh the Python patch rather than assuming an old install is current.
 
 ## First setup and dependency resolution
 
@@ -246,6 +248,32 @@ The authorized v2 held-out comparison used the [approved annotations](../evals/p
 
 ### Advancing a local main database from 0008
 
-The main database stayed on `0008_embedding_worker` during evaluation. Before normal use of the approved retrieval checkpoint, verify the local target and backup, complete the disposable migration and restricted-role checks above, and then run `.venv/bin/python -m alembic current` with the ordinary local application configuration. If it reports `0008_embedding_worker`, run `.venv/bin/python -m alembic upgrade head`, followed by `.venv/bin/python -m alembic current`. Expect `0010_semantic_visibility (head)`. Run `scripts/check_index_database.py` and `scripts/check_embedding_database.py` using the same configuration. The upgrade applies the two approved retrieval-read migrations. Preserve the original volume, role separation and private storage.
+Only after owner approval, use a maintenance window with a verified, restorable backup of the intended local database and private storage. Retain all role credentials and the PostgreSQL volume. Confirm that the disposable migration and restricted-role checks passed. Stop only your own application and worker processes before the upgrade. Use the repository root in a normal local shell without test overrides.
+
+```bash
+.venv/bin/python -c 'from evidoc.core.config import Settings; s=Settings(); assert s.db_name=="evidoc" and s.db_host in ("localhost","127.0.0.1") and s.db_port==55432; print("Local application target confirmed")'
+.venv/bin/python -m alembic current
+.venv/bin/python -m alembic heads
+```
+
+Stop on any mismatch. Expect current `0008_embedding_worker` and only head `0010_semantic_visibility`. The following owner-operated step applies the two approved retrieval read-policy migrations. P3.1-E adds no migrations. Stop on any failure.
+
+```bash
+.venv/bin/python scripts/init_local.py &&
+.venv/bin/python -m alembic upgrade 0010_semantic_visibility &&
+.venv/bin/python -m alembic current &&
+.venv/bin/python scripts/check_index_database.py &&
+.venv/bin/python scripts/check_embedding_database.py
+```
+
+Expect `0010_semantic_visibility (head)` and both checks passing. With the existing pinned artifacts, verify the model and leave the worker running in a separate terminal.
+
+```bash
+.venv/bin/python -m evidoc.embeddings.worker --verify-model --python .cache/p2.3b/runtime/bin/python --model-dir .cache/p2.3b/models/e5-small &&
+.venv/bin/python -m evidoc.embeddings.worker --python .cache/p2.3b/runtime/bin/python --model-dir .cache/p2.3b/models/e5-small --threads 8
+```
+
+[Start the API and frontend](#start-the-application). Expect HTTP 200 from `curl --fail --silent --show-error http://127.0.0.1:8000/api/v1/health/ready`. Confirm a fictional [discovery and comparison](retrieval.md#evidence-discovery) with completed embeddings. No generator or verifier process is needed.
+
 
 The [P3.1 offline generation probe](generation-feasibility.md) is an explicit developer command for fictional data. The standalone retrieval setup above is sufficient for normal local application use.

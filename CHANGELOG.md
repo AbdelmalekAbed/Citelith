@@ -1,5 +1,11 @@
 # Changelog
 
+## P3.1-E — evidence discovery (2026-12-16)
+
+- Add natural-language Semantic discovery with ranked, expandable passages, temporary comparison and keyboard focus on the authorized source preview.
+- Verify canonical content and digest at delivery and citation opening. Conceal results after known access loss.
+- Preserve standalone Lexical, Semantic and Hybrid search. Keep generated QA experimental and disabled. [Local workflow](docs/retrieval.md#evidence-discovery)
+
 ## P3.1-R2 — final local generator experiment (2026-12-12)
 
 - Pin the single 4B GGUF, support its non-thinking template and measure direct generation with local CPU isolation.

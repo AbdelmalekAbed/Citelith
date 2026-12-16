@@ -34,9 +34,9 @@ function button(page: Page, name: string) {
   return page.getByRole('button', { name, exact: true });
 }
 
-async function uploadAndIndex(page: Page, name: string, content: string) {
+async function uploadAndIndex(page: Page, name: string, content: string | Buffer, mimeType = 'text/plain') {
   await page.getByLabel('Text document').setInputFiles({
-    name, mimeType: 'text/plain', buffer: Buffer.from(content),
+    name, mimeType, buffer: Buffer.from(content),
   });
   await button(page, 'Upload original').click();
   await button(page, 'Inspect text ' + name).click();
@@ -158,4 +158,112 @@ test('reports the stopped local model and keeps the lexical mode available', { t
   await page.getByLabel('Search mode').selectOption('lexical');
   await button(page, 'Search passages').click();
   await expect(button(page, 'Inspect source night.txt')).toBeVisible();
+});
+
+async function discover(page: Page, query: string) {
+  await page.getByLabel('Question or query').fill(query);
+  const response = page.waitForResponse(r => r.url().endsWith('/search'));
+  await button(page, 'Find evidence').click();
+  return response;
+}
+
+async function publish(page: Page, name: string, content: string | Buffer, mime?: string) {
+  await uploadAndIndex(page, name, content, mime);
+  await button(page, 'Generate embeddings').click();
+  await expect(page.getByText('Embedding job completed.')).toBeVisible({timeout: 15000});
+}
+
+test('partial schedules, conflicting notices and private comparison', {tag:'@evidence-text'}, async ({page}) => {
+  test.setTimeout(65000);
+  const worker = runWorker();
+  try {
+    await publish(page, 'Aster.txt', 'The Larch team can run the Aster clock dry test.\nThe wet test is next Thursday.\nThe archive opens at nine.');
+    await publish(page, 'Archive.md', 'The archive opens at ten.\nVisitors must register at reception.', 'text/markdown');
+    await button(page, 'Evidence discovery').click();
+    expect((await discover(page, 'Who can run the Aster dry test and when is its next slot?')).status()).toBe(200);
+    const region = page.getByRole('region', {name:'Workspace search'});
+    await expect(region).toContainText('No synthesized answer has been generated.');
+    await expect(region.locator('pre').first()).toContainText('wet test is next Thursday');
+    await expect(region.locator('summary').first()).toContainText('Line 1');
+    await region.screenshot({path:root+'/.cache/p31e/discovery.png'});
+    await discover(page,'What time does the archive open?');
+    for (const rank of [1,2]) await page.getByLabel('Select rank '+rank+' for comparison').check();
+    await button(page,'Compare selected (2)').click();
+    await expect(region.locator('.comparing')).toContainText('opens at ten');
+    await expect(region.locator('.comparing')).toContainText('opens at nine');
+    await region.screenshot({path:root+'/.cache/p31e/compare.png'});
+    await page.setViewportSize({width:390,height:844});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(await page.evaluate(() => localStorage.length+sessionStorage.length)).toBe(0);
+    expect(page.url()).not.toContain('archive');
+    for (const rank of [1,2]) {
+      const opening = page.waitForResponse(r => r.url().includes('/extraction/preview') &&
+        Boolean(r.request().headers()['x-evidoc-chunk']));
+      await button(page,'Open source rank '+rank).click();
+      expect((await opening).status()).toBe(200);
+      await expect(page.getByLabel('Extracted plain text')).toBeFocused();
+      await button(page,'Back to search').click();
+      await expect(button(page,'Open source rank '+rank)).toBeFocused();
+    }
+    await button(page,'Delete Archive.md').click();
+    await button(page,'Confirm deletion').click();
+    await expect(region.locator('pre')).toHaveCount(0);
+    await expect(page.getByText('Archive.md',{exact:true})).toHaveCount(0);
+    await expect(button(page, 'Inspect text Aster.txt')).toBeEnabled();
+    await button(page,'Evidence discovery').click();
+    const remaining = await discover(page, 'Who can run the Aster test?');
+    const hits = (await remaining.json()).items;
+    expect(hits).toHaveLength(1);
+    await expect(region.locator('pre')).toContainText('Larch team');
+    await button(page,'Sign out').click();
+    await expect(region).toHaveCount(0);
+    await page.getByLabel('Email address').fill(account.secondary.email);
+    await page.getByLabel('Password', {exact:true}).fill(account.secondary.password);
+    await button(page, 'Sign in').click();
+    await expect(page.getByRole('heading', {name:'Workspaces', exact:true})).toBeVisible();
+    const hit = hits[0];
+    const path = `/api/v1/workspaces/${hit.workspace_id}/documents/${hit.document_id}/versions/${hit.version_id}`;
+    const denied = await page.request.get(path+'/extraction/preview?offset=0',
+      {headers: {'X-Evidoc-Chunk':hit.chunk_id}});
+    expect(denied.status()).toBe(404);
+    expect(await denied.text()).not.toContain('Larch team');
+  } finally { await stop(worker); }
+});
+
+test('binary citations, later chunk, unavailable worker and logout', {tag:'@evidence-binary'}, async ({page}) => {
+  test.setTimeout(80000);
+  const sample = (expression:string) => execFileSync(root+'/.venv/bin/python',
+    ['-c', 'import runpy,sys; f=runpy.run_path("backend/tests/binary_samples.py"); sys.stdout.buffer.write('+expression+')'], {cwd:root});
+  const worker = runWorker();
+  try {
+    await publish(page,'Garnet.pdf', sample('f["pdf"]("Garnet repairs cost 35 credits.", "Inspection requires a booking.")'), 'application/pdf');
+    await publish(page,'Register.docx', sample('f["docx"]()'), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    const body = 'Archived notes. '.repeat(65)+'The Kestrel ferry departs at dawn.';
+    await publish(page,'Ferry.txt',body);
+    await button(page,'Evidence discovery').click();
+    const result = await discover(page,'What is the Garnet inspection fee?');
+    expect(result.status()).toBe(200);
+    const hits: {original_filename:string; text:string; start:number; end:number; chunk_id:string}[] = (await result.json()).items;
+    expect(hits).toHaveLength(4);
+    for (const [i,hit] of hits.entries()) {
+      if (hit.original_filename === 'Ferry.txt') expect(hit.text).toBe(body.slice(hit.start,hit.end));
+      if (hit.original_filename === 'Garnet.pdf') expect(hit.text).toContain('Garnet repairs cost 35 credits.');
+      if (hit.original_filename === 'Ferry.txt' && !hit.start) continue;
+      const preview = page.waitForResponse(r => r.request().headers()['x-evidoc-chunk'] === hit.chunk_id, {timeout: 8000});
+      await button(page,'Open source rank '+(i+1)).click();
+      const opened = await preview;
+      expect(opened.status()).toBe(200);
+      expect(new URL(opened.url()).searchParams.get('offset')).toBe(String(hit.start));
+      const panel = page.getByLabel('Extracted plain text');
+      await expect(panel).toBeFocused();
+      if (hit.original_filename === 'Register.docx') {
+        await expect(panel).toContainText('Table 1 · Row 1 · Cell 1');
+        await expect(panel).toContainText('Paragraph 2');
+      } else await expect(panel).toContainText(hit.start ? 'Kestrel ferry' : 'Physical page 2');
+    }
+  } finally { await stop(worker); }
+  expect((await discover(page,'Garnet')).status()).toBe(503);
+  await expect(page.getByText(/embedding worker is unavailable/)).toBeVisible();
+  await button(page,'Sign out').click();
+  await expect(page.getByLabel('Question or query')).toHaveCount(0);
 });

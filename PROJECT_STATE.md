@@ -1,5 +1,11 @@
 # Evidoc project state
 
+## P3.1-E — V1 evidence discovery, local PASS recommended (2026-12-16)
+
+The owner revised V1 to secure semantic search and evidence discovery. Compare up to five exact passages and open a server-verified citation in the authorized preview. Standalone search retains its Lexical default. Generated QA remains blocked and disabled. The offline experiments and models are preserved for separately authorized V2 work.
+
+All 566 backend tests (including 24 offline prototype tests), 115 frontend tests, 29 installed Chrome journeys and 11 integration gates passed. The disposable database and browser storage were removed. All eleven main fingerprints match at `0008_embedding_worker`. Read the [owner upgrade procedure](docs/setup.md#advancing-a-local-main-database-from-0008) before local use. Public deployment remains blocked by Python/Expat review, operational security, automated purge and backup-deletion replay. Future generation also requires native loader and verifier licensing review. Awaiting independent review. [Report and screenshots](docs/reports/P3.1-E-evidence-discovery-report.md) · [Sanitized checks](docs/reports/P3.1-E-validation.json)
+
 ## P3.1-R2 — final local generation recovery, BLOCKED (2026-12-12)
 
 The one authorized Qwen3-4B-Instruct-2507 Q4_K_M GGUF ran offline within the resource limits. The second direct prompt answered 21 of 22 supported regressions and identified all five conflicts, but still returned `answered` for the incomplete Aster dry-test question. The critical gate blocked fresh evaluation, QA serving and subsequent milestone work. The 24 targeted tests passed. The fixture was removed and main PostgreSQL remains at `0008_embedding_worker`. The local generator experiments are closed. Evidence discovery with canonical citations is proposed for separate approval. [Report](docs/reports/P3.1-R2-local-generation-report.md)

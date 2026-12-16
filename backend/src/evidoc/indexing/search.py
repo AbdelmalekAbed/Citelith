@@ -11,6 +11,7 @@ from sqlalchemy.exc import DBAPIError
 from evidoc.auth.context import Actor
 from evidoc.embeddings.profile import PROFILE
 from evidoc.indexing.chunking import IndexFailure
+from evidoc.indexing.citations import verified_chunk
 from evidoc.indexing.locators import intersections
 from evidoc.indexing.profile import CONFIG, QUERY_CHARS, QUERY_TERMS, TOP_K
 from evidoc.workspaces.context import tenant_transaction
@@ -106,6 +107,23 @@ def deliver(
         ):
             continue
         start, end = int(row["start_offset"]), int(row["end_offset"])
+        if (
+            row["workspace_id"] != workspace
+            or verified_chunk(
+                connection,
+                workspace,
+                row["document_id"],
+                row["version_id"],
+                row["extraction_id"],
+                row["span_id"],
+                row["id"],
+                start,
+            )
+            != (row["index_id"], row["source_generation"], row["body"])
+            or end - start != len(row["body"])
+            or ("match_start" in row and not start <= row["match_start"] < row["match_end"] <= end)
+        ):
+            raise IndexFailure(503, "source_unavailable")
         item: dict[str, object] = {
             "chunk_id": str(row["id"]),
             "workspace_id": str(workspace),

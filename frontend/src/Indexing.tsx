@@ -27,8 +27,8 @@ function remember(account: string, workspace: string, doc: Original, key: string
   history.replaceState(null, '', location.pathname + location.search + '#' + params.toString());
 }
 
-export function IndexPanel({ session, workspace, document: doc, revision, showEmbeddings = false }: {
-  session: SessionClient; workspace: Workspace; document: Original; revision: number; showEmbeddings?: boolean;
+export function IndexPanel({ session, workspace, document: doc, revision, onDenied, showEmbeddings = false }: {
+  session: SessionClient; workspace: Workspace; document: Original; revision: number; showEmbeddings?: boolean; onDenied?: () => void;
 }) {
   const auth = useSyncExternalStore(session.subscribe, session.getSnapshot);
   const account = auth.identity?.id ?? '';
@@ -69,6 +69,7 @@ export function IndexPanel({ session, workspace, document: doc, revision, showEm
           'Document has not been indexed.');
       }
     } catch (error) {
+      if (valid(ticket) && error instanceof HttpFailure && [403, 404].includes(error.status)) onDenied?.();
       if (valid(ticket)) setNotice(error instanceof HttpFailure && error.status === 409 ?
         'Extract text before indexing this document.' : 'Index access could not be verified. Check again.');
     } finally {
@@ -106,7 +107,8 @@ export function IndexPanel({ session, workspace, document: doc, revision, showEm
         remember(account, workspace.id, doc, null);
         setNotice('Document available for lexical search.');
       }
-    } catch {
+    } catch (error) {
+      if (valid(ticket) && error instanceof HttpFailure && [403, 404].includes(error.status)) onDenied?.();
       if (valid(ticket)) setNotice('Indexing could not be confirmed. Check status or retry the same request.');
     } finally {
       if (valid(ticket)) { working.current = false; setBusy(false); }
@@ -121,7 +123,7 @@ export function IndexPanel({ session, workspace, document: doc, revision, showEm
       <button className="secondary-button" type="button" disabled={busy} onClick={() => void publish()}>
         {pending ? 'Retry same indexing' : 'Index document'}
       </button>}
-    {showEmbeddings && state?.status === 'succeeded' && <EmbeddingPanel session={session} workspace={workspace} document={doc} />}
+    {showEmbeddings && state?.status === 'succeeded' && <EmbeddingPanel session={session} workspace={workspace} document={doc} onDenied={onDenied} />}
     {pending && <details><summary>Review pending indexing</summary>
       <label className="check-label"><input type="checkbox" checked={reviewed}
         onChange={event => setReviewed(event.target.checked)} />I have checked the index outcome</label>

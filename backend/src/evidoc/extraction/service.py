@@ -26,6 +26,7 @@ from evidoc.extraction.canonical import (
     WorkBudget,
     extract_text,
 )
+from evidoc.indexing.citations import verified_chunk
 from evidoc.parsing.contract import PROFILE_HASHES, StructuredText, format_for, parse
 from evidoc.parsing.limits import ParseFailure
 from evidoc.storage.local import CHUNK, PrivateStorage
@@ -353,6 +354,7 @@ def preview(
     vid: UUID,
     offset: int,
     limit: int,
+    citation: UUID | None = None,
 ) -> dict[str, object]:
     # Readers never acquire a write identity. A failed check denies this response;
     # writer extraction/maintenance commits source-health invalidation for SQL policies.
@@ -379,6 +381,11 @@ def preview(
         )
         if row is None or offset > run.char_count:
             raise ExtractionFailure(422)
+        if citation is not None and (
+            run.id is None
+            or verified_chunk(c, wid, did, vid, run.id, row["id"], citation, offset) is None
+        ):
+            raise ExtractionFailure(404)
         if row["format_locators"] is not None:
             return structured_preview(c, run, row["id"], row["format_locators"], offset, limit)
         starts, bs, be = row["canonical_starts"], row["byte_starts"], row["byte_ends"]

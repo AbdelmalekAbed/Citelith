@@ -1,8 +1,10 @@
 # Evidoc
 
+**V1 · Evidence discovery.** Search your workspace by meaning and compare exact excerpts with links to the authorized source preview. The interface shows retrieved passages only. Experimental generative RAG remains disabled. Generated QA would require separate V2 approval. [Use evidence discovery](docs/retrieval.md#evidence-discovery) · [Local database prerequisite](docs/setup.md#advancing-a-local-main-database-from-0008) · [Engineering report](docs/reports/P3.1-E-evidence-discovery-report.md)
+
 Evidence-first document intelligence. Internal working name; public branding and licensing remain undecided.
 
-**P2.3b.2 local passage retrieval.** The workspace offers Lexical, Semantic and Hybrid search with exact source previews and indexing coverage. Lexical is the default. The new benchmark is frozen for independent annotation review. [Search contract](docs/retrieval.md) · [Comparative evidence](evals/p2_3b_2/comparative/README.md)
+**P2.3b.2 local passage retrieval.** The workspace offers Lexical, Semantic and Hybrid search with exact source previews and indexing coverage. Lexical is the default. The [approved v2 comparison](docs/reports/P2.3b.2-final-evaluation-report.md) is complete. [Search contract](docs/retrieval.md) · [Comparative evidence](evals/p2_3b_2/comparative/README.md)
 
 **P2.3b.1 durable local embeddings.** After indexing a document, an Owner or Admin can queue embedding generation, track real progress and cancel work. A separately started CPU worker publishes complete vectors tied to their original passages. [Worker setup and operation](docs/embedding-worker.md) · [Implementation report](docs/reports/P2.3b.1-durable-worker-report.md)
 

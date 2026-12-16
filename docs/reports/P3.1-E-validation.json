@@ -1,0 +1,242 @@
+{
+  "starting_checkpoint": "32c4121c24cad099a5ea5199f10daf948ed476fb",
+  "local_recommendation": "PASS",
+  "scope": "V1 evidence discovery",
+  "generative_QA": "BLOCKED, experimental and disabled",
+  "backend": {
+    "baseline_identities_preserved": 540,
+    "passed": 566,
+    "failed": 0,
+    "skipped": 0,
+    "offline_generation_contracts": 24,
+    "citation_units": 2
+  },
+  "frontend": {
+    "baseline_identities_preserved": 108,
+    "passed": 115,
+    "failed": 0,
+    "skipped": 0
+  },
+  "chrome": {
+    "baseline_identities_preserved": 27,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "suites": {
+      "auth": 6,
+      "binary": 3,
+      "documents": 4,
+      "embedding": 2,
+      "evidence-binary": 1,
+      "evidence": 1,
+      "extraction": 3,
+      "retrieval": 2,
+      "search": 3,
+      "workspaces": 4
+    }
+  },
+  "gates": {
+    "foundation": 9,
+    "auth": 60,
+    "tenant": 65,
+    "documents": 80,
+    "extraction": 54,
+    "binary": 21,
+    "index": 67,
+    "queue": 16,
+    "model": 10,
+    "retrieval": 11,
+    "retrieval-model": 2
+  },
+  "model": "Pinned multilingual E5 Small QInt8 CPU",
+  "ranking": "Semantic exact cosine, limit 5, no cutoff",
+  "standalone_default": "lexical",
+  "fixture_revision": "0010_semantic_visibility",
+  "main_revision": "0008_embedding_worker",
+  "matching_main_table_fingerprints": 11,
+  "fixture_and_browser_state_removed": true,
+  "prior_evals_unchanged": true,
+  "chrome_screenshot_sha256": {
+    "P3.1-E-discovery.png": "4503f34286bcd0c21ca27ae41987ea23a94a14956065f8425ccb781758c5d4c8",
+    "P3.1-E-compare.png": "555a1760230ba6fb252894ed219fdaaa72160b3ba9e1415e4f3651f121f7dcb7"
+  },
+  "checks": [
+    {
+      "name": "check_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_database.py",
+      "exit_code": 0,
+      "seconds": 0.237
+    },
+    {
+      "name": "check_auth_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_auth_database.py",
+      "exit_code": 0,
+      "seconds": 0.593
+    },
+    {
+      "name": "check_tenant_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_tenant_database.py",
+      "exit_code": 0,
+      "seconds": 0.243
+    },
+    {
+      "name": "check_document_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_document_database.py",
+      "exit_code": 0,
+      "seconds": 0.235
+    },
+    {
+      "name": "check_extraction_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_extraction_database.py",
+      "exit_code": 0,
+      "seconds": 0.251
+    },
+    {
+      "name": "check_index_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_index_database.py",
+      "exit_code": 0,
+      "seconds": 0.262
+    },
+    {
+      "name": "check_embedding_database",
+      "command": "EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME=\"$fixture_name\" .venv/bin/python scripts/check_embedding_database.py",
+      "exit_code": 0,
+      "seconds": 0.16
+    },
+    {
+      "name": "backend",
+      "command": "EVIDOC_FOUNDATION_USE_FIXTURE=1 EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_EXTRACTION_TESTS=1 EVIDOC_RUN_BINARY_TESTS=1 EVIDOC_RUN_INDEX_TESTS=1 EVIDOC_RUN_EMBEDDING_TESTS=1 EVIDOC_RUN_REAL_MODEL=1 .venv/bin/python -m pytest --tb=short --junitxml=.cache/p31e/regression/backend.xml",
+      "exit_code": 0,
+      "seconds": 289.854
+    },
+    {
+      "name": "check_integration",
+      "command": "EVIDOC_FOUNDATION_USE_FIXTURE=1 .venv/bin/python scripts/check_integration.py",
+      "exit_code": 0,
+      "seconds": 0.515
+    },
+    {
+      "name": "check_auth_integration",
+      "command": ".venv/bin/python scripts/check_auth_integration.py",
+      "exit_code": 0,
+      "seconds": 28.453
+    },
+    {
+      "name": "check_tenant_integration",
+      "command": ".venv/bin/python scripts/check_tenant_integration.py",
+      "exit_code": 0,
+      "seconds": 16.285
+    },
+    {
+      "name": "check_document_integration",
+      "command": ".venv/bin/python scripts/check_document_integration.py",
+      "exit_code": 0,
+      "seconds": 44.137
+    },
+    {
+      "name": "check_extraction_integration",
+      "command": ".venv/bin/python scripts/check_extraction_integration.py",
+      "exit_code": 0,
+      "seconds": 32.227
+    },
+    {
+      "name": "check_binary_integration",
+      "command": ".venv/bin/python scripts/check_binary_integration.py",
+      "exit_code": 0,
+      "seconds": 15.845
+    },
+    {
+      "name": "check_index_integration",
+      "command": ".venv/bin/python scripts/check_index_integration.py",
+      "exit_code": 0,
+      "seconds": 53.937
+    },
+    {
+      "name": "queue-gate",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py queue",
+      "exit_code": 0,
+      "seconds": 14.664
+    },
+    {
+      "name": "model-gate",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py model",
+      "exit_code": 0,
+      "seconds": 57.652
+    },
+    {
+      "name": "retrieval-gate",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py retrieval",
+      "exit_code": 0,
+      "seconds": 10.069
+    },
+    {
+      "name": "retrieval-model-gate",
+      "command": ".venv/bin/python scripts/check_embedding_integration.py retrieval-model",
+      "exit_code": 0,
+      "seconds": 19.958
+    },
+    {
+      "name": "prepare_browser_identity",
+      "command": ".venv/bin/python scripts/prepare_browser_identity.py",
+      "exit_code": 0,
+      "seconds": 0.927
+    },
+    {
+      "name": "prepare_workspace_browser",
+      "command": ".venv/bin/python scripts/prepare_workspace_browser.py",
+      "exit_code": 0,
+      "seconds": 0.503
+    },
+    {
+      "name": "chrome",
+      "command": "npm --prefix frontend run test:browser",
+      "exit_code": 0,
+      "seconds": 158.96
+    },
+    {
+      "name": "frontend",
+      "command": "npm --prefix frontend test -- --reporter=json --outputFile=$PWD/.cache/p31e/regression/frontend-final.json",
+      "exit_code": 0,
+      "seconds": 2.754
+    },
+    {
+      "name": "typescript",
+      "command": "npm --prefix frontend run typecheck",
+      "exit_code": 0,
+      "seconds": 0.271
+    },
+    {
+      "name": "build",
+      "command": "npm --prefix frontend run build",
+      "exit_code": 0,
+      "seconds": 0.643
+    },
+    {
+      "name": "ruff",
+      "command": ".venv/bin/ruff check .",
+      "exit_code": 0,
+      "seconds": 0.01
+    },
+    {
+      "name": "format",
+      "command": ".venv/bin/ruff format --check .",
+      "exit_code": 0,
+      "seconds": 0.015
+    },
+    {
+      "name": "mypy",
+      "command": ".venv/bin/mypy",
+      "exit_code": 0,
+      "seconds": 0.988
+    }
+  ],
+  "initial_combined_browser_probe": {
+    "exit_code": 1,
+    "passed": 1,
+    "failed": 1,
+    "cause": "Shared bootstrap throttle HTTP 429. Separate server lifetimes for final journeys."
+  },
+  "remote_ci": "NOT RUN",
+  "deployment": "NOT AUTHORIZED"
+}

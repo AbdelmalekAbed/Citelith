@@ -87,6 +87,7 @@ def source_preview(
     actor: Annotated[Actor, Depends(current_actor)],
     offset: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=4096)] = 1024,
+    x_evidoc_chunk: Annotated[UUID | None, Header()] = None,
 ) -> dict[str, object]:
     with storage_for(request.app.state.settings) as storage:
         return preview(
@@ -98,4 +99,5 @@ def source_preview(
             version_id,
             offset,
             limit,
+            x_evidoc_chunk,
         )

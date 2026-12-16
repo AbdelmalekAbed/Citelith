@@ -11,8 +11,10 @@ const suites = [
   ['extraction', 'extraction.spec.ts', 3],
   ['binary', 'binary.spec.ts', 3],
   ['search', 'search.spec.ts', 3],
-  ['embedding', 'embedding.spec.ts', 2, ['--grep-invert', '@retrieval']],
+  ['embedding', 'embedding.spec.ts', 2, ['--grep-invert', '@retrieval|@evidence']],
   ['retrieval', 'embedding.spec.ts', 2, ['--grep', '@retrieval']],
+  ['evidence', 'embedding.spec.ts', 1, ['--grep', '@evidence-text']],
+  ['evidence-binary', 'embedding.spec.ts', 1, ['--grep', '@evidence-binary']],
 ];
 for (const [suite, file, expected, selectors = []] of suites) {
   const result = spawnSync(process.execPath, [cli, 'test', file, ...selectors], {
