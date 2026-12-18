@@ -1,0 +1,42 @@
+:root {
+  --ev-primary: #08664f;
+  --ev-primary-hover: #054c3b;
+  --ev-primary-subtle: #e9f6f0;
+  --ev-background: #f7f8fa;
+  --ev-surface: #fff;
+  --ev-text: #17212b;
+  --ev-secondary: #586575;
+  --ev-border: #e2e7ec;
+  --ev-control-border: #798593;
+  --ev-warning: #a15c07;
+  --ev-error: #be3434;
+  --ev-font: Inter, system-ui, sans-serif;
+  --ev-caption: 0.8125rem;
+  --ev-body: 0.875rem;
+  --ev-field: 1rem;
+  --ev-heading: 1.125rem;
+  --ev-weight: 600;
+  --ev-leading: 1.5;
+  --ev-space-1: 4px;
+  --ev-space-2: 8px;
+  --ev-space-3: 12px;
+  --ev-space-4: 16px;
+  --ev-space-6: 24px;
+  --ev-target: 44px;
+  --ev-radius: 8px;
+  --ev-card-radius: 12px;
+  --ev-line: 1px solid var(--ev-border);
+  --ev-shadow: 0 2px 4px rgb(23 33 43 / 6%);
+  --ev-focus: 3px solid var(--ev-primary);
+  --ev-focus-offset: 3px;
+  --ev-duration: 160ms;
+  --ev-layer-menu: 10;
+  --ev-layer-overlay: 20;
+  /* Media conditions require literal values. Keep these in sync with @media. */
+  --ev-compact: 860px;
+  --ev-medium: 1040px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --ev-duration: 0ms; }
+}
