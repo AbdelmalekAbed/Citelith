@@ -127,3 +127,17 @@ body:has(.drawer[open]) { overflow: hidden; }
   .switcher { flex: 1; max-width: none; min-width: 0; }
   .switcher + strong { display: none; }
 }
+
+.content :global(.connection-panel) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  margin: 24px 0 0;
+  border-top: var(--ev-line);
+}
+.content :global(.connection-panel) :global(.panel-heading) { gap: 8px; margin: 0; }
+.content :global(.connection-panel) p { margin: 0; }
+.content :global(.connection-panel) button { margin-left: auto; }
+.content :global(.connection-panel):has(:global(.ready)) p { display: none; }

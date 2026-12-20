@@ -9,6 +9,7 @@ function control(action:string,workspace?:string){execFileSync(`${root}/.venv/bi
 async function login(page:Page,account:Account=fixture){await page.goto('/');await page.getByLabel('Email address').fill(account.email);await page.getByLabel('Password',{exact:true}).fill(account.password);await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page.getByRole('heading',{name:'Workspaces',exact:true})).toBeVisible();}
 async function prepare(page:Page,name='source.md',body='é\r\nB\rC\n<script>window.extractionCanary=1</script>'){
  await login(page);await page.getByRole('button',{name:'Create workspace',exact:true}).click();await page.getByLabel('Workspace name',{exact:true}).fill('Extraction workspace');await page.getByRole('button',{name:'Create and select workspace'}).click();await expect(page.getByText('No accessible documents yet.')).toBeVisible();
+ await page.getByRole('button', { name: 'Upload document', exact: true }).click();
  await page.getByLabel('Text document').setInputFiles({name,mimeType:'text/markdown',buffer:Buffer.from('\ufeff'+body)});await page.getByRole('button',{name:'Upload original',exact:true}).click();await expect(page.getByText(name,{exact:true})).toBeVisible();
  return (await page.evaluate(()=>new URLSearchParams(location.hash.slice(1)).get('workspace')))!;
 }
@@ -22,6 +23,7 @@ test('explicit TXT/Markdown extraction gives immutable canonical line provenance
  const doc=(await(await context.request.get(`/api/v1/workspaces/${wid}/documents`)).json()).items[0];const url=`/api/v1/workspaces/${wid}/documents/${doc.id}/versions/${doc.version_id}/extraction`;
  const status=await(await context.request.get(url)).json();expect(status.status).toBe('succeeded');const preview=await(await context.request.get(url+'/preview')).json();expect(preview.lines[1].original_line_byte_start).toBe(7);expect(preview.lines[1].original_line_byte_end).toBe(9);expect(preview.lines[1].preview_start).toBe(2);
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`${root}/.cache/p2.2a/extraction.png`,fullPage:true});
+ await page.getByLabel('Actions for source.md').click();
  await page.getByRole('button',{name:'Delete source.md'}).click();const deleted=page.waitForResponse(response=>response.request().method()==='DELETE'&&response.url().endsWith('/documents/'+doc.id));await page.getByRole('button',{name:'Confirm deletion'}).click();expect((await deleted).status()).toBe(202);await expect(page.getByLabel('Extracted plain text')).toHaveCount(0);
  expect((await context.request.get(url)).status()).toBe(404);expect((await context.request.get(url+'/preview')).status()).toBe(404);
  expect(await page.evaluate(()=>[localStorage.length,sessionStorage.length])).toEqual([0,0]);expect(page.url()).not.toContain('script');
@@ -33,7 +35,7 @@ test('foreign source denied, Member preview read-only, revocation and logout rem
  const other=await browser.newContext();const b=await other.newPage();
  try{await login(b,fixture.secondary);expect((await other.request.get(url+'/preview')).status()).toBe(404);expect((await other.request.get(url)).status()).toBe(404);
   await b.goto(`/#account=${fixture.secondary.user_id}&workspace=${wid}`);await expect(b.getByText(/no longer available/)).toBeVisible();
-  control('grant-secondary',wid);await b.evaluate(()=>window.dispatchEvent(new Event('focus')));await expect(b.getByText('private.md',{exact:true})).toBeVisible();await inspect(b,'private.md');await expect(b.getByLabel('Extracted plain text')).toContainText('Private extracted canary');expect(await b.getByRole('button',{name:'Extract text',exact:true}).count()).toBe(0);
+  control('grant-secondary',wid);await b.evaluate(()=>window.dispatchEvent(new Event('focus')));await expect(b.getByText('private.md',{exact:true})).toBeVisible();await b.getByRole('button', { name: 'Documents', exact: true }).click();await inspect(b,'private.md');await expect(b.getByLabel('Extracted plain text')).toContainText('Private extracted canary');expect(await b.getByRole('button',{name:'Extract text',exact:true}).count()).toBe(0);
   const csrf=(await(await other.request.get('http://127.0.0.1:15173/api/v1/auth/csrf')).json()).csrf_token;
   expect((await other.request.post(url,{headers:{Origin:'http://127.0.0.1:15173','X-CSRF-Token':csrf,'Idempotency-Key':'90000000-0000-4000-8000-000000000001'}})).status()).toBe(403);
   control('revoke-secondary',wid);await b.getByRole('button',{name:'Check extraction'}).click();await expect(b.getByText('Private extracted canary',{exact:true})).toHaveCount(0);expect((await other.request.get(url+'/preview')).status()).toBe(404);

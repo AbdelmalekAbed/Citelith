@@ -24,6 +24,7 @@ async function source(page: Page) {
   await page.getByLabel('Workspace name', { exact: true }).fill('Fictional lexical workspace');
   await page.getByRole('button', { name: 'Create and select workspace' }).click();
   await expect(page.getByText('No accessible documents yet.')).toBeVisible();
+  await page.getByRole('button', { name: 'Upload document', exact: true }).click();
   await page.getByLabel('Text document').setInputFiles({ name: 'harbor.txt', mimeType: 'text/plain',
     buffer: Buffer.from('\ufeffHarbor pump inspection policy.\r\n<script>window.lexicalCanary=1</script>\n') });
   await page.getByRole('button', { name: 'Upload original', exact: true }).click();
@@ -39,6 +40,7 @@ async function index(page: Page) {
   await expect(page.getByText('Document available for lexical search.', { exact: true })).toBeVisible();
 }
 async function search(page: Page) {
+  await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
   await page.getByLabel('Search indexed passages').fill('Harbor pump');
   await page.getByRole('button', { name: 'Search passages', exact: true }).click();
   await expect(page.getByText('Ranked lexical passages', { exact: true })).toBeVisible();
@@ -58,11 +60,16 @@ test('upload extract index search resolves inert source lines and deletion remov
   await page.screenshot({ path: `${root}/.cache/p2.3a/search.png`, fullPage: true });
   await page.getByRole('button', { name: 'Inspect source harbor.txt' }).click();
   await expect(page.getByLabel('Extracted plain text')).toContainText('Harbor pump');
+  await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
+  await page.getByRole('button', { name: 'Documents', exact: true }).click();
+  await page.getByLabel('Actions for harbor.txt').click();
   await page.getByRole('button', { name: 'Delete harbor.txt' }).click();
   const deleted = page.waitForResponse(response => response.request().method() === 'DELETE' && response.url().includes('/documents/'));
   await page.getByRole('button', { name: 'Confirm deletion' }).click();
-  await expect(page.getByRole('button', { name: 'Inspect source harbor.txt' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Inspect source harbor.txt', includeHidden:true })).toHaveCount(0);
   expect((await deleted).status()).toBe(202);
+  await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
+  await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
   await page.getByLabel('Search indexed passages').fill('Harbor pump');
   await page.getByRole('button', { name: 'Search passages', exact: true }).click();
   await expect(page.getByText('No matching passages.', { exact: true })).toBeVisible();

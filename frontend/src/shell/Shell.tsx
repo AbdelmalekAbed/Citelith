@@ -42,11 +42,16 @@ export function Welcome({ children, service }: { children: ReactNode; service?: 
 
 const destinations = [
   ['Workspaces', '#workspaces-heading', 'M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z'],
+  ['Overview', '#overview-heading', 'M3 11L12 3l9 8v10h-7v-7h-4v7H3z'],
   ['Documents', '#documents-heading', 'M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 17h5'],
   ['Search & discovery', '.workspace-search', 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6'],
 ] as const;
 
+export type Destination = typeof destinations[number][0];
+export type Navigation = { active: Destination; navigate: (view: Destination) => void };
+
 type Props = {
+  navigationState?: Navigation;
   account: string;
   workspace?: string;
   busy: boolean;
@@ -55,17 +60,24 @@ type Props = {
   service?: ReactNode;
 };
 
-export function Shell({ account, workspace, busy, logout, children, service }: Props) {
+export function Shell({ navigationState, account, workspace, busy, logout, children, service }: Props) {
   const [compact, collapse] = useState(false);
   const [menu, showMenu] = useState(false);
-  const [active, select] = useState('Workspaces');
+  const active = navigationState?.active ?? 'Workspaces';
   const drawer = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const accountBox = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    select('Workspaces');
+  function visit(view: Destination, selector: string) {
     drawer.current?.close?.();
-  }, [workspace]);
+    navigationState?.navigate(view);
+    requestAnimationFrame(() => {
+      const target = document.querySelector<HTMLElement>(selector) ?? document.getElementById('main');
+      if (!target) return;
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+    });
+  }
   useEffect(() => {
     function resize() { if (innerWidth > 860) drawer.current?.close?.(); }
     window.addEventListener('resize', resize);
@@ -89,15 +101,7 @@ export function Shell({ account, workspace, busy, logout, children, service }: P
       {destinations.map(([label, selector, path], i) =>
         <button key={label} aria-label={label} title={label} disabled={i > 0 && !workspace}
           aria-current={active === label ? 'location' : undefined}
-          onClick={() => {
-            drawer.current?.close?.();
-            const target = document.querySelector<HTMLElement>(selector) ?? document.getElementById('documents-heading');
-            if (!target) return;
-            select(target.id === 'documents-heading' ? 'Documents' : label);
-            target.tabIndex = -1;
-            target.focus({ preventScroll: true });
-            target.scrollIntoView({ block: 'start' });
-          }}>
+          onClick={() => visit(label, selector)}>
           <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
             <path d={path} stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinejoin="round"/>
           </svg>{!small && label}
@@ -121,8 +125,7 @@ export function Shell({ account, workspace, busy, logout, children, service }: P
         <Button variant="ghost" className={s.mobile} aria-label="Open navigation" aria-haspopup="dialog"
           onClick={() => drawer.current?.showModal()}>☰</Button>
         {workspace && <button className={s.switcher} aria-label="Choose workspace" onClick={() => {
-          select('Workspaces');
-          document.getElementById('workspace-list')?.focus();
+          visit('Workspaces', '#workspace-list');
         }}>{workspace} ▾</button>}
         <strong>{workspace ? active : 'Evidoc'}</strong>
         <div ref={accountBox} onKeyDown={event => {

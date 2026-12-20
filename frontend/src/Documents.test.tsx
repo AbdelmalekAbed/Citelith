@@ -13,6 +13,7 @@ const me = () => res(200,{id:account}), csrf = () => res(200,{csrf_token:'c'.rep
 const clients: SessionClient[] = [];
 async function setup(replies: (Response | Error | Promise<Response>)[], role: Workspace['role'] = 'owner') {
   const fetch = vi.fn(async (_path: string,_options?: RequestInit): Promise<Response> => {
+    if (_path.endsWith('/extraction')) return res(200,{workspace_id:workspace.id, document_id:doc.id, version_id:doc.version_id, status:'not_requested'});
     const result = replies.shift(); if (result instanceof Error) throw result;
     if (!result) throw new Error('Unexpected request'); return result;
   });
@@ -23,6 +24,7 @@ async function setup(replies: (Response | Error | Promise<Response>)[], role: Wo
   return {session,fetch,...component};
 }
 function choose(name = 'notes.md', body = 'hello') {
+  if (!screen.queryByRole('dialog')) fireEvent.click(screen.getByRole('button',{name:'Upload document'}));
   fireEvent.change(screen.getByLabelText('Text document'),{target:{files:[new File([body],name,{type:'text/markdown'})]}});
 }
 function submit() { fireEvent.submit(screen.getByRole('form',{name:'Upload original'})); }
@@ -33,6 +35,7 @@ describe('documents UI and shared session (mock HTTP)',()=>{
   it('shows only a verified empty state and an accessible file chooser',async()=>{
     await setup([me(),list()]);
     expect(await screen.findByText('No accessible documents yet.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button',{name:'Upload document'}));
     expect(screen.getByLabelText('Text document')).toHaveAttribute('accept','.txt,.md,.pdf,.docx,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document');
     expect(screen.getByRole('button',{name:'Upload original'})).toBeDisabled();
   });
@@ -65,6 +68,8 @@ describe('documents UI and shared session (mock HTTP)',()=>{
   it('restores a pending UUID after reload and requires reselection instead of automatic upload',async()=>{
     const key = '50000000-0000-4000-8000-000000000001';rememberDocument(account,workspace.id,{key,target:null});
     const {fetch} = await setup([me(),list()]);await screen.findByText(/Re-select the original file/);
+    await screen.findByText('No accessible documents yet.');
+    fireEvent.click(screen.getByRole('button',{name:'Upload document'}));
     expect(mutations(fetch)).toHaveLength(0);expect(screen.getByRole('button',{name:'Retry original upload'})).toBeDisabled();
     expect(pendingDocument(account,workspace.id)?.key).toBe(key);
     expect(pendingDocument('10000000-0000-4000-8000-000000000002',workspace.id)).toBeNull();
@@ -82,6 +87,7 @@ describe('documents UI and shared session (mock HTTP)',()=>{
   });
   it('requires explicit confirmation before delete, clears content and queues cleanup',async()=>{
     const {fetch} = await setup([me(),list([doc]),csrf(),res(202,{cleanup_status:'pending'}),list()]);await screen.findByText(doc.original_filename);
+    fireEvent.click(screen.getByText('•••'));
     fireEvent.click(screen.getByRole('button',{name:'Delete notes.md'}));expect(mutations(fetch)).toHaveLength(0);
     fireEvent.click(screen.getByRole('button',{name:'Confirm deletion'}));
     await screen.findByText('No accessible documents yet.');expect(screen.queryByText(doc.original_filename)).not.toBeInTheDocument();
@@ -90,6 +96,7 @@ describe('documents UI and shared session (mock HTTP)',()=>{
   });
   it('retains same delete key and target after transport uncertainty and explicit retry',async()=>{
     const {fetch} = await setup([me(),list([doc]),csrf(),new Error('offline'),csrf(),res(202,{}),list()]);await screen.findByText(doc.original_filename);
+    fireEvent.click(screen.getByText('•••'));
     fireEvent.click(screen.getByRole('button',{name:'Delete notes.md'}));fireEvent.click(screen.getByRole('button',{name:'Confirm deletion'}));
     await screen.findByText(/Deletion could not be confirmed/);expect(screen.queryByText(doc.original_filename)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button',{name:'Retry same deletion'}));await screen.findByText('No accessible documents yet.');
@@ -97,8 +104,9 @@ describe('documents UI and shared session (mock HTTP)',()=>{
   });
   it('offers members only read controls',async()=>{
     await setup([me(),list([doc])],'member');await screen.findByText(doc.original_filename);
+    fireEvent.click(screen.getByText('•••'));
     expect(screen.queryByLabelText('Text document')).not.toBeInTheDocument();expect(screen.queryByRole('button',{name:'Delete notes.md'})).not.toBeInTheDocument();
-    expect(screen.getByRole('button',{name:'Download notes.md'})).toBeEnabled();
+    expect(screen.getByRole('button',{name:'Download original notes.md'})).toBeEnabled();
   });
   it('conceals all names on denied refresh and never reuses a stale list',async()=>{
     await setup([me(),list([doc]),res(404)]);await screen.findByText(doc.original_filename);

@@ -4,7 +4,7 @@ import { SessionClient } from './api/session';
 import { WorkspacesClient } from './api/workspaces';
 import { Workspaces } from './Workspaces';
 import { Button, Input } from './ui';
-import { Shell, Welcome } from './shell/Shell';
+import { Shell, Welcome, type Navigation, type Destination } from './shell/Shell';
 import styles from './shell/Shell.module.css';
 import { Documents } from './Documents';
 
@@ -43,7 +43,7 @@ export function ServiceConnection() {
   );
 }
 
-export function Authentication({ client, children, service, workspace }: { client: SessionClient; children?: ReactNode; service?: ReactNode; workspace?: string }) {
+export function Authentication({ client, children, service, workspace, navigationState }: { navigationState?: Navigation; client: SessionClient; children?: ReactNode; service?: ReactNode; workspace?: string }) {
   const view = useSyncExternalStore(client.subscribe, client.getSnapshot);
   const alert = useRef<HTMLParagraphElement>(null);
   const [visible, setVisible] = useState(false);
@@ -60,7 +60,7 @@ export function Authentication({ client, children, service, workspace }: { clien
   };
   useEffect(() => { if (view.phase !== 'anonymous') setVisible(false); }, [view.phase]);
   if (view.phase === 'authenticated' && view.identity) {
-    return <Shell key={view.identity.id} account={view.identity.id} workspace={workspace}
+    return <Shell navigationState={navigationState} key={view.identity.id} account={view.identity.id} workspace={workspace}
       busy={view.busy} logout={() => void client.logout()} service={service}>
       {view.busy ? <p role="status">Signing out…</p> : children}
     </Shell>;
@@ -94,16 +94,20 @@ export function App() {
   const auth = useSyncExternalStore(client.subscribe, client.getSnapshot);
   const tenant = useSyncExternalStore(workspaces.subscribe, workspaces.getSnapshot);
   useEffect(() => { workspaces.start(); return () => workspaces.stop(); }, [workspaces]);
-  const selected = tenant.phase === 'ready' && !tenant.busy && auth.phase === 'authenticated' && !auth.busy
+  const selected = tenant.phase === 'ready' && auth.phase === 'authenticated' && !auth.busy
     ? tenant.selected : null;
+  const scope = selected ? auth.identity?.id + ':' + selected.id : '';
+  const [route, setRoute] = useState<{scope: string; view: Destination}>({ scope: '', view: 'Workspaces' });
+  if (route.scope !== scope) setRoute({ scope, view: selected && !tenant.pending ? 'Overview' : 'Workspaces' });
+  const navigationState = { active: route.view, navigate: (view: Destination) => setRoute({scope, view}) };
   return <>
     <a className="skip-link" href="#main" onClick={event => {
       event.preventDefault();
       document.getElementById('main')?.focus();
     }}>Skip to content</a>
-    <Authentication client={client} workspace={selected?.name} service={<ServiceConnection />}>
-      <Workspaces key={auth.identity?.id} client={workspaces} />
-      {selected && <Documents key={auth.identity?.id + selected.id} session={client} workspace={selected} />}
+    <Authentication navigationState={navigationState} client={client} workspace={selected?.name} service={<ServiceConnection />}>
+      {route.view === 'Workspaces' && <Workspaces key={auth.identity?.id} client={workspaces} />}
+      {selected && <Documents key={scope} navigation={navigationState} session={client} workspace={selected} />}
     </Authentication>
   </>;
 }

@@ -8,12 +8,12 @@ const fixture: Account & { secondary: Account } = JSON.parse(readFileSync(`${roo
 function control(action: string, workspace?: string) {
   execFileSync(`${root}/.venv/bin/python`, ['scripts/workspace_browser_control.py', action, ...(workspace ? ['--workspace', workspace] : [])], { cwd: root, stdio: 'pipe' });
 }
-async function login(page: Page, account: Account = fixture) {
+async function login(page: Page, account: Account = fixture, heading = 'Workspaces') {
   await page.goto('/');
   await page.getByLabel('Email address').fill(account.email);
   await page.getByLabel('Password', { exact: true }).fill(account.password);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Workspaces', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
 }
 async function create(page: Page, name: string) {
   await page.getByRole('button', { name: 'Create workspace', exact: true }).click();
@@ -31,8 +31,10 @@ test('empty list, create/select A, refresh, switch B, mobile keyboard and no sen
   await page.screenshot({ path: `${root}/.cache/p1.3b/empty.png`, fullPage: true });
   await create(page, 'Workspace A'); const a = await selectedID(page); expect(Boolean(a)).toBe(true);
   await page.reload(); await expect(page.getByRole('heading', { name: 'Workspace A', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Choose workspace', exact: true }).click();
   await create(page, 'Workspace B'); const b = await selectedID(page); expect(b === a).toBe(false);
   await page.reload(); await expect(page.getByRole('heading', { name: 'Workspace B', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Choose workspace', exact: true }).click();
   await page.getByRole('button', { name: 'Switch workspace' }).click();
   await expect(page.getByRole('group', { name: 'Available workspaces' })).toBeFocused();
   await page.getByRole('button', { name: 'Select workspace Workspace A' }).click();
@@ -40,6 +42,7 @@ test('empty list, create/select A, refresh, switch B, mobile keyboard and no sen
   await expect(page.getByText('Your role: owner')).toBeVisible();
   await page.screenshot({ path: `${root}/.cache/p1.3b/selected.png`, fullPage: true });
   const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Workspace search' })).toBeVisible();
   await page.screenshot({ path: `${root}/.cache/p4.2/workspace-desktop.png` });
   await button('Collapse sidebar').click();
@@ -67,6 +70,7 @@ test('empty list, create/select A, refresh, switch B, mobile keyboard and no sen
   await button('Open navigation').click();
   await button('Documents').click();
   await expect(page.getByRole('dialog')).toBeHidden();
+  await page.getByRole('button', { name: 'Choose workspace', exact: true }).click();
   await page.getByRole('button', { name: 'Create workspace', exact: true }).click();
   await page.getByLabel('Workspace name', { exact: true }).focus(); await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Create and select workspace' })).toBeFocused();
@@ -102,7 +106,7 @@ test('User B denied A, fixture membership grant/revoke enforced, cross-tab logou
     await b.getByRole('button', { name: 'Sign out', exact: true }).click();
     await expect(second.getByText('Private Workspace A', { exact: true })).toHaveCount(0);
     await expect(second.getByLabel('Email address')).toBeVisible();
-    await login(b); await expect(second.getByRole('heading', { name: 'Private Workspace A', exact: true })).toBeVisible();
+    await login(b, fixture, 'Private Workspace A'); await expect(second.getByRole('heading', { name: 'Private Workspace A', exact: true })).toBeVisible();
     await expect(second.getByText('Your role: owner')).toBeVisible();
     await b.getByRole('button', { name: 'Account' }).click();
     await b.getByRole('button', { name: 'Sign out', exact: true }).click();

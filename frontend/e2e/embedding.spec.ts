@@ -35,6 +35,7 @@ function button(page: Page, name: string) {
 }
 
 async function uploadAndIndex(page: Page, name: string, content: string | Buffer, mimeType = 'text/plain') {
+  await page.getByRole('button', { name: 'Upload document', exact: true }).click();
   await page.getByLabel('Text document').setInputFiles({
     name, mimeType, buffer: Buffer.from(content),
   });
@@ -67,6 +68,7 @@ test('queues with worker offline, restores status, completes and cancels a secon
   expect((await response).status()).toBe(202);
   await expect(page.getByText('Embedding job queued.')).toBeVisible();
   await page.reload();
+  await page.getByRole('button', { name: 'Documents', exact: true }).click();
   await button(page, 'Inspect text policy.txt').click();
   await expect(page.getByText('Embedding job queued.')).toBeVisible();
   const worker = runWorker();
@@ -100,6 +102,7 @@ test('restarts a killed worker and finishes the durable job after lease expiry',
   const next = runWorker();
   try {
     await expect(page.getByText('Embedding job completed.')).toBeVisible({ timeout: 75_000 });
+    await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
     await expect(button(page, 'Search passages')).toBeDisabled();
   } finally {
     await stop(next);
@@ -113,6 +116,7 @@ test('returns semantic and hybrid source passages and conceals them after deleti
   const worker = runWorker();
   try {
     await expect(page.getByText('Embedding job completed.')).toBeVisible({ timeout: 15000 });
+    await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
     for (const mode of ['semantic', 'hybrid']) {
       await page.getByLabel('Search mode').selectOption(mode);
       await page.getByLabel('Search indexed passages').fill('Where are temporary passes picked up?');
@@ -125,13 +129,16 @@ test('returns semantic and hybrid source passages and conceals them after deleti
     await button(page, 'Inspect source aviary.txt').click();
     expect((await preview).status()).toBe(200);
     await expect(page.getByLabel('Extracted plain text')).toContainText('Visitors collect temporary badges');
+    await page.getByRole('button', { name: 'Documents', exact: true }).click();
+    await page.getByLabel('Actions for aviary.txt').click();
     await button(page, 'Delete aviary.txt').click();
     const deleted = page.waitForResponse(response => response.request().method() === 'DELETE' &&
       response.url().includes('/documents/'));
     await button(page, 'Confirm deletion').click();
     expect((await deleted).status()).toBe(202);
-    await expect(button(page, 'Inspect source aviary.txt')).toHaveCount(0);
+    await expect(page.getByRole('button',{name:'Inspect source aviary.txt',includeHidden:true})).toHaveCount(0);
     await expect(page.getByText('No accessible documents yet.')).toBeVisible();
+    await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
     await page.getByLabel('Search mode').selectOption('hybrid');
     await page.getByLabel('Search indexed passages').fill('temporary passes');
     await button(page, 'Search passages').click();
@@ -151,6 +158,7 @@ test('reports the stopped local model and keeps the lexical mode available', { t
   } finally {
     await stop(worker);
   }
+  await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
   await page.getByLabel('Search mode').selectOption('hybrid');
   await page.getByLabel('Search indexed passages').fill('visitors');
   await button(page, 'Search passages').click();
@@ -180,6 +188,7 @@ test('partial schedules, conflicting notices and private comparison', {tag:'@evi
   try {
     await publish(page, 'Aster.txt', 'The Larch team can run the Aster clock dry test.\nThe wet test is next Thursday.\nThe archive opens at nine.');
     await publish(page, 'Archive.md', 'The archive opens at ten.\nVisitors must register at reception.', 'text/markdown');
+    await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
     await button(page, 'Evidence discovery').click();
     expect((await discover(page, 'Who can run the Aster dry test and when is its next slot?')).status()).toBe(200);
     const region = page.getByRole('region', {name:'Workspace search'});
@@ -206,11 +215,16 @@ test('partial schedules, conflicting notices and private comparison', {tag:'@evi
       await button(page,'Back to search').click();
       await expect(button(page,'Open source rank '+rank)).toBeFocused();
     }
+    await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
+    await page.getByRole('button', { name: 'Documents', exact: true }).click();
+    await page.getByLabel('Actions for Archive.md').click();
     await button(page,'Delete Archive.md').click();
     await button(page,'Confirm deletion').click();
-    await expect(region.locator('pre')).toHaveCount(0);
+    await expect(page.locator('.workspace-search pre')).toHaveCount(0);
     await expect(page.getByText('Archive.md',{exact:true})).toHaveCount(0);
     await expect(button(page, 'Inspect text Aster.txt')).toBeEnabled();
+    await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
+    await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
     await button(page,'Evidence discovery').click();
     const remaining = await discover(page, 'Who can run the Aster test?');
     const hits = (await remaining.json()).items;
@@ -242,6 +256,7 @@ test('binary citations, later chunk, unavailable worker and logout', {tag:'@evid
     await publish(page,'Register.docx', sample('f["docx"]()'), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
     const body = 'Archived notes. '.repeat(65)+'The Kestrel ferry departs at dawn.';
     await publish(page,'Ferry.txt',body);
+    await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
     await button(page,'Evidence discovery').click();
     const result = await discover(page,'What is the Garnet inspection fee?');
     expect(result.status()).toBe(200);

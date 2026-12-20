@@ -64,6 +64,8 @@ describe('selected file survives a background session recheck (mock HTTP)', () =
   async function chooseFile() {
     history.replaceState(null, '', `/#account=${user}&workspace=${space.id}`);
     render(<FullApp />);
+    await screen.findByText('No accessible documents yet.');
+    fireEvent.click(screen.getByRole('button',{name:'Upload document'}));
     fireEvent.change(await screen.findByLabelText('Text document'), { target: { files: [new File(['hello'], 'notes.md', { type: 'text/markdown' })] } });
     expect(screen.getByRole('button', { name: 'Upload original' })).toBeEnabled();
   }

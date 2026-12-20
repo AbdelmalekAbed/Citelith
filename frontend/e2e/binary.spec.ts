@@ -38,6 +38,7 @@ async function prepare(page: Page) {
 
 async function upload(page: Page, format: keyof typeof types, mixed = false) {
   const name = `fictional.${format}`;
+  await page.getByRole('button', { name: 'Upload document', exact: true }).click();
   await page.getByLabel('Text document').setInputFiles({
     name, mimeType: types[format], buffer: sample(format, mixed),
   });
@@ -61,6 +62,7 @@ test('PDF upload shows physical page provenance and deletion denies preview', as
   await expect(page.getByText('Second physical page', { exact: true })).toBeVisible();
   const base = `/api/v1/workspaces/${workspace}/documents`;
   const doc = (await (await context.request.get(base)).json()).items[0];
+  await page.getByLabel('Actions for fictional.pdf').click();
   await page.getByRole('button', { name: 'Delete fictional.pdf' }).click();
   const deleted = page.waitForResponse(response =>
     response.request().method() === 'DELETE' && response.url().endsWith(`${base}/${doc.id}`));
@@ -93,5 +95,6 @@ test('PDF with mixed text coverage keeps the original and reports extraction fai
   await page.getByRole('button', { name: 'Check extraction' }).click();
   await expect(page.getByText(/At least one PDF page has no supported text/)).toBeVisible();
   await expect(page.getByLabel('Extracted plain text')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Download fictional.pdf' })).toBeEnabled();
+  await page.getByLabel('Actions for fictional.pdf').click();
+  await expect(page.getByRole('button', { name: 'Download original fictional.pdf' })).toBeEnabled();
 });
