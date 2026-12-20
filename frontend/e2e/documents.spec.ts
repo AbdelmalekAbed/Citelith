@@ -78,6 +78,7 @@ test('foreign user denied document APIs, member read only, revocation and worksp
     await expect(b.getByText('private-source.txt',{exact:true})).toHaveCount(0);expect((await foreign.request.get('http://127.0.0.1:15173'+base)).status()).toBe(404);
     await create(page,'Another workspace');await expect(page.getByText('private-source.txt',{exact:true})).toHaveCount(0);
     await page.getByRole('button',{name:'Select workspace Document workspace'}).click();await expect(page.getByText('private-source.txt',{exact:true})).toBeVisible();
+    await page.getByRole('button', { name: 'Account' }).click();
     await page.getByRole('button',{name:'Sign out',exact:true}).click();await expect(page.getByText('private-source.txt',{exact:true})).toHaveCount(0);
   } finally {await foreign.close();}
 });

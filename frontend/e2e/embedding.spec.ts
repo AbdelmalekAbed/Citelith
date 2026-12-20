@@ -79,6 +79,7 @@ test('queues with worker offline, restores status, completes and cancels a secon
   await button(page, 'Generate embeddings').click();
   await button(page, 'Cancel embedding job').click();
   await expect(page.getByText('Embedding job cancelled.')).toBeVisible();
+  await page.getByRole('button', { name: 'Account' }).click();
   await button(page, 'Sign out').click();
   await expect(page.getByRole('region', { name: 'Document embeddings' })).toHaveCount(0);
 });
@@ -215,6 +216,7 @@ test('partial schedules, conflicting notices and private comparison', {tag:'@evi
     const hits = (await remaining.json()).items;
     expect(hits).toHaveLength(1);
     await expect(region.locator('pre')).toContainText('Larch team');
+    await page.getByRole('button', { name: 'Account' }).click();
     await button(page,'Sign out').click();
     await expect(region).toHaveCount(0);
     await page.getByLabel('Email address').fill(account.secondary.email);
@@ -264,6 +266,7 @@ test('binary citations, later chunk, unavailable worker and logout', {tag:'@evid
   } finally { await stop(worker); }
   expect((await discover(page,'Garnet')).status()).toBe(503);
   await expect(page.getByText(/embedding worker is unavailable/)).toBeVisible();
+  await page.getByRole('button', { name: 'Account' }).click();
   await button(page,'Sign out').click();
   await expect(page.getByLabel('Question or query')).toHaveCount(0);
 });

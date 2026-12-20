@@ -77,6 +77,7 @@ describe('authentication components (mock HTTP)', () => {
   });
   it('signs out only after a confirmed server success', async () => {
     mock(me(), csrf(), reply(204)); mount();
+    fireEvent.click(await screen.findByRole('button', { name: 'Account' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }));
     expect(await screen.findByText('You have signed out.')).toBeInTheDocument();
     expect(screen.queryByText(id)).not.toBeInTheDocument();
@@ -113,6 +114,7 @@ describe('authentication components (mock HTTP)', () => {
   });
   it('does not claim logout after network failure and rechecks before retry', async () => {
     const fetch = mock(me(), csrf(), new TypeError('offline'), me()); mount();
+    fireEvent.click(await screen.findByRole('button', { name: 'Account' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Your session may still be active');
     expect(screen.queryByText('You have signed out.')).not.toBeInTheDocument();

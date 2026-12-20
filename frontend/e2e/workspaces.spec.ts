@@ -39,7 +39,34 @@ test('empty list, create/select A, refresh, switch B, mobile keyboard and no sen
   await expect(page.getByRole('heading', { name: 'Workspace A', exact: true })).toBeVisible();
   await expect(page.getByText('Your role: owner')).toBeVisible();
   await page.screenshot({ path: `${root}/.cache/p1.3b/selected.png`, fullPage: true });
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await expect(page.getByRole('region', { name: 'Workspace search' })).toBeVisible();
+  await page.screenshot({ path: `${root}/.cache/p4.2/workspace-desktop.png` });
+  await button('Collapse sidebar').click();
+  await expect(button('Expand sidebar')).toHaveAttribute('aria-expanded', 'false');
+  await button('Documents').click();
+  await expect(page.getByRole('heading', { name: 'Documents', exact: true })).toBeFocused();
+  await button('Search & discovery').click();
+  await expect(page.getByRole('region', { name: 'Workspace search' })).toBeFocused();
+  await button('Expand sidebar').click();
+  await button('Workspaces').click();
+  await button('Account').click();
+  await page.keyboard.press('Escape');
+  await expect(button('Account')).toBeFocused();
+  await expect(button('Sign out')).toBeHidden();
+  await button('Choose workspace').click();
+  await expect(page.getByRole('group', { name: 'Available workspaces' })).toBeFocused();
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: `${root}/.cache/p4.2/workspace-mobile.png` });
+  await button('Open navigation').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.screenshot({ path: `${root}/.cache/p4.2/drawer-mobile.png` });
+  await page.keyboard.press('Escape');
+  await expect(button('Open navigation')).toBeFocused();
+  await button('Open navigation').click();
+  await button('Documents').click();
+  await expect(page.getByRole('dialog')).toBeHidden();
   await page.getByRole('button', { name: 'Create workspace', exact: true }).click();
   await page.getByLabel('Workspace name', { exact: true }).focus(); await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Create and select workspace' })).toBeFocused();
@@ -48,6 +75,7 @@ test('empty list, create/select A, refresh, switch B, mobile keyboard and no sen
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0,0]);
   expect((await page.url()).includes('Workspace')).toBe(false);
+  await page.getByRole('button', { name: 'Account' }).click();
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page.getByText('Workspace A', { exact: true })).toHaveCount(0);
 });
@@ -70,11 +98,13 @@ test('User B denied A, fixture membership grant/revoke enforced, cross-tab logou
     await expect(b.getByText(/no longer available/)).toBeVisible();
     await expect(b.getByText('Private Workspace A', { exact: true })).toHaveCount(0);
     expect((await context.request.get('http://127.0.0.1:15173/api/v1/workspaces/' + a)).status()).toBe(404);
+    await b.getByRole('button', { name: 'Account' }).click();
     await b.getByRole('button', { name: 'Sign out', exact: true }).click();
     await expect(second.getByText('Private Workspace A', { exact: true })).toHaveCount(0);
     await expect(second.getByLabel('Email address')).toBeVisible();
     await login(b); await expect(second.getByRole('heading', { name: 'Private Workspace A', exact: true })).toBeVisible();
     await expect(second.getByText('Your role: owner')).toBeVisible();
+    await b.getByRole('button', { name: 'Account' }).click();
     await b.getByRole('button', { name: 'Sign out', exact: true }).click();
   } finally { await context.close(); }
 });
@@ -86,6 +116,7 @@ test('archived workspace disappears after fresh backend authorization', async ({
   await expect(page.getByText('Archive Workspace', { exact: true })).toHaveCount(0);
   expect((await context.request.get('/api/v1/workspaces/' + id)).status()).toBe(404);
   await expect(page.getByText('Your first workspace starts here.')).toBeVisible();
+  await page.getByRole('button', { name: 'Account' }).click();
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
 });
 
@@ -118,5 +149,6 @@ test('lost committed creation response preserves key through refresh and explici
   const items = (await (await context.request.get('/api/v1/workspaces')).json()).items as { name: string }[];
   expect(items.filter(item => item.name === 'Recover Workspace').length).toBe(1);
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0,0]);
+  await page.getByRole('button', { name: 'Account' }).click();
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
 });

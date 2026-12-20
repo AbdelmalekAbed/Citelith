@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const fixture: { email: string; password: string; user_id: string } = JSON.parse(readFileSync(`${root}/.cache/p1.2b/browser-identity.json`, 'utf8'));
-const shell = (page: Page) => page.getByRole('heading', { name: 'You’re signed in.' });
+const shell = (page: Page) => page.getByRole('button', { name: 'Account' });
 async function login(page: Page) {
   await page.getByLabel('Email address').fill(fixture.email);
   await page.getByLabel('Password', { exact: true }).fill(fixture.password);
@@ -31,6 +31,8 @@ test('real login, invalid credentials, refresh, two-tab rotation/logout/login an
   expect((await context.request.get('/api/v1/health/ready')).status()).toBe(200);
   await page.goto('/');
   await expect(page.getByText('Service available', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Email address')).toBeVisible();
+  await page.screenshot({ path: `${root}/.cache/p4.2/login-desktop.png` });
   await page.getByLabel('Email address').fill(fixture.email);
   await page.getByLabel('Password', { exact: true }).fill('deliberately-invalid-browser-input');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
@@ -51,6 +53,7 @@ test('real login, invalid credentials, refresh, two-tab rotation/logout/login an
     if (logoutPosts === 1) await context.request.get('/api/v1/auth/csrf', { headers: { Origin: 'http://127.0.0.1:15173' } });
     await route.continue();
   });
+  await second.getByRole('button', { name: 'Account' }).click();
   await second.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(second.getByText('You have signed out.')).toBeVisible();
   expect(logoutPosts).toBe(2); // actual first PostgreSQL-bound request rejected stale CSRF
@@ -58,6 +61,7 @@ test('real login, invalid credentials, refresh, two-tab rotation/logout/login an
   await expect(shell(page)).not.toBeVisible();
   expect((await context.request.get('/api/v1/auth/me')).status()).toBe(401);
   await login(second); await expect(shell(page)).toBeVisible();
+  await second.getByRole('button', { name: 'Account' }).click();
   await second.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page.getByLabel('Email address')).toBeVisible();
   expect(consoleErrors).toEqual([]);
@@ -72,6 +76,7 @@ test('lost logout response never claims revocation and does not replay the POST'
     expect(response.status()).toBe(204);
     await route.abort('failed');
   });
+  await page.getByRole('button', { name: 'Account' }).click();
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Your session may still be active');
   await expect(page.getByText('You have signed out.')).not.toBeVisible();
@@ -87,6 +92,7 @@ test('server-side expiry clears HttpOnly cookie and permits a fresh sign-in', as
   await expect(page.getByText('Your session has ended. Sign in to continue.')).toBeVisible();
   await expect(shell(page)).not.toBeVisible();
   await login(page);
+  await page.getByRole('button', { name: 'Account' }).click();
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page.getByText('You have signed out.')).toBeVisible();
 });
@@ -126,6 +132,7 @@ test('login transport failure is not replayed; an explicit check precedes a fres
   await page.getByRole('button', { name: 'Check session' }).click();
   await expect(page.getByLabel('Email address')).toBeVisible(); expect(posts).toBe(1);
   await page.unroute('**/api/v1/auth/login'); await login(page);
+  await page.getByRole('button', { name: 'Account' }).click();
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page.getByText('You have signed out.')).toBeVisible();
 });
@@ -134,6 +141,7 @@ test('focus revalidation recovers another tab logout when BroadcastChannel is un
   await context.addInitScript(() => { Object.defineProperty(window, 'BroadcastChannel', { value: undefined }); });
   await page.goto('/'); await login(page);
   const second = await context.newPage(); await second.goto('/'); await expect(shell(second)).toBeVisible();
+  await second.getByRole('button', { name: 'Account' }).click();
   await second.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(second.getByText('You have signed out.')).toBeVisible();
   await page.bringToFront(); await page.evaluate(() => window.dispatchEvent(new Event('focus')));

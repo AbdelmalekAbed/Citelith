@@ -93,6 +93,7 @@ test('foreign search denied, Member can search but cannot index, revocation and 
     control('revoke-secondary', workspace!);
     await b.evaluate(() => window.dispatchEvent(new Event('focus')));
     await expect(b.getByRole('button', { name: 'Inspect source harbor.txt' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Account' }).click();
     await page.getByRole('button', { name: 'Sign out', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Inspect source harbor.txt' })).toHaveCount(0);
   } finally { await other.close(); }

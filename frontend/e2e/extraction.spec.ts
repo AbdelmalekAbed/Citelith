@@ -37,6 +37,7 @@ test('foreign source denied, Member preview read-only, revocation and logout rem
   const csrf=(await(await other.request.get('http://127.0.0.1:15173/api/v1/auth/csrf')).json()).csrf_token;
   expect((await other.request.post(url,{headers:{Origin:'http://127.0.0.1:15173','X-CSRF-Token':csrf,'Idempotency-Key':'90000000-0000-4000-8000-000000000001'}})).status()).toBe(403);
   control('revoke-secondary',wid);await b.getByRole('button',{name:'Check extraction'}).click();await expect(b.getByText('Private extracted canary',{exact:true})).toHaveCount(0);expect((await other.request.get(url+'/preview')).status()).toBe(404);
+  await page.getByRole('button', { name: 'Account' }).click();
   await page.getByRole('button',{name:'Sign out',exact:true}).click();await expect(page.getByText('Private extracted canary',{exact:true})).toHaveCount(0);
  }finally{await other.close();}
 });
