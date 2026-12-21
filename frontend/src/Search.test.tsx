@@ -23,7 +23,7 @@ async function setup(replies:(Response|Error|Promise<Response>)[],kind='search',
   const session=new SessionClient();clients.push(session);session.start();
   await waitFor(()=>expect(session.getSnapshot().phase).toBe('authenticated'));
   const inspect=vi.fn();
-  const rendered=render(kind==='search'?<WorkspaceSearch session={session} workspace={{...workspace,role}} onInspect={inspect} revision={0}/>:<IndexPanel session={session} workspace={{...workspace,role}} document={doc} revision={0}/>);
+  const rendered=render(kind!=='index'?<WorkspaceSearch destination={kind === 'evidence' ? 'Evidence Discovery' : 'Search'} session={session} workspace={{...workspace,role}} onInspect={inspect} revision={0}/>:<IndexPanel session={session} workspace={{...workspace,role}} document={doc} revision={0}/>);
   return {session,fetch,inspect,...rendered};
 }
 afterEach(()=>{cleanup();for(const session of clients.splice(0))session.stop();history.replaceState(null,'','/');});
@@ -41,14 +41,14 @@ describe('workspace lexical search (mock HTTP)',()=>{
     const mutation=posts(fetch)[0];expect(mutation[0]).toBe(`/api/v1/workspaces/${workspace.id}/search`);
     expect((mutation[1] as RequestInit).body).toBe(JSON.stringify({query:'Confidential phrase',limit:5}));
     expect((mutation[1] as RequestInit).headers).toMatchObject({'X-CSRF-Token':'c'.repeat(43)});
-    expect(document.querySelector('.workspace-search script')).toBeNull();
+    expect(document.querySelector('#workspace-search script')).toBeNull();
     expect(location.href).not.toContain('Confidential');expect(localStorage.length+sessionStorage.length).toBe(0);
-    fireEvent.click(screen.getByRole('button',{name:'Inspect source notes.txt'}));
+    fireEvent.click(screen.getByRole('button',{name:'Open source notes.txt'}));
     expect(inspect).toHaveBeenCalledWith(doc.id,doc.version_id,850);
   });
   it('represents no matches with an empty result list',async()=>{
     await setup([me(),csrf(),respond(200,{items:[]})]);submit();
-    await screen.findByText('No matching passages.');expect(screen.queryByRole('button',{name:/Inspect source/})).toBeNull();
+    await screen.findByText('No matching passages.');expect(screen.queryByRole('button',{name:/Open source/})).toBeNull();
   });
   it.each([403,422,500])('does not automatically replay a %s search response',async status=>{
     const {fetch}=await setup([me(),csrf(),respond(status)]);submit();
@@ -119,13 +119,14 @@ describe('explicit ranked search modes (mock HTTP)', () => {
       requested_mode: 'semantic', executed_mode: 'semantic', state: 'searched',
       coverage: { lexical_documents: 2, semantic_documents: 1 },
     })]);
-    fireEvent.change(screen.getByLabelText('Search mode'), {target: {value: 'semantic'}});
+    fireEvent.click(screen.getByRole('radio', {name: 'Semantic'}));
     submit();
     await screen.findByText('Ranked semantic passages');
     expect(screen.getByText('Semantic indexing covers 1 of 2 indexed documents.')).toBeVisible();
     expect(JSON.parse((posts(fetch)[0][1] as RequestInit).body as string).mode).toBe('semantic');
+    fireEvent.click(screen.getByText('Source locations'));
     expect(screen.getByText(/Matched interval 852–860/)).toBeVisible();
-    fireEvent.click(screen.getByRole('button', { name: 'Inspect source notes.txt' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Open source notes.txt' }));
     expect(inspect).toHaveBeenCalledWith(doc.id, doc.version_id, 852);
   });
   it('distinguishes an unavailable model from an empty semantic index', async () => {
@@ -133,7 +134,7 @@ describe('explicit ranked search modes (mock HTTP)', () => {
       items: [], requested_mode: 'hybrid', executed_mode: null, state: 'no_semantic_index',
       coverage: { lexical_documents: 2, semantic_documents: 0 },
     })]);
-    fireEvent.change(screen.getByLabelText('Search mode'), {target: {value: 'hybrid'}});
+    fireEvent.click(screen.getByRole('radio', {name: 'Hybrid'}));
     submit();
     await screen.findByText('The local search model is unavailable.');
     submit();
@@ -143,7 +144,6 @@ describe('explicit ranked search modes (mock HTTP)', () => {
 
 describe('evidence discovery (mock HTTP)', () => {
   function discover() {
-    fireEvent.click(screen.getByRole('button', {name: 'Evidence discovery'}));
     fireEvent.change(screen.getByLabelText('Question or query'), {target: {value: 'Private question'}});
     fireEvent.click(screen.getByRole('button', {name: 'Find evidence'}));
   }
@@ -159,25 +159,31 @@ describe('evidence discovery (mock HTTP)', () => {
   };
   it('rejects an inconsistent source intersection before rendering', async () => {
     const invalid = {...answer.items[0], locations:[{...answer.items[0].locations[0], intersection_start:851}]};
-    await setup([me(), csrf(), respond(200, {...answer, items:[invalid]})]);
+    await setup([me(), csrf(), respond(200, {...answer, items:[invalid]})], 'evidence');
     discover();
     await screen.findByText(/Search access could not be verified/);
-    expect(document.querySelector('.evidence-grid')).toBeNull();
+    expect(screen.queryByRole('list', {name:'Evidence passages'})).toBeNull();
   });
   it('uses Semantic, compares inert excerpts and clears selections on edits', async () => {
-    const {fetch, inspect} = await setup([me(), csrf(), respond(200, answer)]);
+    const {fetch, inspect} = await setup([me(), csrf(), respond(200, answer)], 'evidence');
     discover();
     await screen.findByText(/Partial coverage/);
     expect(JSON.parse(posts(fetch)[0][1].body)).toEqual({query:'Private question', limit:5, mode:'semantic'});
-    for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box);
+    const boxes = screen.getAllByRole('checkbox');
+    expect(screen.getByText('Compare selected (0)')).toBeDisabled();
+    fireEvent.click(boxes[0]);
+    expect(screen.getByText('Compare selected (1)')).toBeDisabled();
+    fireEvent.click(boxes[1]);
+    expect(screen.getByText('Compare selected (2)')).toBeEnabled();
     fireEvent.click(screen.getByText('Compare selected (2)'));
-    expect(document.querySelectorAll('.comparing pre')).toHaveLength(2);
-    expect(document.querySelector('.comparing script')).toBeNull();
+    expect(screen.getByRole('list', {name:'Compared passages'}).querySelectorAll('pre')).toHaveLength(2);
+    expect(screen.getByRole('list', {name:'Compared passages'}).querySelector('script')).toBeNull();
     fireEvent.click(screen.getByRole('button', {name:'Open source rank 1'}));
     expect(inspect).toHaveBeenCalledWith(doc.id, doc.version_id, 850,
       {chunk_id: answer.items[0].chunk_id, extraction_id:doc.id, span_id:doc.id, generation:1});
     fireEvent.change(screen.getByLabelText('Question or query'), {target:{value:'new'}});
-    expect(document.querySelector('.comparing')).toBeNull();
+    expect(screen.queryByRole('list', {name:'Compared passages'})).toBeNull();
+    expect(screen.queryByRole('checkbox')).toBeNull();
     expect(localStorage.length + sessionStorage.length).toBe(0);
     expect(location.href).not.toContain('Private');
   });
@@ -188,9 +194,9 @@ describe('evidence discovery (mock HTTP)', () => {
     [404, '', /access is no longer available/],
     [200, '', /No matching passages/],
   ] as const)('reports %s %s without answer claims', async (status, code, message) => {
-    await setup([me(), csrf(), respond(status, status === 200 ? {...answer,items:[]} : {code})]);
+    await setup([me(), csrf(), respond(status, status === 200 ? {...answer,items:[]} : {code})], 'evidence');
     discover();
     await screen.findByText(message);
-    expect(document.querySelector('.evidence-grid')).toBeNull();
+    expect(screen.queryByRole('list', {name:'Evidence passages'})).toBeNull();
   });
 });

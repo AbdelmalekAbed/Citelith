@@ -93,7 +93,7 @@ it('cancels an unsubmitted file and starts with a fresh selection', async () => 
   render(<Documents session={session} workspace={workspace} />);
   await screen.findByText('No accessible documents yet.');
   fireEvent.click(screen.getByText('Upload document'));
-  fireEvent.change(screen.getByLabelText('Text document'), {target:{files:[new File(['brief'],'Brief.txt')]}});
+  fireEvent.change(screen.getByLabelText('Choose a document'), {target:{files:[new File(['brief'],'Brief.txt')]}});
   expect(screen.getByText('Upload original')).toBeEnabled();
   fireEvent.click(screen.getByText('Cancel'));
   expect(screen.queryByRole('dialog')).toBeNull();

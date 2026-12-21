@@ -5,7 +5,8 @@ import { Shell } from './Shell';
 it('keeps workspace-only navigation unavailable without a verified selection', () => {
   render(<Shell account="fixture" busy={false} logout={vi.fn()}>Choose a workspace</Shell>);
   expect(screen.getByRole('button', { name: 'Documents' })).toBeDisabled();
-  expect(screen.getByRole('button', { name: 'Search & discovery' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Search' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Evidence Discovery' })).toBeDisabled();
   expect(screen.queryByRole('button', { name: 'Choose workspace' })).toBeNull();
 });
 

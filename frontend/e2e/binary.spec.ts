@@ -39,7 +39,7 @@ async function prepare(page: Page) {
 async function upload(page: Page, format: keyof typeof types, mixed = false) {
   const name = `fictional.${format}`;
   await page.getByRole('button', { name: 'Upload document', exact: true }).click();
-  await page.getByLabel('Text document').setInputFiles({
+  await page.getByLabel('Choose a document').setInputFiles({
     name, mimeType: types[format], buffer: sample(format, mixed),
   });
   await page.getByRole('button', { name: 'Upload original', exact: true }).click();

@@ -66,7 +66,7 @@ describe('selected file survives a background session recheck (mock HTTP)', () =
     render(<FullApp />);
     await screen.findByText('No accessible documents yet.');
     fireEvent.click(screen.getByRole('button',{name:'Upload document'}));
-    fireEvent.change(await screen.findByLabelText('Text document'), { target: { files: [new File(['hello'], 'notes.md', { type: 'text/markdown' })] } });
+    fireEvent.change(await screen.findByLabelText('Choose a document'), { target: { files: [new File(['hello'], 'notes.md', { type: 'text/markdown' })] } });
     expect(screen.getByRole('button', { name: 'Upload original' })).toBeEnabled();
   }
   afterEach(() => { cleanup(); history.replaceState(null, '', '/'); });
@@ -79,7 +79,7 @@ describe('selected file survives a background session recheck (mock HTTP)', () =
     await waitFor(() => expect(meCalls(fetch)).toBe(before + 1));
     await act(async () => { await Promise.resolve(); });
     expect(screen.getByRole('button', { name: 'Upload original' })).toBeEnabled();
-    expect((screen.getByLabelText('Text document') as HTMLInputElement).files?.[0]?.name).toBe('notes.md');
+    expect((screen.getByLabelText('Choose a document') as HTMLInputElement).files?.[0]?.name).toBe('notes.md');
     expect(fetch.mock.calls.filter(call => call[0] === `/api/v1/workspaces/${space.id}`).length).toBeGreaterThan(1); // still reauthorized
   });
 
@@ -89,7 +89,7 @@ describe('selected file survives a background session recheck (mock HTTP)', () =
     revoked = true;
     await act(async () => { window.dispatchEvent(new Event('focus')); });
     expect(await screen.findByText('That workspace is no longer available. Choose another workspace.')).toBeInTheDocument();
-    expect(screen.queryByLabelText('Text document')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Choose a document')).not.toBeInTheDocument();
   });
 
   it('still conceals workspace documents when the focus recheck finds the session ended', async () => {
@@ -99,7 +99,7 @@ describe('selected file survives a background session recheck (mock HTTP)', () =
     status = 401;
     await act(async () => { window.dispatchEvent(new Event('focus')); });
     expect(await screen.findByText('Your session has ended. Sign in to continue.')).toBeInTheDocument();
-    expect(screen.queryByLabelText('Text document')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Choose a document')).not.toBeInTheDocument();
     expect(screen.queryByText(space.name)).not.toBeInTheDocument();
   });
 });

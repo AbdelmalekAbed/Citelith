@@ -42,14 +42,14 @@ test('empty list, create/select A, refresh, switch B, mobile keyboard and no sen
   await expect(page.getByText('Your role: owner')).toBeVisible();
   await page.screenshot({ path: `${root}/.cache/p1.3b/selected.png`, fullPage: true });
   const button = (name: string) => page.getByRole('button', { name, exact: true });
-  await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Workspace search' })).toBeVisible();
   await page.screenshot({ path: `${root}/.cache/p4.2/workspace-desktop.png` });
   await button('Collapse sidebar').click();
   await expect(button('Expand sidebar')).toHaveAttribute('aria-expanded', 'false');
   await button('Documents').click();
   await expect(page.getByRole('heading', { name: 'Documents', exact: true })).toBeFocused();
-  await button('Search & discovery').click();
+  await button('Search').click();
   await expect(page.getByRole('region', { name: 'Workspace search' })).toBeFocused();
   await button('Expand sidebar').click();
   await button('Workspaces').click();

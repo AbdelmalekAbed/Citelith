@@ -10,7 +10,7 @@ async function login(page:Page,account:Account=fixture){await page.goto('/');awa
 async function prepare(page:Page,name='source.md',body='é\r\nB\rC\n<script>window.extractionCanary=1</script>'){
  await login(page);await page.getByRole('button',{name:'Create workspace',exact:true}).click();await page.getByLabel('Workspace name',{exact:true}).fill('Extraction workspace');await page.getByRole('button',{name:'Create and select workspace'}).click();await expect(page.getByText('No accessible documents yet.')).toBeVisible();
  await page.getByRole('button', { name: 'Upload document', exact: true }).click();
- await page.getByLabel('Text document').setInputFiles({name,mimeType:'text/markdown',buffer:Buffer.from('\ufeff'+body)});await page.getByRole('button',{name:'Upload original',exact:true}).click();await expect(page.getByText(name,{exact:true})).toBeVisible();
+ await page.getByLabel('Choose a document').setInputFiles({name,mimeType:'text/markdown',buffer:Buffer.from('\ufeff'+body)});await page.getByRole('button',{name:'Upload original',exact:true}).click();await expect(page.getByText(name,{exact:true})).toBeVisible();
  return (await page.evaluate(()=>new URLSearchParams(location.hash.slice(1)).get('workspace')))!;
 }
 async function inspect(page:Page,name='source.md'){await page.getByRole('button',{name:'Inspect text '+name}).click();await expect(page.getByRole('heading',{name:'Text extraction',exact:true})).toBeVisible();}

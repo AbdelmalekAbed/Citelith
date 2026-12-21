@@ -25,7 +25,7 @@ async function source(page: Page) {
   await page.getByRole('button', { name: 'Create and select workspace' }).click();
   await expect(page.getByText('No accessible documents yet.')).toBeVisible();
   await page.getByRole('button', { name: 'Upload document', exact: true }).click();
-  await page.getByLabel('Text document').setInputFiles({ name: 'harbor.txt', mimeType: 'text/plain',
+  await page.getByLabel('Choose a document').setInputFiles({ name: 'harbor.txt', mimeType: 'text/plain',
     buffer: Buffer.from('\ufeffHarbor pump inspection policy.\r\n<script>window.lexicalCanary=1</script>\n') });
   await page.getByRole('button', { name: 'Upload original', exact: true }).click();
   await expect(page.getByText('harbor.txt', { exact: true })).toBeVisible();
@@ -40,11 +40,11 @@ async function index(page: Page) {
   await expect(page.getByText('Document available for lexical search.', { exact: true })).toBeVisible();
 }
 async function search(page: Page) {
-  await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
   await page.getByLabel('Search indexed passages').fill('Harbor pump');
   await page.getByRole('button', { name: 'Search passages', exact: true }).click();
   await expect(page.getByText('Ranked lexical passages', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Inspect source harbor.txt' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open source harbor.txt' })).toBeVisible();
 }
 test.beforeEach(() => control('reset'));
 
@@ -58,7 +58,7 @@ test('upload extract index search resolves inert source lines and deletion remov
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `${root}/.cache/p2.3a/search.png`, fullPage: true });
-  await page.getByRole('button', { name: 'Inspect source harbor.txt' }).click();
+  await page.getByRole('button', { name: 'Open source harbor.txt' }).click();
   await expect(page.getByLabel('Extracted plain text')).toContainText('Harbor pump');
   await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
   await page.getByRole('button', { name: 'Documents', exact: true }).click();
@@ -66,10 +66,10 @@ test('upload extract index search resolves inert source lines and deletion remov
   await page.getByRole('button', { name: 'Delete harbor.txt' }).click();
   const deleted = page.waitForResponse(response => response.request().method() === 'DELETE' && response.url().includes('/documents/'));
   await page.getByRole('button', { name: 'Confirm deletion' }).click();
-  await expect(page.getByRole('button', { name: 'Inspect source harbor.txt', includeHidden:true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Open source harbor.txt', includeHidden:true })).toHaveCount(0);
   expect((await deleted).status()).toBe(202);
   await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
-  await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
   await page.getByLabel('Search indexed passages').fill('Harbor pump');
   await page.getByRole('button', { name: 'Search passages', exact: true }).click();
   await expect(page.getByText('No matching passages.', { exact: true })).toBeVisible();
@@ -90,7 +90,7 @@ test('foreign search denied, Member can search but cannot index, revocation and 
     control('grant-secondary', workspace!); await b.evaluate(() => window.dispatchEvent(new Event('focus')));
     await expect(b.getByText('harbor.txt', { exact: true })).toBeVisible();
     await search(b);
-    await b.getByRole('button', { name: 'Inspect source harbor.txt' }).click();
+    await b.getByRole('button', { name: 'Open source harbor.txt' }).click();
     await expect(b.getByText('Document available for lexical search.', { exact: true })).toBeVisible();
     expect(await b.getByRole('button', { name: 'Index document', exact: true }).count()).toBe(0);
     const token = (await (await other.request.get(origin + '/api/v1/auth/csrf')).json()).csrf_token;
@@ -99,10 +99,10 @@ test('foreign search denied, Member can search but cannot index, revocation and 
       'Idempotency-Key': '90000000-0000-4000-8000-000000000001' } })).status()).toBe(403);
     control('revoke-secondary', workspace!);
     await b.evaluate(() => window.dispatchEvent(new Event('focus')));
-    await expect(b.getByRole('button', { name: 'Inspect source harbor.txt' })).toHaveCount(0);
+    await expect(b.getByRole('button', { name: 'Open source harbor.txt' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Account' }).click();
     await page.getByRole('button', { name: 'Sign out', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Inspect source harbor.txt' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Open source harbor.txt' })).toHaveCount(0);
   } finally { await other.close(); }
 });
 

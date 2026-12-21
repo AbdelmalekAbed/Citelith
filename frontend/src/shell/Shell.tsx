@@ -44,10 +44,12 @@ const destinations = [
   ['Workspaces', '#workspaces-heading', 'M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z'],
   ['Overview', '#overview-heading', 'M3 11L12 3l9 8v10h-7v-7h-4v7H3z'],
   ['Documents', '#documents-heading', 'M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 17h5'],
-  ['Search & discovery', '.workspace-search', 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6'],
+  ['Search', '#workspace-search', 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6'],
+  ['Evidence Discovery', '#workspace-search', 'M5 3h14v18H5zM9 7h6M9 11h6M9 15h3'],
 ] as const;
 
 export type Destination = typeof destinations[number][0];
+export type SearchDestination = Extract<Destination, 'Search' | 'Evidence Discovery'>;
 export type Navigation = { active: Destination; navigate: (view: Destination) => void };
 
 type Props = {

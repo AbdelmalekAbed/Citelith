@@ -44,9 +44,9 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
   const base = `/api/v1/workspaces/${workspace.id}/documents`;
   const writer = workspace.role === 'owner' || workspace.role === 'admin';
   const view = navigation?.active ?? 'Documents';
+  const searching = view === 'Search' || view === 'Evidence Discovery';
   const [uploadOpen, showUpload] = useState(false);
   const [checks, setChecks] = useState<Checks>({});
-  const search = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLElement>(null);
   const confirmation = useRef<HTMLDivElement>(null);
   useEffect(() => { if (confirm) confirmation.current?.focus(); }, [confirm]);
@@ -254,14 +254,6 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
   if (auth.phase !== 'authenticated' || auth.busy || !account) return null;
   const uploadButton = writer && !pending?.target && <Button disabled={busy || phase !== 'ready'}
     onClick={() => { setNotice(''); showUpload(true); }}>Upload document</Button>;
-  function openSearch(discovery: boolean) {
-    navigation?.navigate('Search & discovery');
-    requestAnimationFrame(() => {
-      const switches = search.current?.querySelectorAll<HTMLButtonElement>('.search-switch button');
-      switches?.[discovery ? 1 : 0]?.click();
-      search.current?.querySelector('input')?.focus();
-    });
-  }
   const actions = {
     busy, download, pending: !!pending, remove: writer ? setConfirm : undefined,
     inspect(item: Original) {
@@ -273,12 +265,12 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
   };
   return <section className={s.library} hidden={view === 'Workspaces'} aria-busy={busy}>
     {view === 'Overview' && <Overview {...{workspace, items, checks}} ready={phase === 'ready'} upload={uploadButton}
-      search={openSearch} viewAll={() => { navigation?.navigate('Documents'); requestAnimationFrame(() => document.getElementById('documents-heading')?.focus()); }} />}
+      search={destination => navigation?.navigate(destination)} viewAll={() => { navigation?.navigate('Documents'); requestAnimationFrame(() => document.getElementById('documents-heading')?.focus()); }} />}
     {view === 'Documents' && <div className={s.bar}>
       <h1 id="documents-heading" tabIndex={-1}>Documents</h1>
       <div className={s.tools}><Button variant="secondary" disabled={busy} onClick={() => { setNotice(''); void refresh(); }}>Refresh documents</Button>{uploadButton}</div>
     </div>}
-    {notice && !uploadOpen && <p role="status" ref={alert} tabIndex={-1} className="notice">{notice}</p>}
+    {notice && !uploadOpen && (!searching || phase !== 'ready') && <p role="status" ref={alert} tabIndex={-1} className="notice">{notice}</p>}
     {phase === 'uncertain' && view !== 'Documents' && <Button onClick={() => { setNotice(''); void refresh(); }}>Refresh documents</Button>}
     {pending && <div className="workspace-recovery"><h3>Review the previous document request</h3><p>{pending.target ? 'Retry the same deletion to confirm its outcome.' : 'Re-select the original file after a refresh. Retry uses the same request; it does not start a new upload.'}</p>
       {pending.target && writer && <button type="button" disabled={busy} onClick={()=>void remove(pending.target!)}>Retry same deletion</button>}
@@ -294,9 +286,10 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
       <ExtractionPanel key={'extraction:'+inspection.id+inspection.version_id} session={preparationSession} workspace={workspace} document={inspection} citation={citation} initialOffset={sourceOffset} onExtracted={()=>setIndexRevision(value=>value+1)} onUnavailable={concealSources} />
       <IndexPanel key={'index:'+inspection.id+inspection.version_id} session={preparationSession} workspace={workspace} document={inspection} revision={indexRevision} showEmbeddings onDenied={concealSources} />
     </section>}
-    <div hidden={view !== 'Search & discovery' || phase !== 'ready'} ref={search} className={s.panel}>
-      {phase==='ready' && <WorkspaceSearch session={session} workspace={workspace} onDenied={concealSources} onInspect={inspectHit} revision={searchRevision} />}
-    </div>
+    {phase === 'ready' && searching &&
+      <WorkspaceSearch session={session} workspace={workspace} destination={view}
+        loaded={{total: items.length, indexed: items.filter(item => item.status === 'stored' && checks[item.version_id] === 'Searchable').length}}
+        onDenied={concealSources} onInspect={inspectHit} revision={searchRevision} />}
     {writer && uploadOpen && <UploadDialog {...{input,busy,file,notice}} choose={setFile} retry={!!pending} submit={upload}
       close={() => { showUpload(false); setFile(null); }} />}
     {!writer && view === 'Documents' && <p>Members can read originals. An owner or admin can upload or delete.</p>}

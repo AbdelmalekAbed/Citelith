@@ -25,7 +25,7 @@ async function setup(replies: (Response | Error | Promise<Response>)[], role: Wo
 }
 function choose(name = 'notes.md', body = 'hello') {
   if (!screen.queryByRole('dialog')) fireEvent.click(screen.getByRole('button',{name:'Upload document'}));
-  fireEvent.change(screen.getByLabelText('Text document'),{target:{files:[new File([body],name,{type:'text/markdown'})]}});
+  fireEvent.change(screen.getByLabelText('Choose a document'),{target:{files:[new File([body],name,{type:'text/markdown'})]}});
 }
 function submit() { fireEvent.submit(screen.getByRole('form',{name:'Upload original'})); }
 const mutations = (fetch: ReturnType<typeof vi.fn>) => fetch.mock.calls.filter(call=>['POST','DELETE'].includes((call[1] as RequestInit)?.method ?? ''));
@@ -36,7 +36,7 @@ describe('documents UI and shared session (mock HTTP)',()=>{
     await setup([me(),list()]);
     expect(await screen.findByText('No accessible documents yet.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button',{name:'Upload document'}));
-    expect(screen.getByLabelText('Text document')).toHaveAttribute('accept','.txt,.md,.pdf,.docx,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    expect(screen.getByLabelText('Choose a document')).toHaveAttribute('accept','.txt,.md,.pdf,.docx,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document');
     expect(screen.getByRole('button',{name:'Upload original'})).toBeDisabled();
   });
   it('uploads through existing CSRF, sends File bytes and refreshes authorized metadata',async()=>{
@@ -105,7 +105,7 @@ describe('documents UI and shared session (mock HTTP)',()=>{
   it('offers members only read controls',async()=>{
     await setup([me(),list([doc])],'member');await screen.findByText(doc.original_filename);
     fireEvent.click(screen.getByText('•••'));
-    expect(screen.queryByLabelText('Text document')).not.toBeInTheDocument();expect(screen.queryByRole('button',{name:'Delete notes.md'})).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Choose a document')).not.toBeInTheDocument();expect(screen.queryByRole('button',{name:'Delete notes.md'})).not.toBeInTheDocument();
     expect(screen.getByRole('button',{name:'Download original notes.md'})).toBeEnabled();
   });
   it('conceals all names on denied refresh and never reuses a stale list',async()=>{

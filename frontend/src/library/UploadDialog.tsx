@@ -20,7 +20,7 @@ export function UploadDialog({input, busy, file, choose, submit, retry, close, n
     <h2 id="upload-title">Upload document</h2>
     <p id="limits">Choose one TXT, Markdown, PDF or DOCX file up to 2 MiB. Extraction and indexing are separate steps.</p>
     <form aria-label="Upload original" onSubmit={submit}>
-      <label htmlFor="document-file">Text document</label>
+      <label htmlFor="document-file">Choose a document</label>
       <input ref={input} id="document-file" type="file" aria-describedby="limits"
         accept=".txt,.md,.pdf,.docx,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         required disabled={busy} onChange={event => choose(event.target.files?.[0] ?? null)} />

@@ -19,7 +19,7 @@ async function create(page: Page,name='Document workspace') {
 }
 async function upload(page: Page,name: string,body: Buffer) {
   await page.getByRole('button', { name: 'Upload document', exact: true }).click();
-  await page.getByLabel('Text document').setInputFiles({name,mimeType:name.endsWith('.md')?'text/markdown':'text/plain',buffer:body});
+  await page.getByLabel('Choose a document').setInputFiles({name,mimeType:name.endsWith('.md')?'text/markdown':'text/plain',buffer:body});
   await page.getByRole('button',{name:'Upload original',exact:true}).click();await expect(page.getByText(name,{exact:true})).toBeVisible();
 }
 test.beforeEach(()=>control('reset'));
@@ -76,7 +76,7 @@ test('foreign user denied document APIs, member read only, revocation and worksp
       const result=await foreign.request.get('http://127.0.0.1:15173'+path);expect(result.status()).toBe(404);expect(await result.text()).not.toContain('private-source');
     }
     control('grant-secondary',wid);await b.evaluate(()=>window.dispatchEvent(new Event('focus')));
-    await expect(b.getByText('private-source.txt',{exact:true})).toBeVisible();await b.getByRole('button', { name: 'Documents', exact: true }).click();await b.getByLabel('Actions for private-source.txt').click();expect(await b.getByLabel('Text document').count()).toBe(0);expect(await b.getByRole('button',{name:'Delete private-source.txt'}).count()).toBe(0);
+    await expect(b.getByText('private-source.txt',{exact:true})).toBeVisible();await b.getByRole('button', { name: 'Documents', exact: true }).click();await b.getByLabel('Actions for private-source.txt').click();expect(await b.getByLabel('Choose a document').count()).toBe(0);expect(await b.getByRole('button',{name:'Delete private-source.txt'}).count()).toBe(0);
     control('revoke-secondary',wid);await b.evaluate(()=>window.dispatchEvent(new Event('focus')));
     await expect(b.getByText('private-source.txt',{exact:true})).toHaveCount(0);expect((await foreign.request.get('http://127.0.0.1:15173'+base)).status()).toBe(404);
     await page.getByRole('button', { name: 'Choose workspace', exact: true }).click();
@@ -99,10 +99,10 @@ test('lost real committed upload response retains key over reload and explicit s
   });
   const file={name:'recover.txt',mimeType:'text/plain',buffer:Buffer.from('Exact original for safe replay')};
   await page.getByRole('button', { name: 'Upload document', exact: true }).click();
-  await page.getByLabel('Text document').setInputFiles(file);await page.getByRole('button',{name:'Upload original',exact:true}).click();
+  await page.getByLabel('Choose a document').setInputFiles(file);await page.getByRole('button',{name:'Upload original',exact:true}).click();
   await expect.poll(()=>committed).toBe(true);await expect(page.getByText(/Upload could not be confirmed/)).toBeVisible();expect(keys.length).toBe(1);
   await page.reload();await expect(page.getByText(/Re-select the original file/)).toBeVisible();await page.getByRole('button', { name: 'Upload document', exact: true }).click();await expect(page.getByRole('button',{name:'Retry original upload'})).toBeDisabled();
-  expect(keys.length).toBe(1);await page.getByLabel('Text document').setInputFiles(file);await page.getByRole('button',{name:'Retry original upload'}).click();
+  expect(keys.length).toBe(1);await page.getByLabel('Choose a document').setInputFiles(file);await page.getByRole('button',{name:'Retry original upload'}).click();
   await expect(page.getByRole('heading',{name:'Review the previous document request'})).toHaveCount(0);await expect(page.getByText('recover.txt',{exact:true})).toBeVisible();
   expect(keys.length).toBe(2);expect(keys[0]).toBe(keys[1]);expect((await(await context.request.get(base)).json()).items).toHaveLength(1);
 });
@@ -110,7 +110,7 @@ test('lost real committed upload response retains key over reload and explicit s
 test('invalid text rejected and lost committed deletion explicitly retries the original target',async({page,context})=>{
   await login(page);const wid=await create(page);const base=`/api/v1/workspaces/${wid}/documents`;
   await page.getByRole('button', { name: 'Upload document', exact: true }).click();
-  await page.getByLabel('Text document').setInputFiles({name:'invalid.txt',mimeType:'text/plain',buffer:Buffer.from([0xff,0,1])});await page.getByRole('button',{name:'Upload original',exact:true}).click();
+  await page.getByLabel('Choose a document').setInputFiles({name:'invalid.txt',mimeType:'text/plain',buffer:Buffer.from([0xff,0,1])});await page.getByRole('button',{name:'Upload original',exact:true}).click();
   await expect(page.getByText(/File rejected/)).toBeVisible();expect((await(await context.request.get(base)).json()).items).toHaveLength(0);
   await page.getByRole('button', { name: 'Cancel', exact: true }).click();
   await page.getByText('Finish reviewing this request',{exact:true}).click();await page.getByLabel('I have reviewed the outcome').check();await page.getByRole('button',{name:'Clear reviewed request'}).click();

@@ -1,3 +1,4 @@
+import type { SearchDestination } from '../shell/Shell';
 import type { Original } from '../api/documents';
 import type { Workspace } from '../api/workspaces';
 import { Button } from '../ui';
@@ -7,7 +8,7 @@ import s from './Library.module.css';
 
 type Props = {
   workspace: Workspace; items: Original[]; checks: Checks; ready: boolean;
-  upload?: React.ReactNode; search: (discovery: boolean) => void; viewAll: () => void;
+  upload?: React.ReactNode; search: (destination: SearchDestination) => void; viewAll: () => void;
 };
 export function Overview({ workspace, items, checks, ready, upload, search, viewAll }: Props) {
   const recent = [...items].sort((a,b) => Date.parse(b.created_at) - Date.parse(a.created_at)).slice(0,5);
@@ -19,11 +20,11 @@ export function Overview({ workspace, items, checks, ready, upload, search, view
     <div className={s.hero}>
       <div className={s.bar}><strong>Welcome back</strong><span>Your role: {workspace.role}</span></div>
       <h1 id="overview-heading">{workspace.name}</h1>
-      <button type="button" className={s.search} disabled={!ready} onClick={() => search(false)}>
+      <button type="button" className={s.search} disabled={!ready} onClick={() => search('Search')}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
         Search indexed passages <span aria-hidden="true">→</span>
       </button>
-      <div className={s.tools}>{upload}<Button variant="secondary" disabled={!ready} onClick={() => search(true)}>Evidence discovery</Button></div>
+      <div className={s.tools}>{upload}<Button variant="secondary" disabled={!ready} onClick={() => search('Evidence Discovery')}>Find evidence</Button></div>
     </div>
     {ready && <div className={s.panel}>
       <div className={s.bar}><h2>Document preparation</h2><span>{items.length} loaded</span></div>

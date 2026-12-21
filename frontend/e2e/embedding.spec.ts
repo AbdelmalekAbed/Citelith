@@ -36,7 +36,7 @@ function button(page: Page, name: string) {
 
 async function uploadAndIndex(page: Page, name: string, content: string | Buffer, mimeType = 'text/plain') {
   await page.getByRole('button', { name: 'Upload document', exact: true }).click();
-  await page.getByLabel('Text document').setInputFiles({
+  await page.getByLabel('Choose a document').setInputFiles({
     name, mimeType, buffer: Buffer.from(content),
   });
   await button(page, 'Upload original').click();
@@ -102,7 +102,7 @@ test('restarts a killed worker and finishes the durable job after lease expiry',
   const next = runWorker();
   try {
     await expect(page.getByText('Embedding job completed.')).toBeVisible({ timeout: 75_000 });
-    await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
     await expect(button(page, 'Search passages')).toBeDisabled();
   } finally {
     await stop(next);
@@ -116,17 +116,18 @@ test('returns semantic and hybrid source passages and conceals them after deleti
   const worker = runWorker();
   try {
     await expect(page.getByText('Embedding job completed.')).toBeVisible({ timeout: 15000 });
-    await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
     for (const mode of ['semantic', 'hybrid']) {
-      await page.getByLabel('Search mode').selectOption(mode);
+      await page.getByRole('radio', {name: mode}).check();
       await page.getByLabel('Search indexed passages').fill('Where are temporary passes picked up?');
       await button(page, 'Search passages').click();
       await expect(page.getByText(`Ranked ${mode} passages`)).toBeVisible();
       await expect(page.getByText('Semantic indexing covers 1 of 1 indexed documents.')).toBeVisible();
+      await page.getByText('Source locations').click();
       await expect(page.getByText(/Matched interval 0–/)).toContainText('Line 1');
     }
     const preview = page.waitForResponse(response => response.url().includes('/extraction/preview?offset=0'));
-    await button(page, 'Inspect source aviary.txt').click();
+    await button(page, 'Open source aviary.txt').click();
     expect((await preview).status()).toBe(200);
     await expect(page.getByLabel('Extracted plain text')).toContainText('Visitors collect temporary badges');
     await page.getByRole('button', { name: 'Documents', exact: true }).click();
@@ -136,10 +137,10 @@ test('returns semantic and hybrid source passages and conceals them after deleti
       response.url().includes('/documents/'));
     await button(page, 'Confirm deletion').click();
     expect((await deleted).status()).toBe(202);
-    await expect(page.getByRole('button',{name:'Inspect source aviary.txt',includeHidden:true})).toHaveCount(0);
+    await expect(page.getByRole('button',{name:'Open source aviary.txt',includeHidden:true})).toHaveCount(0);
     await expect(page.getByText('No accessible documents yet.')).toBeVisible();
-    await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
-    await page.getByLabel('Search mode').selectOption('hybrid');
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    await page.getByRole('radio', {name: 'hybrid'}).check();
     await page.getByLabel('Search indexed passages').fill('temporary passes');
     await button(page, 'Search passages').click();
     await expect(page.getByText('No documents have completed semantic indexing.')).toBeVisible();
@@ -158,15 +159,15 @@ test('reports the stopped local model and keeps the lexical mode available', { t
   } finally {
     await stop(worker);
   }
-  await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
-  await page.getByLabel('Search mode').selectOption('hybrid');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await page.getByRole('radio', {name: 'hybrid'}).check();
   await page.getByLabel('Search indexed passages').fill('visitors');
   await button(page, 'Search passages').click();
   await expect(page.getByText('The local search model is unavailable.')).toBeVisible();
-  await expect(button(page, 'Inspect source night.txt')).toHaveCount(0);
-  await page.getByLabel('Search mode').selectOption('lexical');
+  await expect(button(page, 'Open source night.txt')).toHaveCount(0);
+  await page.getByRole('radio', {name: 'lexical'}).check();
   await button(page, 'Search passages').click();
-  await expect(button(page, 'Inspect source night.txt')).toBeVisible();
+  await expect(button(page, 'Open source night.txt')).toBeVisible();
 });
 
 async function discover(page: Page, query: string) {
@@ -188,19 +189,18 @@ test('partial schedules, conflicting notices and private comparison', {tag:'@evi
   try {
     await publish(page, 'Aster.txt', 'The Larch team can run the Aster clock dry test.\nThe wet test is next Thursday.\nThe archive opens at nine.');
     await publish(page, 'Archive.md', 'The archive opens at ten.\nVisitors must register at reception.', 'text/markdown');
-    await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
-    await button(page, 'Evidence discovery').click();
+    await button(page, 'Evidence Discovery').click();
     expect((await discover(page, 'Who can run the Aster dry test and when is its next slot?')).status()).toBe(200);
     const region = page.getByRole('region', {name:'Workspace search'});
     await expect(region).toContainText('No synthesized answer has been generated.');
     await expect(region.locator('pre').first()).toContainText('wet test is next Thursday');
-    await expect(region.locator('summary').first()).toContainText('Line 1');
+    await expect(region.getByText(/^Source · /).first()).toContainText('Line 1');
     await region.screenshot({path:root+'/.cache/p31e/discovery.png'});
     await discover(page,'What time does the archive open?');
     for (const rank of [1,2]) await page.getByLabel('Select rank '+rank+' for comparison').check();
     await button(page,'Compare selected (2)').click();
-    await expect(region.locator('.comparing')).toContainText('opens at ten');
-    await expect(region.locator('.comparing')).toContainText('opens at nine');
+    await expect(region.getByRole('list', {name:'Compared passages'})).toContainText('opens at ten');
+    await expect(region.getByRole('list', {name:'Compared passages'})).toContainText('opens at nine');
     await region.screenshot({path:root+'/.cache/p31e/compare.png'});
     await page.setViewportSize({width:390,height:844});
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -220,12 +220,11 @@ test('partial schedules, conflicting notices and private comparison', {tag:'@evi
     await page.getByLabel('Actions for Archive.md').click();
     await button(page,'Delete Archive.md').click();
     await button(page,'Confirm deletion').click();
-    await expect(page.locator('.workspace-search pre')).toHaveCount(0);
+    await expect(page.locator('#workspace-search pre')).toHaveCount(0);
     await expect(page.getByText('Archive.md',{exact:true})).toHaveCount(0);
     await expect(button(page, 'Inspect text Aster.txt')).toBeEnabled();
     await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
-    await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
-    await button(page,'Evidence discovery').click();
+    await button(page, 'Evidence Discovery').click();
     const remaining = await discover(page, 'Who can run the Aster test?');
     const hits = (await remaining.json()).items;
     expect(hits).toHaveLength(1);
@@ -256,8 +255,7 @@ test('binary citations, later chunk, unavailable worker and logout', {tag:'@evid
     await publish(page,'Register.docx', sample('f["docx"]()'), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
     const body = 'Archived notes. '.repeat(65)+'The Kestrel ferry departs at dawn.';
     await publish(page,'Ferry.txt',body);
-    await page.getByRole('button', { name: 'Search & discovery', exact: true }).click();
-    await button(page,'Evidence discovery').click();
+    await button(page, 'Evidence Discovery').click();
     const result = await discover(page,'What is the Garnet inspection fee?');
     expect(result.status()).toBe(200);
     const hits: {original_filename:string; text:string; start:number; end:number; chunk_id:string}[] = (await result.json()).items;
