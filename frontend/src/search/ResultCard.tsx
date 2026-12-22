@@ -1,12 +1,27 @@
+import { useState } from 'react';
 import { sourceLabel, type Hit, type Mode } from '../Search';
 import { Button, FileTypeIcon } from '../ui';
 import s from './Search.module.css';
 
 const scores = {lexical: 'Lexical score', semantic: 'Cosine similarity', hybrid: 'Reciprocal rank score'};
 
-export function ResultCard({hit, rank, mode, onInspect, checked, toggle, exactReference}: {
+function Excerpt({hit}: {hit: Hit}) {
+  const [expanded, setExpanded] = useState(false);
+  const points = [...hit.text];
+  // Break only between words. Keep unbroken references intact, even when long.
+  const boundary = points.findIndex((point, i) => i >= 240 && /\s/u.test(point));
+  if (boundary < 0 || points.length - boundary < 60) return <pre dir="auto">{hit.text}</pre>;
+  const id = 'excerpt-' + hit.chunk_id;
+  return <>
+    <pre dir="auto" id={id} className={expanded ? undefined : s.short}>{points.slice(0,boundary).join('')}<span hidden={!expanded}>{points.slice(boundary).join('')}</span></pre>
+    <Button variant="ghost" aria-controls={id} aria-expanded={expanded}
+      onClick={() => setExpanded(!expanded)}>{expanded ? 'Show less' : 'Show more'}</Button>
+  </>;
+}
+
+export function ResultCard({hit, rank, mode, onInspect, checked, toggle, referenceLabel}: {
   hit: Hit; rank: number; mode: Mode; onInspect: (hit: Hit) => void;
-  exactReference?: boolean; checked?: boolean; toggle?: () => void;
+  referenceLabel?: string; checked?: boolean; toggle?: () => void;
 }) {
   const evidence = checked !== undefined;
   return <li className={evidence ? s.evidence : s.result} data-selected={checked}>
@@ -23,8 +38,8 @@ export function ResultCard({hit, rank, mode, onInspect, checked, toggle, exactRe
     </div>
     {hit.locations.length > 0 && <div className={s.location}>Source · {sourceLabel(hit.locations[0])}
       {hit.locations.length > 1 && <> – {sourceLabel(hit.locations.at(-1)!)}</>}</div>}
-    {exactReference !== undefined && <strong>{exactReference ? 'Exact reference in excerpt' : 'Partial match'}</strong>}
-    <pre dir="auto">{hit.text}</pre>
+    {referenceLabel && <strong>{referenceLabel}</strong>}
+    <Excerpt hit={hit} />
     <div className={s.bar}>
       <Provenance {...{hit, mode}} />
       <Button variant="ghost" id={`passage-${hit.chunk_id}`} onClick={() => onInspect(hit)}

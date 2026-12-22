@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, type RefObject, useRef, useState } from 'react';
 import { original, successful } from '../api/documents';
 import type { SessionClient } from '../api/session';
 import { preview, run } from '../Extraction';
@@ -69,6 +69,83 @@ function reconstruct(page: Page, offset: number, hit: Hit, left: number, right: 
   });
 }
 
+// DOM ranges use UTF-16 indices, independently of verified code-point offsets.
+// Walk only the source text nodes so labels and markup cannot enter a match.
+function occurrences(pre: HTMLPreElement, query: string) {
+  const text = pre.textContent;
+  if (!query || query.length > text.length) return [];
+  const nodes: {node: Text; start: number}[] = [];
+  const walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
+  let offset = 0;
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    nodes.push({node:node as Text, start:offset});
+    offset += (node as Text).length;
+  }
+  const literal = new RegExp(query.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&'), 'giu');
+  const ranges: Range[] = [];
+  let cursor = 0;
+  for (const match of text.matchAll(literal)) {
+    const range = document.createRange();
+    const end = match.index + match[0].length;
+    while (nodes[cursor+1]?.start <= match.index) cursor++;
+    range.setStart(nodes[cursor].node, match.index - nodes[cursor].start);
+    while (nodes[cursor+1]?.start < end) cursor++;
+    range.setEnd(nodes[cursor].node, end - nodes[cursor].start);
+    ranges.push(range);
+  }
+  return ranges;
+}
+
+function FindPassage({reader}: {reader: RefObject<HTMLElement | null>}) {
+  const [query, setQuery] = useState('');
+  const [ranges, setRanges] = useState<Range[]>([]);
+  const [index, setIndex] = useState(0);
+  const input = useRef<HTMLInputElement>(null);
+  const current = ranges[index];
+  function search(value: string) {
+    setQuery(value);
+    setIndex(0);
+    // Keep each location separate so a range can never include a source label.
+    const parts = reader.current?.querySelectorAll('pre') ?? [];
+    setRanges(Array.from(parts).flatMap(pre => occurrences(pre, value)));
+  }
+  useLayoutEffect(() => {
+    if (!current) return;
+    if (typeof Highlight !== 'undefined') {
+      CSS.highlights.set('passage-find', new Highlight(...ranges));
+      const active = new Highlight(current);
+      active.priority = 1;
+      CSS.highlights.set('passage-current', active);
+    }
+    const box = current.getBoundingClientRect?.();
+    if (box && (box.top < 230 || box.bottom > innerHeight - 30)) {
+      window.scrollBy({top:box.top - innerHeight * 0.55, behavior:'instant'});
+    }
+    return () => {
+      if (typeof Highlight !== 'undefined') {
+        CSS.highlights.delete('passage-find');
+        CSS.highlights.delete('passage-current');
+      }
+    };
+  }, [current, ranges]);
+  function step(direction: number) {
+    if (ranges.length) setIndex(i => (i + direction + ranges.length) % ranges.length);
+  }
+  return <div className={s.find} role="search" aria-label="Loaded preview">
+    <label htmlFor="passage-find">Find in passage</label>
+    <span id="find-scope">Only the loaded preview page</span>
+    <input id="passage-find" ref={input} aria-describedby="find-scope" autoComplete="off"
+      value={query} onChange={event => search(event.target.value)}
+      onKeyDown={event => {
+        if (event.key === 'Enter' && !event.nativeEvent.isComposing) step(event.shiftKey ? -1 : 1);
+      }} />
+    <span role="status">{query && (current ? (index+1) + ' of ' + ranges.length : 'No matches')}</span>
+    <Button variant="ghost" aria-label="Previous occurrence" disabled={!current} onClick={() => step(-1)}>↑</Button>
+    <Button variant="ghost" aria-label="Next occurrence" disabled={!current} onClick={() => step(1)}>↓</Button>
+    <Button variant="ghost" disabled={!query} onClick={() => { search(''); input.current?.focus(); }}>Clear</Button>
+  </div>;
+}
+
 export function SourcePreview({session, workspace, hit, discovery, comparing, mode, back, denied}: Props) {
   const target = discovery ? hit : hit.representation ?? hit;
   const [offset, move] = useState(target.start);
@@ -105,6 +182,7 @@ export function SourcePreview({session, workspace, hit, discovery, comparing, mo
           {locations.length > 1 && <> – {sourceLabel(locations.at(-1)!)}</>}</div>
       </header>
       {!page ? <p role="status">Checking source access…</p> : <>
+        <FindPassage key={offset} reader={reader} />
         <article tabIndex={-1} aria-label="Extracted plain text" ref={reader}>
           {page.parts.map((part, i) => <div key={i} className={s.part}>
             <strong>{part.label}</strong>

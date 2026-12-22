@@ -48,11 +48,12 @@ async function uploadAndIndex(page: Page, name: string, content: string | Buffer
 
 async function publish(page: Page, name: string, content: string | Buffer, mime?: string) {
   await uploadAndIndex(page, name, content, mime);
+  if (name === 'Schedule.md') await audit(page,'next-action',[390,1440]);
   await button(page, 'Generate embeddings').click();
   await expect(page.getByText('Embedding job completed.')).toBeVisible({timeout: 15000});
 }
 
-const widths = [320, 390, 640, 768, 800, 801, 860, 861, 1024, 1280, 1440];
+const widths = [320, 390, 640, 768, 800, 801, 860, 861, 1024, 1280, 1440, 1920];
 
 async function audit(page: Page, state: string, sizes = widths) {
   const directory = process.env.EVIDOC_REVIEW_SCREENSHOTS;
@@ -93,7 +94,7 @@ async function audit(page: Page, state: string, sizes = widths) {
       const [a,b] = await Promise.all(cards.map(card => card.boundingBox()));
       expect(b!.y === a!.y).toBe(width > 800);
     }
-    if (directory && state !== 'account' && [320,390,861,1440].includes(width)) {
+    if (directory && state !== 'account' && [320,390,861,1440,1920].includes(width)) {
       await page.screenshot({path: directory + '/' + state + '-' + width + '.png', fullPage: true});
     }
   }
@@ -101,6 +102,8 @@ async function audit(page: Page, state: string, sizes = widths) {
 
 test('responsive workspace, preparation and verified evidence', async ({page}) => {
   test.setTimeout(150000);
+  // Keep stress fixtures as the default. The optional review run uses readable names.
+  const review = process.env.EVIDOC_REVIEW_DATA === 'harbor';
   execFileSync(root + '/.venv/bin/python', ['scripts/workspace_browser_control.py', 'reset'], {cwd:root, stdio:'pipe'});
   await page.emulateMedia({ reducedMotion:'reduce' });
   await page.goto('/');
@@ -115,7 +118,7 @@ test('responsive workspace, preparation and verified evidence', async ({page}) =
   await expect(button(page,'Create workspace')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByLabel('Workspace name',{exact:true})).toBeFocused();
-  await page.getByLabel('Workspace name', {exact:true}).fill('Northwind ' + 'Engineering'.repeat(10));
+  await page.getByLabel('Workspace name', {exact:true}).fill(review ? 'Northwind Harbor Operations' : 'Northwind ' + 'Engineering'.repeat(10));
   await audit(page,'creation');
   await button(page,'Create and select workspace').click();
   await expect(page.getByText('No accessible documents yet.')).toBeVisible();
@@ -157,7 +160,7 @@ test('responsive workspace, preparation and verified evidence', async ({page}) =
   await expect(button(page,'Cancel')).toBeFocused();
   await key('Shift+Tab');
   await expect(page.getByLabel('Choose a document')).toBeFocused();
-  const name = 'Quarterly' + 'Inspection'.repeat(10) + '.txt';
+  const name = review ? 'Harbor inspection checklist.txt' : 'Quarterly' + 'Inspection'.repeat(10) + '.txt';
   await page.getByLabel('Choose a document').setInputFiles({name, mimeType:'text/plain', buffer:Buffer.from('Fictional inspection plan')});
   await audit(page,'upload');
   await page.getByLabel('Choose a document').setInputFiles({name:'empty.txt',mimeType:'text/plain',buffer:Buffer.alloc(0)});
@@ -168,12 +171,35 @@ test('responsive workspace, preparation and verified evidence', async ({page}) =
   await expect(button(page,'Upload document')).toBeFocused();
   const worker = runWorker();
   try {
-    await publish(page,name,'Harbor inspections take place every Friday. Reference ' + 'ABC'.repeat(65));
-    await publish(page,'Schedule.md','The harbor inspection team submits a report on Monday.','text/markdown');
+    await publish(page,name, review ?
+      'Harbor inspections take place every Friday at 08:00. The shift lead meets the crew at the east gate before the first ferry arrives.\n' +
+      'Check the pump log against the meter reading and record the berth number on form NH-2026-014. Verify the emergency lighting at each landing.\n' +
+      'Send photographs of any damage to the port office by noon. Keep a copy of the signed inspection sheet in the dispatch binder for the next shift.' :
+      'Harbor inspections take place every Friday. Reference ' + 'ABC'.repeat(65) +
+      '\nInspectors review the pump log before departure. Report any damage to the port office. '.repeat(4));
+    await publish(page,'Schedule.md', review ?
+      'The harbor inspection team submits a report on Monday. The report covers the previous Friday’s checks for the east pier, the ferry landing and the service yard.\n' +
+      'Include the name of the supervisor, the time each gate was opened and the reference for every repair request.\n' +
+      'If Monday is a public holiday, send the report by noon on the next working day. The port office confirms receipt before the afternoon shift.' :
+      'The harbor inspection team submits a report on Monday. Verify gate access and record the berth number. '.repeat(5),'text/markdown');
     await audit(page,'preparation');
     await button(page,'Close panel').click();
     await expect(button(page,'Inspect text Schedule.md')).toBeFocused();
+    await button(page,'Overview').click();
+    await audit(page,'recent');
+    await button(page,'Documents').click();
     const filename = page.getByRole('searchbox');
+    await page.setViewportSize({width:390,height:844});
+    await expect(filename).toBeVisible();
+    await button(page,'Show filters (0)').press('Enter');
+    await page.getByLabel('Format',{exact:true}).selectOption('MD');
+    await audit(page,'filters-open',[320,390]);
+    await button(page,'Hide filters (1)').press('Enter');
+    await expect(page.getByLabel('Format',{exact:true})).toBeHidden();
+    await expect(page.locator('tbody tr')).toHaveCount(1);
+    await audit(page,'filtered',[320,390,1440]);
+    await expect(button(page,'Show filters (1)')).toBeHidden();
+    await expect(page.getByLabel('Format',{exact:true})).toHaveValue('MD');
     await filename.fill('no such file');
     await audit(page,'empty');
     await button(page,'Clear filters').press('Enter');
@@ -198,7 +224,17 @@ test('responsive workspace, preparation and verified evidence', async ({page}) =
     await key('ArrowRight');
     await expect(page.getByRole('radio',{name:'Semantic'})).toBeChecked();
     await key('ArrowLeft');
-    await page.getByLabel('Search indexed passages').fill('Inspection'.repeat(25));
+    const search = page.getByLabel('Search indexed passages');
+    const query = 'harbor inspection harbor inspection harbor inspection';
+    await search.fill(query);
+    await button(page,'Search passages').click();
+    await expect(page.getByText('Ranked lexical passages')).toBeVisible();
+    await page.setViewportSize({width:390,height:844});
+    await expect(page.getByText(query,{exact:true})).toBeVisible();
+    await audit(page,'query',[390,1440]);
+    await expect(page.getByText('Submitted query')).toHaveCount(0);
+    await search.fill('Inspection'.repeat(25));
+    await expect(page.getByText(query,{exact:true})).toHaveCount(0);
     await audit(page,'search');
     await expect(page.getByRole('button',{name:'Search passages'})).toHaveCSS('transition-duration',/^0s(, 0s)*$/);
     // Hold a real response so every viewport sees the pending state.
@@ -221,9 +257,26 @@ test('responsive workspace, preparation and verified evidence', async ({page}) =
     await button(page,'Find evidence').click();
     for (const rank of [1,2]) await page.getByLabel('Select rank '+rank+' for comparison').press('Space');
     await audit(page,'evidence');
+    const first = page.locator('#workspace-search ol > li').first();
+    const excerpt = first.locator('pre');
+    const original = await excerpt.textContent();
+    await first.getByRole('button',{name:'Show more'}).press('Enter');
+    await expect(first.getByRole('button',{name:'Show less'})).toBeFocused();
+    await expect(excerpt).toHaveJSProperty('textContent',original);
+    await audit(page,'expanded',[390,1440]);
+    await first.getByRole('button',{name:'Show less'}).press('Enter');
+    await expect(first.getByRole('checkbox')).toBeChecked();
     await button(page,'Compare selected (2)').press('Enter');
     await expect(page.getByRole('button',{name:/Back to Evidence/})).toBeFocused();
     await audit(page,'comparison');
+    await page.setViewportSize({width:390,height:844});
+    const cards = page.locator('ol[aria-label="Compared passages"] > li');
+    await cards.first().getByRole('button',{name:/Go to 2/}).press('Enter');
+    await expect(cards.nth(1)).toBeFocused();
+    expect((await cards.nth(1).boundingBox())!.y).toBeGreaterThanOrEqual(64);
+    await cards.nth(1).getByRole('button',{name:/Go to 1/}).press('Enter');
+    await expect(cards.first()).toBeFocused();
+    await page.setViewportSize({width:1440,height:900});
     const provenance = page.getByText('Technical provenance',{exact:true}).first();
     await provenance.press('Enter');
     await expect(page.getByText(/^SHA-256/).first()).toBeVisible();
@@ -233,6 +286,27 @@ test('responsive workspace, preparation and verified evidence', async ({page}) =
     await expect(page.getByRole('article')).toBeFocused();
     await expect(page.getByRole('region',{name:'Workspace search'})).toHaveCount(0);
     await audit(page,'reader');
+    const find = page.getByLabel('Find in passage');
+    const verified = await page.locator('mark').allTextContents();
+    await find.fill('THE');
+    await button(page,'Next occurrence').press('Enter');
+    await expect(page.getByRole('search')).toContainText('2 of');
+    await expect.poll(() => page.evaluate(() => CSS.highlights.get('passage-current')?.size)).toBe(1);
+    await audit(page,'find',[320,390,768,1440]);
+    expect(await page.locator('mark').allTextContents()).toEqual(verified);
+    await button(page,'Previous occurrence').press('Enter');
+    await expect(page.getByRole('search')).toContainText('1 of');
+    await button(page,'Clear').press('Enter');
+    await expect(find).toBeFocused();
+    await find.fill('harbor');
+    await key('Escape');
+    await expect(button(page,'Open source rank 1')).toBeFocused();
+    await button(page,'Open source rank 2').press('Enter');
+    await expect(find).toHaveValue('');
+    await key('Escape');
+    await expect(button(page,'Open source rank 2')).toBeFocused();
+    await button(page,'Open source rank 1').press('Enter');
+    await expect(page.getByRole('article')).toBeFocused();
     await key('Escape');
     await expect(button(page,'Open source rank 1')).toBeFocused();
     await key('Escape');
@@ -320,7 +394,7 @@ test('reference transparency, empty upload and controlled extraction and search 
   await button(page,'Search passages').click();
   await expect(button(page,'Open source Atlas.txt')).toBeVisible();
   await expect(page.getByText('No exact reference found in these passages. Related results are shown below.')).toBeVisible();
-  await expect(page.getByText('Partial match')).toBeVisible();
+  await expect(page.getByText('Partial reference match')).toBeVisible();
   await capture('reference','#search-status');
   const limited = 'Too many requests. Please wait before searching again.';
   await page.route('**/search', route => route.fulfill({status:429}));

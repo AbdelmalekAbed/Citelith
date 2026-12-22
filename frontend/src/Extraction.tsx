@@ -93,10 +93,10 @@ export function preview(value:unknown,doc:Original):Preview {
 }
 
 export function ExtractionPanel({
-  session, workspace, document: doc, onUnavailable, onExtracted,
+  session, workspace, document: doc, onUnavailable, onExtracted, children,
 }: {
   session: SessionClient; workspace: Workspace; document: Original; onUnavailable: () => void;
-  onExtracted?: () => void;
+  children?: React.ReactNode; onExtracted?: () => void;
 }) {
   const auth=useSyncExternalStore(session.subscribe,session.getSnapshot),account=auth.identity?.id ?? '';
   const [state,setState]=useState<Run>(blank),[view,setView]=useState<Preview|null>(null),[notice,setNotice]=useState('Checking extraction…'),[busy,setBusy]=useState(false);
@@ -116,7 +116,7 @@ export function ExtractionPanel({
     if (!response.ok) throw new HttpFailure(response.status);
     const raw = await response.json() as Record<string,unknown>;
     const data = preview(raw,doc);
-    if(data.next_offset!==null&&data.next_offset<=offset)throw new Error('Repeated preview cursor');if(valid(g)){setView(data);setNotice('Canonical plain text. Locations use the immutable original.');}
+    if(data.next_offset!==null&&data.next_offset<=offset)throw new Error('Repeated preview cursor');if(valid(g)){setView(data);setNotice('Text extracted. Locations refer to the original file.');}
   }
   async function display(data: Run, g: number) {
     setState(data);
@@ -170,13 +170,14 @@ export function ExtractionPanel({
   async function more(){if(working.current||view?.next_offset==null)return;const offset=view.next_offset,g=active.current;working.current=true;setBusy(true);setView(null);try{await read(offset,g);}catch(error){fail(error,g);}finally{if(valid(g)){working.current=false;setBusy(false);}}}
   if(auth.phase!=='authenticated'||auth.busy||account!==boundAccount.current)return null;
   const otherPending = !pending && validID(new URLSearchParams(location.hash.slice(1)).get('extraction_request'));
-  return <section className="text-extraction" aria-label="Text extraction" aria-busy={busy}>
+  return <>
+  <section className="text-extraction" aria-label="Text extraction" aria-busy={busy}>
     <h3>Text extraction</h3>
     <p role="status" aria-live="polite">{notice}</p>
     {state.status !== 'not_requested' && <p>Last recorded state: <strong>{state.status}</strong></p>}
     <button type="button" disabled={busy} onClick={()=>void check()}>Check extraction</button>
     {writer && (pending || state.status !== 'succeeded') && <>
-      <button type="button" disabled={busy || otherPending} onClick={()=>void request()}>
+      <button data-primary type="button" disabled={busy || otherPending} onClick={()=>void request()}>
         {busy ? 'Checking extraction…' : pending ? 'Retry same extraction' : 'Extract text'}
       </button>
       {otherPending && <p>Review the other pending extraction before starting another.</p>}
@@ -194,10 +195,12 @@ export function ExtractionPanel({
         setNotice('Request review complete.');
       }}>Clear reviewed extraction</button>
     </div>}
-    {view&&<div tabIndex={-1} aria-label="Extracted plain text">
+  </section>
+  {children}
+  {view&&<div tabIndex={-1} aria-label="Extracted plain text">
       {view.lines && <><ol className="source-lines">{view.lines.map((line,index)=><li key={index} value={line.number} aria-label={`Line ${line.number}`}><pre>{line.text}</pre></li>)}</ol><p>Line numbers refer to normalized text.</p></>}
       {view.locations && <><ul className="source-lines">{view.locations.map((location, index) =>
         <li key={index}><strong>{location.label}</strong><pre>{location.text}</pre></li>
       )}</ul><p>This preview covers the supported text profile. Use the original for visual layout and other content.</p></>}{view.next_offset!==null&&<button type="button" disabled={busy} onClick={()=>void more()}>Continue text</button>}</div>}
-  </section>;
+  </>;
 }

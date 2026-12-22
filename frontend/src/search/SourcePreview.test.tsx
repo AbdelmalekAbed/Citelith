@@ -177,3 +177,27 @@ it('ignores a delayed successful page after a different overlapping passage open
   expect(panel.querySelector('mark')?.textContent).toBe(text);
   expect(request.mock.calls[6][1]?.headers).toEqual({'X-Evidoc-Chunk':hits[1].chunk_id});
 });
+
+it('finds literal text across a verification edge without changing marks or fetching', async () => {
+  const {authorize, request} = await setup();
+  authorize().mockResolvedValueOnce(Response.json(page(text + '.* x>.* É📄e\u0301')));
+  openResult();
+  const panel = await screen.findByLabelText('Extracted plain text');
+  const input = screen.getByLabelText('Find in passage');
+  const calls = request.mock.calls.length;
+  const find = (value:string) => fireEvent.change(input,{target:{value}});
+  find('X>.*');
+  expect(screen.getByText('1 of 2')).toBeVisible();
+  click('Previous occurrence');
+  expect(screen.getByText('2 of 2')).toBeVisible();
+  click('Next occurrence');
+  expect(screen.getByText('1 of 2')).toBeVisible();
+  find('é📄e\u0301');
+  expect(screen.getByText('1 of 2')).toBeVisible();
+  find('[?');
+  expect(screen.getByText('No matches')).toBeVisible();
+  click('Clear');
+  expect(input).toHaveValue('');
+  expect(panel.querySelector('mark')?.textContent).toBe(text);
+  expect(request).toHaveBeenCalledTimes(calls);
+});

@@ -16,12 +16,17 @@ export function DocumentLibrary({ items, checks, actions, more }: List & { actio
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState('');
   const [state, setState] = useState('');
+  const [expanded, expand] = useState(false);
+  const count = [query.trim(), kind, state].filter(Boolean).length;
   const visible = items.filter(item => item.original_filename.toLowerCase().includes(query.trim().toLowerCase())
     && (!kind || format(item) === kind) && (!state || status(item, checks) === state));
   return <div className={s.panel}>
     {items.length ? <>
-      <div className={s.filters}>
+      <div className={s.filters} data-expanded={expanded}>
         <Input id="filename-filter" type="search" label="Filename" placeholder="Filter by filename" autoComplete="off" value={query} onChange={e => setQuery(e.target.value)} />
+        <Button variant="secondary" aria-expanded={expanded} onClick={() => expand(!expanded)}>
+          {expanded ? 'Hide filters' : 'Show filters'} ({count})
+        </Button>
         <Select label="Format" value={kind} onChange={e => setKind(e.target.value)}>
           <option value="">All formats</option>
           {['TXT','MD','PDF','DOCX'].map(value => <option key={value}>{value}</option>)}
@@ -31,7 +36,7 @@ export function DocumentLibrary({ items, checks, actions, more }: List & { actio
           {['Searchable','Needs extraction','Extracting','Extraction failed','Not indexed','Indexing','Index failed','Unavailable','Unknown'].map(value => <option key={value}>{value}</option>)}
         </Select>
       </div>
-      <div className={s.bar}><span role="status">{visible.length} of {items.length} loaded · Filters apply to loaded documents only</span>
+      <div className={s.bar}><span role="status">{visible.length} of {items.length} loaded · Filters apply to loaded documents only · {count} active</span>
         {(query || kind || state) && <Button variant="ghost" onClick={() => { setQuery(''); setKind(''); setState(''); document.getElementById('filename-filter')?.focus(); }}>Clear filters</Button>}
       </div>
       {visible.length ? <DocumentTable {...{items:visible, checks, actions}} /> : <p className={s.empty}>No loaded documents match these filters.</p>}

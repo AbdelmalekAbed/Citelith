@@ -93,3 +93,14 @@
   .question { padding: 12px 16px; }
   .sheet pre { font-size: 1rem; }
 }
+
+.short::after { content: "…"; color: var(--ev-secondary); }
+.jump { display: none; }
+.sheet:focus-visible { outline: var(--ev-focus); outline-offset: 3px; }
+@media (max-width: 800px) {
+  .jump { display: grid; gap: 4px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: var(--ev-line); }
+  .jump strong { color: var(--ev-secondary); font-size: var(--ev-caption); }
+  .sheet .jump button span { flex-shrink: 0; }
+  .sheet .jump button { justify-content: start; text-align: start; white-space: normal; height: auto; }
+  .jump bdi { min-width: 0; overflow-wrap: anywhere; }
+}

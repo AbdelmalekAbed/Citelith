@@ -116,7 +116,12 @@ it.each([
   ['AP-2025-014', 'AP-2025-014', true],
   ['ap-2025-014', '📄 (Ap-2025-014),', true],
   ['AP-2030-999', 'AP-2025-014', false],
-  ['AP-2025-014', 'Unrelated', false],
+  ['AP-2025-014', 'Unrelated', 'related'],
+  ['KA-123', 'KA-123', false],
+  ['AS-456', 'Aſ-456', false],
+  ['AP-12', 'AP approved on 12 May', 'related'],
+  ['AP-123', 'éAP-123β', 'related'],
+  ['AP-123', 'AX-1230', 'related'],
   ['AP-2025-014', 'AP-2025-0140 XAP-2025-014 AP-2025-014-A 1-AP-2025-014', false],
   ['Find AP-2025-014', 'AP-2025-014', null],
   ['year-end', 'budget', null],
@@ -127,9 +132,10 @@ it.each([
   fireEvent.change(screen.getByLabelText('Search indexed passages'), {target:{value:query}});
   fireEvent.click(screen.getByText('Search passages'));
   await screen.findByText('Ranked lexical passages');
-  expect(!!screen.queryByText('Partial match')).toBe(exact === false);
+  expect(!!screen.queryByText('Partial reference match')).toBe(exact === false);
+  expect(!!screen.queryByText('Related result')).toBe(exact === 'related');
   expect(!!screen.queryByText('Exact reference in excerpt')).toBe(exact === true);
-  expect(!!screen.queryByText(/No exact reference/)).toBe(exact === false);
+  expect(!!screen.queryByText(/No exact reference/)).toBe(exact === false || exact === 'related');
 });
 
 it('keeps partial and exact excerpts in their returned order without an absence warning', async () => {
@@ -143,7 +149,29 @@ it('keeps partial and exact excerpts in their returned order without an absence 
   await screen.findByText('2 results');
   const cards = screen.getAllByText(/^Rank [0-9]+$/).map(rank => rank.closest('li'));
   expect(cards).toHaveLength(2);
-  expect(cards[0]).toHaveTextContent('Partial match');
+  expect(cards[0]).toHaveTextContent('Partial reference match');
   expect(cards[1]).toHaveTextContent('Exact reference in excerpt');
   expect(screen.queryByText(/No exact reference/)).toBeNull();
+});
+
+it('keeps words and identifiers intact at the compact boundary and preserves all whitespace', async () => {
+  const props = setup();
+  const prefix = '📄'.repeat(235) + ' AP-2025-014';
+  const long = prefix + '\n  other terms\t'.repeat(10);
+  const items = [long, 'Short excerpt'].map((text, i) =>
+    ({...hit, chunk_id:id(6+i), text, end:[...text].length}));
+  props.request.mockResolvedValue(Response.json({items}));
+  const {container} = render(<WorkspaceSearch {...props} />);
+  submit();
+  const more = await screen.findByRole('button',{name:'Show more'});
+  const pre = container.querySelector('pre')!;
+  expect(pre.firstChild?.textContent).toBe(prefix);
+  expect(pre.textContent).toBe(long);
+  expect(pre.querySelector('span')).not.toBeVisible();
+  fireEvent.click(more);
+  expect(pre.querySelector('span')).toBeVisible();
+  expect(pre.textContent).toBe(long);
+  fireEvent.click(screen.getByRole('button',{name:'Show less'}));
+  expect(more).toHaveAttribute('aria-expanded','false');
+  expect(screen.getByText('Short excerpt')).toBeVisible();
 });

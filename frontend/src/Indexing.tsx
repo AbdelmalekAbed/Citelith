@@ -115,15 +115,15 @@ export function IndexPanel({ session, workspace, document: doc, revision, onDeni
     }
   }
   if (auth.phase !== 'authenticated' || auth.busy || account !== boundAccount.current) return null;
-  return <section className="text-extraction" aria-label="Document index" aria-busy={busy}>
+  return <>
+  <section className="text-extraction" aria-label="Document index" aria-busy={busy}>
     <h3>Document index</h3><p role="status">{notice}</p>
     {state?.chunk_count && <p>{state.chunk_count} indexed {state.chunk_count === 1 ? 'passage' : 'passages'}</p>}
     <button className="secondary-button" type="button" disabled={busy} onClick={() => void check()}>Check index</button>
     {workspace.role !== 'member' && (pending || (state && state.status !== 'succeeded')) &&
-      <button className="secondary-button" type="button" disabled={busy} onClick={() => void publish()}>
+      <button data-primary className="secondary-button" type="button" disabled={busy} onClick={() => void publish()}>
         {pending ? 'Retry same indexing' : 'Index document'}
       </button>}
-    {showEmbeddings && state?.status === 'succeeded' && <EmbeddingPanel session={session} workspace={workspace} document={doc} onDenied={onDenied} />}
     {pending && <details><summary>Review pending indexing</summary>
       <label className="check-label"><input type="checkbox" checked={reviewed}
         onChange={event => setReviewed(event.target.checked)} />I have checked the index outcome</label>
@@ -131,5 +131,7 @@ export function IndexPanel({ session, workspace, document: doc, revision, onDeni
         remember(account, workspace.id, doc, null); setPending(null); setReviewed(false);
       }}>Clear reviewed indexing</button>
     </details>}
-  </section>;
+  </section>
+    {showEmbeddings && state?.status === 'succeeded' && <EmbeddingPanel session={session} workspace={workspace} document={doc} onDenied={onDenied} />}
+  </>;
 }

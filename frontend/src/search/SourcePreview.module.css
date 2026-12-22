@@ -39,3 +39,30 @@
 }
 .paper details { border-top: var(--ev-line); }
 .paper summary { cursor: pointer; padding-block: 14px; }
+
+.find {
+  position: sticky;
+  top: 68px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding-block: 10px;
+  background: var(--ev-surface);
+  border-bottom: var(--ev-line);
+  font-size: var(--ev-caption);
+  color: var(--ev-secondary);
+}
+.find label { margin: 0; color: var(--ev-text); }
+.find input { min-width: 0; flex: 1 1 150px; }
+.find button { padding-inline: 8px; min-width: var(--ev-target); }
+.find span[role] { margin-right: auto; }
+@media (max-width: 650px) {
+  .find input { flex-basis: 100%; }
+}
+@media (max-height: 520px) {
+  .find { position: static; }
+}
+.part ::highlight(passage-find) { background: #ffecae; color: var(--ev-text); }
+.part ::highlight(passage-current) { background: #f7bf58; color: var(--ev-text); text-decoration: underline; }

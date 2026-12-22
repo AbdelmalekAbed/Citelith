@@ -1,4 +1,4 @@
-import type { FormEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import type { Coverage, Hit, Mode, SearchProps } from '../Search';
 import { Button, EmptyState } from '../ui';
 import { EvidenceDiscovery } from './EvidenceDiscovery';
@@ -19,14 +19,39 @@ type Props = Pick<SearchProps, 'loaded'> & {
   cancel: () => void; changeMode: (mode: Mode) => void; edit: (value: string) => void;
 };
 
+const exact = 'Exact reference in excerpt';
+function classify(reference: string, excerpt: string) {
+  // Fold ASCII only. Unicode case folding would equate K with K and S with ſ.
+  const upper = (text: string) => text.replace(/[a-z]/g, letter => letter.toUpperCase());
+  const wanted = upper(reference);
+  const components = wanted.split('-');
+  const tokens = upper(excerpt).split(/[^\p{L}\p{M}\p{N}_-]+/u);
+  if (tokens.includes(wanted)) return exact;
+  const partial = tokens.some(token => {
+    const parts = token.split('-');
+    return (parts.length > 1 && parts[0] === components[0] && parts.some(part => /^\d+$/.test(part))) ||
+      parts.some(part => part.length >= 3 && components.slice(1).includes(part));
+  });
+  return partial ? 'Partial reference match' : 'Related result';
+}
+
 export function SearchPanel({ discovery, mode, query, items, coverage, loaded, busy, notice,
   submit, cancel, changeMode, edit, onInspect, comparing, compare }: Props) {
-  // The allowlist also excludes regex metacharacters from the literal reference.
   const reference = query.trim();
-  const pattern = !discovery && mode === 'lexical' && /^[A-Za-z]{2,10}(?:-[0-9]+)+$/.test(reference)
-    ? new RegExp(String.raw`(?<![\p{L}\p{M}\p{N}_-])${reference}(?![\p{L}\p{M}\p{N}_-])`, 'iu')
-    : null;
-  const matches = pattern && items.map(hit => pattern.test(hit.text));
+  const matches = !discovery && mode === 'lexical' && /^[A-Za-z]{2,10}(?:-[0-9]+)+$/.test(reference)
+    ? items.map(hit => classify(reference, hit.text)) : null;
+  const input = useRef<HTMLInputElement>(null);
+  const [clipped, setClipped] = useState(false);
+  useLayoutEffect(() => {
+    const field = input.current;
+    if (!field || !items.length) return;
+    const measure = () => setClipped(field.scrollWidth > field.clientWidth);
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(field);
+    return () => observer.disconnect();
+  }, [items]);
   const field = {
     id: 'workspace-query', autoFocus: true, dir: 'auto', value: query, maxLength: 256,
     required: true, readOnly: busy, autoComplete: 'off', spellCheck: false,
@@ -62,7 +87,7 @@ export function SearchPanel({ discovery, mode, query, items, coverage, loaded, b
                 if (!busy && query.trim()) event.currentTarget.form?.requestSubmit();
               }
             }} /> :
-            <input {...field} aria-label="Search indexed passages" aria-describedby="mode-help search-status"
+            <input ref={input} {...field} aria-label="Search indexed passages" aria-describedby="mode-help search-status"
               placeholder="Search indexed passages" onChange={event => edit(event.target.value)} />}
         </div>
         <Button type="submit" disabled={busy || !query.trim()}>{discovery ? 'Find evidence' : 'Search passages'}</Button>
@@ -74,11 +99,14 @@ export function SearchPanel({ discovery, mode, query, items, coverage, loaded, b
       <strong>Retrieved passages from your documents. No synthesized answer has been generated.</strong>
       <div>Passages may be related without answering your question. Check each source in context.</div>
     </div>}
+    {!discovery && clipped && items.length > 0 && <div className={s.question}>
+      <strong>Submitted query</strong><div dir="auto">{query}</div>
+    </div>}
     <div id="search-status" role="status" aria-atomic="true" className={s.status}>
       {notice && <div className={s.row}><h2>{notice}</h2>
         {!discovery && items.length > 0 && <span>{items.length} result{items.length === 1 ? '' : 's'}</span>}
       </div>}
-      {matches && matches.length > 0 && !matches.includes(true) &&
+      {matches && matches.length > 0 && !matches.includes(exact) &&
         <p><strong>No exact reference found in these passages. Related results are shown below.</strong></p>}
       {notice === 'No matching passages.' && <p>Try different words or check indexing. Relevant information may still exist.</p>}
     </div>
@@ -88,6 +116,6 @@ export function SearchPanel({ discovery, mode, query, items, coverage, loaded, b
     </>}
     {discovery ? items.length > 0 && <EvidenceDiscovery {...{items, onInspect, query, comparing, compare}} /> :
       items.length > 0 && <ol className={s.list}>{items.map((hit, i) =>
-        <ResultCard key={hit.chunk_id} {...{hit, mode, onInspect}} exactReference={matches?.[i]} rank={i+1} />)}</ol>}
+        <ResultCard key={hit.chunk_id} {...{hit, mode, onInspect}} referenceLabel={matches?.[i]} rank={i+1} />)}</ol>}
   </section>;
 }

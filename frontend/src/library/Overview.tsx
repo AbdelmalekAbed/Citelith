@@ -26,9 +26,10 @@ export function Overview({ workspace, items, checks, ready, upload, search, view
       </button>
       <div className={s.tools}>{upload}<Button variant="secondary" disabled={!ready} onClick={() => search('Evidence Discovery')}>Find evidence</Button></div>
     </div>
-    {ready && <div className={s.panel}>
+    {ready && <div className={s.overview}>
+      <div className={s.panel}>
       <div className={s.bar}><h2>Document preparation</h2><span>{items.length} loaded</span></div>
-      {items.length ? <>
+      {items.length > 0 ? <>
         <div className={s.stats}>
           <div><strong>{indexed} of {items.length}</strong> confirmed searchable by keyword</div>
           <div><strong>{items.length - indexed - missing - unknown}</strong> not indexed</div>
@@ -36,10 +37,13 @@ export function Overview({ workspace, items, checks, ready, upload, search, view
           <div><strong>{missing}</strong> unavailable</div>
         </div>
         <progress aria-label="Confirmed keyword search coverage" max={items.length} value={indexed} />
+      </> : <><p>No accessible documents yet.</p><p>After upload, extract text and index a document to make it searchable.</p></>}
+      </div>
+      {items.length > 0 && <div className={s.panel}>
         <div className={s.bar}><h2>Recent documents</h2><Button variant="ghost" onClick={viewAll}>View all</Button></div>
         <p>Latest uploads among loaded documents</p>
         <DocumentTable items={recent} checks={checks} />
-      </> : <><p>No accessible documents yet.</p><p>After upload, extract text and index a document to make it searchable.</p></>}
+      </div>}
     </div>}
   </>;
 }

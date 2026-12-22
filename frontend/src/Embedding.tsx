@@ -166,7 +166,8 @@ export function EmbeddingPanel({ session, workspace, document: doc, onDenied }: 
   const retryable = job && (job.status === 'failed' || job.status === 'cancelled') && job.attempt < 3;
   return <section className="text-extraction" aria-label="Document embeddings" aria-busy={busy}>
     <h3>Document embeddings</h3>
-    {job && <p role="status">{
+    {job?.status === 'not_requested' && <p>Prepare this document for semantic search and Evidence Discovery.</p>}
+    {job && <p role="status" data-active={active}>{
       job.status === 'not_requested' ? 'Embedding generation has not started.' :
       job.status === 'queued' ? 'Embedding job queued.' :
       job.status === 'running' ? `Embedding job running. ${job.completed_chunks} of ${job.total_chunks} chunks processed.` :
@@ -179,7 +180,7 @@ export function EmbeddingPanel({ session, workspace, document: doc, onDenied }: 
     <button type="button" className="secondary-button" disabled={busy}
       onClick={() => setRefresh(value => value + 1)}>Check embeddings</button>
     {canWrite && pending && <button type="button" className="secondary-button" disabled={busy}
-      onClick={() => void act(pending.action)}>Retry same embedding request</button>}
+      data-primary onClick={() => void act(pending.action)}>Retry same embedding request</button>}
     {canWrite && pending && job && <details><summary>Review pending request</summary>
       <button type="button" className="secondary-button" disabled={busy} onClick={() => {
         saveIntent(account, workspace.id, doc, null);
@@ -189,10 +190,10 @@ export function EmbeddingPanel({ session, workspace, document: doc, onDenied }: 
     </details>}
     {canWrite && !pending && job?.status === 'not_requested' &&
       <button type="button" className="secondary-button" disabled={busy}
-        onClick={() => void act('enqueue')}>Generate embeddings</button>}
+        data-primary onClick={() => void act('enqueue')}>Generate embeddings</button>}
     {canWrite && !pending && active && <button type="button" className="secondary-button"
       disabled={busy} onClick={() => void act('cancel')}>Cancel embedding job</button>}
     {canWrite && !pending && retryable && <button type="button" className="secondary-button"
-      disabled={busy} onClick={() => void act('retry')}>Retry embedding job</button>}
+      disabled={busy} data-primary onClick={() => void act('retry')}>Retry embedding job</button>}
   </section>;
 }

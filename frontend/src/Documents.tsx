@@ -259,10 +259,12 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
     {inspection && phase === 'ready' && <section ref={panel} className={s.panel} aria-label="Document preparation" tabIndex={-1}>
       <div className={s.bar}><h2>Prepare and inspect · {inspection.original_filename}</h2>
         <Button variant="ghost" onClick={() => { setInspection(null); restoreRow('inspect-' + inspection.id); }}>Close panel</Button></div>
+      <ExtractionPanel key={'extraction:'+inspection.id+inspection.version_id} session={preparationSession} workspace={workspace} document={inspection} onExtracted={()=>setIndexRevision(value=>value+1)} onUnavailable={concealSources}>
+        <IndexPanel key={'index:'+inspection.id+inspection.version_id} session={preparationSession} workspace={workspace} document={inspection} revision={indexRevision} showEmbeddings onDenied={concealSources} />
+      </ExtractionPanel>
       <details><summary>File details</summary><p>{inspection.content_type} · {inspection.byte_size.toLocaleString()} bytes · Version {inspection.ordinal}</p>
         <p>SHA-256 {inspection.sha256}</p></details>
-      <ExtractionPanel key={'extraction:'+inspection.id+inspection.version_id} session={preparationSession} workspace={workspace} document={inspection} onExtracted={()=>setIndexRevision(value=>value+1)} onUnavailable={concealSources} />
-      <IndexPanel key={'index:'+inspection.id+inspection.version_id} session={preparationSession} workspace={workspace} document={inspection} revision={indexRevision} showEmbeddings onDenied={concealSources} />
+
     </section>}
     {phase === 'ready' && searching &&
       <WorkspaceSearch session={session} workspace={workspace} destination={view}

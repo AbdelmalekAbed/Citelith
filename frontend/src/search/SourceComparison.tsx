@@ -15,7 +15,16 @@ export function SourceComparison({query, passages, back, onInspect}: {
     <h1>Source comparison</h1>
     <div className={s.question}><strong>Question or query</strong><div dir="auto">{query}</div></div>
     <ol className={s.comparing} aria-label="Compared passages">
-      {passages.map(({hit, rank}) => <li className={s.sheet} key={hit.chunk_id}>
+      {passages.map(({hit, rank}, index) => <li className={s.sheet} tabIndex={-1} id={'compared-' + hit.chunk_id} key={hit.chunk_id}>
+        <div role="navigation" className={s.jump} aria-label={'Source ' + (index+1) + ' of ' + passages.length}>
+          <strong>Source {index+1} of {passages.length}</strong>
+          {passages.map(({hit: other}, i) => i !== index &&
+            <Button key={other.chunk_id} variant="ghost" onClick={() => {
+              const card = document.getElementById('compared-' + other.chunk_id);
+              card?.focus({preventScroll:true});
+              card?.scrollIntoView({block:'start'});
+            }}><span>Go to {i+1} ·</span> <bdi>{other.original_filename}</bdi></Button>)}
+        </div>
         <div className={s.bar}><span className={s.rank}>Rank {rank}</span><FormatBadge hit={hit} /></div>
         <h2><bdi>{hit.original_filename}</bdi></h2>
         <div className={s.location}>{sourceLabel(hit.locations[0])}
