@@ -48,7 +48,7 @@ def main() -> int:
     os.environ.clear()  # Discard any locale variable synthesized by CPython.
     logging.disable(logging.CRITICAL)
     importlib.import_module("pypdf.filters")
-    for encoding in ("cp437", "utf-16-be", "utf-16-le", "latin-1", "cp1252", "ascii"):
+    for encoding in ("cp437", "utf-16-be", "utf-16-le", "latin-1", "cp1252", "ascii", "charmap"):
         codecs.lookup(encoding)
     try:
         isolate()

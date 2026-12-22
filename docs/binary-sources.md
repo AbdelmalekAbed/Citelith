@@ -18,6 +18,8 @@ Word coordinates are rooted in `word/document.xml`. Blocks use one-based direct 
 
 ## Isolation and bounds
 
+Before installing seccomp or reading document bytes, the child preloads a fixed list of standard-library codecs. It includes `charmap` for single-byte PDF ToUnicode mappings. Documents cannot select additional imports. Two bilingual LibreOffice Writer 26.2.7.3 samples (one-page tagged PDF 1.7 and two-page PDF/A-2b) preserved the expected text and physical page locations. Broader Office PDF compatibility remains unproven. Public hosting remains blocked pending Python/Expat patch verification and pypdf security maintenance.
+
 A dedicated Linux Python subprocess uses trusted local imports before reading source bytes. It receives a pipe containing only the checked source buffer, an empty environment and no application/db/session credentials or inherited file/storage descriptors. It runs with `cwd=/`, separate process group, stdin/stdout pipes and stderr to a null sink. The system `libseccomp.so.2` installs an allowlist of kernel calls for memory, pipe I/O, signals and exit. Unlisted syscalls fail with EPERM, including filesystem opens, sockets, fork/clone, exec, ptrace and io_uring. The filter is irreversible for the parser and active before input consumption. It protects the rest of the filesystem without relying on a Python file API restriction. Inert probe modes are accessible only from the local Python child entry point, never by a client route.
 
 | Resource | Limit |

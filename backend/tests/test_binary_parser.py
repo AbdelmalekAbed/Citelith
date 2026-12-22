@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 from binary_samples import docx, pdf
@@ -16,6 +17,15 @@ def test_physical_pages_are_exact_and_deterministic() -> None:
         {"kind": "page", "start": 0, "end": 11, "page": 1},
         {"kind": "page", "start": 11, "end": 22, "page": 2},
     ]
+
+
+def test_isolated_pdf_decodes_single_byte_to_unicode_map() -> None:
+    # An original PDF with a bfchar map and no embedded font.
+    raw = (Path(__file__).parent / "fixtures/p51/charmap.pdf").read_bytes()
+    validate_original("pdf", raw, lambda: None)
+    result = parse("pdf", raw, lambda: None)
+    assert result.text == "Café"
+    assert result.locations == [{"kind": "page", "page": 1, "start": 0, "end": 4}]
 
 
 def test_docx_locates_headings_cells_and_paragraphs_in_order() -> None:
