@@ -33,7 +33,7 @@ export function SearchPanel({ discovery, mode, query, items, coverage, loaded, b
         <label htmlFor="workspace-query">Question or query</label>
         <strong>Semantic · Up to 5 passages</strong>
       </div> : <div className={s.row}>
-        <fieldset className={s.modes} aria-label="Search mode" disabled={busy}>
+        <fieldset className={s.modes} aria-label="Search mode" aria-describedby="mode-help" disabled={busy}>
           {(['lexical','semantic','hybrid'] as const).map(value =>
             <label key={value}>
               <input type="radio" name="mode" value={value} autoComplete="off"
@@ -48,7 +48,7 @@ export function SearchPanel({ discovery, mode, query, items, coverage, loaded, b
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
           </svg>
-          {discovery ? <textarea {...field} rows={2} aria-describedby="evidence-help"
+          {discovery ? <textarea {...field} rows={2} aria-describedby="evidence-help search-status"
             placeholder="What are the payment terms?" onChange={event => edit(event.target.value)}
             onKeyDown={event => {
               if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
@@ -56,7 +56,7 @@ export function SearchPanel({ discovery, mode, query, items, coverage, loaded, b
                 if (!busy && query.trim()) event.currentTarget.form?.requestSubmit();
               }
             }} /> :
-            <input {...field} aria-label="Search indexed passages" aria-describedby="mode-help"
+            <input {...field} aria-label="Search indexed passages" aria-describedby="mode-help search-status"
               placeholder="Search indexed passages" onChange={event => edit(event.target.value)} />}
         </div>
         <Button type="submit" disabled={busy || !query.trim()}>{discovery ? 'Find evidence' : 'Search passages'}</Button>
@@ -68,7 +68,7 @@ export function SearchPanel({ discovery, mode, query, items, coverage, loaded, b
       <strong>Retrieved passages from your documents. No synthesized answer has been generated.</strong>
       <div>Passages may be related without answering your question. Check each source in context.</div>
     </div>}
-    <div role="status" className={s.status}>
+    <div id="search-status" role="status" aria-atomic="true" className={s.status}>
       {notice && <div className={s.row}><h2>{notice}</h2>
         {!discovery && items.length > 0 && <span>{items.length} result{items.length === 1 ? '' : 's'}</span>}
       </div>}

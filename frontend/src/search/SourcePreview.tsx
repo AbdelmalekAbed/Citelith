@@ -92,7 +92,8 @@ export function SourcePreview({session, workspace, hit, discovery, comparing, mo
 
   const marked = page && reconstruct(page, offset, hit, target.start, target.end);
   const locations = target.locations.length ? target.locations : hit.locations;
-  return <section className={s.preview} aria-label="Source preview">
+  return <section className={s.preview} aria-label="Source preview"
+    onKeyDown={event => { if (event.key === 'Escape') back(); }}>
     <div className={s.bar}>
       <Button variant="ghost" autoFocus onClick={back}>← Back to {comparing ? 'comparison' : discovery ? 'Evidence Discovery' : 'search'}</Button>
       <span>Extracted-text preview</span>
@@ -111,7 +112,7 @@ export function SourcePreview({session, workspace, hit, discovery, comparing, mo
           </div>)}
         </article>
         <div className={s.bar}>
-          <span>{marked ? 'Highlight verified against the passage' : 'Extracted text · No highlight on this page'}</span>
+          <span role="status">{marked ? 'Highlight verified against the passage' : 'Extracted text · No highlight on this page'}</span>
           {page.next !== null && <Button variant="secondary" onClick={() => {
             show(null); move(page.next!);
           }}>Continue text</Button>}

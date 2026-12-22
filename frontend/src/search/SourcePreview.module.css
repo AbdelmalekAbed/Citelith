@@ -38,4 +38,4 @@
   padding-block: 2px;
 }
 .paper details { border-top: var(--ev-line); }
-.paper summary { cursor: pointer; padding-top: 16px; }
+.paper summary { cursor: pointer; padding-block: 14px; }

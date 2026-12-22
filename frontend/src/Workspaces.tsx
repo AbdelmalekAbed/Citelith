@@ -20,7 +20,7 @@ export function Workspaces({ client }: { client: WorkspacesClient }) {
       <p className="eyebrow">Your team’s space</p>
       <div className="workspace-title"><h1 id="workspaces-heading">Workspaces</h1><Button type="button" variant="secondary" disabled={view.busy} onClick={() => void client.refresh()}>Refresh workspaces</Button></div>
       <p className="intro">Choose where you’d like to work, or create a space for your team.</p>
-      {view.notice && <p ref={alert} tabIndex={-1} role={view.error ? 'alert' : undefined} aria-live="polite" className={`notice ${view.error ? 'notice-error' : ''}`}>{view.notice}</p>}
+      {view.notice && <p id="workspace-notice" ref={alert} tabIndex={-1} role={view.error ? 'alert' : undefined} aria-live="polite" className={`notice ${view.error ? 'notice-error' : ''}`}>{view.notice}</p>}
       {(view.phase === 'idle' || view.phase === 'loading') && <p role="status">Loading your workspaces…</p>}
       {view.phase === 'uncertain' && !view.pending && <Button variant="secondary" disabled={view.busy} type="button" onClick={() => void client.refresh()}>Try workspace check again</Button>}
       {view.pending && <div className="workspace-recovery" aria-labelledby="pending-heading">
@@ -29,7 +29,7 @@ export function Workspaces({ client }: { client: WorkspacesClient }) {
         <Button variant="secondary" disabled={view.busy} type="button" onClick={() => void client.refresh()}>Check available workspaces</Button>
         {view.pending.name && <p className="pending-name">Requested name: <strong>{view.pending.name}</strong></p>}
         <form aria-label="Retry workspace creation" onSubmit={submit}>
-          {!view.pending.name && <><Input label="Original workspace name" id="retry-name" value={name} onChange={event => setName(event.target.value)} required maxLength={160} disabled={view.busy} /><p className="account-note">Re-enter the original name. This continues your previous request.</p></>}
+          {!view.pending.name && <><Input label="Original workspace name" id="retry-name" aria-describedby={view.notice && view.error ? 'workspace-notice' : undefined} value={name} onChange={event => setName(event.target.value)} required maxLength={160} disabled={view.busy} /><p className="account-note">Re-enter the original name. This continues your previous request.</p></>}
           <Button type="submit" disabled={view.busy}>{view.busy ? 'Checking creation…' : 'Retry original creation'}</Button>
         </form>
         <details className="separate-request"><summary>Start a separate creation instead</summary><p>A separate request may create another workspace. Check the available list first.</p><label className="check-label"><input type="checkbox" checked={separate} onChange={event => setSeparate(event.target.checked)} />I intend to create a separate workspace</label><Button type="button" variant="secondary" disabled={view.busy || !separate} onClick={() => { client.startSeparateCreation(); setSeparate(false); setName(''); setOpen(true); }}>Start separate creation</Button></details>
@@ -46,9 +46,9 @@ export function Workspaces({ client }: { client: WorkspacesClient }) {
         </div>
       </>}
       {!view.pending && <div className="create-workspace">
-        {!open ? <Button type="button" disabled={view.busy} onClick={() => setOpen(true)}>Create workspace</Button> : <form aria-label="Create workspace" onSubmit={submit}>
-          <h2>Create a workspace</h2><Input label="Workspace name" id="workspace-name" value={name} onChange={event => setName(event.target.value)} required maxLength={160} disabled={view.busy} autoComplete="off" />
-          <p className="account-note">You’ll be the initial owner of this workspace.</p><Button type="submit" disabled={view.busy}>{view.busy ? 'Creating workspace…' : 'Create and select workspace'}</Button><Button variant="ghost" type="button" disabled={view.busy} onClick={() => { setName(''); setOpen(false); }}>Cancel creation</Button>
+        {!open ? <Button id="create-workspace" type="button" disabled={view.busy} onClick={() => setOpen(true)}>Create workspace</Button> : <form aria-label="Create workspace" onSubmit={submit}>
+          <h2>Create a workspace</h2><Input label="Workspace name" id="workspace-name" autoFocus aria-describedby={view.notice && view.error ? 'workspace-notice' : undefined} value={name} onChange={event => setName(event.target.value)} required maxLength={160} disabled={view.busy} autoComplete="off" />
+          <p className="account-note">You’ll be the initial owner of this workspace.</p><Button type="submit" disabled={view.busy}>{view.busy ? 'Creating workspace…' : 'Create and select workspace'}</Button><Button variant="ghost" type="button" disabled={view.busy} onClick={() => { setName(''); setOpen(false); requestAnimationFrame(() => document.getElementById('create-workspace')?.focus()); }}>Cancel creation</Button>
         </form>}
       </div>}
     </section>

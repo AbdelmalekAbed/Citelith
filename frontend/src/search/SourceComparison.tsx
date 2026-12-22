@@ -7,7 +7,7 @@ export function SourceComparison({query, passages, back, onInspect}: {
   query: string; passages: {hit: Hit; rank: number}[];
   back: () => void; onInspect: (hit: Hit) => void;
 }) {
-  return <>
+  return <div className={s.page} onKeyDown={event => { if (event.key === 'Escape') back(); }}>
     <div className={s.bar}>
       <Button variant="ghost" autoFocus onClick={back}>← Back to Evidence Discovery</Button>
       <span>{passages.length} selected passages</span>
@@ -26,5 +26,5 @@ export function SourceComparison({query, passages, back, onInspect}: {
           aria-label={'Open source rank ' + rank}>Open source ↗</Button>
       </li>)}
     </ol>
-  </>;
+  </div>;
 }

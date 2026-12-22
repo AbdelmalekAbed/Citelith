@@ -21,7 +21,7 @@ export function DocumentLibrary({ items, checks, actions, more }: List & { actio
   return <div className={s.panel}>
     {items.length ? <>
       <div className={s.filters}>
-        <Input type="search" label="Filename" placeholder="Filter by filename" autoComplete="off" value={query} onChange={e => setQuery(e.target.value)} />
+        <Input id="filename-filter" type="search" label="Filename" placeholder="Filter by filename" autoComplete="off" value={query} onChange={e => setQuery(e.target.value)} />
         <Select label="Format" value={kind} onChange={e => setKind(e.target.value)}>
           <option value="">All formats</option>
           {['TXT','MD','PDF','DOCX'].map(value => <option key={value}>{value}</option>)}
@@ -32,7 +32,7 @@ export function DocumentLibrary({ items, checks, actions, more }: List & { actio
         </Select>
       </div>
       <div className={s.bar}><span role="status">{visible.length} of {items.length} loaded · Filters apply to loaded documents only</span>
-        {(query || kind || state) && <Button variant="ghost" onClick={() => { setQuery(''); setKind(''); setState(''); }}>Clear filters</Button>}
+        {(query || kind || state) && <Button variant="ghost" onClick={() => { setQuery(''); setKind(''); setState(''); document.getElementById('filename-filter')?.focus(); }}>Clear filters</Button>}
       </div>
       {visible.length ? <DocumentTable {...{items:visible, checks, actions}} /> : <p className={s.empty}>No loaded documents match these filters.</p>}
     </> : <EmptyState heading="No accessible documents yet." description={actions.remove

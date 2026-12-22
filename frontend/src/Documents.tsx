@@ -231,6 +231,9 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
   if (auth.phase !== 'authenticated' || auth.busy || !account) return null;
   const uploadButton = writer && !pending?.target && <Button disabled={busy || phase !== 'ready'}
     onClick={() => { setNotice(''); showUpload(true); }}>Upload document</Button>;
+  function restoreRow(id: string) {
+    (document.getElementById(id) ?? document.getElementById('documents-heading'))?.focus();
+  }
   const actions = {
     busy, download, pending: !!pending, remove: writer ? setConfirm : undefined,
     inspect(item: Original) {
@@ -247,15 +250,15 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
     </div>}
     {notice && !uploadOpen && (!searching || phase !== 'ready') && <p role="status" ref={alert} tabIndex={-1} className="notice">{notice}</p>}
     {phase === 'uncertain' && view !== 'Documents' && <Button onClick={() => { setNotice(''); void refresh(); }}>Refresh documents</Button>}
-    {pending && <div className="workspace-recovery"><h3>Review the previous document request</h3><p>{pending.target ? 'Retry the same deletion to confirm its outcome.' : 'Re-select the original file after a refresh. Retry uses the same request; it does not start a new upload.'}</p>
+    {pending && <div className="workspace-recovery"><h2>Review the previous document request</h2><p>{pending.target ? 'Retry the same deletion to confirm its outcome.' : 'Re-select the original file after a refresh. Retry uses the same request; it does not start a new upload.'}</p>
       {pending.target && writer && <button type="button" disabled={busy} onClick={()=>void remove(pending.target!)}>Retry same deletion</button>}
       <details><summary>Finish reviewing this request</summary><p>Check the list first. Stored originals may already exist. Starting another request can create another document.</p><label className="check-label"><input type="checkbox" checked={ack} onChange={e=>setAck(e.target.checked)} />I have reviewed the outcome</label><button type="button" disabled={busy || !ack} onClick={()=>{remember(null);setAck(false);setFile(null);if(input.current)input.current.value='';}}>Clear reviewed request</button></details></div>}
     {phase === 'loading' && <p role="status">Loading documents…</p>}
     {view === 'Documents' && phase === 'ready' && <DocumentLibrary {...{items, checks, actions}} more={next ? () => void refresh(true) : undefined} />}
-    {confirm && <div ref={confirmation} tabIndex={-1} role="group" aria-label="Confirm document deletion" className="workspace-recovery"><p>Remove access to {confirm.original_filename}? Original bytes will be queued for physical cleanup.</p><button type="button" disabled={busy} onClick={()=>void remove(confirm.id)}>Confirm deletion</button><button type="button" onClick={()=>setConfirm(null)}>Cancel deletion</button></div>}
+    {confirm && <div ref={confirmation} tabIndex={-1} role="group" aria-label="Confirm document deletion" className="workspace-recovery"><p>Remove access to {confirm.original_filename}? Original bytes will be queued for physical cleanup.</p><button type="button" disabled={busy} onClick={()=>void remove(confirm.id)}>Confirm deletion</button><button type="button" onClick={() => { setConfirm(null); restoreRow('actions-' + confirm.id); }}>Cancel deletion</button></div>}
     {inspection && phase === 'ready' && <section ref={panel} className={s.panel} aria-label="Document preparation" tabIndex={-1}>
       <div className={s.bar}><h2>Prepare and inspect · {inspection.original_filename}</h2>
-        <Button variant="ghost" onClick={() => setInspection(null)}>Close panel</Button></div>
+        <Button variant="ghost" onClick={() => { setInspection(null); restoreRow('inspect-' + inspection.id); }}>Close panel</Button></div>
       <details><summary>File details</summary><p>{inspection.content_type} · {inspection.byte_size.toLocaleString()} bytes · Version {inspection.ordinal}</p>
         <p>SHA-256 {inspection.sha256}</p></details>
       <ExtractionPanel key={'extraction:'+inspection.id+inspection.version_id} session={preparationSession} workspace={workspace} document={inspection} onExtracted={()=>setIndexRevision(value=>value+1)} onUnavailable={concealSources} />

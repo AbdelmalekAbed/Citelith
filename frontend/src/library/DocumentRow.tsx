@@ -34,7 +34,7 @@ export function DocumentRow({ item, checks, actions }: { item: Original; checks:
     <td><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleDateString(undefined, {dateStyle:'medium'})}</time></td>
     <td><Badge tone={state === 'Searchable' ? 'success' : state === 'Unavailable' || state.endsWith('failed') ? 'error' : 'neutral'}>{state}</Badge></td>
     {actions && <td><div className={s.actions}>
-      <Button variant="ghost" disabled={disabled} aria-label={'Inspect text ' + name} onClick={() => actions.inspect(item)}>Inspect text</Button>
+      <Button id={'inspect-' + item.id} variant="ghost" disabled={disabled} aria-label={'Inspect text ' + name} onClick={() => actions.inspect(item)}>Inspect text</Button>
       <details onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
       }} onKeyDown={event => {
@@ -43,7 +43,7 @@ export function DocumentRow({ item, checks, actions }: { item: Original; checks:
           event.currentTarget.querySelector('summary')?.focus();
         }
       }}>
-        <summary aria-label={'Actions for ' + name}>•••</summary>
+        <summary id={'actions-' + item.id} aria-label={'Actions for ' + name}>•••</summary>
         <div className={s.options}>
           <Button variant="ghost" disabled={disabled} onClick={() => actions.download(item)} aria-label={'Download original ' + name}>Download original</Button>
           {actions.remove && <Button variant="ghost" className={s.danger} disabled={actions.busy || actions.pending}

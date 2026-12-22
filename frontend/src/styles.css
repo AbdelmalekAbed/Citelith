@@ -99,3 +99,10 @@ footer { color: #64705f; font-size: .7rem; padding: 1.25rem clamp(1.25rem, 6vw, 
 .evidence-actions label { margin: 0; cursor: pointer; }
 .evidence-actions input { accent-color: var(--accent); }
 .evidence-actions button { font-size: .83rem; }
+
+.account-note, .privacy-note, .connection-panel h2, .connection-panel p,
+.card-kicker, .workspace-role, dt { color: var(--ev-secondary); }
+.text-button { min-height: var(--ev-target); }
+.check-label { align-items: center; min-height: var(--ev-target); }
+.check-label input { width: 24px; height: 24px; }
+:focus-visible { outline: var(--ev-focus); outline-offset: var(--ev-focus-offset); }

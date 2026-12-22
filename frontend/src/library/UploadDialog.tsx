@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, type FormEvent, type RefObject } from 'react';
+import { cycleDialogFocus } from '../shell/Shell';
 import { Button } from '../ui';
 import s from './Library.module.css';
 
@@ -15,16 +16,20 @@ export function UploadDialog({input, busy, file, choose, submit, retry, close, n
     else dialog.open = true;
     return () => dialog.close?.();
   }, []);
-  return <dialog ref={ref} className={s.dialog} aria-labelledby="upload-title"
+  useLayoutEffect(() => {
+    if (busy) ref.current?.querySelector<HTMLButtonElement>('button:enabled')?.focus();
+  }, [busy]);
+  return <dialog onKeyDown={cycleDialogFocus} ref={ref} className={s.dialog} aria-labelledby="upload-title"
     onCancel={event => { event.preventDefault(); close(); }}>
     <h2 id="upload-title">Upload document</h2>
     <p id="limits">Choose one TXT, Markdown, PDF or DOCX file up to 2 MiB. Extraction and indexing are separate steps.</p>
     <form aria-label="Upload original" onSubmit={submit}>
       <label htmlFor="document-file">Choose a document</label>
-      <input ref={input} id="document-file" type="file" aria-describedby="limits"
+      <input ref={input} id="document-file" type="file" aria-describedby="limits upload-notice"
         accept=".txt,.md,.pdf,.docx,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         required disabled={busy} onChange={event => choose(event.target.files?.[0] ?? null)} />
-      <p role="status">{notice}</p>
+      {file && <p>Selected file: {file.name}</p>}
+      <p id="upload-notice" role="status">{notice}</p>
       <div className={s.tools}>
         <Button variant="secondary" onClick={close}>{busy ? 'Close' : 'Cancel'}</Button>
         <Button type="submit" disabled={!file || busy}>{retry ? 'Retry original upload' : 'Upload original'}</Button>

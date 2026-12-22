@@ -30,10 +30,10 @@
 .login { display: grid; place-items: center; padding: 36px 24px; }
 .login > div { width: min(100%, 380px); }
 .login .brand { display: none; }
-.login :global(#auth-heading) { font-size: 32px; letter-spacing: -.04em; margin: 0 0 4px; }
-.login fieldset { display: grid; gap: var(--ev-space-6); }
+.login :global(#auth-heading) { font-size: 32px; font-weight: 700; letter-spacing: -.04em; margin: 0 0 4px; }
+.login fieldset { display: grid; gap: 16px; }
 .password { position: relative; }
-.password button { position: absolute; right: 0; top: -12px; min-height: var(--ev-target); color: var(--ev-primary); }
+.password button { position: absolute; right: 0; top: 0; min-height: var(--ev-target); color: var(--ev-primary); }
 .layout { grid-template-columns: 240px minmax(0,1fr); align-items: start; }
 .layout[data-compact="true"] { grid-template-columns: 80px minmax(0,1fr); }
 .rail, .drawer {
@@ -141,3 +141,14 @@ body:has(.drawer[open]) { overflow: hidden; }
 .content :global(.connection-panel) p { margin: 0; }
 .content :global(.connection-panel) button { margin-left: auto; }
 .content :global(.connection-panel):has(:global(.ready)) p { display: none; }
+
+.layout nav button[aria-current] { font-weight: 700; box-shadow: inset 3px 0 var(--ev-primary); }
+.menu { max-height: calc(100dvh - 76px); overflow-y: auto; }
+.content:focus-visible { outline-offset: -4px; }
+
+.login .password label { line-height: var(--ev-target); }
+
+@media (max-width: 600px) {
+  .login { padding: 20px; }
+  .login .brand { margin-bottom: 24px; }
+}

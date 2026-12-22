@@ -135,6 +135,7 @@ function SearchSession({ session, workspace, onDenied, loaded, account, discover
     working.current = false;
     setBusy(false);
     setNotice('Search cancelled.');
+    document.getElementById('workspace-query')?.focus();
   }
   const valid = (ticket: number) => generation.current === ticket &&
     session.getSnapshot().phase === 'authenticated' && !session.getSnapshot().busy &&
@@ -143,6 +144,7 @@ function SearchSession({ session, workspace, onDenied, loaded, account, discover
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (working.current || !query.trim()) return;
+    document.getElementById('workspace-query')?.focus();
     working.current = true; setBusy(true); clearResults(); setNotice('Searching…');
     const ticket = ++generation.current;
     try {

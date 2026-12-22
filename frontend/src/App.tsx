@@ -68,12 +68,12 @@ export function Authentication({ client, children, service, workspace, navigatio
   return (
     <Welcome service={service}>
       <section aria-labelledby="auth-heading" aria-busy={view.busy || view.phase === 'checking'}>
-        <h2 id="auth-heading">{view.phase === 'checking' ? 'Checking your session…' : view.phase === 'uncertain' ? 'Let’s check your connection.' : 'Welcome back.'}</h2>
+        <h1 id="auth-heading">{view.phase === 'checking' ? 'Checking your session…' : view.phase === 'uncertain' ? 'Let’s check your connection.' : 'Welcome back.'}</h1>
         {view.phase === 'anonymous' && <p className="card-intro">Sign in to continue to Evidoc.</p>}
-        {view.notice && <p ref={alert} tabIndex={-1} role={view.error ? 'alert' : undefined} aria-live="polite" className={`notice ${view.error ? 'notice-error' : ''}`}>{view.notice}</p>}
+        {view.notice && <p id="session-notice" ref={alert} tabIndex={-1} role={view.error ? 'alert' : undefined} aria-live="polite" className={`notice ${view.error ? 'notice-error' : ''}`}>{view.notice}</p>}
         {view.phase === 'checking' && <p className="card-intro" aria-live="polite">Restoring your access. This should only take a moment.</p>}
         {view.phase === 'uncertain' && <Button onClick={() => void client.restore()}>Check session</Button>}
-        {view.phase === 'anonymous' && <form onSubmit={submit} aria-label="Sign in">
+        {view.phase === 'anonymous' && <form onSubmit={submit} aria-label="Sign in" aria-describedby={view.error && view.notice ? 'session-notice' : undefined}>
           <fieldset disabled={view.busy}>
             <Input label="Email address" id="email" name="email" type="email" autoComplete="username" required maxLength={254} placeholder="you@company.com" autoCapitalize="none" spellCheck={false} />
             <div className={styles.password}><button className="text-button" type="button" aria-controls="password" aria-pressed={visible} onClick={() => setVisible(value => !value)}>{visible ? 'Hide password' : 'Show password'}</button>

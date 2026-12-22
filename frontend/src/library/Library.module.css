@@ -34,7 +34,7 @@
 .stats strong { display: block; font-size: 24px; color: var(--ev-text); }
 .stats div:first-child strong { color: var(--ev-primary); }
 .panel progress { width: 100%; accent-color: var(--ev-primary); margin: 12px 0 22px; }
-.filters { display: grid; grid-template-columns: 2fr 1fr 1.35fr; gap: 14px; margin-bottom: 16px; }
+.filters { display: grid; grid-template-columns: minmax(0,2fr) minmax(150px,1fr) minmax(200px,1.35fr); gap: 14px; margin-bottom: 16px; }
 .filters > div, .file > bdi, .bar > h2 { min-width: 0; }
 .filters select { width: 100%; }
 .table { border-collapse: collapse; width: 100%; margin: 16px 0; text-align: left; }
@@ -44,16 +44,14 @@
 .table td { white-space: nowrap; color: var(--ev-secondary); }
 .file > span { flex-shrink: 0; }
 .file bdi { text-align: start; overflow-wrap: anywhere; }
-.actions { gap: 0; align-items: start; }
-.actions details { position: relative; }
+.actions { gap: 0; align-items: start; justify-content: flex-end; }
+.actions details { width: var(--ev-target); }
 .actions details[open] summary { background: var(--ev-primary-subtle); color: var(--ev-primary); }
 .options {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 4px);
-  z-index: 1;
+  /* Expand the row and keep the right edge aligned with its disclosure. */
   display: grid;
-  min-width: 190px;
+  width: 190px;
+  margin: 4px 0 0 calc(100% - 190px);
   padding: 6px;
   background: var(--ev-surface);
   border: var(--ev-line);
@@ -61,7 +59,6 @@
   box-shadow: 0 6px 22px rgb(23 33 43 / 14%);
 }
 .options button { justify-content: flex-start; }
-.table tr:last-child .options { top: auto; bottom: calc(100% + 4px); }
 .actions summary { list-style: none; text-align: center; width: 44px; line-height: 44px; border-radius: 8px; }
 .actions summary:hover { background: var(--ev-primary-subtle); }
 .library summary { cursor: pointer; }
@@ -105,3 +102,25 @@
 .panel :global(.text-extraction) button:enabled:hover { background: var(--ev-primary-subtle); }
 .panel :global(.source-lines) { padding-block: 12px; }
 .library .actions .danger { color: var(--ev-error); }
+
+.panel { container-type: inline-size; }
+@container (width < 680px) {
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters > div:first-child { grid-column: 1/-1; }
+}
+@container (width < 400px) {
+  .filters { grid-template-columns: minmax(0, 1fr); }
+}
+.dialog { overflow-wrap: anywhere; }
+.dialog input { border-color: var(--ev-control-border); }
+.library > :global(.notice) { margin: 0; }
+.library :global(.workspace-recovery) button { min-height: var(--ev-target); }
+.panel > details > summary, .library :global(.workspace-recovery) summary {
+  min-height: var(--ev-target);
+  padding-block: 11px;
+}
+@media (max-width: 600px) {
+  .library:not([hidden]) { gap: 12px; }
+  .panel :global(.text-extraction) { padding: 12px; }
+  .empty { padding: 18px 0; }
+}

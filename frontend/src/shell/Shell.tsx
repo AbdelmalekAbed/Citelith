@@ -1,6 +1,18 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { BrandMark, Button } from '../ui';
 import s from './Shell.module.css';
+
+// Keep boundary tabs inside the modal. Leaving for browser chrome triggers
+// window focus revalidation, which can disable the intended return target.
+export function cycleDialogFocus(event: KeyboardEvent<HTMLDialogElement>) {
+  if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+  const controls = event.currentTarget.querySelectorAll<HTMLElement>('button:enabled, input:enabled');
+  const first = controls[0], last = controls[controls.length - 1];
+  if (first && event.target === (event.shiftKey ? first : last)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+}
 
 function Brand() {
   return <a className={s.brand} href="/" onClick={event => {
@@ -73,7 +85,8 @@ export function Shell({ navigationState, account, workspace, busy, logout, child
     drawer.current?.close?.();
     navigationState?.navigate(view);
     requestAnimationFrame(() => {
-      const target = document.querySelector<HTMLElement>(selector) ?? document.getElementById('main');
+      const destination = document.querySelector<HTMLElement>(selector);
+      const target = destination?.getClientRects().length ? destination : document.getElementById('main');
       if (!target) return;
       target.tabIndex = -1;
       target.focus({ preventScroll: true });
@@ -81,7 +94,12 @@ export function Shell({ navigationState, account, workspace, busy, logout, child
     });
   }
   useEffect(() => {
-    function resize() { if (innerWidth > 860) drawer.current?.close?.(); }
+    function resize() {
+      if (innerWidth > 860 && drawer.current?.open) {
+        drawer.current.close();
+        document.querySelector<HTMLButtonElement>('aside [aria-current]')?.focus();
+      }
+    }
     window.addEventListener('resize', resize);
     return () => window.removeEventListener('resize', resize);
   }, []);
@@ -113,12 +131,17 @@ export function Shell({ navigationState, account, workspace, busy, logout, child
 
   return <div className={s.layout} data-compact={compact}>
     <aside className={s.rail}>
-      {compact ? <BrandMark /> : <Brand />}
+      {compact ? <BrandMark aria-hidden="true" /> : <Brand />}
       {navigation(compact)}
       <Button variant="ghost" aria-label={compact ? 'Expand sidebar' : 'Collapse sidebar'}
         aria-expanded={!compact} onClick={() => collapse(!compact)}>{compact ? '»' : '«  Collapse'}</Button>
     </aside>
-    <dialog ref={drawer} className={s.drawer} aria-label="Navigation">
+    <dialog onKeyDown={cycleDialogFocus} ref={drawer} className={s.drawer} aria-label="Navigation"
+      onClick={event => {
+        if (event.target === event.currentTarget && event.clientX >= event.currentTarget.getBoundingClientRect().right) {
+          event.currentTarget.close();
+        }
+      }}>
       <Button variant="ghost" onClick={() => drawer.current?.close()}>Close navigation</Button>
       {navigation(false)}
     </dialog>
@@ -126,7 +149,7 @@ export function Shell({ navigationState, account, workspace, busy, logout, child
       <header className={s.top}>
         <Button variant="ghost" className={s.mobile} aria-label="Open navigation" aria-haspopup="dialog"
           onClick={() => drawer.current?.showModal()}>☰</Button>
-        {workspace && <button className={s.switcher} aria-label="Choose workspace" onClick={() => {
+        {workspace && <button className={s.switcher} aria-label="Choose workspace" aria-description={workspace} title={workspace} onClick={() => {
           visit('Workspaces', '#workspace-list');
         }}>{workspace} ▾</button>}
         <strong>{workspace ? active : 'Evidoc'}</strong>
