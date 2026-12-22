@@ -12,19 +12,21 @@ const modes = {
   hybrid: 'Combine keyword and semantic rankings.',
 };
 
-type Props = Pick<SearchProps, 'loaded' | 'onInspect'> & {
+type Props = Pick<SearchProps, 'loaded'> & {
+  comparing: boolean; compare: (value: boolean) => void; onInspect: (hit: Hit) => void;
   discovery: boolean; mode: Mode; query: string; items: Hit[]; coverage: Coverage | null;
   busy: boolean; notice: string; submit: (event: FormEvent<HTMLFormElement>) => void;
   cancel: () => void; changeMode: (mode: Mode) => void; edit: (value: string) => void;
 };
 
 export function SearchPanel({ discovery, mode, query, items, coverage, loaded, busy, notice,
-  submit, cancel, changeMode, edit, onInspect }: Props) {
+  submit, cancel, changeMode, edit, onInspect, comparing, compare }: Props) {
   const field = {
     id: 'workspace-query', autoFocus: true, dir: 'auto', value: query, maxLength: 256,
     required: true, readOnly: busy, autoComplete: 'off', spellCheck: false,
   };
   return <section id="workspace-search" className={s.page} aria-label="Workspace search">
+    {!comparing && <>
     <h1>{discovery ? 'Evidence Discovery' : 'Search'}</h1>
     <form className={discovery ? s.mint : s.panel} onSubmit={submit}>
       {discovery ? <div className={s.bar}>
@@ -75,7 +77,8 @@ export function SearchPanel({ discovery, mode, query, items, coverage, loaded, b
     {!notice && <EmptyState heading={discovery ? 'Review sources side by side' : 'Find a passage'}
       description={discovery ? 'Enter a question, then select two or more passages to compare.' :
         'Enter a query to see ranked excerpts and open their original sources.'} />}
-    {discovery ? items.length > 0 && <EvidenceDiscovery {...{items, onInspect}} /> :
+    </>}
+    {discovery ? items.length > 0 && <EvidenceDiscovery {...{items, onInspect, query, comparing, compare}} /> :
       items.length > 0 && <ol className={s.list}>{items.map((hit, i) =>
         <ResultCard key={hit.chunk_id} {...{hit, mode, onInspect}} rank={i+1} />)}</ol>}
   </section>;

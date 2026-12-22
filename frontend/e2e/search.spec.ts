@@ -91,7 +91,8 @@ test('foreign search denied, Member can search but cannot index, revocation and 
     await expect(b.getByText('harbor.txt', { exact: true })).toBeVisible();
     await search(b);
     await b.getByRole('button', { name: 'Open source harbor.txt' }).click();
-    await expect(b.getByText('Document available for lexical search.', { exact: true })).toBeVisible();
+    await expect(b.getByLabel('Extracted plain text')).toContainText('Harbor pump');
+    await expect(b.getByLabel('Document preparation')).toHaveCount(0);
     expect(await b.getByRole('button', { name: 'Index document', exact: true }).count()).toBe(0);
     const token = (await (await other.request.get(origin + '/api/v1/auth/csrf')).json()).csrf_token;
     const url = `${origin}/api/v1/workspaces/${workspace}/documents/${docs[0].id}/versions/${docs[0].version_id}/index`;
@@ -99,6 +100,7 @@ test('foreign search denied, Member can search but cannot index, revocation and 
       'Idempotency-Key': '90000000-0000-4000-8000-000000000001' } })).status()).toBe(403);
     control('revoke-secondary', workspace!);
     await b.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await expect(b.getByLabel('Extracted plain text')).toHaveCount(0);
     await expect(b.getByRole('button', { name: 'Open source harbor.txt' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Account' }).click();
     await page.getByRole('button', { name: 'Sign out', exact: true }).click();

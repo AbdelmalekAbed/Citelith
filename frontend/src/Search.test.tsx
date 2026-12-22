@@ -11,7 +11,10 @@ const workspace:Workspace={id:'20000000-0000-4000-8000-000000000001',name:'Test 
 const doc:Original={id:'30000000-0000-4000-8000-000000000001',workspace_id:workspace.id,version_id:'40000000-0000-4000-8000-000000000001',ordinal:1,original_filename:'notes.txt',content_type:'text/plain',byte_size:10,sha256:'a'.repeat(64),uploaded_by:account,status:'stored',created_at:'2026-12-11T00:00:00Z'};
 const respond=(code:number,data?:unknown)=>new Response(data===undefined?null:JSON.stringify(data),{status:code});
 const me=()=>respond(200,{id:account}),csrf=()=>respond(200,{csrf_token:'c'.repeat(43)});
-const hit=(text='<script>inert source</script>')=>({chunk_id:'50000000-0000-4000-8000-000000000001',workspace_id:workspace.id,document_id:doc.id,version_id:doc.version_id,start:850,end:850+[...text].length,text,score:.04,original_filename:'notes.txt',locations:[{kind:'line',number:3}]});
+const hit=(text='<script>inert source</script>')=>({chunk_id:'50000000-0000-4000-8000-000000000001',workspace_id:workspace.id,document_id:doc.id,version_id:doc.version_id,start:850,end:850+[...text].length,text,score:.04,original_filename:'notes.txt',extraction_id:doc.id,index_id:doc.id,span_id:doc.id,generation:1,sha256:doc.sha256,offset_unit:'unicode_code_points',
+  locations:[{kind:'line',number:3,start:850,end:900,intersection_start:850,intersection_end:850+[...text].length}]});
+const sourceReplies=()=>[respond(200,doc),respond(200,{...doc,document_id:doc.id,status:'succeeded',generation:1}),
+  ...[850,852].map(start=>respond(200,{...doc,document_id:doc.id,run_id:doc.id,span_id:doc.id,start,end:880,offset_unit:'unicode_code_points',next_offset:null,lines:[]}))];
 const metadata=(status='not_requested')=>({...doc,document_id:doc.id,status,chunk_count:status==='succeeded'?3:null});
 const clients:SessionClient[]=[];
 async function setup(replies:(Response|Error|Promise<Response>)[],kind='search',role:Workspace['role']='owner') {
@@ -22,8 +25,13 @@ async function setup(replies:(Response|Error|Promise<Response>)[],kind='search',
   vi.stubGlobal('fetch',fetch);
   const session=new SessionClient();clients.push(session);session.start();
   await waitFor(()=>expect(session.getSnapshot().phase).toBe('authenticated'));
-  const inspect=vi.fn();
-  const rendered=render(kind!=='index'?<WorkspaceSearch destination={kind === 'evidence' ? 'Evidence Discovery' : 'Search'} session={session} workspace={{...workspace,role}} onInspect={inspect} revision={0}/>:<IndexPanel session={session} workspace={{...workspace,role}} document={doc} revision={0}/>);
+  async function inspect(offset: number, chunk = hit().chunk_id) {
+    const base = `/api/v1/workspaces/${workspace.id}/documents/${doc.id}/versions/${doc.version_id}/extraction`;
+    await waitFor(() => expect(fetch.mock.calls.some(([url]) => url === base + '/preview?offset=' + offset + '&limit=4096')).toBe(true));
+    const first = fetch.mock.calls.find(([url]) => url === base + '/preview?offset=850&limit=4096');
+    expect(first?.[1]?.headers).toMatchObject({'X-Evidoc-Chunk':chunk});
+  }
+  const rendered=render(kind!=='index'?<WorkspaceSearch destination={kind === 'evidence' ? 'Evidence Discovery' : 'Search'} session={session} workspace={{...workspace,role}} revision={0}/>:<IndexPanel session={session} workspace={{...workspace,role}} document={doc} revision={0}/>);
   return {session,fetch,inspect,...rendered};
 }
 afterEach(()=>{cleanup();for(const session of clients.splice(0))session.stop();history.replaceState(null,'','/');});
@@ -35,7 +43,7 @@ const posts=(fetch:ReturnType<typeof vi.fn>)=>fetch.mock.calls.filter(call=>(cal
 
 describe('workspace lexical search (mock HTTP)',()=>{
   it('submits confidential query in a CSRF POST and renders actual inert passages',async()=>{
-    const {fetch,inspect}=await setup([me(),csrf(),respond(200,{items:[hit()]})]);
+    const {fetch,inspect}=await setup([me(),csrf(),respond(200,{items:[hit()]}),...sourceReplies()]);
     submit('Confidential phrase');
     await screen.findByText('<script>inert source</script>');
     const mutation=posts(fetch)[0];expect(mutation[0]).toBe(`/api/v1/workspaces/${workspace.id}/search`);
@@ -44,7 +52,7 @@ describe('workspace lexical search (mock HTTP)',()=>{
     expect(document.querySelector('#workspace-search script')).toBeNull();
     expect(location.href).not.toContain('Confidential');expect(localStorage.length+sessionStorage.length).toBe(0);
     fireEvent.click(screen.getByRole('button',{name:'Open source notes.txt'}));
-    expect(inspect).toHaveBeenCalledWith(doc.id,doc.version_id,850);
+    await inspect(850);
   });
   it('represents no matches with an empty result list',async()=>{
     await setup([me(),csrf(),respond(200,{items:[]})]);submit();
@@ -69,7 +77,7 @@ describe('workspace lexical search (mock HTTP)',()=>{
     const {session,rerender}=await setup([me(),csrf(),later,csrf(),respond(200,{items:[]})]);
     submit();
     await waitFor(()=>expect(screen.getByRole('button',{name:'Search passages'})).toBeDisabled());
-    rerender(<WorkspaceSearch session={session} workspace={workspace} onInspect={()=>{}} revision={1}/>);
+    rerender(<WorkspaceSearch session={session} workspace={workspace} revision={1}/>);
     await act(async()=>release(respond(200,{items:[hit('Deleted stale result')]})));
     expect(screen.queryByText('Deleted stale result')).toBeNull();
     submit();await screen.findByText('No matching passages.');
@@ -118,7 +126,7 @@ describe('explicit ranked search modes (mock HTTP)', () => {
       } }],
       requested_mode: 'semantic', executed_mode: 'semantic', state: 'searched',
       coverage: { lexical_documents: 2, semantic_documents: 1 },
-    })]);
+    }), ...sourceReplies()]);
     fireEvent.click(screen.getByRole('radio', {name: 'Semantic'}));
     submit();
     await screen.findByText('Ranked semantic passages');
@@ -127,7 +135,7 @@ describe('explicit ranked search modes (mock HTTP)', () => {
     fireEvent.click(screen.getByText('Source locations'));
     expect(screen.getByText(/Matched interval 852–860/)).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'Open source notes.txt' }));
-    expect(inspect).toHaveBeenCalledWith(doc.id, doc.version_id, 852);
+    await inspect(852);
   });
   it('distinguishes an unavailable model from an empty semantic index', async () => {
     await setup([me(), csrf(), respond(503, {code: 'model_unavailable'}), csrf(), respond(200, {
@@ -165,7 +173,7 @@ describe('evidence discovery (mock HTTP)', () => {
     expect(screen.queryByRole('list', {name:'Evidence passages'})).toBeNull();
   });
   it('uses Semantic, compares inert excerpts and clears selections on edits', async () => {
-    const {fetch, inspect} = await setup([me(), csrf(), respond(200, answer)], 'evidence');
+    const {fetch, inspect} = await setup([me(), csrf(), respond(200, answer), ...sourceReplies()], 'evidence');
     discover();
     await screen.findByText(/Partial coverage/);
     expect(JSON.parse(posts(fetch)[0][1].body)).toEqual({query:'Private question', limit:5, mode:'semantic'});
@@ -179,8 +187,9 @@ describe('evidence discovery (mock HTTP)', () => {
     expect(screen.getByRole('list', {name:'Compared passages'}).querySelectorAll('pre')).toHaveLength(2);
     expect(screen.getByRole('list', {name:'Compared passages'}).querySelector('script')).toBeNull();
     fireEvent.click(screen.getByRole('button', {name:'Open source rank 1'}));
-    expect(inspect).toHaveBeenCalledWith(doc.id, doc.version_id, 850,
-      {chunk_id: answer.items[0].chunk_id, extraction_id:doc.id, span_id:doc.id, generation:1});
+    await inspect(850, answer.items[0].chunk_id);
+    fireEvent.click(screen.getByText(/Back to comparison/));
+    fireEvent.click(screen.getByText(/Back to Evidence Discovery/));
     fireEvent.change(screen.getByLabelText('Question or query'), {target:{value:'new'}});
     expect(screen.queryByRole('list', {name:'Compared passages'})).toBeNull();
     expect(screen.queryByRole('checkbox')).toBeNull();

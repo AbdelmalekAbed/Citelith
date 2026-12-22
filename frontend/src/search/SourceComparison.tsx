@@ -1,0 +1,30 @@
+import { sourceLabel, type Hit } from '../Search';
+import { Button } from '../ui';
+import { FormatBadge, Provenance } from './ResultCard';
+import s from './Search.module.css';
+
+export function SourceComparison({query, passages, back, onInspect}: {
+  query: string; passages: {hit: Hit; rank: number}[];
+  back: () => void; onInspect: (hit: Hit) => void;
+}) {
+  return <>
+    <div className={s.bar}>
+      <Button variant="ghost" autoFocus onClick={back}>← Back to Evidence Discovery</Button>
+      <span>{passages.length} selected passages</span>
+    </div>
+    <h1>Source comparison</h1>
+    <div className={s.question}><strong>Question or query</strong><div dir="auto">{query}</div></div>
+    <ol className={s.comparing} aria-label="Compared passages">
+      {passages.map(({hit, rank}) => <li className={s.sheet} key={hit.chunk_id}>
+        <div className={s.bar}><span className={s.rank}>Rank {rank}</span><FormatBadge hit={hit} /></div>
+        <h2><bdi>{hit.original_filename}</bdi></h2>
+        <div className={s.location}>{sourceLabel(hit.locations[0])}
+          {hit.locations.length > 1 && <> – {sourceLabel(hit.locations.at(-1)!)}</>}</div>
+        <pre dir="auto">{hit.text}</pre>
+        <Provenance hit={hit} mode="semantic" technical />
+        <Button variant="secondary" id={'passage-' + hit.chunk_id} onClick={() => onInspect(hit)}
+          aria-label={'Open source rank ' + rank}>Open source ↗</Button>
+      </li>)}
+    </ol>
+  </>;
+}

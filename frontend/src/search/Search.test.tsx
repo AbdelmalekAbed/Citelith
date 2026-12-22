@@ -14,7 +14,7 @@ function setup() {
     phase:'authenticated', identity:{id:id(2)}, busy:false, notice:'', error:false,
   });
   const request = vi.spyOn(session, 'workspaceRequest');
-  return {session, request, workspace, revision:0, onInspect:vi.fn()};
+  return {session, request, workspace, revision:0};
 }
 
 it.each([
@@ -101,4 +101,13 @@ it('distinguishes missing workspace indexes from loaded coverage', async () => {
   await screen.findByText(/No indexed documents/);
   expect(screen.queryByText(/of 4 loaded/)).toBeNull();
   expect(screen.queryByText(/No matching/)).toBeNull();
+});
+
+it('rejects a result without a source location before it can enter the reader', async () => {
+  const props = setup();
+  props.request.mockResolvedValueOnce(Response.json({items:[{...hit,locations:[]}]}));
+  render(<WorkspaceSearch {...props} />);
+  submit();
+  await screen.findByText(/Search access could not be verified/);
+  expect(screen.queryByRole('button',{name:/Open source/})).toBeNull();
 });

@@ -4,6 +4,7 @@ import { HttpFailure, SessionClient } from './api/session';
 import { type Workspace } from './api/workspaces';
 
 import type { SearchDestination } from './shell/Shell';
+import { SourcePreview } from './search/SourcePreview';
 import { SearchPanel } from './search/SearchPanel';
 
 type Location = Record<string, unknown>;
@@ -45,7 +46,7 @@ function results(value: unknown, workspace: string, mode: Mode): Hit[] {
       typeof row.text !== 'string' || [...row.text].length !== (row.end as number) - (row.start as number) ||
       [...row.text].length > 1000 || typeof row.score !== 'number' || !Number.isFinite(row.score) || row.score < (mode === 'semantic' ? -1 : 0) ||
       typeof row.original_filename !== 'string' || row.original_filename.length > 160 ||
-      !Array.isArray(row.locations) || row.locations.length > 1024) throw new Error('Invalid search result');
+      !Array.isArray(row.locations) || !row.locations.length || row.locations.length > 1024) throw new Error('Invalid search result');
     for (const loc of row.locations) {
       if (!loc || typeof loc !== 'object') throw new Error('Invalid source location');
       sourceLabel(loc as Location);
@@ -65,7 +66,7 @@ function results(value: unknown, workspace: string, mode: Mode): Hit[] {
   });
 }
 
-function validCitation(hit: Hit): boolean {
+export function validCitation(hit: Hit): boolean {
   return validID(hit.extraction_id) && validID(hit.index_id) && validID(hit.span_id) &&
     Number.isSafeInteger(hit.generation) && hit.generation > 0 &&
     hit.offset_unit === 'unicode_code_points' && /^[0-9a-f]{64}$/.test(hit.sha256) &&
@@ -97,7 +98,7 @@ export type SearchProps = {
   destination?: SearchDestination;
   loaded?: {total: number; indexed: number};
   onDenied?: () => void;
-  onInspect: (document: string, version: string, offset: number, citation?: Citation) => void; revision: number;
+  revision: number;
 };
 
 export function WorkspaceSearch(props: SearchProps) {
@@ -109,16 +110,27 @@ export function WorkspaceSearch(props: SearchProps) {
     {...props} account={account} discovery={destination === 'Evidence Discovery'} />;
 }
 
-function SearchSession({ session, workspace, onInspect, onDenied, loaded, account, discovery }:
+function SearchSession({ session, workspace, onDenied, loaded, account, discovery }:
   SearchProps & {account: string; discovery: boolean}) {
   const [query, setQuery] = useState(''), [items, setItems] = useState<Hit[]>([]);
   const [mode, setMode] = useState<Mode>(discovery ? 'semantic' : 'lexical'), [coverage, setCoverage] = useState<Coverage | null>(null);
   const [busy, setBusy] = useState(false), [notice, setNotice] = useState('');
+  const [source, inspect] = useState<Hit | null>(null);
+  const [comparing, compare] = useState(false);
+  const returning = useRef<string | null>(null);
+  useEffect(() => {
+    if (!source && returning.current) {
+      document.getElementById(returning.current)?.focus();
+      returning.current = null;
+    }
+  }, [source]);
   function clearResults() {
+    inspect(null); compare(false);
     setItems([]); setCoverage(null); setNotice('');
   }
   const generation = useRef(0), working = useRef(false);
   function cancel() {
+    clearResults();
     ++generation.current;
     working.current = false;
     setBusy(false);
@@ -180,7 +192,15 @@ function SearchSession({ session, workspace, onInspect, onDenied, loaded, accoun
       if (valid(ticket)) { setBusy(false); working.current = false; }
     }
   }
-  return <SearchPanel {...{discovery, mode, query, items, coverage, loaded, busy, notice, submit, cancel, onInspect}}
-    changeMode={next => { setMode(next); clearResults(); }}
-    edit={value => { setQuery(value); clearResults(); }} />;
+  return <>
+    <div hidden={!!source}>
+      <SearchPanel {...{discovery, mode, query, items, coverage, loaded, busy, notice, submit, cancel, comparing, compare}}
+        onInspect={inspect}
+        changeMode={next => { setMode(next); clearResults(); }}
+        edit={value => { setQuery(value); clearResults(); }} />
+    </div>
+    {source && <SourcePreview key={source.chunk_id} hit={source} {...{session, workspace, discovery, comparing, mode}}
+      back={() => { returning.current = 'passage-' + source.chunk_id; inspect(null); }}
+      denied={() => { clearResults(); setNotice('Workspace or source access is no longer available.'); onDenied?.(); }} />}
+  </>;
 }

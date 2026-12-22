@@ -4,7 +4,7 @@ import { type Workspace } from './api/workspaces';
 import { original, page, pendingDocument, rememberDocument, uploadContentType, type Original, type PendingDocument } from './api/documents';
 import { ExtractionPanel } from './Extraction';
 import { IndexPanel } from './Indexing';
-import { WorkspaceSearch, type Citation } from './Search';
+import { WorkspaceSearch } from './Search';
 
 import { Button } from './ui';
 import type { Navigation } from './shell/Shell';
@@ -32,10 +32,7 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
   const [phase,setPhase] = useState<'loading'|'ready'|'uncertain'>('loading');
   const [busy,setBusy] = useState(false), [notice,setNotice] = useState('');
   const [file,setFile] = useState<File | null>(null), [confirm,setConfirm] = useState<Original | null>(null);
-  const [indexRevision,setIndexRevision] = useState(0), [sourceOffset,setSourceOffset] = useState(0);
-  const [citation, setCitation] = useState<Citation>();
-  const opening = useRef(0);
-  const searchPreview = useRef(false);
+  const [indexRevision,setIndexRevision] = useState(0);
   const [searchRevision,setSearchRevision] = useState(0);
   const [inspection,setInspection] = useState<Original | null>(null);
   const [pending,setPending] = useState<PendingDocument | null>(() => pendingDocument(account,workspace.id));
@@ -53,8 +50,7 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
   useEffect(() => { if (inspection) panel.current?.focus(); }, [inspection]);
   useEffect(() => {
     setConfirm(null);
-    ++opening.current;
-    if (view !== 'Documents' || searchPreview.current) setInspection(null);
+    if (view !== 'Documents') setInspection(null);
   }, [view]);
   useEffect(() => { if (!writer) { showUpload(false); setFile(null); setConfirm(null); } }, [writer]);
 
@@ -129,28 +125,11 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
   const valid = (g: number) => generation.current === g && session.getSnapshot().phase === 'authenticated' && !session.getSnapshot().busy && session.getSnapshot().identity?.id === account;
   const remember = (value: PendingDocument | null) => { setPending(value); rememberDocument(account,workspace.id,value); };
   function concealSources() {
-    ++opening.current;
     setInspection(null); setItems([]); setConfirm(null); setPhase('uncertain');
     setNotice('Workspace or source access is no longer available. Refresh documents.');
   }
-  async function inspectHit(document: string, version: string, offset: number, reference?: Citation) {
-    if (working.current) return;
-    const request = ++opening.current;
-    const ticket = generation.current;
-    setInspection(null);
-    try {
-      const response = await session.workspaceRequest(`${base}/${document}`);
-      if (!response.ok) throw new HttpFailure(response.status);
-      const result = original(await response.json(), workspace.id);
-      if (result.status !== 'stored' || result.id !== document || result.version_id !== version) throw new Error('Source changed');
-      if (valid(ticket) && request === opening.current) { searchPreview.current = true; setCitation(reference); setSourceOffset(offset); setInspection(result); }
-    } catch {
-      if (valid(ticket) && request === opening.current) concealSources();
-    }
-  }
   async function refresh(more = false) {
     if (working.current) return;
-    setCitation(undefined); setSourceOffset(0);
     const g = ++generation.current; working.current = true; setBusy(true); setConfirm(null); setInspection(null);
     if (!more) { setChecks({}); setItems([]); setPhase('loading'); }
     try {
@@ -171,7 +150,6 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
         const indexed=result.items.find(item=>item.id===params.get('index_document')&&item.version_id===params.get('index_version'));
         const resume = indexed ?? pendingEmbedding ?? recovered;
         if (resume) {
-          searchPreview.current = false;
           navigation?.navigate('Documents');
           setInspection(resume);
         }
@@ -220,7 +198,6 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
   async function remove(target: string) {
     if (working.current || !writer || (pending && pending.target !== target)) return;
     const intent = pending ?? { key:crypto.randomUUID(),target };
-    ++opening.current;
     remember(intent); working.current = true; setBusy(true); setConfirm(null); setInspection(null); setPhase('loading'); setItems([]); setSearchRevision(value=>value+1);
     const g = generation.current;
     try {
@@ -257,9 +234,7 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
   const actions = {
     busy, download, pending: !!pending, remove: writer ? setConfirm : undefined,
     inspect(item: Original) {
-      ++opening.current;
-      searchPreview.current = false;
-      setCitation(undefined); setSourceOffset(0); setInspection(item);
+      setInspection(item);
       panel.current?.focus();
     },
   };
@@ -283,13 +258,13 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
         <Button variant="ghost" onClick={() => setInspection(null)}>Close panel</Button></div>
       <details><summary>File details</summary><p>{inspection.content_type} · {inspection.byte_size.toLocaleString()} bytes · Version {inspection.ordinal}</p>
         <p>SHA-256 {inspection.sha256}</p></details>
-      <ExtractionPanel key={'extraction:'+inspection.id+inspection.version_id} session={preparationSession} workspace={workspace} document={inspection} citation={citation} initialOffset={sourceOffset} onExtracted={()=>setIndexRevision(value=>value+1)} onUnavailable={concealSources} />
+      <ExtractionPanel key={'extraction:'+inspection.id+inspection.version_id} session={preparationSession} workspace={workspace} document={inspection} onExtracted={()=>setIndexRevision(value=>value+1)} onUnavailable={concealSources} />
       <IndexPanel key={'index:'+inspection.id+inspection.version_id} session={preparationSession} workspace={workspace} document={inspection} revision={indexRevision} showEmbeddings onDenied={concealSources} />
     </section>}
     {phase === 'ready' && searching &&
       <WorkspaceSearch session={session} workspace={workspace} destination={view}
         loaded={{total: items.length, indexed: items.filter(item => item.status === 'stored' && checks[item.version_id] === 'Searchable').length}}
-        onDenied={concealSources} onInspect={inspectHit} revision={searchRevision} />}
+        onDenied={concealSources} revision={searchRevision} />}
     {writer && uploadOpen && <UploadDialog {...{input,busy,file,notice}} choose={setFile} retry={!!pending} submit={upload}
       close={() => { showUpload(false); setFile(null); }} />}
     {!writer && view === 'Documents' && <p>Members can read originals. An owner or admin can upload or delete.</p>}
