@@ -118,6 +118,18 @@ export function ExtractionPanel({
     const data = preview(raw,doc);
     if(data.next_offset!==null&&data.next_offset<=offset)throw new Error('Repeated preview cursor');if(valid(g)){setView(data);setNotice('Canonical plain text. Locations use the immutable original.');}
   }
+  async function display(data: Run, g: number) {
+    setState(data);
+    if (data.status === 'succeeded') {
+      try { await read(0,g); } catch (error) { fail(error,g); }
+    } else if (data.status === 'running') {
+      setNotice('Extraction is processing. Check extraction again for the result.');
+    } else if (data.status === 'failed') {
+      setNotice(failedMessage(data.error_code));
+    } else {
+      setNotice(pending ? 'No extraction is recorded yet. Review the pending request below.' : 'Text has not been extracted.');
+    }
+  }
   async function check() {
     if(working.current)return;const g=active.current;working.current=true;setBusy(true);setView(null);
     try {
@@ -126,8 +138,7 @@ export function ExtractionPanel({
       const raw = await response.json() as Record<string,unknown>;
       const data = run(raw,doc);
       if (!valid(g)) return;
-      setState(data);
-      if(data.status==='succeeded')await read(0,g);else setNotice(data.status==='not_requested'?'Text has not been extracted.':data.status==='running'?'Extraction is pending. Check its status before retrying.':failedMessage(data.error_code));
+      await display(data,g);
     }catch(error){fail(error,g);}finally{if(valid(g)){working.current=false;setBusy(false);}}
   }
   useEffect(()=>{boundAccount.current=account;setView(null);setState(blank);setPending(extractionIntent(account,workspace.id,doc));void check();return()=>{++active.current;working.current=false;};},[session,doc.id,doc.version_id,account]);
@@ -136,17 +147,53 @@ export function ExtractionPanel({
     const params=new URLSearchParams(location.hash.slice(1));
     if(validID(params.get('extraction_request'))&&!pending){setNotice('Review the other pending extraction before starting another.');return;}
     const key=pending??crypto.randomUUID();setPending(key);remember(account,workspace.id,doc,key);const g=active.current;working.current=true;setBusy(true);setView(null);setNotice('Extracting and checking source locations…');
-    try{const response=await session.workspaceRequest(url,{method:'POST',headers:{'Idempotency-Key':key}});if(!response.ok)throw new HttpFailure(response.status);const result=run(await response.json(),doc);if(!valid(g))return;setState(result);setPending(null);remember(account,workspace.id,doc,null);await read(0,g);onExtracted?.();
-    }catch(error){if(valid(g)){setView(null);setNotice('Extraction could not be confirmed. Check its status or explicitly retry the same extraction.');if(error instanceof HttpFailure&&[401,403,404].includes(error.status))onUnavailable();}}
+    setAck(false);
+    try {
+      const response = await session.workspaceRequest(url,{method:'POST',headers:{'Idempotency-Key':key}});
+      if (!response.ok) throw new HttpFailure(response.status);
+      const result = run(await response.json(),doc);
+      if (!valid(g)) return;
+      setPending(null);
+      remember(account,workspace.id,doc,null);
+      await display(result,g);
+      if (valid(g) && result.status === 'succeeded') onExtracted?.();
+    } catch (error) {
+      if (!valid(g)) return;
+      setView(null);
+      setNotice(error instanceof HttpFailure && error.status === 422
+        ? 'The server rejected this extraction request. Check extraction to review the current status.'
+        : 'Extraction could not be confirmed. Check its status or explicitly retry the same extraction.');
+      if (error instanceof HttpFailure && [401,403,404].includes(error.status)) onUnavailable();
+    }
     finally{if(valid(g)){working.current=false;setBusy(false);}}
   }
   async function more(){if(working.current||view?.next_offset==null)return;const offset=view.next_offset,g=active.current;working.current=true;setBusy(true);setView(null);try{await read(offset,g);}catch(error){fail(error,g);}finally{if(valid(g)){working.current=false;setBusy(false);}}}
   if(auth.phase!=='authenticated'||auth.busy||account!==boundAccount.current)return null;
+  const otherPending = !pending && validID(new URLSearchParams(location.hash.slice(1)).get('extraction_request'));
   return <section className="text-extraction" aria-label="Text extraction" aria-busy={busy}>
-    <h3>Text extraction</h3><p role="status" aria-live="polite">{notice}</p><p>State: <strong>{state.status.replace('_',' ')}</strong></p>
+    <h3>Text extraction</h3>
+    <p role="status" aria-live="polite">{notice}</p>
+    {state.status !== 'not_requested' && <p>Last recorded state: <strong>{state.status}</strong></p>}
     <button type="button" disabled={busy} onClick={()=>void check()}>Check extraction</button>
-    {writer&&(state.status!=='succeeded'||pending)&&<button type="button" disabled={busy} onClick={()=>void request()}>{busy?'Checking extraction…':pending?'Retry same extraction':'Extract text'}</button>}
-    {pending&&<div className="workspace-recovery"><p>Previous extraction needs confirmation. Retrying retains the original request.</p><details><summary>Finish reviewing extraction</summary><label className="check-label"><input type="checkbox" checked={ack} onChange={e=>setAck(e.target.checked)}/>I have checked the extraction outcome</label><button type="button" disabled={busy||!ack} onClick={()=>{remember(account,workspace.id,doc,null);setPending(null);setAck(false);}}>Clear reviewed extraction</button></details></div>}
+    {writer && (pending || state.status !== 'succeeded') && <>
+      <button type="button" disabled={busy || otherPending} onClick={()=>void request()}>
+        {busy ? 'Checking extraction…' : pending ? 'Retry same extraction' : 'Extract text'}
+      </button>
+      {otherPending && <p>Review the other pending extraction before starting another.</p>}
+    </>}
+    {pending && !busy && <div className="workspace-recovery">
+      <p>A new extraction is blocked until this request is confirmed. Retry the same request or review the outcome and clear it below.</p>
+      <label className="check-label">
+        <input type="checkbox" checked={ack} onChange={e=>setAck(e.target.checked)}/>
+        I have checked the extraction outcome
+      </label>
+      <button type="button" disabled={!ack} onClick={()=>{
+        remember(account,workspace.id,doc,null);
+        setPending(null);
+        setAck(false);
+        setNotice('Request review complete.');
+      }}>Clear reviewed extraction</button>
+    </div>}
     {view&&<div tabIndex={-1} aria-label="Extracted plain text">
       {view.lines && <><ol className="source-lines">{view.lines.map((line,index)=><li key={index} value={line.number} aria-label={`Line ${line.number}`}><pre>{line.text}</pre></li>)}</ol><p>Line numbers refer to normalized text.</p></>}
       {view.locations && <><ul className="source-lines">{view.locations.map((location, index) =>

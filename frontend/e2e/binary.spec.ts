@@ -91,7 +91,7 @@ test('DOCX upload shows headings and ordered table cells as inert text', async (
 test('PDF with mixed text coverage keeps the original and reports extraction failure', async ({ page }) => {
   await prepare(page);
   await upload(page, 'pdf', true);
-  await expect(page.getByText(/Extraction could not be confirmed/)).toBeVisible();
+  await expect(page.getByText(/The server rejected this extraction request/)).toBeVisible();
   await page.getByRole('button', { name: 'Check extraction' }).click();
   await expect(page.getByText(/At least one PDF page has no supported text/)).toBeVisible();
   await expect(page.getByLabel('Extracted plain text')).toHaveCount(0);

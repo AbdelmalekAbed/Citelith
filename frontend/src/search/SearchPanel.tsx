@@ -21,6 +21,12 @@ type Props = Pick<SearchProps, 'loaded'> & {
 
 export function SearchPanel({ discovery, mode, query, items, coverage, loaded, busy, notice,
   submit, cancel, changeMode, edit, onInspect, comparing, compare }: Props) {
+  // The allowlist also excludes regex metacharacters from the literal reference.
+  const reference = query.trim();
+  const pattern = !discovery && mode === 'lexical' && /^[A-Za-z]{2,10}(?:-[0-9]+)+$/.test(reference)
+    ? new RegExp(String.raw`(?<![\p{L}\p{M}\p{N}_-])${reference}(?![\p{L}\p{M}\p{N}_-])`, 'iu')
+    : null;
+  const matches = pattern && items.map(hit => pattern.test(hit.text));
   const field = {
     id: 'workspace-query', autoFocus: true, dir: 'auto', value: query, maxLength: 256,
     required: true, readOnly: busy, autoComplete: 'off', spellCheck: false,
@@ -72,6 +78,8 @@ export function SearchPanel({ discovery, mode, query, items, coverage, loaded, b
       {notice && <div className={s.row}><h2>{notice}</h2>
         {!discovery && items.length > 0 && <span>{items.length} result{items.length === 1 ? '' : 's'}</span>}
       </div>}
+      {matches && matches.length > 0 && !matches.includes(true) &&
+        <p><strong>No exact reference found in these passages. Related results are shown below.</strong></p>}
       {notice === 'No matching passages.' && <p>Try different words or check indexing. Relevant information may still exist.</p>}
     </div>
     {!notice && <EmptyState heading={discovery ? 'Review sources side by side' : 'Find a passage'}
@@ -80,6 +88,6 @@ export function SearchPanel({ discovery, mode, query, items, coverage, loaded, b
     </>}
     {discovery ? items.length > 0 && <EvidenceDiscovery {...{items, onInspect, query, comparing, compare}} /> :
       items.length > 0 && <ol className={s.list}>{items.map((hit, i) =>
-        <ResultCard key={hit.chunk_id} {...{hit, mode, onInspect}} rank={i+1} />)}</ol>}
+        <ResultCard key={hit.chunk_id} {...{hit, mode, onInspect}} exactReference={matches?.[i]} rank={i+1} />)}</ol>}
   </section>;
 }

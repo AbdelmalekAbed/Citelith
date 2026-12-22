@@ -186,7 +186,7 @@ function SearchSession({ session, workspace, onDenied, loaded, account, discover
       if (valid(ticket)) {
         setItems([]);
         setNotice(error instanceof Error && error.name === 'AbortError' ? 'Search timed out. Try again.' :
-          discovery && error instanceof HttpFailure && error.status === 429 ? 'Too many requests. Wait before searching again.' :
+          error instanceof HttpFailure && error.status === 429 ? 'Too many requests. Please wait before searching again.' :
           discovery && error instanceof HttpFailure && error.status === 422 ? 'Try a shorter question or query.' :
           'Search access could not be verified. Check again.');
       }

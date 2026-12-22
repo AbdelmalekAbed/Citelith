@@ -111,3 +111,39 @@ it('rejects a result without a source location before it can enter the reader', 
   await screen.findByText(/Search access could not be verified/);
   expect(screen.queryByRole('button',{name:/Open source/})).toBeNull();
 });
+
+it.each([
+  ['AP-2025-014', 'AP-2025-014', true],
+  ['ap-2025-014', '📄 (Ap-2025-014),', true],
+  ['AP-2030-999', 'AP-2025-014', false],
+  ['AP-2025-014', 'Unrelated', false],
+  ['AP-2025-014', 'AP-2025-0140 XAP-2025-014 AP-2025-014-A 1-AP-2025-014', false],
+  ['Find AP-2025-014', 'AP-2025-014', null],
+  ['year-end', 'budget', null],
+] as const)('classifies %s in %s', async (query, excerpt, exact) => {
+  const props = setup();
+  props.request.mockResolvedValue(Response.json({items:[{...hit,text:excerpt,end:[...excerpt].length}]}));
+  render(<WorkspaceSearch {...props} />);
+  fireEvent.change(screen.getByLabelText('Search indexed passages'), {target:{value:query}});
+  fireEvent.click(screen.getByText('Search passages'));
+  await screen.findByText('Ranked lexical passages');
+  expect(!!screen.queryByText('Partial match')).toBe(exact === false);
+  expect(!!screen.queryByText('Exact reference in excerpt')).toBe(exact === true);
+  expect(!!screen.queryByText(/No exact reference/)).toBe(exact === false);
+});
+
+it('keeps partial and exact excerpts in their returned order without an absence warning', async () => {
+  const props = setup();
+  const items = ['AP-2025-0140', 'AP-2025-014'].map((text, i) =>
+    ({...hit, chunk_id:id(6+i), text, end:text.length}));
+  props.request.mockResolvedValue(Response.json({items}));
+  render(<WorkspaceSearch {...props} />);
+  fireEvent.change(screen.getByLabelText('Search indexed passages'), {target:{value:'AP-2025-014'}});
+  fireEvent.click(screen.getByText('Search passages'));
+  await screen.findByText('2 results');
+  const cards = screen.getAllByText(/^Rank [0-9]+$/).map(rank => rank.closest('li'));
+  expect(cards).toHaveLength(2);
+  expect(cards[0]).toHaveTextContent('Partial match');
+  expect(cards[1]).toHaveTextContent('Exact reference in excerpt');
+  expect(screen.queryByText(/No exact reference/)).toBeNull();
+});

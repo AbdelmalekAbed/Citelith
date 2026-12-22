@@ -161,7 +161,7 @@ test('responsive workspace, preparation and verified evidence', async ({page}) =
   await page.getByLabel('Choose a document').setInputFiles({name, mimeType:'text/plain', buffer:Buffer.from('Fictional inspection plan')});
   await audit(page,'upload');
   await page.getByLabel('Choose a document').setInputFiles({name:'empty.txt',mimeType:'text/plain',buffer:Buffer.alloc(0)});
-  await button(page,'Upload original').press('Enter');
+  await expect(button(page,'Upload original')).toBeDisabled();
   await expect(page.getByLabel('Choose a document')).toHaveAccessibleDescription(/non-empty/);
   await audit(page,'error');
   await key('Escape');
@@ -261,4 +261,75 @@ test('keyboard skip link, credential controls and native zoom probe', async ({pa
   const width = await page.evaluate(() => innerWidth);
   console.log('Chrome zoom probe, initial and final CSS widths', initial, width);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('reference transparency, empty upload and controlled extraction and search errors', async ({page}) => {
+  const capture = async (name: string, selector: string) => {
+    const directory = process.env.EVIDOC_REVIEW_SCREENSHOTS;
+    if (!directory) return;
+    for (const width of [1440,390]) {
+      await page.setViewportSize({width, height:width === 390 ? 844 : 900});
+      await page.locator(selector).first().evaluate(el => el.scrollIntoView({block:'center'}));
+      await page.screenshot({path:directory + '/' + name + '-' + width + '.png'});
+    }
+    await page.setViewportSize({width:1440,height:900});
+  };
+  execFileSync(root + '/.venv/bin/python', ['scripts/workspace_browser_control.py', 'reset'], {cwd:root, stdio:'pipe'});
+  await page.goto('/');
+  await page.getByLabel('Email address').fill(account.email);
+  await page.getByLabel('Password', {exact:true}).fill(account.password);
+  await button(page,'Sign in').click();
+  await button(page,'Create workspace').click();
+  await page.getByLabel('Workspace name',{exact:true}).fill('Atlas Procurement');
+  await button(page,'Create and select workspace').click();
+  await button(page,'Upload document').click();
+  const file = page.getByLabel('Choose a document');
+  await file.setInputFiles({name:'empty.txt',mimeType:'text/plain',buffer:Buffer.alloc(0)});
+  const empty = 'This file is empty. Choose a non-empty document.';
+  await expect(file).toHaveAccessibleDescription(new RegExp(empty));
+  await expect(file).toHaveAttribute('aria-invalid','true');
+  await expect(page.getByText('Selected file: empty.txt')).toBeVisible();
+  await expect(button(page,'Upload original')).toBeDisabled();
+  await capture('empty','dialog[open]');
+  await file.setInputFiles({name:'Atlas.txt',mimeType:'text/plain',buffer:Buffer.from('Purchase order AP-2025-014. Delivery pending.')});
+  await expect(page.getByText(empty)).toHaveCount(0);
+  await button(page,'Upload original').click();
+  await button(page,'Inspect text Atlas.txt').click();
+  const keys:string[] = [];
+  await page.route('**/extraction', route => {
+    if (route.request().method() !== 'POST') return route.continue();
+    keys.push(route.request().headers()['idempotency-key']);
+    return keys.length === 1 ? route.fulfill({status:422}) : route.continue();
+  });
+  await button(page,'Extract text').click();
+  await expect(button(page,'Retry same extraction')).toBeEnabled();
+  await expect(page.getByText(/The server rejected this extraction request/)).toBeVisible();
+  const review = page.getByLabel('I have checked the extraction outcome');
+  await expect(review).toBeVisible();
+  await expect(button(page,'Clear reviewed extraction')).toBeDisabled();
+  await review.check();
+  await expect(button(page,'Clear reviewed extraction')).toBeEnabled();
+  await review.uncheck();
+  await capture('rejection','.text-extraction');
+  await button(page,'Retry same extraction').click();
+  await button(page,'Index document').click();
+  await expect(page.getByText('Document available for lexical search.', {exact:true})).toBeVisible();
+  expect(keys).toEqual([expect.any(String),keys[0]]);
+  await button(page,'Search').click();
+  await page.getByLabel('Search indexed passages').fill('AP-2030-999');
+  await button(page,'Search passages').click();
+  await expect(button(page,'Open source Atlas.txt')).toBeVisible();
+  await expect(page.getByText('No exact reference found in these passages. Related results are shown below.')).toBeVisible();
+  await expect(page.getByText('Partial match')).toBeVisible();
+  await capture('reference','#search-status');
+  const limited = 'Too many requests. Please wait before searching again.';
+  await page.route('**/search', route => route.fulfill({status:429}));
+  await button(page,'Search passages').click();
+  await expect(page.locator('#search-status')).toHaveText(limited);
+  await capture('search-limit','#search-status');
+  await button(page,'Evidence Discovery').click();
+  await page.getByLabel('Question or query').fill('Delivery date?');
+  await button(page,'Find evidence').click();
+  await expect(page.locator('#search-status')).toHaveText(limited);
+  await capture('evidence-limit','#search-status');
 });

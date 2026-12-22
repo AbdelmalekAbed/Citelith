@@ -124,3 +124,4 @@
   .panel :global(.text-extraction) { padding: 12px; }
   .empty { padding: 18px 0; }
 }
+.dialog p[role="alert"] { color: var(--ev-error); }

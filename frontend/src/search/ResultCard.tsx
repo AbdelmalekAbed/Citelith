@@ -4,9 +4,9 @@ import s from './Search.module.css';
 
 const scores = {lexical: 'Lexical score', semantic: 'Cosine similarity', hybrid: 'Reciprocal rank score'};
 
-export function ResultCard({hit, rank, mode, onInspect, checked, toggle}: {
+export function ResultCard({hit, rank, mode, onInspect, checked, toggle, exactReference}: {
   hit: Hit; rank: number; mode: Mode; onInspect: (hit: Hit) => void;
-  checked?: boolean; toggle?: () => void;
+  exactReference?: boolean; checked?: boolean; toggle?: () => void;
 }) {
   const evidence = checked !== undefined;
   return <li className={evidence ? s.evidence : s.result} data-selected={checked}>
@@ -23,6 +23,7 @@ export function ResultCard({hit, rank, mode, onInspect, checked, toggle}: {
     </div>
     {hit.locations.length > 0 && <div className={s.location}>Source · {sourceLabel(hit.locations[0])}
       {hit.locations.length > 1 && <> – {sourceLabel(hit.locations.at(-1)!)}</>}</div>}
+    {exactReference !== undefined && <strong>{exactReference ? 'Exact reference in excerpt' : 'Partial match'}</strong>}
     <pre dir="auto">{hit.text}</pre>
     <div className={s.bar}>
       <Provenance {...{hit, mode}} />
