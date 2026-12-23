@@ -109,3 +109,27 @@ def test_unsupported_docx_is_retained_but_has_no_partial_result() -> None:
 def test_parent_rejects_untrusted_location_records(parts: list[list[object]]) -> None:
     with pytest.raises(ParseFailure, match="parser_failed"):
         validate_parts("pdf", json.dumps({"parts": parts}).encode())
+
+
+def test_fixed_binary_profiles() -> None:
+    from evidoc.parsing.contract import (
+        CANDIDATE_HASHES,
+        LEGACY_HASHES,
+        PROFILE_HASHES,
+        PROFILE_VERSION,
+        READ_HASHES,
+    )
+
+    assert PROFILE_VERSION == "1.0.0"
+    assert PROFILE_HASHES is LEGACY_HASHES
+    assert LEGACY_HASHES == {
+        "pdf": "2c89da8ee92a795a218c7acaf891046c70b4b9c0fa713b6b466a32ff6fcb0efa",
+        "docx": "58a7e52d2275c159bcf65b1a86d6bd346c8008dcab8ab530afcf767365ffbe2b",
+    }
+    assert CANDIDATE_HASHES == {
+        "pdf": "41b83a4b9d03b8a36de1af14e6b6bc35bfb6c5593da9c291e08909a4ee8197c6",
+        "docx": "149f0440146fef610dabd12e9c21e53fe3c52b3781a61f062ab1cb6261531514",
+    }
+    assert {
+        fmt: {LEGACY_HASHES[fmt], CANDIDATE_HASHES[fmt]} for fmt in ("pdf", "docx")
+    } == READ_HASHES

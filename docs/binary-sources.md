@@ -49,3 +49,40 @@ Migration `0006_binary_sources` adds a nullable JSONB locator column to the exis
 Owner/Admin request an extraction and Members read permitted published results. Existing FORCE RLS, fresh final authorization, source generation and attempt-token checks apply. Processing occurs outside the final transaction and the child cannot publish. Preview is always inert React text under the existing identity and stale-response controls. No PDF or Office viewer is embedded.
 
 Logical deletion immediately hides run metadata, text and locators through APIs and restricted SQL. Offline reconciliation redacts the locator array and all existing derived fields before original purge. The cleanup role can redact locators but cannot read them. Retrying cleanup preserves unrelated results. Manual physical purge remains a 24-hour operational target. Backup deletion/replay and future chunks, retrieval and answer history remain outside this increment.
+
+## Binary profile compatibility (0011_binary_profiles)
+
+The extractor contract stays at 1.0.0. Each configuration hash is SHA-256 of
+`evidoc-{format}/1.0.0:{dependency};unicode=none;lf;strict-profile;128p-1024loc`
+encoded as UTF-8. The historical descriptor spelling is intentional.
+
+| Format | Legacy dependency | Candidate dependency (read only) |
+| --- | --- | --- |
+| pdf | `pypdf7.3.1-expaths` | `pypdf7.4.2-cpython3.13.18` |
+| docx | `pypdf7.3.1-expaths` | `expat2.7.4-1ubuntu0.5-cpython3.13.18` |
+
+The installed writer uses only legacy identities. New binary attempts require
+Python 3.13.9, Expat 2.6.3 and pypdf 7.3.1 during this transition. Runtime
+drift stops new binary claims. It does not disable authorized historical reads
+or successful replay. Text extraction retains its independent configuration.
+Candidate records in the compatibility tests are synthetic. No dependency
+upgrade or approval for hosting is implied.
+
+Status, preview, citation and indexing lookups require the current authorized
+source generation, matching original digest and a recognized format tuple.
+One running or successful run is allowed per workspace and version. A success
+is replayed with its stored identity. Conflicting live runs fail closed.
+A lone failure remains visible. If both profiles failed, status shows the active
+writer's failure. Attempts are recorded per profile but the three-attempt limit
+is shared. Only an explicit authorized request can retry. Changing identity
+requires a new intent key. A running claim blocks another until stale. A stale
+claim on the other profile is marked interrupted before a new claim.
+No migration re-extracts, reindexes or changes stored content.
+
+The existing 21-case gate stays separate. With the same guarded PostgreSQL
+fixture and binary, document and tenant test flags, run
+`python -m pytest backend/tests/binary_integration/test_profile_compatibility.py`
+sequentially. The tests migrate only the recorded disposable database.
+A downgrade validates the original profile allowlist against all stored rows
+before removing the live-run index. Candidate rows, including purged records,
+prevent rollback. Keep the compatible reader and schema in that case.

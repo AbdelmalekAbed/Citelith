@@ -2,9 +2,13 @@
 
 import hashlib
 import json
+import sys
 from collections.abc import Callable
 from dataclasses import dataclass
+from importlib.metadata import version
+from types import MappingProxyType
 from typing import Literal
+from xml.parsers import expat
 
 from evidoc.parsing.limits import MAX_CHARS, MAX_INPUT, MAX_LOCATORS, MAX_PAGES, ParseFailure
 from evidoc.parsing.runner import run_child
@@ -21,12 +25,41 @@ ERRORS = {
     "pdf_text_coverage",
 }
 PROFILE_VERSION = "1.0.0"
-PROFILE_HASHES = {
-    fmt: hashlib.sha256(
-        f"evidoc-{fmt}/1.0.0:pypdf7.3.1-expaths;unicode=none;lf;strict-profile;128p-1024loc".encode()
-    ).hexdigest()
-    for fmt in ("pdf", "docx")
-}
+
+
+def _profile(fmt: Format, dependency: str) -> str:
+    descriptor = (
+        f"evidoc-{fmt}/{PROFILE_VERSION}:{dependency};unicode=none;lf;strict-profile;128p-1024loc"
+    )
+    return hashlib.sha256(descriptor.encode()).hexdigest()
+
+
+LEGACY_HASHES = MappingProxyType(
+    {
+        "pdf": _profile("pdf", "pypdf7.3.1-expaths"),
+        "docx": _profile("docx", "pypdf7.3.1-expaths"),
+    }
+)
+CANDIDATE_HASHES = MappingProxyType(
+    {
+        "pdf": _profile("pdf", "pypdf7.4.2-cpython3.13.18"),
+        "docx": _profile("docx", "expat2.7.4-1ubuntu0.5-cpython3.13.18"),
+    }
+)
+READ_HASHES = MappingProxyType(
+    {fmt: frozenset((LEGACY_HASHES[fmt], CANDIDATE_HASHES[fmt])) for fmt in LEGACY_HASHES}
+)
+# Only the installed legacy runtime may originate runs in this release.
+PROFILE_HASHES = LEGACY_HASHES
+
+
+def writer_compatible() -> bool:
+    # Fail closed on runtime drift before claiming a new binary attempt.
+    return (
+        sys.version_info[:3] == (3, 13, 9)
+        and expat.version_info == (2, 6, 3)
+        and version("pypdf") == "7.3.1"
+    )
 
 
 @dataclass(frozen=True)

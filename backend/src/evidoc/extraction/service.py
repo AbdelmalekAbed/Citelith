@@ -27,7 +27,15 @@ from evidoc.extraction.canonical import (
     extract_text,
 )
 from evidoc.indexing.citations import verified_chunk
-from evidoc.parsing.contract import PROFILE_HASHES, StructuredText, format_for, parse
+from evidoc.parsing.contract import (
+    PROFILE_HASHES,
+    PROFILE_VERSION,
+    READ_HASHES,
+    StructuredText,
+    format_for,
+    parse,
+    writer_compatible,
+)
 from evidoc.parsing.limits import ParseFailure
 from evidoc.storage.local import CHUNK, PrivateStorage
 from evidoc.workspaces.context import tenant_transaction
@@ -70,42 +78,65 @@ def source(c: Connection, wid: UUID, did: UUID, vid: UUID) -> tuple[int, str, st
     return int(row[0]), str(row[1]), str(row[2])
 
 
-def run_result(c: Connection, wid: UUID, did: UUID, vid: UUID) -> Extraction:
-    generation, _, mime = source(c, wid, did, vid)
+def _resolve(runs: list[Extraction], pending: Extraction) -> Extraction:
+    live = [r for r in runs if r.status in ("succeeded", "running")]
+    if len(live) > 1:
+        raise ExtractionFailure(409)
+    if live:
+        return live[0]
+    # When both profiles failed, show the active writer's own failure.
+    if len(runs) == 1:
+        return runs[0]
+    return next((r for r in runs if r.config_sha == pending.config_sha), pending)
+
+
+def _history(
+    c: Connection, wid: UUID, did: UUID, vid: UUID, parent: tuple[int, str, str]
+) -> tuple[Extraction, list[Extraction]]:
+    generation, sha, mime = parent
     fmt = format_for(mime)
-    config = PROFILE_HASHES[fmt] if fmt else CONFIG
-    row = (
-        c.execute(
-            text(
-                "SELECT id,workspace_id,document_id,version_id,status,extractor_name,"
-                "extractor_version,"
-                "config_sha,input_sha,output_sha,char_count,"
-                "CASE WHEN extractor_name='evidoc-text' THEN line_count END AS line_count,"
-                "CASE WHEN extractor_name<>'evidoc-text' THEN line_count END AS location_count,"
-                "attempt,source_generation AS generation,"
-                "error_code,finished_at "
-                "FROM evidoc.ingestion_runs WHERE workspace_id=:w AND document_id=:d "
-                "AND version_id=:v "
-                "AND config_sha=:config"
-            ),
-            {"w": wid, "d": did, "v": vid, "config": config},
-        )
-        .mappings()
-        .first()
+    name = f"evidoc-{fmt}" if fmt else NAME
+    version = PROFILE_VERSION if fmt else VERSION
+    supported = READ_HASHES[fmt] if fmt else frozenset((CONFIG,))
+    pending = Extraction(
+        workspace_id=wid,
+        document_id=did,
+        version_id=vid,
+        status="not_requested",
+        generation=generation,
+        extractor_name=name,
+        extractor_version=version,
+        config_sha=PROFILE_HASHES[fmt] if fmt else CONFIG,
     )
-    return (
-        Extraction.model_validate(dict(row))
-        if row
-        else Extraction(
-            workspace_id=wid,
-            document_id=did,
-            version_id=vid,
-            status="not_requested",
-            generation=generation,
-            extractor_name=f"evidoc-{fmt}" if fmt else NAME,
-            config_sha=config,
-        )
-    )
+    rows = c.execute(
+        text(
+            "SELECT id,workspace_id,document_id,version_id,status,extractor_name,"
+            "extractor_version,"
+            "config_sha,input_sha,output_sha,char_count,"
+            "CASE WHEN extractor_name='evidoc-text' THEN line_count END AS line_count,"
+            "CASE WHEN extractor_name<>'evidoc-text' THEN line_count END AS location_count,"
+            "attempt,source_generation AS generation,"
+            "error_code,finished_at "
+            "FROM evidoc.ingestion_runs WHERE workspace_id=:w AND document_id=:d "
+            "AND version_id=:v AND source_generation=:generation"
+        ),
+        {"w": wid, "d": did, "v": vid, "generation": generation},
+    ).mappings()
+    runs = []
+    for row in rows:
+        if (
+            row["extractor_name"] != name
+            or row["extractor_version"] != version
+            or row["config_sha"] not in supported
+            or row["input_sha"] != sha
+        ):
+            raise ExtractionFailure(409)
+        runs.append(Extraction.model_validate(dict(row)))
+    return _resolve(runs, pending), runs
+
+
+def run_result(c: Connection, wid: UUID, did: UUID, vid: UUID) -> Extraction:
+    return _history(c, wid, did, vid, source(c, wid, did, vid))[0]
 
 
 def status(engine: Engine, actor: Actor, wid: UUID, did: UUID, vid: UUID) -> Extraction:
@@ -177,9 +208,16 @@ def _extract(
     with storage.locked():
         with tenant_transaction(engine, actor, wid) as c:
             require_writer(c, wid)
+            c.execute(
+                text("SELECT pg_advisory_xact_lock(hashtextextended(CAST(:d AS text),42))"),
+                {"d": did},
+            )
             generation, sha, mime = source(c, wid, did, vid)
+            current, runs = _history(c, wid, did, vid, (generation, sha, mime))
+            replay = current.status == "succeeded"
             fmt = format_for(mime)
-            config = PROFILE_HASHES[fmt] if fmt else CONFIG
+            active = PROFILE_HASHES[fmt] if fmt else CONFIG
+            config = current.config_sha if replay else active
             fingerprint = hashlib.sha256(f"{did}:{vid}:{config}".encode()).hexdigest()
             previous = c.execute(
                 text(
@@ -191,22 +229,32 @@ def _extract(
             ).first()
             if previous and previous[0] != fingerprint:
                 raise ExtractionFailure(409)
-            current = run_result(c, wid, did, vid)
-            rid = current.id
-            replay = current.status == "succeeded"
+            rid = next((r.id for r in runs if r.config_sha == config), None)
             if current.status == "running":
                 stale = c.execute(
                     text(
                         "SELECT started_at<statement_timestamp()-interval '60 seconds' "
                         "FROM evidoc.ingestion_runs WHERE id=:r"
                     ),
-                    {"r": rid},
+                    {"r": current.id},
                 ).scalar_one()
                 if not stale:
                     raise ExtractionFailure(409)
+                if current.config_sha != active:
+                    # Fence an expired claim without ever reusing its identity.
+                    c.execute(
+                        text(
+                            "UPDATE evidoc.ingestion_runs SET status='failed',attempt_token=NULL,"
+                            "finished_at=statement_timestamp(),error_code='interrupted' "
+                            "WHERE id=:r AND workspace_id=:w AND status='running'"
+                        ),
+                        {"r": current.id, "w": wid},
+                    )
             if not replay:
-                if current.attempt >= 3:
+                if sum(r.attempt for r in runs) >= 3:
                     raise ExtractionFailure(409)
+                if fmt and not writer_compatible():
+                    raise ExtractionFailure(503, "parser_failed")
                 if rid is None:
                     rid = uuid4()
                     c.execute(
