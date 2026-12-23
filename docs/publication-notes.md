@@ -10,7 +10,7 @@ The distribution name changed. Python imports, worker commands, the browser sess
 
 ## Privacy and provenance
 
-This local candidate preserves the release branch's development history. Historical references in reports, messages and frozen records use the original IDs listed below. The mapping covers the 42 historical commits. The following documentation commit is unique to this copy.
+This repository preserves the release branch's development history. Historical references in reports, messages and frozen records use the original IDs listed below. The mapping covers the 42 historical commits. Later commits exist only in this repository.
 
 Author and committer identities use the owner's approved GitHub handle and noreply address. Commit messages, AI co-author credits, dates and parent order are unchanged. Across 43 historical file versions, local account names and home directories were generalized. The early recovery report also omits numerical account and group details. In three validation JSON records only paths in command text changed. Line counts were retained. Some changes apply only to older revisions.
 
@@ -48,7 +48,22 @@ At `2691079` the older P3.2-E checks fail in both histories because later retrie
 
 ## Release gates
 
-This is a local candidate. Full release verification on the candidate, hosted CI, deployment review, independent approval and explicit authorization for external publication are outstanding. No database, model, browser or hosting tests were performed during history preparation. No weights or runtime binaries are distributed.
+The complete local release command passed on 23 December 2026 and the result was independently approved.
+
+| Item | Result |
+|---|---|
+| Verified application revision | `afbaeec6a6e659ffb2941b847e5e30c185a8a48f` |
+| Backend | 184 unit and 434 integration cases passed |
+| Frontend | 174 cases passed, production build succeeded |
+| Chrome | 32 cases passed, including three accessibility regressions |
+| Unique total | 824 passed, with no failures, skips or flaky cases |
+| Integration gates | All 11 passed. They repeat 395 integration cases and are not added to the total. |
+| Runtime | Isolated parser and pinned local E5 model verified |
+| Completion | Exit code zero and successful cleanup |
+
+An earlier run at `3885885` failed three integration tests that used a hard-coded interpreter path. Revision `afbaeec` corrected those tests without changing application code. The commit that records this result follows `afbaeec` and changes only this file and the README. It was not run through the release command.
+
+The result covers one local machine. Hosted CI has not run yet, and its portable checks cannot replace the local command. Public hosting of the application remains blocked pending deployment and security review. No database, model, browser or hosting tests were performed during history preparation. No weights or runtime binaries are distributed.
 
 ## Revision map
 

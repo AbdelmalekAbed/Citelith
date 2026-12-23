@@ -65,7 +65,18 @@ All six semantic misses crossed languages. Hybrid produced the same rankings as 
 
 ## Verification and privacy
 
-Earlier local verification covered **824 unique tests** across 618 backend, 174 Vitest and 32 Chrome cases. This publication revision has no fresh full-suite result. The [complete release command](docs/release-verification.md) and hosted CI remain pending. Public hosting is blocked.
+The [complete release command](docs/release-verification.md) passed locally on 23 December 2026 at application revision `afbaeec`. All **824 unique tests** passed, with no failures, skips or flaky cases.
+
+| Suite | Passed |
+| --- | ---: |
+| Backend unit | 184 |
+| Backend integration | 434 |
+| Frontend | 174 |
+| Chrome, including three accessibility regressions | 32 |
+
+Eleven integration gates also passed. They repeat cases from the table and add nothing to the total. The run verified the isolated parser and the local E5 model, then removed its test databases. The commit that records this result changes documentation only.
+
+Hosted CI has not run yet and covers portable checks only. Public hosting of the application remains blocked.
 
 [Workspace access checks](docs/tenant-isolation.md), restricted roles and forced row-level security protect document access. Originals stay outside the web root. The application keeps no search history. Operators must protect host access, database logs and backups. [Security boundaries and deletion](docs/portfolio/architecture.md#trust-boundary)
 
