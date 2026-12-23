@@ -41,9 +41,9 @@ source "$UV_PROJECT_ENVIRONMENT/bin/activate" &&
 Require a successful check before starting a writer. Keep the exports for
 all uv commands and use the activated Python for the commands below.
 Avoid unqualified uv installs, automatic Python downloads and the retained
-baseline `.venv`. The frozen Playwright launchers still hard-code that path.
-For binary verification use temporary launcher copies that select the
-private interpreter for the backend and helpers, keeping Chrome sandboxed.
+baseline `.venv`. The [release runner](release-verification.md) selects
+the activated writer for Chrome, including the frozen specs' helper and
+worker calls. It leaves the baseline environment and test sources intact.
 
 Drain all writers and wait for in-flight extractions before changing the
 checkout, runtime or schema. Require `0011_binary_profiles` and the
@@ -144,78 +144,26 @@ npm --prefix frontend run dev
 
 Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic `0011_binary_profiles` revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
 
-Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For an intentional development identity and isolated real-browser checks, follow the frontend/browser guide above. The selected-workspace UI retains originals and adds intentional extraction/line preview. Browser fixtures and five fresh-server suites (auth/workspaces/documents/extraction/binary) use real PostgreSQL and isolated private storage; details are in the extraction guide. No member administration or RAG.
+Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For isolated real-browser checks, follow the [release guide](release-verification.md). The sandboxed Chrome groups use real PostgreSQL and private fixture storage.
 
 ## Checks
 
-For a disposable rehearsal with **no application database connection**, use
-the activated interpreter and a fresh fixture state. The stock create/drop
-helper connects to `evidoc` for database administration. Use this temporary
-copy for both operations instead. It changes only the administrative
-connection to `postgres` and retains the name, state and ownership guards.
-Run from the repository root with no database overrides. Stop on any failure.
+Follow [local release verification](release-verification.md) after activating
+the verified environment. The complete command is
 
 ```bash
-fixture_tool=$(mktemp) &&
-sed 's/with connect("evidoc", autocommit=True)/with connect("postgres", autocommit=True)/' \
-  scripts/auth_test_database.py > "$fixture_tool" &&
-grep -q 'with connect("postgres", autocommit=True)' "$fixture_tool" &&
-python "$fixture_tool" create
+python scripts/check_release.py --disposable
 ```
 
-The helper's subprocess settings expire when it returns. The standalone
-catalog checks otherwise use the configured application database. For
-fixture checks, run this subshell after creation.
+It requires a clean fixture state and existing offline E5 artifacts.
+The database helper connects to `postgres` for administration. The runner
+explicitly targets the recorded database for each audit, test and browser
+group. Running individual catalog commands in a normal development shell
+would instead target the configured application database.
 
-```bash
-(
-  set -e
-  db=$(python -c 'import json; print(json.load(open(".cache/p1.2a/test-database.json"))["database"])')
-  [[ $db =~ ^evidoc_test_[0-9a-f]{12}$ ]] || exit 1
-  export EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME="$db"
-  python -m alembic current
-  python scripts/check_index_database.py
-  python scripts/check_embedding_database.py
-)
-```
-
-Expect `0011_binary_profiles (head)` and both checks passing. After stopping
-fixture services, run `python scripts/cleanup_document_browser.py` if browser
-storage was created, then `python "$fixture_tool" drop && rm -- "$fixture_tool"`
-in the original shell. The broader suite below is separate and includes
-configured-database checks.
-
-```bash
-uv run --no-sync ruff check .
-uv run --no-sync ruff format --check .
-uv run --no-sync mypy
-uv run --no-sync pytest -m 'not integration'
-# Exclusively create/migrate an isolated auth test database; refuses pending state:
-uv run --no-sync python scripts/auth_test_database.py create
-EVIDOC_FOUNDATION_USE_FIXTURE=1 EVIDOC_RUN_DB_TESTS=1 EVIDOC_RUN_AUTH_TESTS=1 EVIDOC_RUN_TENANT_TESTS=1 EVIDOC_RUN_DOCUMENT_TESTS=1 EVIDOC_RUN_EXTRACTION_TESTS=1 EVIDOC_RUN_BINARY_TESTS=1 EVIDOC_RUN_INDEX_TESTS=1 EVIDOC_RUN_EMBEDDING_TESTS=1 EVIDOC_RUN_REAL_MODEL=1 uv run --no-sync pytest
-uv run --no-sync python scripts/check_auth_integration.py
-uv run --no-sync python scripts/check_tenant_integration.py
-uv run --no-sync python scripts/check_document_integration.py
-uv run --no-sync python scripts/check_extraction_integration.py
-uv run --no-sync python scripts/check_binary_integration.py
-uv run --no-sync python scripts/check_index_integration.py
-uv run --no-sync python scripts/check_embedding_integration.py queue
-uv run --no-sync python scripts/check_embedding_integration.py model
-uv run --no-sync python scripts/check_embedding_integration.py retrieval
-uv run --no-sync python scripts/check_embedding_integration.py retrieval-model
-uv run --no-sync python scripts/check_embedding_database.py
-uv run --no-sync python scripts/check_integration.py
-uv run --no-sync python scripts/check_database.py
-uv run --no-sync python scripts/check_index_database.py
-npm --prefix frontend run typecheck
-npm --prefix frontend test
-npm --prefix frontend run build
-python3 scripts/check_connectivity.py
-python3 scripts/check_docs.py
-python3 scripts/check_secrets.py
-```
-
-Without opt-in flags pytest skips integration suites. The unit-only selector deliberately deselects them. Use the complete opt-in command and the seven historical plus the two worker and two retrieval gates for local acceptance. Each real test failure stops acceptance, including missing PostgreSQL or an invalid recorded fixture. The checks use genuine PostgreSQL and private test storage. Frontend unit/component tests use synthetic HTTP responses. The Chrome runner uses actual servers, and the local gates are separate from remote GitHub Actions. Continue to the browser workflow below before removing the recorded fixture. The historical P1.1 persistence probe is separate from P2.3a verification; do not run the optional restart probe for this milestone.
+For local unit feedback only, `python -m pytest -m 'not integration'` omits
+all integration cases. Hosted portable checks and this subset cannot
+establish release readiness.
 
 ### Persistence when Docker requires user-operated sudo
 
@@ -271,22 +219,13 @@ Real PostgreSQL, Chrome, loopback servers, Starlette TestClient and Git metadata
 
 ## Extraction verification and maintenance
 
-Use the existing restricted document roles, pinned parser dependency and host libseccomp. First run the parser probes, fixture migration and all 21 real binary cases. After success, apply `uv run --no-sync alembic upgrade head` to the main database and audit it. Never reset/seed main data. Keep `auth_test_database.py` private state until all regression/gate/browser checks and guarded cleanup finish; shared fixtures must be tested sequentially, not in concurrent pytest processes.
-
-Dedicated gates require foundation 9, auth 60, tenant 65, documents 80, text extraction 54 and binary 21 real cases, with zero skipped. The two extraction gates compare the complete reviewed classname/name manifest and rejects equal-count substitutions. The local full suite requires all six flags shown above. Unit-only runs intentionally exclude integration and are not database evidence. CI calls all gates, the extraction catalog audit and the five actual Chrome suites; remote GitHub Actions execution is separately NOT RUN.
-
-After backend gates, prepare only the recorded browser identities and run installed system Chrome (no download):
-
-```bash
-uv run --no-sync python scripts/prepare_browser_identity.py
-uv run --no-sync python scripts/prepare_workspace_browser.py
-PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm --prefix frontend run test:browser
-python3 scripts/check_secrets.py
-uv run --no-sync python scripts/cleanup_document_browser.py
-uv run --no-sync python scripts/auth_test_database.py drop
-```
-
-Browser fixtures bind only loopback ports 15173 (Vite) and 18000 (API), leaving the normal development ports available. Browser storage intentionally remains `.cache/p2.1/browser-storage` so the original document security journeys retain their exact private-file probes. Reports for all five suites are under ignored `.cache/p2.2b`; they contain fictional fixture data and are not published. The committed validation JSON is sanitized and machine-derived.
+Use the [release command](release-verification.md) to run all exact gates
+and the additional compatibility and recovery tests. Keep the test
+database private. Run suites sequentially and keep ports 15173 and 18000
+free for the isolated Vite proxy and API. The runner prepares the two
+browser identities only after the backend checks. Browser storage remains
+`.cache/p2.1/browser-storage` so the private-file probes exercise their
+original targets. Main migration is a separate operator decision.
 
 The existing offline `uv run --no-sync python scripts/reconcile_documents.py --limit 100` now also returns `extractions_recovered/extractions_purged` counts, redacts deleted derived text before original purge and fails stale running attempts after60s. Existing migrator assumes only the non-owner cleanup role; no runtime maintenance credential. Continue with `--after <next_cursor>` as needed. The24h target still requires operator action. The same offline command redacts PDF/DOCX locators. Scheduler, chunk, embedding, citation, history and backup deletion remain future work. Bounds and source-health limitations are in [extraction](extraction.md).
 
@@ -296,21 +235,21 @@ The existing offline `uv run --no-sync python scripts/reconcile_documents.py --l
 Local binary parsing requires Linux with kernel seccomp filters and the installed system library `libseccomp.so.2` (Ubuntu package `libseccomp2`). Use the existing locked environment. The parser library pin is in `uv.lock`. There is no Docker operation for parser verification. On an unsupported or restricted host the filter fails closed and binary processing returns a safe service failure.
 
 ```bash
-uv run --no-sync pytest backend/tests/test_parser_isolation.py backend/tests/test_binary_parser.py
-# Use the guarded disposable DB prepared above.
-uv run --no-sync python scripts/check_binary_integration.py
-uv run --no-sync python scripts/check_index_integration.py
+python -IB scripts/check_parser_runtime.py
+python -m pytest backend/tests/test_parser_isolation.py backend/tests/test_binary_parser.py
 ```
 
-The binary gate requires every exact reviewed case identity with no substitutions or skips. Run the original five gates as well. Migration0006 must pass on the disposable DB before main upgrade. The physical reconciliation command also redacts PDF/DOCX format locators. The 24-hour target remains manual.
+The full release command also enforces the original 21 exact binary
+case identities and 22 additional profile cases. Physical reconciliation
+remains manual.
 
 ## Lexical evaluation and maintenance
 
-Before applying0007 to existing main data, create only the recorded disposable fixture, run the66-case `scripts/check_index_integration.py` gate and its migration round trip. Then `uv run --no-sync alembic upgrade head` is additive; never reset/seed main. Run the seven gates sequentially because fixture test identities/storage are shared. `scripts/check_index_database.py` is a read-only actual runtime/owner/helper/RLS/generated-vector/GIN audit. Tests require a real already-running PostgreSQL; Docker access is unnecessary.
+The release command includes the 67-case index gate. Follow the
+[operator procedure](#advancing-a-local-main-database-from-0008) for a
+separately approved upgrade.
 
 For repeatable evaluation, follow [frozen corpus instructions](../evals/p2_3a/README.md). A subsequent evaluation is a regression rerun of exposed held-out data, not a fresh unseen test. Do not overwrite first-run results or select parameters using held-out scores. Comparison uses PostgreSQL temporary tables; selected evaluation uses the actual upload/extract/index/search flow exclusively in the recorded fixture.
-
-The browser runner preserves the20 approved journeys and adds3 real lexical journeys (23 total) on private15173/18000 ports. Do not stop user-owned8000/5173 servers. It resets only recorded fixture identities/workspaces, uses installed Chrome, and rejects skipped/flaky/failed/missing counts. Prepare browser identities **after** pytest/gates, which replace fixture actors. Do not run fixture suites concurrently.
 
 Existing offline `scripts/reconcile_documents.py --limit 100` additionally reports indexes_recovered/indexes_purged and redacts chunks/lexemes before extraction payload/original purge. It must be run intentionally by the operator, not by the API or a scheduler. No immediate WAL/backup/media erasure is claimed. Keep fixture credentials private through source/staged secret scans, then use the guarded browser-storage cleanup/database drop commands above. Do not remove unrelated main originals or volumes.
 

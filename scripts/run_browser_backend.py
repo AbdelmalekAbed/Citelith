@@ -4,16 +4,17 @@ import json
 from pathlib import Path
 
 import uvicorn
+from auth_test_database import recorded_database
 from evidoc.core.config import Settings
 from evidoc.main import create_app
 
 if __name__ == "__main__":
-    state = json.loads(Path(".cache/p1.2a/test-database.json").read_text())
+    name = recorded_database()
     identity = json.loads(Path(".cache/p1.2b/browser-identity.json").read_text())
     settings = Settings(
         document_storage_root=Path(".cache/p2.1/browser-storage"),
         environment="test",
-        db_name=state["database"],
+        db_name=name,
         auth_origin="http://127.0.0.1:15173",
         auth_allow_http_loopback=True,
     )

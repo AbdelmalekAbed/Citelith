@@ -16,12 +16,38 @@ from psycopg import sql
 STATE = Path(".cache/p1.2a/test-database.json")
 
 
+def recorded_database() -> str:
+    if STATE.is_symlink() or not STATE.is_file():
+        raise ValueError("Missing regular fixture record")
+    data = json.loads(STATE.read_text())
+    if not isinstance(data, dict) or set(data) != {"database"}:
+        raise ValueError("Invalid fixture record")
+    name = data["database"]
+    if not isinstance(name, str) or not re.fullmatch(r"evidoc_test_[0-9a-f]{12}", name):
+        raise ValueError("Refusing a non-fixture database name")
+    if (
+        os.environ.get("EVIDOC_DB_NAME", name) != name
+        or os.environ.get("EVIDOC_ENVIRONMENT", "test") != "test"
+    ):
+        raise ValueError("Conflicting fixture overrides")
+    return name
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["create", "drop"])
     args = parser.parse_args()
     settings = get_settings()
-    if settings.db_name != "evidoc" or settings.db_host not in {"127.0.0.1", "localhost"}:
+    if (
+        settings.db_name != "evidoc"
+        or settings.environment != "local"
+        or settings.db_host not in {"127.0.0.1", "localhost"}
+        or settings.db_port != 55432
+        or any(
+            k.lower() in {"evidoc_db_name", "evidoc_environment", "pgdatabase", "pgservice"}
+            for k in os.environ
+        )
+    ):
         raise RuntimeError("Test provisioning requires the unchanged local application connection")
     if args.action == "create":
         name = "evidoc_test_" + secrets.token_hex(6)
@@ -30,12 +56,7 @@ def main() -> None:
         with STATE.open("x") as handle:
             json.dump({"database": name}, handle)
     else:
-        data: object = json.loads(STATE.read_text())
-        if not isinstance(data, dict) or not isinstance(data.get("database"), str):
-            raise ValueError("Invalid private fixture state")
-        name = data["database"]
-    if not re.fullmatch(r"evidoc_test_[0-9a-f]{12}", name):
-        raise ValueError("Refusing a non-fixture database name")
+        name = recorded_database()
 
     def connect(
         database: str, *, autocommit: bool = False
@@ -49,7 +70,7 @@ def main() -> None:
             autocommit=autocommit,
         )
 
-    with connect("evidoc", autocommit=True) as connection:
+    with connect("postgres", autocommit=True) as connection:
         if args.action == "drop":
             browser_state = Path(".cache/p1.2b/browser-identity.json")
             if browser_state.exists():

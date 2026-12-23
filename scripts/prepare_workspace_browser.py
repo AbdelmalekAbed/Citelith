@@ -5,16 +5,17 @@ import secrets
 from pathlib import Path
 from uuid import uuid4
 
+from auth_test_database import recorded_database
 from evidoc.auth.credentials import PASSWORD_HELPER
 from evidoc.core.config import Settings
 from sqlalchemy import URL, create_engine, text
 
 
 def main() -> None:
-    state = json.loads(Path(".cache/p1.2a/test-database.json").read_text())
+    name = recorded_database()
     file = Path(".cache/p1.2b/browser-identity.json")
     fixture = json.loads(file.read_text())
-    settings = Settings(environment="test", db_name=state["database"])
+    settings = Settings(environment="test", db_name=name)
     if (
         not settings.db_name.startswith("evidoc_test_")
         or fixture["database"] != settings.db_name

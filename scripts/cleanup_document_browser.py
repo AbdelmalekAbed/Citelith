@@ -1,19 +1,16 @@
 """Remove only generated blobs from the recorded browser-fixture storage; never main storage."""
 
-import json
 import os
 from pathlib import Path
 
+from auth_test_database import recorded_database
 from evidoc.storage.local import PrivateStorage
 
 ROOT = Path(".cache/p2.1/browser-storage")
 
 
 def main() -> None:
-    state = json.loads(Path(".cache/p1.2a/test-database.json").read_text())
-    name = state["database"]
-    if not isinstance(name, str) or not name.startswith("evidoc_test_"):
-        raise ValueError("Refusing non-fixture storage cleanup")
+    name = recorded_database()
     if not ROOT.exists():
         print("PASS: no browser fixture storage exists")
         return

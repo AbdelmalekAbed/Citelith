@@ -10,20 +10,15 @@ import sys
 import time
 from pathlib import Path
 
+from auth_test_database import recorded_database
 from evidoc.core.config import Settings
 from sqlalchemy import URL, create_engine, text
 
-STATE = Path(".cache/p1.2a/test-database.json")
 OUTPUT = Path(".cache/p1.2b/browser-identity.json")
 
 
 def main() -> None:
-    data: object = json.loads(STATE.read_text())
-    if not isinstance(data, dict) or not isinstance(data.get("database"), str):
-        raise ValueError("Invalid recorded fixture")
-    settings = Settings(environment="test", db_name=data["database"])
-    if not settings.db_name.startswith("evidoc_test_"):
-        raise ValueError("Refusing main database")
+    settings = Settings(environment="test", db_name=recorded_database())
     email, password = "browser-" + secrets.token_hex(6) + "@example.com", secrets.token_urlsafe(32)
     os.umask(0o077)
     OUTPUT.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
