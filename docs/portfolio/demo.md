@@ -1,56 +1,91 @@
-# Nine or ten? A Citelith walkthrough
+# 30 days or 45? A Citelith walkthrough
 
 [Project overview](../../README.md) · [Architecture](architecture.md) · [Setup](../setup.md)
 
-Two fictional files disagree about when the archive opens. Try finding both passages, then check what each source actually says.
+A supplier agreement and its amendment give different payment periods. Find both clauses, then check which invoices each one covers.
 
-## Start a workspace
+Atlas Procurement, Larkfield Components and every document here are fictional.
 
-Sign in with a local account and choose **Create workspace**. Use an Owner or Admin account for uploads and indexing.
+## Prepare the workspace
 
-![Citelith desktop workspace list with the Create workspace action](screenshots/workspaces-desktop.png)
+Sign in with a local account, choose **Create workspace** and name it `Atlas Procurement`. You need an Owner or Admin role to upload and index documents.
 
-[View the mobile workspace screen](screenshots/workspaces-mobile.png)
+| Document | Contents |
+| --- | --- |
+| Supplier Agreement AP-2025-014.pdf | Payment, delivery and contract term, across two pages |
+| Payment Terms Amendment.docx | A new payment period for later invoices |
+| Quarterly Operations Report.pdf | Orders and delivery performance |
+| Employee Reimbursement Policy.docx | Expense claims and repayment |
+| Vendor Onboarding Procedure.md | Checks before a first purchase order |
+| Information Security Guidelines.txt | Accounts, devices and supplier information |
 
-*These desktop and mobile captures come from the [P5.2d.2 branding review](../reports/P5.2d.2-citelith-publication-report.md). Chrome rendered the Citelith UI with intercepted readiness, session and workspace responses. The empty state illustrates navigation only.*
+The files are not in the repository. To follow the main example, save these excerpts as two UTF-8 `.txt` files. Your scores and source locations will differ from the PDF and DOCX versions shown below.
 
-## Try lexical search first
-
-Save the following fictional examples as two local UTF-8 files.
-
-**Aster.txt**
-
-```text
-The Larch team can run the Aster clock dry test.
-The wet test is next Thursday.
-The archive opens at nine.
-```
-
-**Archive.md**
+**Supplier Agreement AP-2025-014**
 
 ```text
-The archive opens at ten.
-Visitors must register at reception.
+Supplier Agreement AP-2025-014
+Atlas Procurement (Buyer) and Larkfield Components (Supplier)
+1. Payment terms
+1.1 The Buyer will pay each undisputed invoice within 30 calendar days of receipt.
 ```
 
-Upload each file. Choose **Inspect text**, **Extract text**, then **Index document**. Under **Search workspace**, select **Lexical** and search for `archive`. Inspect the source locations for both mentions. The relevant sentences appear on line 3 of Aster.txt and line 1 of Archive.md.
+**Payment Terms Amendment**
 
-## Search by meaning
+```text
+Payment Terms Amendment
+Amends Supplier Agreement AP-2025-014
+1. Revised payment period
+For invoices received on or after 1 January 2026, the Buyer will pay each undisputed invoice within 45 calendar days of receipt. This replaces clause 1.1.
+2. Earlier invoices
+Invoices received before 1 January 2026 keep the original payment period.
+```
 
-Start the [local CPU worker](../embedding-worker.md#provision-and-operate) with the separately provisioned runtime and weights. Choose **Generate embeddings** for each document. Keep the session active until both finish. Check that semantic coverage includes both indexed documents.
+Upload each file, then choose **Inspect text**, **Extract text** and **Index document**. Lexical search is ready at this point. For the other modes, start the [local CPU worker](../embedding-worker.md#provision-and-operate) and choose **Generate embeddings** for each document.
 
-Try **Semantic** and **Hybrid** in **Search workspace** with the same question, `What time does the archive open?` Compare their rankings. They can agree. The [retrieval guide](../retrieval.md) explains how each mode handles missing coverage.
+![Overview of the Atlas Procurement workspace with six of six documents searchable by keyword](screenshots/overview-desktop.png)
 
-Under **Evidence discovery**, ask `Who can run the Aster dry test and when is its next slot?` and select **Find evidence**. The passage names the Larch team. Read the next sentence carefully. Thursday refers to the wet test. The dry test date remains unknown.
+[See the full document library](screenshots/library-desktop.png) or the [workspace list on a phone-sized screen](screenshots/workspaces-mobile.png).
 
-![Historical semantic results with two indexed documents and the Aster passage expanded](screenshots/evidence-discovery.png)
+## Search in three modes
 
-## Compare the sources
+Open **Search** and ask `How long do we have to pay a supplier invoice?` in each mode. The captured run returned these top results:
 
-Ask `What time does the archive open?` again in **Evidence discovery**. Select **Compare** on both passages and choose **Compare selected**. On a narrow screen the cards stack. Use **Open source** to inspect the surrounding text and **Back to search** to return.
+| Mode | Rank 1 | Rank 2 |
+| --- | --- | --- |
+| Lexical | Supplier Agreement | Payment Terms Amendment |
+| Semantic | Payment Terms Amendment | Supplier Agreement |
+| Hybrid | Supplier Agreement | Payment Terms Amendment |
 
-![Historical comparison showing nine in Aster.txt and ten in Archive.md](screenshots/source-comparison.png)
+Lexical and Semantic put the two documents in opposite orders, so their Hybrid scores tied. The order of tied results says nothing about which clause applies. Each mode also returned three less relevant passages below them.
 
-Neither passage establishes which schedule is current. Check the authority and date of the original documents before acting.
+![Hybrid search with the agreement and amendment in the first two positions](screenshots/hybrid-search.png)
 
-*Both results images are unmodified P3.1-E crops from the fictional [discovery](../reports/P3.1-E-discovery.png) and [comparison](../reports/P3.1-E-compare.png) examples. They show two different queries in the historical interface. The walkthrough uses their visible text. Rankings can vary. No separate Hybrid results screen was captured.*
+If Citelith reports too many requests, wait a few seconds and search again. The [retrieval guide](../retrieval.md) explains ranking and missing coverage.
+
+## Check where the words came from
+
+Open **Evidence Discovery**, ask `What are the payment terms for undisputed invoices?` and select **Find evidence**. The amendment ranked first and the agreement second. Expand **Source locations** to see the structural positions behind a passage. In the amendment, the 45-day clause is paragraph 4.
+
+![Evidence Discovery with the amendment ranked first and its source locations expanded](screenshots/evidence-discovery.png)
+
+## Compare the clauses
+
+Select **Compare** on both passages, then **Compare selected**.
+
+![The amendment and the agreement side by side, showing 45 and 30 calendar days](screenshots/source-comparison.png)
+
+| Source | Payment period | Applies to |
+| --- | --- | --- |
+| Supplier Agreement, clause 1.1 | 30 calendar days | Invoices received before 1 January 2026 |
+| Payment Terms Amendment, section 1 | 45 calendar days | Invoices received on or after 1 January 2026 |
+
+The dates come from the amendment. Citelith shows the passages and leaves this reading to you. Use **Open source** to read the surrounding text before relying on a clause.
+
+## About the screenshots
+
+The six images were captured on 23 December 2026 from the application at revision `da61f82`, using installed Chrome 159 and Playwright. The files went through the normal upload, extraction, indexing and embedding steps in a disposable database. The pinned local E5 model handled the semantic and hybrid queries. Responses were not mocked and the images were not edited or cropped.
+
+Search and Evidence Discovery were captured at 1920×1080. Overview, the library and the comparison use 1440×900, and the workspace list uses 390×844. The other two workspaces in that list are empty.
+
+This walkthrough shows one small example. See the [evaluation results](../../README.md#retrieval-results) for measured retrieval quality and its limits.

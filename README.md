@@ -4,17 +4,19 @@
 
 [Demo and screenshots](docs/portfolio/demo.md) · [Architecture](docs/portfolio/architecture.md) · [Local setup](docs/setup.md) · [Evaluation](#retrieval-results)
 
-When two documents give different opening times, a ranked list only gets you halfway. Citelith finds the relevant passages, puts them side by side and takes you back to the exact source location. You can check the wording before deciding which document to trust.
+When a supplier agreement says 30 days and its amendment says 45, a ranked list only gets you halfway. Citelith finds the relevant passages, puts them side by side and takes you back to the exact source location. You can check the wording before deciding which document to trust.
 
-![Two passages disagree about whether the archive opens at nine or ten. Each has its own source link.](docs/portfolio/screenshots/source-comparison.png)
+![Citelith comparing an amendment that sets a 45-day payment period with the agreement that sets 30 days](docs/portfolio/screenshots/source-comparison.png)
 
-*Historical Evidence Discovery capture from P3.1-E using fictional files. [See the current Citelith interface and walkthrough](docs/portfolio/demo.md).*
+*The current interface with fictional documents and passages retrieved by the local model. [Follow the walkthrough and see all six screens](docs/portfolio/demo.md).*
 
 ## What you can do
 
 - **Build a private library.** Upload TXT, Markdown, text-based PDF or supported DOCX files. Extract and index text with line, page or structural references. OCR is outside the supported formats.
 - **Search by wording or meaning.** Start with model-free lexical search. Add local multilingual E5 embeddings for semantic search or combine both rankings with hybrid search.
 - **Check the evidence.** Inspect indexing coverage, compare passages and open the source at the cited range. Generative QA is disabled. Citelith leaves conflicting evidence visible for you to assess.
+
+![Hybrid search ranking the supplier agreement and its payment amendment above other documents](docs/portfolio/screenshots/hybrid-search.png)
 
 ## Architecture
 
@@ -45,7 +47,7 @@ uv run --no-sync uvicorn evidoc.main:create_app --factory --host 127.0.0.1 --por
 npm --prefix frontend run dev
 ```
 
-Open `http://127.0.0.1:5173`, sign in and [try the two-document demo](docs/portfolio/demo.md). Lexical search works immediately after indexing. Semantic, Hybrid and Evidence Discovery require the [separate CPU runtime, weights and worker](docs/embedding-worker.md#provision-and-operate). The [Python import name](docs/publication-notes.md#compatibility) remains unchanged for compatibility.
+Open `http://127.0.0.1:5173`, sign in and [try the payment terms demo](docs/portfolio/demo.md). Lexical search works immediately after indexing. Semantic, Hybrid and Evidence Discovery require the [separate CPU runtime, weights and worker](docs/embedding-worker.md#provision-and-operate). The [Python import name](docs/publication-notes.md#compatibility) remains unchanged for compatibility.
 
 ## Retrieval results
 
