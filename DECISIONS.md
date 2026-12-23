@@ -1,5 +1,9 @@
 # Engineering decisions
 
+## P5.2d.2 — Citelith and source-only licensing (2026-12-23)
+
+Adopt Citelith after a same-field naming conflict. The owner confirmed independent origin and approved MIT for eligible original material and evaluation data under the verified GitHub handle. Use GitHub noreply attribution. Rename distributions while preserving Python imports, database and protocol identities, existing data and frozen evidence. Retain private history and prepare a separate sanitized copy only after authorization. See [publication notes](docs/publication-notes.md).
+
 ## P3.3b — lexical coverage profile v2 is a development candidate (2026-12-16)
 
 Keep strict-match results exactly as in v1, then append partial matches ranked by distinct matched lexemes. This fixes empty Lexical results for natural questions without changing stored vectors, index identity, fusion or Semantic search. Version the query profile separately from the immutable index config SHA. The v1 profile stays reproducible at `3da7068`. The candidate met all development acceptance criteria on a fresh fixture. One run on a reused fixture with stale planner statistics is preserved and excluded. Known costs: higher Lexical latency, nonempty Lexical results for unsupported questions, and one Hybrid MRR regression (Q31). It has no unseen-data evidence. Adoption beyond local development requires independent review. [Evidence](docs/reports/P3.3b-lexical-correction-report.md)

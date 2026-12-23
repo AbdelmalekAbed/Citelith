@@ -3,9 +3,10 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
-name = "evidoc"
+name = "citelith"
 version = "0.1.0"
-description = "Evidence-first document intelligence: engineering foundation"
+description = "Local-first AI Document Intelligence"
+license = "MIT"
 requires-python = ">=3.13,<3.14"
 dependencies = [
   "fastapi>=0.162.5,<0.163",

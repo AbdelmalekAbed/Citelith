@@ -187,6 +187,57 @@ wheels = [
 ]
 
 [[package]]
+name = "citelith"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "alembic" },
+    { name = "argon2-cffi" },
+    { name = "asyncpg" },
+    { name = "fastapi" },
+    { name = "fastapi-users", extra = ["sqlalchemy"] },
+    { name = "fastapi-users-db-sqlalchemy" },
+    { name = "psycopg", extra = ["binary"] },
+    { name = "pwdlib", extra = ["argon2"] },
+    { name = "pydantic-settings" },
+    { name = "pypdf" },
+    { name = "sqlalchemy", extra = ["asyncio"] },
+    { name = "uvicorn" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "httpx2" },
+    { name = "mypy" },
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "alembic", specifier = ">=1.18,<2" },
+    { name = "argon2-cffi", specifier = "==25.1.0" },
+    { name = "asyncpg", specifier = "==0.32.0" },
+    { name = "fastapi", specifier = ">=0.162.5,<0.163" },
+    { name = "fastapi-users", extras = ["sqlalchemy"], specifier = "==15.0.5" },
+    { name = "fastapi-users-db-sqlalchemy", specifier = "==7.0.0" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.2,<4" },
+    { name = "pwdlib", extras = ["argon2"], specifier = "==0.3.0" },
+    { name = "pydantic-settings", specifier = ">=2.10,<3" },
+    { name = "pypdf", specifier = "==7.4.2" },
+    { name = "sqlalchemy", extras = ["asyncio"], specifier = "==2.0.58" },
+    { name = "uvicorn", specifier = ">=0.38,<1" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "httpx2", specifier = ">=2.16.0,<3" },
+    { name = "mypy", specifier = ">=1.19,<2" },
+    { name = "pytest", specifier = ">=9,<10" },
+    { name = "ruff", specifier = ">=0.15,<1" },
+]
+
+[[package]]
 name = "click"
 version = "8.5.1"
 source = { registry = "https://pypi.org/simple" }
@@ -274,57 +325,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/f5/22/900cb125c76b7aaa450ce02fd727f452243f2e91a61af068b40adba60ea9/email_validator-2.3.0.tar.gz", hash = "sha256:9fc05c37f2f6cf439ff414f8fc46d917929974a82244c20eb10231ba60c54426", size = 51238, upload-time = "2025-08-26T13:09:06.831Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/de/15/545e2b6cf2e3be84bc1ed85613edd75b8aea69807a71c26f4ca6a9258e82/email_validator-2.3.0-py3-none-any.whl", hash = "sha256:80f13f623413e6b197ae73bb10bf4eb0908faf509ad8362c5edeb0be7fd450b4", size = 35604, upload-time = "2025-08-26T13:09:05.858Z" },
-]
-
-[[package]]
-name = "evidoc"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "alembic" },
-    { name = "argon2-cffi" },
-    { name = "asyncpg" },
-    { name = "fastapi" },
-    { name = "fastapi-users", extra = ["sqlalchemy"] },
-    { name = "fastapi-users-db-sqlalchemy" },
-    { name = "psycopg", extra = ["binary"] },
-    { name = "pwdlib", extra = ["argon2"] },
-    { name = "pydantic-settings" },
-    { name = "pypdf" },
-    { name = "sqlalchemy", extra = ["asyncio"] },
-    { name = "uvicorn" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "httpx2" },
-    { name = "mypy" },
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "alembic", specifier = ">=1.18,<2" },
-    { name = "argon2-cffi", specifier = "==25.1.0" },
-    { name = "asyncpg", specifier = "==0.32.0" },
-    { name = "fastapi", specifier = ">=0.162.5,<0.163" },
-    { name = "fastapi-users", extras = ["sqlalchemy"], specifier = "==15.0.5" },
-    { name = "fastapi-users-db-sqlalchemy", specifier = "==7.0.0" },
-    { name = "psycopg", extras = ["binary"], specifier = ">=3.2,<4" },
-    { name = "pwdlib", extras = ["argon2"], specifier = "==0.3.0" },
-    { name = "pydantic-settings", specifier = ">=2.10,<3" },
-    { name = "pypdf", specifier = "==7.4.2" },
-    { name = "sqlalchemy", extras = ["asyncio"], specifier = "==2.0.58" },
-    { name = "uvicorn", specifier = ">=0.38,<1" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "httpx2", specifier = ">=2.16.0,<3" },
-    { name = "mypy", specifier = ">=1.19,<2" },
-    { name = "pytest", specifier = ">=9,<10" },
-    { name = "ruff", specifier = ">=0.15,<1" },
 ]
 
 [[package]]

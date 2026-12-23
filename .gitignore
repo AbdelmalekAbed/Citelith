@@ -25,3 +25,4 @@ coverage/
 .aws/
 .codex/
 *.log
+/P*-review.zip

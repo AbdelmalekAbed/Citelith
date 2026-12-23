@@ -10,7 +10,7 @@ import {
 
 afterEach(cleanup);
 
-describe('Evidoc primitives', () => {
+describe('Citelith primitives', () => {
   it('forwards native props and refs and does not submit implicitly', () => {
     const submit = vi.fn();
     const ref = createRef<HTMLButtonElement>();
@@ -104,7 +104,7 @@ describe('Evidoc primitives', () => {
       <EmptyState heading="No files" description="Add a file to begin.">
         <Button>Add file</Button>
       </EmptyState></Card>);
-    expect(screen.getByRole('img', { name: 'Evidoc' })).toBeVisible();
+    expect(screen.getByRole('img', { name: 'Citelith' })).toBeVisible();
     for (const text of ['DOCX', 'Ready', 'No files', 'Add a file to begin.']) {
       expect(screen.getByText(text)).toBeVisible();
     }

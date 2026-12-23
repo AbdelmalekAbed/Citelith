@@ -1,45 +1,34 @@
-# Evidoc
+# Citelith
 
-**V1 · Evidence discovery.** Search your workspace by meaning and compare exact excerpts with links to the authorized source preview. The interface shows retrieved passages only. Experimental generative RAG remains disabled. Generated QA would require separate V2 approval. [Use evidence discovery](docs/retrieval.md#evidence-discovery) · [Local database prerequisite](docs/setup.md#advancing-a-local-main-database-from-0008) · [Engineering report](docs/reports/P3.1-E-evidence-discovery-report.md)
+**Local-first AI Document Intelligence**
 
-Evidence-first document intelligence. Internal working name; public branding and licensing remain undecided.
+Search intelligently. Verify everything.
 
-**P3.2-E development benchmark.** [Methods and review package](evals/p3_2_e/README.md) · [Development findings](docs/reports/P3.2-E-retrieval-evaluation-report.md). The benchmark documents cross-language retrieval failures. Held-out execution awaits independent annotation review and authorization.
+Citelith helps you find and compare passages across private documents. Upload a TXT, Markdown, PDF or DOCX file to a workspace, extract its text and index it. Search results link back to the source so you can check the wording and context yourself.
 
-**P2.3b.2 local passage retrieval.** The workspace offers Lexical, Semantic and Hybrid search with exact source previews and indexing coverage. Lexical is the default. The [approved v2 comparison](docs/reports/P2.3b.2-final-evaluation-report.md) is complete. [Search contract](docs/retrieval.md) · [Comparative evidence](evals/p2_3b_2/comparative/README.md)
+## Find evidence
 
-**P2.3b.1 durable local embeddings.** After indexing a document, an Owner or Admin can queue embedding generation, track real progress and cancel work. A separately started CPU worker publishes complete vectors tied to their original passages. [Worker setup and operation](docs/embedding-worker.md) · [Implementation report](docs/reports/P2.3b.1-durable-worker-report.md)
+- **Lexical** search uses PostgreSQL full-text search. It puts strict matches first, then adds partial matches. This is the default and works without a model.
+- **Semantic** search uses a local multilingual E5 model to find related passages, including across languages. A separate asynchronous CPU worker prepares document embeddings. Owners and admins can queue work, follow progress and cancel it.
+- **Hybrid** search combines lexical and semantic rankings. Check indexing coverage before interpreting missing results.
+- **Evidence Discovery** lets you compare excerpts side by side. The service verifies passages against the authorized source span and exposes source locations. Open the preview or original to check context. A matching excerpt does not establish that a claim is true.
 
-**P2.3a deterministic chunks and lexical search.** P2.2b was approved locally. Owners/Admins can intentionally index eligible immutable TXT/Markdown/PDF/DOCX extraction results. Members can search actual ranked passages within their selected workspace, inspect exact source locations and open the existing preview. Deletion immediately closes derived access. This native PostgreSQL FTS baseline has no generated answers or semantic retrieval.
+Workspace membership checks, PostgreSQL row-level security and restricted database roles isolate workspaces. Private files stay outside the web root. See [workspace isolation](docs/tenant-isolation.md), [document storage](docs/documents.md) and [retrieval](docs/retrieval.md).
 
-- [Chunking, lexical API and deletion contract](docs/indexing.md)
-- [P2.3a report and limitations](docs/reports/P2.3a-chunking-lexical-report.md)
-- [Frozen fictional retrieval evaluation](evals/p2_3a/README.md)
+## Run locally
 
-- [PDF/DOCX formats, provenance and isolation](docs/binary-sources.md)
-- [P2.2b verification report](docs/reports/P2.2b-secure-pdf-docx-report.md)
-- [Canonical text, provenance and derived lifecycle](docs/extraction.md)
-- [P2.2a implementation report](docs/reports/P2.2a-text-extraction-report.md)
-- [Private document API, storage and recovery](docs/documents.md)
-- [P2.1 implementation report](docs/reports/P2.1-secure-document-foundation-report.md)
-- [Setup and verification](docs/setup.md)
-- [Current project state](PROJECT_STATE.md)
-- [Engineering decisions](DECISIONS.md)
-- [P1.1 engineering report](docs/reports/P1.1-engineering-report.md)
-- [P1.1 recovery report](docs/reports/P1.1-recovery-report.md)
-- [P1.1 final verification report](docs/reports/P1.1-final-verification-report.md)
-- [P1.A authentication feasibility report](docs/reports/P1.A-authentication-feasibility-report.md)
-- [P1.A.2 authentication compatibility report](docs/reports/P1.A.2-authentication-compatibility-report.md)
-- [P1.2a authentication integration report](docs/reports/P1.2a-authentication-integration-report.md)
-- [Authentication API and security boundaries](docs/authentication.md)
-- [P1.2b frontend authentication report](docs/reports/P1.2b-frontend-authentication-report.md)
-- [Frontend and browser verification](docs/frontend-authentication.md)
-- [P1.3a tenant isolation report](docs/reports/P1.3a-tenant-isolation-report.md)
-- [Workspace API and tenant security](docs/tenant-isolation.md)
-- [P1.3b workspace frontend report](docs/reports/P1.3b-workspace-frontend-report.md)
-- [Workspace frontend and browser checks](docs/workspace-frontend.md)
-- [Product requirements](docs/phase-0/01-prd.md)
-- [Architecture](docs/phase-0/02-architecture.md)
-- [Milestone backlog](docs/phase-0/09-milestone-backlog.md)
+Start with the [verified setup guide](docs/setup.md). It covers the Python writer, locked dependencies, PostgreSQL with pgvector, restricted roles, local accounts and frontend. Use the [CPU worker guide](docs/embedding-worker.md) for semantic search and Evidence Discovery. Model weights and runtime binaries are separate prerequisites.
 
-Current authorization: P2.2b only. Stop for independent review and explicit next-milestone authorization. No public deployment, remote creation or push is authorized.
+The Python distribution is `citelith` 0.1.0. Existing module names, configuration keys and storage paths remain compatible. Follow the commands in the setup guide exactly.
+
+## Research limits
+
+PDF and DOCX extraction supports a [defined text profile](docs/binary-sources.md). There is no OCR. Lexical processing uses English settings. Multilingual retrieval can miss relevant passages, especially across languages. The [fictional benchmark](evals/p3_2_e/README.md) and [held-out results](docs/reports/P3.2-E-held-out-report.md) document these limitations. The [lexical correction](docs/reports/P3.3b-lexical-correction-report.md) is a development result. Previously exposed queries cannot provide a fresh blind evaluation.
+
+Experimental generative QA is disabled. Citelith displays retrieved passages without synthesizing answers.
+
+## Verification and licensing
+
+This is a local research project. Full [release verification](docs/release-verification.md) for this revision and hosted CI remain pending. Public hosting is blocked. See [publication notes](docs/publication-notes.md), [project state](PROJECT_STATE.md) and [engineering decisions](DECISIONS.md).
+
+Eligible original source, documentation and evaluation data are available under the [MIT License](LICENSE). Development and fictional evaluation work included AI assistance. See [third-party notices](THIRD_PARTY_NOTICES.md) for exclusions and component terms.

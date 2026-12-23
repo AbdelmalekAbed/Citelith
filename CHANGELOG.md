@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0 preparation — 2026-12-23
+
+- Introduce Citelith branding, matching logo and favicon, API title and package identities.
+- Add MIT licensing, third-party inventory and [publication notes](docs/publication-notes.md).
+- Extend existing branding checks. Preserve runtime identifiers, external versions and historical evaluation artifacts. Full release verification and hosted CI remain pending.
+
 ## P3.3b — lexical retrieval correction (2026-12-16)
 
 - Lexical query profile `english-coverage-ts_rank_cd32` v2.0.0. Strict `plainto_tsquery` matches keep their exact v1 order and scores, first. Chunks matching any other distinct normalized query lexeme follow, ranked by matched-lexeme count, then `ts_rank_cd32`, then stable identifiers. Raw query text stays a bound parameter. The index identity is unchanged, with no migration and no reindex.

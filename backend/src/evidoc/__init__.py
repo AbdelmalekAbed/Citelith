@@ -1,1 +1,1 @@
-"""Evidoc application package."""
+"""Citelith application package."""

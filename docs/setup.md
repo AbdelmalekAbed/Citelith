@@ -1,5 +1,19 @@
 # Local setup and verification
 
+## Distribution upgrade
+
+For an existing verified installation, preserve the original environment. The renamed distribution needs a separate editable install. Select the interpreter and paths in [Verified binary writer](#verified-binary-writer) first, then run the following once from the checkout root.
+
+```bash
+export UV_PROJECT_ENVIRONMENT="$R/citelith-0.1.0"
+test ! -e "$UV_PROJECT_ENVIRONMENT" &&
+uv sync --locked --python "$UV_PYTHON" --no-python-downloads &&
+source "$UV_PROJECT_ENVIRONMENT/bin/activate" &&
+python -IB scripts/check_parser_runtime.py
+```
+
+In subsequent shells, including the [release procedure](release-verification.md), override the environment path with the same new directory **after** the standard exports and **before** activation. Keep the original interpreter path. Existing module imports and database configuration stay unchanged. The old editable installation retains the previous distribution metadata and cannot satisfy the renamed lock as installed.
+
 ## Verified binary writer
 
 Tested on Ubuntu 26.04.1 amd64 with GCC 15.2, GNU make, curl, dpkg, tar,
@@ -77,7 +91,7 @@ P1.1 is approved by the user's 2026-11-30 authorization. Its local verification 
 
 ## Environment
 
-Recommended Windows environment: WSL2 Ubuntu, VS Code Remote WSL, checkout in the Linux filesystem (for example `~/src/evidoc`), Docker Desktop WSL integration. All project commands below run in Bash inside WSL/Linux, from repository root unless stated otherwise. Windows setup of WSL/Docker Desktop itself is outside these commands. Do not start a second Docker daemon inside WSL when using Docker Desktop.
+Recommended Windows environment: WSL2 Ubuntu, VS Code Remote WSL, checkout in the Linux filesystem (for example `~/src/citelith`), Docker Desktop WSL integration. All project commands below run in Bash inside WSL/Linux, from repository root unless stated otherwise. Windows setup of WSL/Docker Desktop itself is outside these commands. Do not start a second Docker daemon inside WSL when using Docker Desktop.
 
 Required: private CPython 3.13.18, uv >=0.13.8,<1, Node 24.16.0 (see `.nvmrc`), npm, Git, Docker Engine and Compose v2+. Confirm version availability/security patches before installing; Lexical works without a model. Evidence discovery needs the pinned CPU E5 runtime and weights. The assessed environment was native Ubuntu 24.04 with only Python 3.12.3 initially available, default Node 22.16.0 and an additional Node 24.16.0 installation. It was not WSL. Initial uv 0.9.13 had a stale Python download catalogue; uv 0.13.8 was subsequently installed in the ignored project tool cache. Use the explicit interpreter selection above.
 
@@ -144,7 +158,7 @@ npm --prefix frontend run dev
 
 Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic `0011_binary_profiles` revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
 
-Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For isolated real-browser checks, follow the [release guide](release-verification.md). The sandboxed Chrome groups use real PostgreSQL and private fixture storage.
+Use `--no-access-log`: Citelith emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For isolated real-browser checks, follow the [release guide](release-verification.md). The sandboxed Chrome groups use real PostgreSQL and private fixture storage.
 
 ## Checks
 

@@ -4,6 +4,7 @@ import { Shell } from './Shell';
 
 it('keeps workspace-only navigation unavailable without a verified selection', () => {
   render(<Shell account="fixture" busy={false} logout={vi.fn()}>Choose a workspace</Shell>);
+  expect(screen.getByRole('link', { name: 'Citelith' })).toHaveAttribute('href', '/');
   expect(screen.getByRole('button', { name: 'Documents' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Search' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Evidence Discovery' })).toBeDisabled();

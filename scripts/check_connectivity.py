@@ -21,5 +21,5 @@ def wait_ready(url: str) -> None:
 wait_ready("http://127.0.0.1:8000/api/v1/health/ready")
 wait_ready("http://127.0.0.1:5173/api/v1/health/ready")
 with urllib.request.urlopen("http://127.0.0.1:5173/", timeout=4) as page:
-    assert "<title>Evidoc</title>" in page.read().decode()
+    assert "<title>Citelith</title>" in page.read().decode()
 print("PASS: real backend readiness, frontend shell and Vite API proxy")

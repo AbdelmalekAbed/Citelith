@@ -1,4 +1,4 @@
-# Evidoc engineering guidance
+# Citelith engineering guidance
 
 ## Current authorization — P2.3b.1 durable embedding worker (2026-12-12)
 

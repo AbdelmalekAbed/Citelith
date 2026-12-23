@@ -34,7 +34,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     try:
         resolved = settings or get_settings()
     except ValidationError:
-        raise RuntimeError("Invalid Evidoc configuration; check the setup guide") from None
+        raise RuntimeError("Invalid Citelith configuration; check the setup guide") from None
     configure_logging(resolved.log_level)
 
     @asynccontextmanager
@@ -50,7 +50,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.database.dispose()
 
     app = FastAPI(
-        title="Evidoc API",
+        title="Citelith API",
         version="0.1.0",
         lifespan=lifespan,
         docs_url="/api/docs",

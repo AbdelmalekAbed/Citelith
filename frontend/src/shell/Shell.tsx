@@ -18,7 +18,7 @@ function Brand() {
   return <a className={s.brand} href="/" onClick={event => {
     event.preventDefault();
     location.reload();
-  }}><BrandMark aria-hidden="true" />Evidoc</a>;
+  }}><BrandMark aria-hidden="true" />Citelith</a>;
 }
 
 export function Welcome({ children, service }: { children: ReactNode; service?: ReactNode }) {
@@ -152,7 +152,7 @@ export function Shell({ navigationState, account, workspace, busy, logout, child
         {workspace && <button className={s.switcher} aria-label="Choose workspace" aria-description={workspace} title={workspace} onClick={() => {
           visit('Workspaces', '#workspace-list');
         }}>{workspace} ▾</button>}
-        <strong>{workspace ? active : 'Evidoc'}</strong>
+        <strong>{workspace ? active : 'Citelith'}</strong>
         <div ref={accountBox} onKeyDown={event => {
           if (event.key === 'Escape') { showMenu(false); trigger.current?.focus(); }
         }}>

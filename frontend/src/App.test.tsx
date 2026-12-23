@@ -100,6 +100,7 @@ describe('selected file survives a background session recheck (mock HTTP)', () =
     await act(async () => { window.dispatchEvent(new Event('focus')); });
     expect(await screen.findByText('Your session has ended. Sign in to continue.')).toBeInTheDocument();
     expect(screen.queryByLabelText('Choose a document')).not.toBeInTheDocument();
+    expect(screen.getByText('Sign in to continue to Citelith.')).toBeVisible();
     expect(screen.queryByText(space.name)).not.toBeInTheDocument();
   });
 });

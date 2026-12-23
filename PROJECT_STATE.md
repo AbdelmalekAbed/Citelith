@@ -1,4 +1,8 @@
-# Evidoc project state
+# Citelith project state
+
+## P5.2d.2 — local publication preparation (2026-12-23)
+
+P5.2d.1 and P5.2d.1a were independently approved. Citelith 0.1.0 now has a public-facing identity and source-only license metadata. The [engineering report](docs/reports/P5.2d.2-citelith-publication-report.md) records targeted checks and the preserved historical scope. Awaiting independent review. Separate history sanitization, complete release verification and hosted CI remain pending. Public hosting is blocked.
 
 ## P3.3b — lexical retrieval correction, awaiting independent review (2026-12-16)
 

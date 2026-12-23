@@ -32,6 +32,8 @@ test('real login, invalid credentials, refresh, two-tab rotation/logout/login an
   await page.goto('/');
   await expect(page.getByText('Service available', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Email address')).toBeVisible();
+  await expect(page).toHaveTitle('Citelith');
+  await expect(page.getByText('Sign in to continue to Citelith.')).toBeVisible();
   await page.screenshot({ path: `${root}/.cache/p4.2/login-desktop.png` });
   await page.getByLabel('Email address').fill(fixture.email);
   await page.getByLabel('Password', { exact: true }).fill('deliberately-invalid-browser-input');
@@ -39,6 +41,7 @@ test('real login, invalid credentials, refresh, two-tab rotation/logout/login an
   await expect(page.getByRole('alert')).toHaveText('Unable to sign in. Check your email and password.');
   await login(page);
   await page.reload(); await expect(shell(page)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Citelith' })).toBeVisible();
   const cookies = await context.cookies();
   const session = cookies.find(cookie => cookie.name === 'evidoc_session_local');
   expect(Boolean(session && session.httpOnly && !session.secure && session.sameSite === 'Lax' && session.path === '/')).toBe(true);
