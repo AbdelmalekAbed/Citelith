@@ -38,7 +38,7 @@ A dedicated Linux Python subprocess uses trusted local imports before reading so
 
 ZIP members are streamed into bounded memory, checked after decoding and never given extracted filesystem paths. ZIP filename, archive methods, size, CRC, duplicate names and XML package structure are checked. XML callbacks reject document type and entity declarations. The parser has no filesystem writes or temporary workdir. The parent rejects oversize output and kills/reaps the child on timeout or server-side cancellation. The child cannot create descendants. Client transport failure can leave the outcome uncertain, as with other mutations. Use status or a deliberate same-key retry.
 
-The compatibility environment used Python 3.13.9 (bundled Expat 2.6.3) and pypdf 7.3.1 (BSD-3-Clause, no extras or Python 3.13 runtime dependencies). python-docx was considered but would add lxml while still requiring separate ZIP policy and coverage rules. defusedxml would still rely on the interpreter's Expat. This narrow profile explicitly rejects DTDs and does not invoke Expat stop/resume. Expat has subsequent security releases, including fixes outside those paths. Resource limits and syscall isolation remain necessary even with reviewed parser versions. Include patched interpreter/system libraries and renewed isolation verification in any deployment review. [pypdf release](https://pypi.org/project/pypdf/7.3.1/) · [pypdf advisories](https://github.com/py-pdf/pypdf/security/advisories) · [Expat release changes](https://github.com/libexpat/libexpat/blob/master/expat/Changes).
+The historical writer used Python 3.13.9 (bundled Expat 2.6.3) and pypdf 7.3.1 (BSD-3-Clause, no extras or Python 3.13 runtime dependencies). python-docx was considered but would add lxml while still requiring separate ZIP policy and coverage rules. defusedxml would still rely on the interpreter's Expat. This narrow profile explicitly rejects DTDs and does not invoke Expat stop/resume. Expat has subsequent security releases, including fixes outside those paths. Resource limits and syscall isolation remain necessary even with reviewed parser versions. Include patched interpreter/system libraries and renewed isolation verification in any deployment review. [pypdf release](https://pypi.org/project/pypdf/7.3.1/) · [pypdf advisories](https://github.com/py-pdf/pypdf/security/advisories) · [Expat release changes](https://github.com/libexpat/libexpat/blob/master/expat/Changes).
 
 ## Canonical coordinates and lifecycle
 
@@ -56,17 +56,28 @@ The extractor contract stays at 1.0.0. Each configuration hash is SHA-256 of
 `evidoc-{format}/1.0.0:{dependency};unicode=none;lf;strict-profile;128p-1024loc`
 encoded as UTF-8. The historical descriptor spelling is intentional.
 
-| Format | Legacy dependency | Candidate dependency (read only) |
+| Format | Legacy dependency (read only) | Current dependency (read and write) |
 | --- | --- | --- |
 | pdf | `pypdf7.3.1-expaths` | `pypdf7.4.2-cpython3.13.18` |
 | docx | `pypdf7.3.1-expaths` | `expat2.7.4-1ubuntu0.5-cpython3.13.18` |
 
-The installed writer uses only legacy identities. New binary attempts require
-Python 3.13.9, Expat 2.6.3 and pypdf 7.3.1 during this transition. Runtime
-drift stops new binary claims. It does not disable authorized historical reads
-or successful replay. Text extraction retains its independent configuration.
-Candidate records in the compatibility tests are synthetic. No dependency
-upgrade or approval for hosting is implied.
+| Format | Historical read SHA-256 | Current read and write SHA-256 |
+| --- | --- | --- |
+| PDF | `2c89da8ee92a795a218c7acaf891046c70b4b9c0fa713b6b466a32ff6fcb0efa` | `41b83a4b9d03b8a36de1af14e6b6bc35bfb6c5593da9c291e08909a4ee8197c6` |
+| DOCX | `58a7e52d2275c159bcf65b1a86d6bd346c8008dcab8ab530afcf767365ffbe2b` | `149f0440146fef610dabd12e9c21e53fe3c52b3781a61f062ab1cb6261531514` |
+
+Drain writers before switching. Follow [verified installation](setup.md#verified-binary-writer)
+and run `python -IB scripts/check_parser_runtime.py` with the selected environment.
+Only CPython 3.13.18, pypdf 7.4.2 and Ubuntu amd64 libexpat1 2.7.4-1ubuntu0.5
+can originate new binary attempts. The guard resolves a pyexpat symbol to its
+live file mapping, checks device, inode, SHA-256, package owner and installed
+revision, and compares parent facts with a clean child before its sandbox
+access probe. The probe receives no document. The checker also parses a known
+PDF through the ordinary isolated runner. Unverified runtimes block new
+binary claims with HTTP 503. Authorized reads and successful replay remain
+available. A package update requires renewed verification before writing.
+Text configuration stays independent. No profile relabeling, automatic
+re-extraction, reindexing or embedding refresh occurs.
 
 Status, preview, citation and indexing lookups require the current authorized
 source generation, matching original digest and a recognized format tuple.
@@ -77,6 +88,7 @@ writer's failure. Attempts are recorded per profile but the three-attempt limit
 is shared. Only an explicit authorized request can retry. Changing identity
 requires a new intent key. A running claim blocks another until stale. A stale
 claim on the other profile is marked interrupted before a new claim.
+At exhaustion, authorized stale recovery commits an interrupted failure and clears the token before returning 409.
 No migration re-extracts, reindexes or changes stored content.
 
 The existing 21-case gate stays separate. With the same guarded PostgreSQL

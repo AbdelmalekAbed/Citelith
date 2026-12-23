@@ -1,4 +1,4 @@
-"""Separate opt-in profile cases. Candidate records are synthetic, never parser writes."""
+"""Separate opt-in tests for the current writer and historical records."""
 
 import hashlib
 import json
@@ -69,6 +69,46 @@ def snapshot(f: TenantFixture) -> list[tuple[object, ...]]:
         ]
 
 
+# Captured from the 3.13.9 writer before activation. Revision 0010 cannot
+# accept a current write. Keep its migration fixtures independent of parse().
+HISTORY: dict[str, tuple[str, list[dict[str, int | str]]]] = {
+    "pdf": (
+        "First\nSecond",
+        [
+            {"end": 6, "kind": "page", "page": 1, "start": 0},
+            {"end": 12, "kind": "page", "page": 2, "start": 6},
+        ],
+    ),
+    "docx": (
+        "Repère\nセル 😀\nSecond cell\nFinal paragraph",
+        [
+            {"end": 7, "kind": "heading", "block": 1, "start": 0, "paragraph": 1},
+            {
+                "end": 12,
+                "row": 1,
+                "cell": 1,
+                "kind": "cell",
+                "block": 2,
+                "start": 7,
+                "table": 1,
+                "paragraph": 1,
+            },
+            {
+                "end": 24,
+                "row": 1,
+                "cell": 2,
+                "kind": "cell",
+                "block": 2,
+                "start": 12,
+                "table": 1,
+                "paragraph": 1,
+            },
+            {"end": 39, "kind": "paragraph", "block": 3, "start": 24, "paragraph": 2},
+        ],
+    ),
+}
+
+
 def seed(
     f: TenantFixture,
     doc: dict[str, str],
@@ -77,7 +117,6 @@ def seed(
     digest: str | None = None,
     state: str = "running",
     attempts: int = 1,
-    raw: bytes = b"",
     stale: bool = False,
     version: str = "1.0.0",
 ) -> None:
@@ -89,7 +128,7 @@ def seed(
         u=f.actors[0].user_id,
         r=uuid4(),
         sha=doc["sha256"],
-        cfg=digest or CANDIDATE_HASHES[fmt],
+        cfg=digest or LEGACY_HASHES[fmt],
         name="evidoc-" + fmt,
         token=uuid4(),
         n=attempts,
@@ -116,15 +155,15 @@ def seed(
                 params,
             )
         elif state == "succeeded":
-            # Generate known fixture values with the installed legacy parser.
-            value = parse(fmt, raw, lambda: None)
+            assert params["cfg"] == LEGACY_HASHES[fmt]
+            body, locations = HISTORY[fmt]
             c.execute(
                 text(
                     "INSERT INTO evidoc.source_spans (id,workspace_id,document_id,"
                     "version_id,run_id,source_generation,canonical_text,format_locators) "
                     "VALUES (:s,:w,:d,:v,:r,1,:body,CAST(:loc AS jsonb))"
                 ),
-                {**params, "s": uuid4(), "body": value.text, "loc": json.dumps(value.locations)},
+                {**params, "s": uuid4(), "body": body, "loc": json.dumps(locations)},
             )
             c.execute(
                 text(
@@ -134,9 +173,9 @@ def seed(
                 ),
                 {
                     **params,
-                    "out": value.sha256,
-                    "chars": len(value.text),
-                    "lines": len(value.locations),
+                    "out": hashlib.sha256(body.encode()).hexdigest(),
+                    "chars": len(body),
+                    "lines": len(locations),
                 },
             )
 
@@ -173,14 +212,19 @@ async def test_populated_roundtrip(binary: TenantFixture, api: AsyncClient) -> N
             doc = response.json()
             url = path(binary, doc)
             intent = await headers(api)
+            if config != CONFIG:
+                fmt: Format = "pdf" if config == LEGACY_HASHES["pdf"] else "docx"
+                seed(binary, doc, fmt, state="succeeded")
             created = await api.post(url, headers=intent)
-            assert created.status_code == 201 and created.json()["config_sha"] == config
+            assert created.status_code == (201 if config == CONFIG else 200)
+            assert created.json()["config_sha"] == config
             chunk = index(binary, doc)
             preview = await api.get(url + "/preview", headers={"X-Evidoc-Chunk": chunk})
             assert preview.status_code == 200
             saved.append((url, intent, created.json(), preview.json(), chunk))
-        bad = path(binary, (await send(api, binary, "pdf", pdf("One", ""))).json())
-        assert (await api.post(bad, headers=await headers(api))).status_code == 422
+        rejected = (await send(api, binary, "pdf", pdf("One", ""))).json()
+        seed(binary, rejected, "pdf", state="failed")
+        bad = path(binary, rejected)
         failure = (await api.get(bad)).json()
         assert failure["status"] == "failed"
         before = snapshot(binary)
@@ -208,8 +252,8 @@ async def test_candidate_replay_and_denial(
 ) -> None:
     raw = pdf("One", "Two") if fmt == "pdf" else docx()
     doc = (await send(api, binary, fmt, raw, space=2)).json()
-    seed(binary, doc, fmt, state="succeeded", raw=raw)
     url = path(binary, doc, 2)
+    assert (await api.post(url, headers=await headers(api))).status_code == 201
     status = (await api.get(url)).json()
     assert status["config_sha"] == CANDIDATE_HASHES[fmt] and status["status"] == "succeeded"
     chunk = index(binary, doc)
@@ -274,7 +318,7 @@ async def test_profile_allowlist(binary: TenantFixture, api: AsyncClient, fmt: F
         seed(binary, doc, fmt, version="2.0.0")
     seed(binary, doc, fmt, state="failed")
     status = (await api.get(path(binary, doc))).json()
-    assert status["config_sha"] == CANDIDATE_HASHES[fmt]
+    assert status["config_sha"] == LEGACY_HASHES[fmt]
     assert status["status"] == "failed" and status["error_code"] == "interrupted"
 
 
@@ -294,7 +338,7 @@ async def test_shared_attempt_limit(binary: TenantFixture, api: AsyncClient, att
     assert len(rows) == (2 if attempts == 2 else 1)
     if attempts == 2:
         current = (await api.get(url)).json()
-        assert current["config_sha"] == LEGACY_HASHES["pdf"]
+        assert current["config_sha"] == CANDIDATE_HASHES["pdf"]
         assert current["attempt"] == 1 and current["status"] == "failed"
 
 
@@ -307,14 +351,14 @@ async def test_other_profile_claim(binary: TenantFixture, api: AsyncClient, stal
     response = await api.post(url, headers=await headers(api))
     if stale:
         assert response.status_code == 201
-        assert response.json()["config_sha"] == LEGACY_HASHES["pdf"]
+        assert response.json()["config_sha"] == CANDIDATE_HASHES["pdf"]
         with binary.admin.connect() as c:
             assert c.execute(
                 text(
                     "SELECT status,error_code,attempt_token FROM evidoc.ingestion_runs "
                     "WHERE config_sha=:h"
                 ),
-                {"h": CANDIDATE_HASHES["pdf"]},
+                {"h": LEGACY_HASHES["pdf"]},
             ).one() == ("failed", "interrupted", None)
     else:
         assert response.status_code == 409 and len(snapshot(binary)) == 1
@@ -344,7 +388,7 @@ async def test_ambiguous_success_fails_closed() -> None:
         document_id=uuid4(),
         version_id=uuid4(),
         extractor_name="evidoc-pdf",
-        config_sha=LEGACY_HASHES["pdf"],
+        config_sha=CANDIDATE_HASHES["pdf"],
         status="not_requested",
     )
     runs = [
@@ -365,7 +409,7 @@ async def test_runtime_drift_blocks_writes_but_not_replay(
     fresh = path(binary, (await send(api, binary, "pdf", pdf("After drift"))).json())
     assert (await api.post(saved, headers=await headers(api))).status_code == 201
     before = snapshot(binary)
-    monkeypatch.setattr(contract, "version", lambda package: "7.4.2")
+    monkeypatch.setattr(contract, "version", lambda package: "7.3.1")
     assert (await api.post(fresh, headers=await headers(api))).status_code == 503
     assert (await api.post(saved, headers=await headers(api))).status_code == 200
     assert snapshot(binary) == before
@@ -413,17 +457,17 @@ async def test_exhausted_stale_claim_commits_before_conflict(
 ) -> None:
     doc = (await send(api, binary, "pdf", pdf("Interrupted"))).json()
     url = path(binary, doc)
-    active, candidate = LEGACY_HASHES["pdf"], CANDIDATE_HASHES["pdf"]
+    active, historical = CANDIDATE_HASHES["pdf"], LEGACY_HASHES["pdf"]
     if other:
         seed(
             binary,
             doc,
             "pdf",
-            digest=active if foreign else candidate,
+            digest=active if foreign else historical,
             state="failed",
             attempts=other,
         )
-    seed(binary, doc, "pdf", digest=candidate if foreign else active, attempts=attempt, stale=True)
+    seed(binary, doc, "pdf", digest=historical if foreign else active, attempts=attempt, stale=True)
     with binary.admin.begin() as c:
         claim = c.execute(
             text("SELECT id,attempt_token FROM evidoc.ingestion_runs WHERE status='running'")
@@ -475,7 +519,7 @@ async def test_exhaustion_does_not_override_live_claim_or_authority(
     binary: TenantFixture, api: AsyncClient, stale: bool, writer: bool, expected: int
 ) -> None:
     doc = (await send(api, binary, "pdf", pdf("Protected"), space=2)).json()
-    seed(binary, doc, "pdf", digest=LEGACY_HASHES["pdf"], attempts=3, stale=stale)
+    seed(binary, doc, "pdf", digest=CANDIDATE_HASHES["pdf"], attempts=3, stale=stale)
     if not writer:
         binary.sql(
             "UPDATE evidoc.memberships SET role='member' WHERE workspace_id=:w AND user_id=:u",
@@ -490,7 +534,7 @@ async def test_exhaustion_does_not_override_live_claim_or_authority(
 
 async def test_last_available_retry_then_replay(binary: TenantFixture, api: AsyncClient) -> None:
     doc = (await send(api, binary, "pdf", pdf("Final attempt"))).json()
-    seed(binary, doc, "pdf", digest=LEGACY_HASHES["pdf"], attempts=2, stale=True)
+    seed(binary, doc, "pdf", digest=CANDIDATE_HASHES["pdf"], attempts=2, stale=True)
     url = path(binary, doc)
     intent = await headers(api)
     result = await api.post(url, headers=intent)
@@ -500,3 +544,30 @@ async def test_last_available_retry_then_replay(binary: TenantFixture, api: Asyn
     replay = await api.post(url, headers=intent)
     assert replay.status_code == 200 and replay.json() == result.json()
     assert snapshot(binary) == before
+
+
+@pytest.mark.parametrize("fmt", ["pdf", "docx"])
+async def test_activation_preserves_history_on_vendor_drift(
+    binary: TenantFixture, api: AsyncClient, fmt: Format, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from evidoc.parsing import contract
+
+    raw = pdf("First", "Second") if fmt == "pdf" else docx()
+    doc = (await send(api, binary, fmt, raw)).json()
+    seed(binary, doc, fmt, state="succeeded")
+    url = path(binary, doc)
+    chunk = index(binary, doc)
+    fresh = path(binary, (await send(api, binary, fmt, raw, space=2)).json(), 2)
+    before = snapshot(binary)
+    with monkeypatch.context() as patch:
+        patch.setattr(contract, "_package_query", lambda *args: "")
+        assert (await api.post(fresh, headers=await headers(api))).status_code == 503
+        replay = await api.post(url, headers=await headers(api))
+        assert replay.status_code == 200 and replay.json()["config_sha"] == LEGACY_HASHES[fmt]
+        preview = await api.get(url + "/preview", headers={"X-Evidoc-Chunk": chunk})
+        assert preview.status_code == 200
+        assert "".join(loc["text"] for loc in preview.json()["locations"]) == HISTORY[fmt][0]
+        assert snapshot(binary) == before
+    current = await api.post(fresh, headers=await headers(api))
+    assert current.status_code == 201 and current.json()["config_sha"] == CANDIDATE_HASHES[fmt]
+    assert current.json()["output_sha"] == replay.json()["output_sha"]

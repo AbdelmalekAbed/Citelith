@@ -1,11 +1,16 @@
 """Parent-side validation of binary parser IPC and canonical locations."""
 
+import ctypes
 import hashlib
 import json
+import os
+import pyexpat
+import subprocess
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass
 from importlib.metadata import version
+from pathlib import Path
 from types import MappingProxyType
 from typing import Literal
 from xml.parsers import expat
@@ -49,17 +54,104 @@ CANDIDATE_HASHES = MappingProxyType(
 READ_HASHES = MappingProxyType(
     {fmt: frozenset((LEGACY_HASHES[fmt], CANDIDATE_HASHES[fmt])) for fmt in LEGACY_HASHES}
 )
-# Only the installed legacy runtime may originate runs in this release.
-PROFILE_HASHES = LEGACY_HASHES
+PROFILE_HASHES = CANDIDATE_HASHES
+EXPAT_LIBRARY = Path("/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2")
+EXPAT_SHA256 = "0bd45d6c5148372bb7b2ec1aa859f53f230937dfd90edc8bc1b82e4ce17bd3c6"
+EXPAT_PACKAGE = "libexpat1:amd64"
+EXPAT_VERSION = "2.7.4-1ubuntu0.5"
+
+
+def _loaded_expat() -> str:
+    # Resolve the extension's own dependency, then match the live mapping to disk.
+    extension = ctypes.CDLL(pyexpat.__file__)
+    address = ctypes.cast(extension.XML_ParserCreate, ctypes.c_void_p).value
+    if address is None:
+        raise ValueError("missing Expat symbol")
+    stat = EXPAT_LIBRARY.stat()
+    with Path("/proc/self/maps").open() as mappings:
+        for line in mappings:
+            region, _, _, device, inode, *path = line.split()
+            low, high = region.split("-")
+            if int(low, 16) <= address < int(high, 16):
+                major, minor = device.split(":")
+                if (
+                    path == [str(EXPAT_LIBRARY)]
+                    and int(inode) == stat.st_ino
+                    and os.makedev(int(major, 16), int(minor, 16)) == stat.st_dev
+                ):
+                    return hashlib.sha256(EXPAT_LIBRARY.read_bytes()).hexdigest()
+                break
+    raise ValueError("unverified Expat mapping")
+
+
+def runtime_facts() -> dict[str, str]:
+    import pypdf
+
+    return {
+        "implementation": sys.implementation.name,
+        "python": sys.version.split()[0],
+        "pypdf": pypdf.__version__,
+        "distribution": version("pypdf"),
+        "expat": expat.EXPAT_VERSION,
+        "library": str(EXPAT_LIBRARY),
+        "sha256": _loaded_expat(),
+    }
+
+
+def _package_query(*args: str) -> str:
+    return subprocess.run(
+        ["/usr/bin/dpkg-query", *args],
+        env={"LC_ALL": "C", "PATH": "/usr/bin:/bin"},
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=3,
+    ).stdout.strip()
+
+
+def _child_matches(facts: dict[str, str]) -> bool:
+    # Trusted bootstrap only. No document input or inspection after isolation.
+    probe = (
+        "import json,sys; from evidoc.parsing import child; "
+        "from evidoc.parsing.contract import runtime_facts; "
+        "print(json.dumps(runtime_facts()),flush=True); sys.exit(child.main())"
+    )
+    result = subprocess.run(
+        [sys.executable, "-IB", "-c", probe, "probe-access"],
+        cwd="/",
+        env={},
+        input=b"/dev/null",
+        capture_output=True,
+        check=True,
+        timeout=5,
+    )
+    identity, access = result.stdout.splitlines()
+    observed: object = json.loads(identity)
+    isolation: object = json.loads(access)
+    return observed == facts and isolation == {
+        "denied": [True, True, True],
+        "environment_empty": True,
+    }
 
 
 def writer_compatible() -> bool:
-    # Fail closed on runtime drift before claiming a new binary attempt.
-    return (
-        sys.version_info[:3] == (3, 13, 9)
-        and expat.version_info == (2, 6, 3)
-        and version("pypdf") == "7.3.1"
-    )
+    # Fail closed before claiming work. Reads and replay do not need these probes.
+    try:
+        facts = runtime_facts()
+        return (
+            facts["implementation"] == "cpython"
+            and facts["python"] == "3.13.18"
+            and facts["pypdf"] == facts["distribution"] == "7.4.2"
+            and facts["expat"] == "expat_2.7.4"
+            and facts["sha256"] == EXPAT_SHA256
+            and _package_query("-S", str(EXPAT_LIBRARY)) == f"{EXPAT_PACKAGE}: {EXPAT_LIBRARY}"
+            and _package_query("-W", "-f=${Status} ${Version}", EXPAT_PACKAGE)
+            == f"install ok installed {EXPAT_VERSION}"
+            and _child_matches(facts)
+        )
+    except (OSError, ValueError, ImportError, AttributeError, subprocess.SubprocessError):
+        return False
 
 
 @dataclass(frozen=True)

@@ -121,7 +121,7 @@ def test_fixed_binary_profiles() -> None:
     )
 
     assert PROFILE_VERSION == "1.0.0"
-    assert PROFILE_HASHES is LEGACY_HASHES
+    assert PROFILE_HASHES is CANDIDATE_HASHES
     assert LEGACY_HASHES == {
         "pdf": "2c89da8ee92a795a218c7acaf891046c70b4b9c0fa713b6b466a32ff6fcb0efa",
         "docx": "58a7e52d2275c159bcf65b1a86d6bd346c8008dcab8ab530afcf767365ffbe2b",
