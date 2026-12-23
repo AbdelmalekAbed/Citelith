@@ -148,6 +148,43 @@ Use `--no-access-log`: Evidoc emits allowlisted structured request IDs/status/ti
 
 ## Checks
 
+For a disposable rehearsal with **no application database connection**, use
+the activated interpreter and a fresh fixture state. The stock create/drop
+helper connects to `evidoc` for database administration. Use this temporary
+copy for both operations instead. It changes only the administrative
+connection to `postgres` and retains the name, state and ownership guards.
+Run from the repository root with no database overrides. Stop on any failure.
+
+```bash
+fixture_tool=$(mktemp) &&
+sed 's/with connect("evidoc", autocommit=True)/with connect("postgres", autocommit=True)/' \
+  scripts/auth_test_database.py > "$fixture_tool" &&
+grep -q 'with connect("postgres", autocommit=True)' "$fixture_tool" &&
+python "$fixture_tool" create
+```
+
+The helper's subprocess settings expire when it returns. The standalone
+catalog checks otherwise use the configured application database. For
+fixture checks, run this subshell after creation.
+
+```bash
+(
+  set -e
+  db=$(python -c 'import json; print(json.load(open(".cache/p1.2a/test-database.json"))["database"])')
+  [[ $db =~ ^evidoc_test_[0-9a-f]{12}$ ]] || exit 1
+  export EVIDOC_ENVIRONMENT=test EVIDOC_DB_NAME="$db"
+  python -m alembic current
+  python scripts/check_index_database.py
+  python scripts/check_embedding_database.py
+)
+```
+
+Expect `0011_binary_profiles (head)` and both checks passing. After stopping
+fixture services, run `python scripts/cleanup_document_browser.py` if browser
+storage was created, then `python "$fixture_tool" drop && rm -- "$fixture_tool"`
+in the original shell. The broader suite below is separate and includes
+configured-database checks.
+
 ```bash
 uv run --no-sync ruff check .
 uv run --no-sync ruff format --check .
@@ -303,11 +340,11 @@ The authorized v2 held-out comparison used the [approved annotations](../evals/p
 
 ### Advancing a local main database from 0008
 
-Only after owner approval, use a maintenance window with a verified, restorable backup of the intended local database and private storage. Retain all role credentials and the PostgreSQL volume. Confirm that the disposable migration and restricted-role checks passed. Stop only your own application and worker processes before the upgrade. Use the repository root in a normal local shell without test overrides.
+Only after owner approval, confirm that the disposable migration and restricted-role checks passed. In a maintenance window block new writes, drain in-flight requests and stop your API, worker and offline writers. Confirm with other operators that all writers are idle. While writes remain stopped, pair a restorable database backup with the matching private originals and storage metadata from the same window. Record the revision, checkout and runtime with that pair. Verify restoration separately in isolation. Retain all role credentials, the PostgreSQL volume, previous checkout and `.venv`. Use the verified writer activation above from the repository root without test overrides.
 
 ```bash
-python -c 'from evidoc.core.config import Settings; s=Settings(); assert s.db_name=="evidoc" and s.db_host in ("localhost","127.0.0.1") and s.db_port==55432; print("Local application target confirmed")'
-python -m alembic current
+python -c 'import sys; from evidoc.core.config import Settings; s=Settings(); s.environment=="local" and s.db_name=="evidoc" and s.db_host in ("localhost","127.0.0.1") and s.db_port==55432 or sys.exit("Wrong target"); print("Local application target confirmed")' &&
+python -m alembic current &&
 python -m alembic heads
 ```
 
@@ -328,7 +365,17 @@ python -m evidoc.embeddings.worker --verify-model --python .cache/p2.3b/runtime/
 python -m evidoc.embeddings.worker --python .cache/p2.3b/runtime/bin/python --model-dir .cache/p2.3b/models/e5-small --threads 8
 ```
 
-[Start the API and frontend](#start-the-application). Expect HTTP 200 from `curl --fail --silent --show-error http://127.0.0.1:8000/api/v1/health/ready`. Confirm a fictional [discovery and comparison](retrieval.md#evidence-discovery) with completed embeddings. No generator or verifier process is needed.
+[Start the API and frontend](#start-the-application). Require HTTP 200 from
+`/api/v1/health/ready` on both `http://127.0.0.1:8000` and
+`http://127.0.0.1:5173`. On failure keep submissions paused. Recheck the
+target, current revision, runtime checker and role checks, then check API
+and proxy connectivity. Restart only the affected services and repeat both
+probes. Verify worker health separately with a fictional
+[discovery and comparison](retrieval.md#evidence-discovery) with completed
+embeddings before reopening writes. No generator or verifier process is needed.
+If recovery requires restoration, isolate the failed state and restore the
+verified pair together under a separately approved recovery procedure.
+Never downgrade populated data or mix restored rows with newer originals.
 
 
 The [P3.1 offline generation probe](generation-feasibility.md) is an explicit developer command for fictional data. The standalone retrieval setup above is sufficient for normal local application use.
