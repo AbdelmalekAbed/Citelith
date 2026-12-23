@@ -1,5 +1,6 @@
 import json
 import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from threading import Event
@@ -231,7 +232,7 @@ service.windows=lambda *a: os._exit(19)
 service.publish(e,s,Actor(UUID(p['user']),UUID(p['session'])),UUID(p['workspace']),UUID(p['document']),UUID(p['version']),UUID(p['key']))
 """
     proc = subprocess.run(
-        [".venv/bin/python", "-c", program],
+        [sys.executable, "-c", program],
         input=json.dumps(payload),
         text=True,
         capture_output=True,

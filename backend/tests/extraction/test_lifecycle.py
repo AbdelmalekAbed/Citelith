@@ -1,4 +1,5 @@
 import subprocess
+import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from uuid import UUID, uuid4
@@ -209,7 +210,7 @@ extract(e,f,Actor(UUID(sys.argv[3]),UUID(sys.argv[4])),UUID(sys.argv[5]),UUID(sy
 """
     process_result = subprocess.run(
         [
-            ".venv/bin/python",
+            sys.executable,
             "-c",
             program,
             extraction.settings.db_name,

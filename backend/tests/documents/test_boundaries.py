@@ -1,5 +1,6 @@
 import os
 import subprocess
+import sys
 from uuid import UUID, uuid4
 
 import pytest
@@ -34,7 +35,7 @@ with s.locked(), s.staging() as stage:
  os._exit(19)
 """
     result = subprocess.run(
-        [".venv/bin/python", "-c", program, str(root(documents)), documents.settings.db_name],
+        [sys.executable, "-c", program, str(root(documents)), documents.settings.db_name],
         capture_output=True,
         check=False,
     )
