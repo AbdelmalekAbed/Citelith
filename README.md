@@ -65,7 +65,7 @@ All six semantic misses crossed languages. Hybrid produced the same rankings as 
 
 ## Verification and privacy
 
-The [complete release command](docs/release-verification.md) passed locally on 23 December 2026 at application revision `afbaeec`. All **824 unique tests** passed, with no failures, skips or flaky cases.
+The [complete release command](docs/release-verification.md) passed locally on 23 December 2026. All **824 unique tests** passed, with no failures, skips or flaky cases. The tested revision was `afbaeec`. A later cleanup of commit messages gave it the ID `406aa98` in this repository, with [identical files](docs/publication-notes.md#release-gates).
 
 | Suite | Passed |
 | --- | ---: |
@@ -74,7 +74,7 @@ The [complete release command](docs/release-verification.md) passed locally on 2
 | Frontend | 174 |
 | Chrome, including three accessibility regressions | 32 |
 
-Eleven integration gates also passed. They repeat cases from the table and add nothing to the total. The run verified the isolated parser and the local E5 model, then removed its test databases. The commit that records this result changes documentation only.
+Eleven integration gates also passed. They repeat cases from the table and add nothing to the total. The run verified the isolated parser and the local E5 model, then removed its test databases. Later commits change documentation only.
 
 Hosted CI has not run yet and covers portable checks only. Public hosting of the application remains blocked.
 
