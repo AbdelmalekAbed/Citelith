@@ -397,3 +397,106 @@ async def test_concurrent_requests_share_one_publication(
     assert result.status_code == 201 and second.status_code in (409, 429)
     assert len(snapshot(binary)) == 1
     assert (await api.post(url, headers=intent)).json() == result.json()
+
+
+@pytest.mark.parametrize(
+    ("foreign", "attempt", "other"),
+    [(False, 3, 0), (True, 3, 0), (False, 1, 2), (True, 2, 1)],
+)
+async def test_exhausted_stale_claim_commits_before_conflict(
+    binary: TenantFixture,
+    api: AsyncClient,
+    monkeypatch: pytest.MonkeyPatch,
+    foreign: bool,
+    attempt: int,
+    other: int,
+) -> None:
+    doc = (await send(api, binary, "pdf", pdf("Interrupted"))).json()
+    url = path(binary, doc)
+    active, candidate = LEGACY_HASHES["pdf"], CANDIDATE_HASHES["pdf"]
+    if other:
+        seed(
+            binary,
+            doc,
+            "pdf",
+            digest=active if foreign else candidate,
+            state="failed",
+            attempts=other,
+        )
+    seed(binary, doc, "pdf", digest=candidate if foreign else active, attempts=attempt, stale=True)
+    with binary.admin.begin() as c:
+        claim = c.execute(
+            text("SELECT id,attempt_token FROM evidoc.ingestion_runs WHERE status='running'")
+        ).one()
+    before = snapshot(binary)
+
+    def unexpected_parse(*args: object) -> None:
+        pytest.fail("An exhausted claim must not invoke the parser")
+
+    monkeypatch.setattr(service, "parse", unexpected_parse)
+    intent = await headers(api)
+    assert (await api.post(url, headers=intent)).status_code == 409
+    # Observe the commit independently and apply the late publisher's eligibility predicate.
+    with binary.admin.begin() as c:
+        params = {"r": claim.id, "w": binary.spaces[0], "token": claim.attempt_token}
+        assert c.execute(
+            text(
+                "SELECT status,error_code,attempt,attempt_token IS NULL,finished_at IS NOT NULL "
+                "FROM evidoc.ingestion_runs WHERE id=:r"
+            ),
+            params,
+        ).one() == ("failed", "interrupted", attempt, True, True)
+        assert (
+            c.execute(
+                text(
+                    "SELECT id FROM evidoc.ingestion_runs WHERE id=:r AND workspace_id=:w "
+                    "AND status='running' AND attempt_token=:token FOR UPDATE"
+                ),
+                params,
+            ).first()
+            is None
+        )
+        assert c.scalar(text("SELECT sum(attempt) FROM evidoc.ingestion_runs")) == 3
+        assert c.scalar(text("SELECT count(*) FROM evidoc.source_spans")) == 0
+        assert (
+            c.scalar(text("SELECT count(*) FROM evidoc.document_operations WHERE kind='extract'"))
+            == 0
+        )
+    after = snapshot(binary)
+    assert len(after) == len(before)
+    assert sum(row in after for row in before) == len(before) - 1
+    assert (await api.post(url, headers=intent)).status_code == 409
+    assert snapshot(binary) == after
+    assert (await api.get(url + "/preview")).status_code == 404
+
+
+@pytest.mark.parametrize(("stale", "writer", "expected"), [(False, True, 409), (True, False, 403)])
+async def test_exhaustion_does_not_override_live_claim_or_authority(
+    binary: TenantFixture, api: AsyncClient, stale: bool, writer: bool, expected: int
+) -> None:
+    doc = (await send(api, binary, "pdf", pdf("Protected"), space=2)).json()
+    seed(binary, doc, "pdf", digest=LEGACY_HASHES["pdf"], attempts=3, stale=stale)
+    if not writer:
+        binary.sql(
+            "UPDATE evidoc.memberships SET role='member' WHERE workspace_id=:w AND user_id=:u",
+            {"w": binary.spaces[2], "u": binary.actors[0].user_id},
+        )
+    before = snapshot(binary)
+    assert (
+        await api.post(path(binary, doc, 2), headers=await headers(api))
+    ).status_code == expected
+    assert snapshot(binary) == before
+
+
+async def test_last_available_retry_then_replay(binary: TenantFixture, api: AsyncClient) -> None:
+    doc = (await send(api, binary, "pdf", pdf("Final attempt"))).json()
+    seed(binary, doc, "pdf", digest=LEGACY_HASHES["pdf"], attempts=2, stale=True)
+    url = path(binary, doc)
+    intent = await headers(api)
+    result = await api.post(url, headers=intent)
+    assert result.status_code == 201 and result.json()["attempt"] == 3
+    assert result.json()["status"] == "succeeded"
+    before = snapshot(binary)
+    replay = await api.post(url, headers=intent)
+    assert replay.status_code == 200 and replay.json() == result.json()
+    assert snapshot(binary) == before

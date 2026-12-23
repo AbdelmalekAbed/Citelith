@@ -230,29 +230,35 @@ def _extract(
             if previous and previous[0] != fingerprint:
                 raise ExtractionFailure(409)
             rid = next((r.id for r in runs if r.config_sha == config), None)
+            exhausted = not replay and sum(r.attempt for r in runs) >= 3
             if current.status == "running":
-                stale = c.execute(
+                stale_token = c.execute(
                     text(
-                        "SELECT started_at<statement_timestamp()-interval '60 seconds' "
-                        "FROM evidoc.ingestion_runs WHERE id=:r"
+                        "SELECT attempt_token FROM evidoc.ingestion_runs "
+                        "WHERE id=:r AND workspace_id=:w AND status='running' "
+                        "AND attempt=:attempt AND source_generation=:generation "
+                        "AND started_at<statement_timestamp()-interval '60 seconds' FOR UPDATE"
                     ),
-                    {"r": current.id},
-                ).scalar_one()
-                if not stale:
+                    {
+                        "r": current.id,
+                        "w": wid,
+                        "attempt": current.attempt,
+                        "generation": generation,
+                    },
+                ).scalar_one_or_none()
+                if stale_token is None:
                     raise ExtractionFailure(409)
-                if current.config_sha != active:
-                    # Fence an expired claim without ever reusing its identity.
+                if exhausted or current.config_sha != active:
                     c.execute(
                         text(
                             "UPDATE evidoc.ingestion_runs SET status='failed',attempt_token=NULL,"
                             "finished_at=statement_timestamp(),error_code='interrupted' "
-                            "WHERE id=:r AND workspace_id=:w AND status='running'"
+                            "WHERE id=:r AND workspace_id=:w AND status='running' "
+                            "AND attempt_token=:token"
                         ),
-                        {"r": current.id, "w": wid},
+                        {"r": current.id, "w": wid, "token": stale_token},
                     )
-            if not replay:
-                if sum(r.attempt for r in runs) >= 3:
-                    raise ExtractionFailure(409)
+            if not replay and not exhausted:
                 if fmt and not writer_compatible():
                     raise ExtractionFailure(503, "parser_failed")
                 if rid is None:
@@ -288,7 +294,7 @@ def _extract(
                         ),
                         {"token": token, "u": actor.user_id, "r": rid, "w": wid},
                     )
-            if not previous:
+            if not previous and not exhausted:
                 c.execute(
                     text(
                         "INSERT INTO evidoc.document_operations(workspace_id,actor_id,"
@@ -296,6 +302,9 @@ def _extract(
                     ),
                     {"w": wid, "u": actor.user_id, "k": key, "hash": fingerprint, "d": did},
                 )
+        # Let tenant_transaction revalidate authority and commit any interruption first.
+        if exhausted:
+            raise ExtractionFailure(409)
         try:
             raw = verified_bytes(engine, storage, actor, wid, did, vid, budget)
             result = None
