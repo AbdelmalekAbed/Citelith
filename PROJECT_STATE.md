@@ -1,12 +1,11 @@
 # Citelith project state
 
-## Current status — 0.1.0 publication (2026-12-24)
+## Current status — 0.1.0 released (2026-12-24)
 
-- The pre-cleanup publication tip `295b95d` maps to `8ff31f4`. The revised candidate awaits independent review and hosted CI. `AbdelmalekAbed/Citelith` is currently private, with no tag or release.
-- The complete local release command passed all 824 unique cases on 23 December 2026. The [release gates](docs/publication-notes.md#release-gates) list the tested revision and its counterpart in this history.
-- Hosted CI passed on `84c74cd` in [run 51472404669](https://github.com/AbdelmalekAbed/Citelith/actions/runs/51472404669). It covers portable checks only and does not replace the local release command.
+- Citelith 0.1.0 is public at [AbdelmalekAbed/Citelith](https://github.com/AbdelmalekAbed/Citelith), with the `v0.1.0` tag and [release](https://github.com/AbdelmalekAbed/Citelith/releases/tag/v0.1.0).
+- The complete local release command passed all 824 unique cases on `979763a` on 24 December 2026. See the [release gates](docs/publication-notes.md#release-gates).
+- Hosted CI runs the portable checks on every push to `main`. It does not replace the local release command.
 - Generated QA is disabled. Public hosting of the application is blocked pending deployment and security review.
-- Changing the repository visibility, tagging and releasing each need the owner's approval.
 
 The sections below are historical records. Their review requests, pending items and stop instructions describe the project at the date of each entry.
 

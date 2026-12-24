@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.1.0 preparation — 2026-12-23 to 2026-12-24
+## Unreleased
+
+- Run the portable checks on every push to `main`.
+- Let `scripts/check_secrets.py` run on a clean clone and accept the public copyright holder's name.
+- Reorder the [setup guide](docs/setup.md) for a fresh installation. Replace expired milestone instructions in `AGENTS.md`.
+- Correct outdated verification and publication statements. Pass the complete local release command on `979763a`. Application code is unchanged.
+
+## 0.1.0 — 2026-12-24
 
 - Introduce Citelith branding, matching logo and favicon, API title and package identities.
 - Add MIT licensing, third-party inventory and [publication notes](docs/publication-notes.md).

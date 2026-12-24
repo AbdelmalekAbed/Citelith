@@ -50,7 +50,13 @@ At `2691079` the older P3.2-E checks fail in both histories because later retrie
 
 ## Release gates
 
-The complete local release command passed on 23 December 2026 and the result was independently approved.
+### Current verification
+
+The complete local release command passed on `979763a` on 24 December 2026. The commit message was edited after the run, which changed its ID but none of its files. All 824 unique cases and all 11 integration gates passed, with no failures, skips or flaky cases and successful cleanup. Between `4092c79` and `979763a` the application code is identical. The differences are documentation, the demo recording, the CI trigger, the secret scan and one frontend test that now waits for focus.
+
+### Release candidate, 23 December 2026
+
+The command first passed on 23 December 2026 and the result was independently approved.
 
 | Item | Result |
 |---|---|
@@ -67,11 +73,11 @@ The complete local release command passed on 23 December 2026 and the result was
 
 The previous publication ID for the tested files was `406aa98`. The release command ran on `afbaeec` and was not repeated on `4092c79`. The original ID is not part of this repository. `git rev-parse 4092c79^{tree}` prints the shared tree, which identifies the exact files tested.
 
-An earlier run at `3885885` (now `0a74c21`) failed three integration tests that used a hard-coded interpreter path. The tested revision corrected those tests without changing application code. Later commits change documentation only. They were not run through the release command.
+An earlier run at `3885885` (now `0a74c21`) failed three integration tests that used a hard-coded interpreter path. The tested revision corrected those tests without changing application code. Every later revision up to `979763a` is covered by the current verification above.
 
 The local result covers one machine.
 
-GitHub Actions ran the [portable workflow](../.github/workflows/ci.yml) on `84c74cd48cb3c3895c4c81d48776a94f280f977c`. [Run 51472404669](https://github.com/AbdelmalekAbed/Citelith/actions/runs/51472404669) succeeded in 1m 15s, and the independent reviewer confirmed the result. The same files now appear at `a2639e1`. The later documentation commit `295b95d` maps to `8ff31f4`. The candidate that updates these references still awaits its own hosted checks.
+GitHub Actions ran the [portable workflow](../.github/workflows/ci.yml) on `84c74cd48cb3c3895c4c81d48776a94f280f977c`. [Run 51472404669](https://github.com/AbdelmalekAbed/Citelith/actions/runs/51472404669) succeeded in 1m 15s, and the independent reviewer confirmed the result. The same files now appear at `a2639e1`. The later documentation commit `295b95d` maps to `8ff31f4`. Hosted checks also passed on `56eb379`, the revision tagged `v0.1.0`. Since `979763a` the workflow runs on every push to `main`.
 
 The hosted workflow covers linting, formatting, type checks, the backend tests that need no database or parser runtime, the frontend tests and build, and documentation and secret checks. It does not run PostgreSQL integration, the isolated parser, the E5 model or Chrome. It cannot replace the 824-case local command, and its tests are not added to that total.
 

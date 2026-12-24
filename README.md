@@ -10,8 +10,7 @@ When a supplier agreement says 30 days and its amendment says 45, a ranked list 
 
 ### See Citelith in action
 
-A 57-second walkthrough of source comparison, semantic search
-and cross-language retrieval.
+A 57-second walkthrough of source comparison, semantic search and cross-language retrieval. If the player does not load, [open the recording](recordings/Citelith-Demo.mp4).
 
 https://github.com/user-attachments/assets/ccfb9f8b-8843-4cc4-ae35-104e70fc703c
 
@@ -74,7 +73,7 @@ All six semantic misses crossed languages. Hybrid produced the same rankings as 
 
 ## Verification and privacy
 
-The [complete release command](docs/release-verification.md) passed locally on 23 December 2026. All **824 unique tests** passed, with no failures, skips or flaky cases. The tested revision was `afbaeec`. A later cleanup of commit messages gave it the ID `4092c79` in this repository, with [identical files](docs/publication-notes.md#release-gates).
+The [complete release command](docs/release-verification.md) passed locally on `979763a` on 24 December 2026. All **824 unique tests** passed, with no failures, skips or flaky cases.
 
 | Suite | Passed |
 | --- | ---: |
@@ -83,9 +82,9 @@ The [complete release command](docs/release-verification.md) passed locally on 2
 | Frontend | 174 |
 | Chrome, including three accessibility regressions | 32 |
 
-Eleven integration gates also passed. They repeat cases from the table and add nothing to the total. The run verified the isolated parser and the local E5 model, then removed its test databases. Later commits change documentation only.
+The run used real PostgreSQL, the isolated parser and the local E5 model, then removed its test databases. The application code is the same as in [v0.1.0](https://github.com/AbdelmalekAbed/Citelith/releases/tag/v0.1.0). [Release records](docs/publication-notes.md#release-gates)
 
-GitHub Actions separately runs the portable checks: linting, type checks, backend tests that need no database or parser runtime, frontend tests, the production build, and documentation and secret checks. They [passed on `84c74cd`](https://github.com/AbdelmalekAbed/Citelith/actions/runs/51472404669) in 1m 15s. The rewritten candidate awaits hosted CI. They do not cover PostgreSQL, the isolated parser, the E5 model or Chrome, so the local release command remains the full check.
+GitHub Actions runs the portable checks on every push to `main`: linting, type checks, backend tests that need no database or parser runtime, frontend tests, the production build, and documentation and secret checks. It does not cover PostgreSQL, the isolated parser, the E5 model or Chrome, so the local release command remains the full check.
 
 Citelith is intended for local use. Public hosting of the application remains blocked pending deployment and security review.
 
