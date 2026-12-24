@@ -2,6 +2,8 @@
 
 **Local-first document search with verifiable sources**
 
+[![Portable checks](https://github.com/AbdelmalekAbed/Citelith/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AbdelmalekAbed/Citelith/actions/workflows/ci.yml)
+
 [Demo and screenshots](docs/portfolio/demo.md) · [Architecture](docs/portfolio/architecture.md) · [Local setup](docs/setup.md) · [Evaluation](#retrieval-results)
 
 When a supplier agreement says 30 days and its amendment says 45, a ranked list only gets you halfway. Citelith finds the relevant passages, puts them side by side and takes you back to the exact source location. You can check the wording before deciding which document to trust.
@@ -12,7 +14,7 @@ When a supplier agreement says 30 days and its amendment says 45, a ranked list 
 
 ## What you can do
 
-- **Build a private library.** Upload TXT, Markdown, text-based PDF or supported DOCX files. Extract and index text with line, page or structural references. OCR is outside the supported formats.
+- **Build a private library.** Upload TXT, Markdown, text-based PDF or supported DOCX files. Extract and index text with line, page or structural references. Scanned documents are not supported because there is no OCR.
 - **Search by wording or meaning.** Start with model-free lexical search. Add local multilingual E5 embeddings for semantic search or combine both rankings with hybrid search.
 - **Check the evidence.** Inspect indexing coverage, compare passages and open the source at the cited range. Generative QA is disabled. Citelith leaves conflicting evidence visible for you to assess.
 
@@ -76,7 +78,9 @@ The [complete release command](docs/release-verification.md) passed locally on 2
 
 Eleven integration gates also passed. They repeat cases from the table and add nothing to the total. The run verified the isolated parser and the local E5 model, then removed its test databases. Later commits change documentation only.
 
-Hosted CI has not run yet and covers portable checks only. Public hosting of the application remains blocked.
+GitHub Actions separately runs the portable checks: linting, type checks, backend tests that need no database or parser runtime, frontend tests, the production build, and documentation and secret checks. They [passed on `84c74cd`](https://github.com/AbdelmalekAbed/Citelith/actions/runs/51472404669) in 1m 15s. They do not cover PostgreSQL, the isolated parser, the E5 model or Chrome, so the local release command remains the full check.
+
+Citelith is intended for local use. Public hosting of the application remains blocked pending deployment and security review.
 
 [Workspace access checks](docs/tenant-isolation.md), restricted roles and forced row-level security protect document access. Originals stay outside the web root. The application keeps no search history. Operators must protect host access, database logs and backups. [Security boundaries and deletion](docs/portfolio/architecture.md#trust-boundary)
 

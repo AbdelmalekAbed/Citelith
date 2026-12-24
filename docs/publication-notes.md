@@ -67,9 +67,15 @@ The complete local release command passed on 23 December 2026 and the result was
 
 The release command ran on `afbaeec` and was not repeated on `406aa98`. The original ID is not part of this repository. `git rev-parse 406aa98^{tree}` prints the shared tree, which identifies the exact files tested.
 
-An earlier run at `3885885` (now `94ba4ec`) failed three integration tests that used a hard-coded interpreter path. The tested revision corrected those tests without changing application code. Later commits change only this file, the README and the demo walkthrough. They were not run through the release command.
+An earlier run at `3885885` (now `94ba4ec`) failed three integration tests that used a hard-coded interpreter path. The tested revision corrected those tests without changing application code. Later commits change documentation only. They were not run through the release command.
 
-The result covers one local machine. Hosted CI has not run yet, and its portable checks cannot replace the local command. Public hosting of the application remains blocked pending deployment and security review. No database, model, browser or hosting tests were performed during history preparation. No weights or runtime binaries are distributed.
+The local result covers one machine.
+
+GitHub Actions ran the [portable workflow](../.github/workflows/ci.yml) on `84c74cd48cb3c3895c4c81d48776a94f280f977c`. [Run 51472404669](https://github.com/AbdelmalekAbed/Citelith/actions/runs/51472404669) succeeded in 1m 15s, and the independent reviewer confirmed the result. The commit that records it came afterwards and is not part of that run.
+
+The hosted workflow covers linting, formatting, type checks, the backend tests that need no database or parser runtime, the frontend tests and build, and documentation and secret checks. It does not run PostgreSQL integration, the isolated parser, the E5 model or Chrome. It cannot replace the 824-case local command, and its tests are not added to that total.
+
+Public hosting of the application remains blocked pending deployment and security review. No database, model, browser or hosting tests were performed during history preparation. No weights or runtime binaries are distributed.
 
 ## Revision map
 

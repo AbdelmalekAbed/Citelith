@@ -1,5 +1,9 @@
 # Engineering decisions
 
+## 0.1.0 publication — verification and history (2026-12-24)
+
+Publish the sanitized copy and keep the original development repository private. Treat the 824-case local release command as the release authority, because it includes PostgreSQL, the isolated parser, the E5 model and Chrome. Hosted CI stays limited to portable checks and is reported separately. Keep the history fixed after the message cleanup. Publish to a private GitHub repository first and require separate approval for visibility, the `v0.1.0` tag and the release. [Evidence](docs/publication-notes.md#release-gates)
+
 ## P5.2d.2 — Citelith and source-only licensing (2026-12-23)
 
 Adopt Citelith after a same-field naming conflict. The owner confirmed independent origin and approved MIT for eligible original material and evaluation data under the verified GitHub handle. Use GitHub noreply attribution. Rename distributions while preserving Python imports, database and protocol identities, existing data and frozen evidence. Retain private history and prepare a separate sanitized copy only after authorization. See [publication notes](docs/publication-notes.md).

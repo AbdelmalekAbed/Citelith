@@ -1,10 +1,15 @@
 # Changelog
 
-## 0.1.0 preparation — 2026-12-23
+## 0.1.0 preparation — 2026-12-23 to 2026-12-24
 
 - Introduce Citelith branding, matching logo and favicon, API title and package identities.
 - Add MIT licensing, third-party inventory and [publication notes](docs/publication-notes.md).
-- Extend existing branding checks. Preserve runtime identifiers, external versions and historical evaluation artifacts. Full release verification and hosted CI remain pending.
+- Extend existing branding checks. Preserve runtime identifiers, external versions and historical evaluation artifacts.
+- Add a payment terms walkthrough with six unedited [screenshots](docs/portfolio/demo.md) of the current interface.
+- Run three recovery tests with the active Python interpreter instead of a fixed `.venv` path. Application code is unchanged.
+- Pass the complete local release command with 824 unique cases on 23 December 2026.
+- Clarify commit messages without changing files, authorship, dates or order. The [revision map](docs/publication-notes.md#revision-map) lists the current IDs.
+- Pass the hosted portable checks on `84c74cd` in [run 51472404669](https://github.com/AbdelmalekAbed/Citelith/actions/runs/51472404669). Add the workflow badge to the README.
 
 ## P3.3b — lexical retrieval correction (2026-12-16)
 

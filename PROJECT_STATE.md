@@ -1,8 +1,18 @@
 # Citelith project state
 
-## P5.2d.2 — local publication preparation (2026-12-23)
+## Current status — 0.1.0 publication (2026-12-24)
 
-P5.2d.1 and P5.2d.1a were independently approved. Citelith 0.1.0 now has a public-facing identity and source-only license metadata. The [engineering report](docs/reports/P5.2d.2-citelith-publication-report.md) records targeted checks and the preserved historical scope. Awaiting independent review. Separate history sanitization, complete release verification and hosted CI remain pending. Public hosting is blocked.
+- The sanitized 0.1.0 history is on GitHub in `AbdelmalekAbed/Citelith`. At this date the repository is private, with no tag or release.
+- The complete local release command passed all 824 unique cases on 23 December 2026. The [release gates](docs/publication-notes.md#release-gates) list the tested revision and its counterpart in this history.
+- Hosted CI passed on `84c74cd` in [run 51472404669](https://github.com/AbdelmalekAbed/Citelith/actions/runs/51472404669). It covers portable checks only and does not replace the local release command.
+- Generated QA is disabled. Public hosting of the application is blocked pending deployment and security review.
+- Changing the repository visibility, tagging and releasing each need the owner's approval.
+
+The sections below are historical records. Their review requests, pending items and stop instructions describe the project at the date of each entry.
+
+## Historical P5.2d.2 — local publication preparation (2026-12-23)
+
+P5.2d.1 and P5.2d.1a were independently approved. Citelith 0.1.0 now has a public-facing identity and source-only license metadata. The [engineering report](docs/reports/P5.2d.2-citelith-publication-report.md) records targeted checks and the preserved historical scope. At the time, independent review, history sanitization, complete release verification and hosted CI were still pending. History sanitization, release verification and hosted CI have since been completed. Public hosting is blocked.
 
 ## P3.3b — lexical retrieval correction, awaiting independent review (2026-12-16)
 
@@ -84,7 +94,7 @@ P2.2b approved locally by the user; P2.3a implemented, awaiting independent Chat
 
 Date: 2026-12-11 (Africa/Tunis). Codex is the sole implementation agent.
 
-## Current milestone — P2.2b secure PDF/DOCX sources
+## Historical P2.2b secure PDF/DOCX sources
 
 - User approved P2.2a locally and authorized this increment subject to enforced parser isolation. Named checkpoint fd89412 is the parent of clean actual start 5072047, the authorized file picker focus correction. Preserve the effective 349 backend, 87 frontend and 17 Chrome case baseline.
 - Linux child uses mandatory default-deny seccomp, clean environment and bounded pipes, CPU, memory and wall clock. Real probes deny unrelated files, network and descendant creation. Pinned pypdf 7.3.1 and narrow standard-library DOCX ZIP/XML profile passed fictional compatibility cases before routes were enabled.
