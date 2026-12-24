@@ -8,6 +8,14 @@
 
 When a supplier agreement says 30 days and its amendment says 45, a ranked list only gets you halfway. Citelith finds the relevant passages, puts them side by side and takes you back to the exact source location. You can check the wording before deciding which document to trust.
 
+### See Citelith in action
+
+A 57-second walkthrough of source comparison, semantic search and cross-language retrieval.
+
+<video controls playsinline preload="metadata" width="480" src="recordings/Citelith-Demo.mp4"></video>
+
+[Watch the demo (MP4)](recordings/Citelith-Demo.mp4)
+
 ![Citelith comparing an amendment that sets a 45-day payment period with the agreement that sets 30 days](docs/portfolio/screenshots/source-comparison.png)
 
 *The current interface with fictional documents and passages retrieved by the local model. [Follow the walkthrough and see all six screens](docs/portfolio/demo.md).*
