@@ -2,7 +2,7 @@
 
 ## Current status — 0.1.0 publication (2026-12-24)
 
-- The sanitized 0.1.0 history is on GitHub in `AbdelmalekAbed/Citelith`. At this date the repository is private, with no tag or release.
+- The pre-cleanup publication tip `295b95d` maps to `8ff31f4`. The revised candidate awaits independent review and hosted CI. `AbdelmalekAbed/Citelith` is currently private, with no tag or release.
 - The complete local release command passed all 824 unique cases on 23 December 2026. The [release gates](docs/publication-notes.md#release-gates) list the tested revision and its counterpart in this history.
 - Hosted CI passed on `84c74cd` in [run 51472404669](https://github.com/AbdelmalekAbed/Citelith/actions/runs/51472404669). It covers portable checks only and does not replace the local release command.
 - Generated QA is disabled. Public hosting of the application is blocked pending deployment and security review.

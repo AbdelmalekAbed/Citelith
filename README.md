@@ -67,7 +67,7 @@ All six semantic misses crossed languages. Hybrid produced the same rankings as 
 
 ## Verification and privacy
 
-The [complete release command](docs/release-verification.md) passed locally on 23 December 2026. All **824 unique tests** passed, with no failures, skips or flaky cases. The tested revision was `afbaeec`. A later cleanup of commit messages gave it the ID `406aa98` in this repository, with [identical files](docs/publication-notes.md#release-gates).
+The [complete release command](docs/release-verification.md) passed locally on 23 December 2026. All **824 unique tests** passed, with no failures, skips or flaky cases. The tested revision was `afbaeec`. A later cleanup of commit messages gave it the ID `4092c79` in this repository, with [identical files](docs/publication-notes.md#release-gates).
 
 | Suite | Passed |
 | --- | ---: |
@@ -78,7 +78,7 @@ The [complete release command](docs/release-verification.md) passed locally on 2
 
 Eleven integration gates also passed. They repeat cases from the table and add nothing to the total. The run verified the isolated parser and the local E5 model, then removed its test databases. Later commits change documentation only.
 
-GitHub Actions separately runs the portable checks: linting, type checks, backend tests that need no database or parser runtime, frontend tests, the production build, and documentation and secret checks. They [passed on `84c74cd`](https://github.com/AbdelmalekAbed/Citelith/actions/runs/51472404669) in 1m 15s. They do not cover PostgreSQL, the isolated parser, the E5 model or Chrome, so the local release command remains the full check.
+GitHub Actions separately runs the portable checks: linting, type checks, backend tests that need no database or parser runtime, frontend tests, the production build, and documentation and secret checks. They [passed on `84c74cd`](https://github.com/AbdelmalekAbed/Citelith/actions/runs/51472404669) in 1m 15s. The rewritten candidate awaits hosted CI. They do not cover PostgreSQL, the isolated parser, the E5 model or Chrome, so the local release command remains the full check.
 
 Citelith is intended for local use. Public hosting of the application remains blocked pending deployment and security review.
 

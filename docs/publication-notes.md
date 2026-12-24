@@ -2,7 +2,7 @@
 
 Citelith is the public-facing name for version 0.1.0. The original working name conflicted with another document product. This change preserves internal identifiers and historical evidence. The owner confirmed independent origin and selected MIT for eligible original source, documentation and evaluation data.
 
-Development was AI-assisted. Codex supported implementation and evaluation authoring. Historical commits also credit Claude. Fictional corpora, recorded model outputs and exposed evaluation sets have different evidentiary limits. See the [inventory](third-party-inventory.md) and [notices](../THIRD_PARTY_NOTICES.md).
+Development was AI-assisted. Codex supported implementation and evaluation authoring. Nine historical commit messages credited Claude through automatic co-author trailers. Fictional corpora, recorded model outputs and exposed evaluation sets have different evidentiary limits. See the [inventory](third-party-inventory.md) and [notices](../THIRD_PARTY_NOTICES.md).
 
 ## Compatibility
 
@@ -12,9 +12,9 @@ The distribution name changed. Python imports, worker commands, the browser sess
 
 This repository preserves the release branch's development history. Historical references in reports, messages and frozen records use the original IDs listed below. The mapping covers the 42 historical commits. Later commits exist only in this repository.
 
-Author and committer identities use the owner's approved GitHub handle and noreply address. AI co-author credits, dates and parent order are unchanged. Across 43 historical file versions, local account names and home directories were generalized. The early recovery report also omits numerical account and group details. In three validation JSON records only paths in command text changed. Line counts were retained. Some changes apply only to older revisions.
+Author and committer identities use the owner's approved GitHub handle and noreply address. The initial privacy cleanup preserved AI co-author credits, dates and parent order. Across 43 historical file versions, local account names and home directories were generalized. The early recovery report also omits numerical account and group details. In three validation JSON records only paths in command text changed. Line counts were retained. Some changes apply only to older revisions.
 
-Commit messages were later edited for clarity. The cleanup changed 43 titles, removed an internal review note from one message and updated a revision reference in another. Every commit received a new ID. Files, authorship, dates and order stayed the same in all 47 commits. The revision map lists the current IDs.
+Commit messages were later edited for clarity. The cleanup changed 43 titles, removed an internal review note from one message and updated a revision reference in another. Every commit received a new ID. Files, authorship, dates and order stayed the same in all 47 commits. A subsequent cleanup removed nine automatic Claude trailers. All 49 trees, author and committer identities, timestamps and parent relationships were preserved. The revision map lists the current IDs.
 
 Affected files across history
 
@@ -55,7 +55,7 @@ The complete local release command passed on 23 December 2026 and the result was
 | Item | Result |
 |---|---|
 | Revision tested | `afbaeec6a6e659ffb2941b847e5e30c185a8a48f`, the ID before the message cleanup |
-| Same files in this repository | `406aa980f7eac616722a7f97103a40263f307622` |
+| Same files in this repository | `4092c79e7d29506bdd140371863986b8c6c33108` |
 | Git tree shared by both | `b1c5f8009580167489d60f6d933f0c130e822b1d` |
 | Backend | 184 unit and 434 integration cases passed |
 | Frontend | 174 cases passed, production build succeeded |
@@ -65,13 +65,13 @@ The complete local release command passed on 23 December 2026 and the result was
 | Runtime | Isolated parser and pinned local E5 model verified |
 | Completion | Exit code zero and successful cleanup |
 
-The release command ran on `afbaeec` and was not repeated on `406aa98`. The original ID is not part of this repository. `git rev-parse 406aa98^{tree}` prints the shared tree, which identifies the exact files tested.
+The previous publication ID for the tested files was `406aa98`. The release command ran on `afbaeec` and was not repeated on `4092c79`. The original ID is not part of this repository. `git rev-parse 4092c79^{tree}` prints the shared tree, which identifies the exact files tested.
 
-An earlier run at `3885885` (now `94ba4ec`) failed three integration tests that used a hard-coded interpreter path. The tested revision corrected those tests without changing application code. Later commits change documentation only. They were not run through the release command.
+An earlier run at `3885885` (now `0a74c21`) failed three integration tests that used a hard-coded interpreter path. The tested revision corrected those tests without changing application code. Later commits change documentation only. They were not run through the release command.
 
 The local result covers one machine.
 
-GitHub Actions ran the [portable workflow](../.github/workflows/ci.yml) on `84c74cd48cb3c3895c4c81d48776a94f280f977c`. [Run 51472404669](https://github.com/AbdelmalekAbed/Citelith/actions/runs/51472404669) succeeded in 1m 15s, and the independent reviewer confirmed the result. The commit that records it came afterwards and is not part of that run.
+GitHub Actions ran the [portable workflow](../.github/workflows/ci.yml) on `84c74cd48cb3c3895c4c81d48776a94f280f977c`. [Run 51472404669](https://github.com/AbdelmalekAbed/Citelith/actions/runs/51472404669) succeeded in 1m 15s, and the independent reviewer confirmed the result. The same files now appear at `a2639e1`. The later documentation commit `295b95d` maps to `8ff31f4`. The candidate that updates these references still awaits its own hosted checks.
 
 The hosted workflow covers linting, formatting, type checks, the backend tests that need no database or parser runtime, the frontend tests and build, and documentation and secret checks. It does not run PostgreSQL integration, the isolated parser, the E5 model or Chrome. It cannot replace the 824-case local command, and its tests are not added to that total.
 
@@ -92,34 +92,34 @@ Public hosting of the application remains blocked pending deployment and securit
 | `ebadcdea61d3376231d0a2e70ddef3def8012d5e` | `f2fc754329e35e7bfc0d3f19a7b7bc2003e63b46` |
 | `a45d0947508ae03b3772afe78c2d604147dc37f4` | `b5d00afd7c5a30b5efa3739b9d2db91d1e1dc8b8` |
 | `fd8941263fee4e20843b730d9e5d9bcba86e9556` | `6558f731ddcf7e80e93512ffa244c1563ea7384c` |
-| `5072047376a1948631f4433643edde506c59a4e6` | `f5378d7a2e03ff4e1fab82ede363ff52b69fac69` |
-| `22b767247cc13b245ac2822cb1e971bfbd0f85dc` | `5d136c04e6ab261134bcdf18a220f21948111d81` |
-| `e54be378e0578b643a1d2f5d2e1ef7cf134ecff2` | `870cc3ac42d37aa14291221a8b0639801d4ab8c0` |
-| `8a482bff37ca208832fc4a9128ad562e396c4dae` | `ca004c1d9333d364bf142fc65eb61dbe5f1b52ae` |
-| `39827bee12c37eca4b1380c01dcb91988071d646` | `37c5ec7152a2937c8b7e3a9c8e4506260b429f9f` |
-| `6f2020a77fcc6c6d698d5e94f1e09791b87adb43` | `02d7aa593861a2f8684a754dfc7d50c30bff9831` |
-| `24a845c1e40c098a00d0e90634165b4c30dae52c` | `a9f009e0064ffeee1b8292077b86b6c949bc6f2c` |
-| `da782d17df40ca56ae79814468b3167158d35992` | `702c87f1abf85e1d21b6e8546e293ff6c177a5be` |
-| `4a5ed4a0320361b928a26ea8776d586c847a0475` | `d3d0f217980c1155a365d567ee6c06a6466752f0` |
-| `3bb7862d87fd75d73b14dea0effabe7360ec698e` | `1524685baa718509e609b39ce484aa21e76b2eb1` |
-| `32c4121c24cad099a5ea5199f10daf948ed476fb` | `32cdbabd2c10bb73a1335d319719a1f2d7b7cc75` |
-| `0d8112588ef641bb4c69f5009d9189c6242fed0c` | `e8dc34d7e1c492a4f67cdaaa767549ad0a40ec8f` |
-| `2edc2f118045b9fe8a8e88c6a0e81cf26048c45f` | `6a2cd2beb0ad8fb400bd001ea849099a14015639` |
-| `b1c38ee985efc41f474f70d406704ecd178ada74` | `d9bc5202da26a6f7dc97cad4616e3e254273e537` |
-| `3da7068ef8964608c1233b8311c7360cf5720aae` | `18f721408be5e1eb1792fa7c0f390e318316cdec` |
-| `be392e705fa7b12a9235431928d5d5ed72c69e71` | `a2b750f9b84560a8b9524a015f52997c6bca2a14` |
-| `fd1906c066691c26a472cddc1601432ccc22cef5` | `68ae60c0a2e1f467a7c691375da1e80ad530f0e6` |
-| `115a05c4954f156137ea68dff80f105481be6ee8` | `a9aa7aa2d98967b32c1fb7dc2a9534432346d60a` |
-| `b64cda22cd01f24af1aa5e364cc5c5799f70b062` | `98f82072cde38783d784eb798e2c92ac4b3ce701` |
-| `bb416158e44b93e2fc59bae25754fc57722b2692` | `2bc41813ab042b267cdbcca795fc32dd4d9bc566` |
-| `99610556015a9fb66bd76c44305d0429437a1a0f` | `4d0dee6916a2bd0dbb6fb997e284e8264143700d` |
-| `b752e67c17fb2c4dc61cac9d527d483c0c5098f5` | `28b15951683927b4a3a3ef5b4ca31f54cb8bfa6b` |
-| `3cf139934e4a8c7ca99f24620a9adabb372c6df1` | `28a892879b3ec0acd661332a8311c9bb93ece3d8` |
-| `036e96e0d584895271e05f104a09de44ab83f502` | `0e19ee117a8596377b04de2c095b8f7a94294803` |
-| `aa18863e3e735328fa65051dc5bb123821841ba7` | `84b5a306eae15dab866b429761c2e9774a8e65fe` |
-| `f5f4913d854895322e00e611ae13cd150484a71b` | `67824905b72b250e414377a8a9b2999ba2c3cb8a` |
-| `21f6be0ec54cb6e751f4e360240e8090c97f013c` | `cd745f572b16ba36ad9f6633f85cc35cefc013fc` |
-| `0b4b4dcb505ab4d50d3a1d4cf078d4b74ffa9a43` | `d25552588c071ab9325f4d2fb661268cbd004687` |
-| `97ad91c09245f35edca30e5b39fab4651eded87b` | `7e6cc6d1843e84135e06dc91c14fb7035955fa9b` |
-| `3fdebf9ee666f13c6c3b9f0d1e9e6ddc9e61e72c` | `3cbd43d61bc26eda176434deb0984168e9d65d6e` |
-| `2691079b014ff51257545353c96233b02dbe701f` | `01ae33db24f340c5ed6511c2ead7cf153bac7c49` |
+| `5072047376a1948631f4433643edde506c59a4e6` | `43b098fe8ba8c4e42b144f003fd63b774cdb0ab2` |
+| `22b767247cc13b245ac2822cb1e971bfbd0f85dc` | `6596cae8c64d0aa3ff7f6ec991cb8508b805c268` |
+| `e54be378e0578b643a1d2f5d2e1ef7cf134ecff2` | `37341129f43bd7bcc1612ca154e33d7e0905951c` |
+| `8a482bff37ca208832fc4a9128ad562e396c4dae` | `52e30a6ff84baf8ac39bea2b2971454b15f27866` |
+| `39827bee12c37eca4b1380c01dcb91988071d646` | `863901baf06cab1e30c27424cb24cfd4899c10f8` |
+| `6f2020a77fcc6c6d698d5e94f1e09791b87adb43` | `60b3649ec3741fcd1fc2cd4251e5f5184091a736` |
+| `24a845c1e40c098a00d0e90634165b4c30dae52c` | `beccb460284ba5cc68430941207b7f9d3281728c` |
+| `da782d17df40ca56ae79814468b3167158d35992` | `298196a74bd87ac89b8a1d47620204e73c453520` |
+| `4a5ed4a0320361b928a26ea8776d586c847a0475` | `f9824334000961ee4fec003778949e6015edb59a` |
+| `3bb7862d87fd75d73b14dea0effabe7360ec698e` | `bc3adc417482fd6f59d58339c8bc3fa0cac846aa` |
+| `32c4121c24cad099a5ea5199f10daf948ed476fb` | `700485a8371c4d03e423ccd8d3fac00b964c25e1` |
+| `0d8112588ef641bb4c69f5009d9189c6242fed0c` | `f50f173dc528696661d58f4272213fe9b2cce5d9` |
+| `2edc2f118045b9fe8a8e88c6a0e81cf26048c45f` | `32f5cac8725d34981f5f4c26bec335619ec69451` |
+| `b1c38ee985efc41f474f70d406704ecd178ada74` | `1f8da297bed948739db4cd4556f5b6c049b506d8` |
+| `3da7068ef8964608c1233b8311c7360cf5720aae` | `0447089e5b6e7ef9548487448673d93c6fc58640` |
+| `be392e705fa7b12a9235431928d5d5ed72c69e71` | `ff369191739eb06c88ffe7ed02f91b6d60996f05` |
+| `fd1906c066691c26a472cddc1601432ccc22cef5` | `137a0e12fb163485d5307183cb82c0e5deff9a3b` |
+| `115a05c4954f156137ea68dff80f105481be6ee8` | `e81f97876278ede5b104055837219f360eea0b4f` |
+| `b64cda22cd01f24af1aa5e364cc5c5799f70b062` | `e87e454cd181741a3abaeac39dc2ee3228f704e1` |
+| `bb416158e44b93e2fc59bae25754fc57722b2692` | `12889b744609afe865c11c025e83cac8bab6224a` |
+| `99610556015a9fb66bd76c44305d0429437a1a0f` | `8c1dff840e28580a274b3a4ba92ff0cc064ae20c` |
+| `b752e67c17fb2c4dc61cac9d527d483c0c5098f5` | `17b5580e66be42ab9f6802c3f0a1a39d4d83459d` |
+| `3cf139934e4a8c7ca99f24620a9adabb372c6df1` | `84037e8b7693f32b7f0df75c1eaf7f8480c4bd37` |
+| `036e96e0d584895271e05f104a09de44ab83f502` | `64ca671a406630b415948d67c7c57bca9974867d` |
+| `aa18863e3e735328fa65051dc5bb123821841ba7` | `7ecc902a2ede56d14d1af6d06a0bb2ebabb15041` |
+| `f5f4913d854895322e00e611ae13cd150484a71b` | `fe6aaa297f4a3b86df44323b9aa9745a5dabfd96` |
+| `21f6be0ec54cb6e751f4e360240e8090c97f013c` | `97b9801d4086968d92075c68fca1516744a16d1e` |
+| `0b4b4dcb505ab4d50d3a1d4cf078d4b74ffa9a43` | `abeddaa6d514b217c09b75496b6c5c0d62fd3c2d` |
+| `97ad91c09245f35edca30e5b39fab4651eded87b` | `bd4afbcb4b1f240c379cd2cd53bd362bbdaa9a50` |
+| `3fdebf9ee666f13c6c3b9f0d1e9e6ddc9e61e72c` | `0c6be8ef239776544eab783f149e6bc1d247af42` |
+| `2691079b014ff51257545353c96233b02dbe701f` | `eeb30285b3f2a208557947df14ad09ca2427e6d3` |

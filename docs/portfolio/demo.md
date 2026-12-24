@@ -84,7 +84,7 @@ The dates come from the amendment. Citelith shows the passages and leaves this r
 
 ## About the screenshots
 
-The six images were captured on 23 December 2026 from the application at revision `87a1d63` (`da61f82` before the [commit message cleanup](../publication-notes.md#privacy-and-provenance)), using installed Chrome 159 and Playwright. The files went through the normal upload, extraction, indexing and embedding steps in a disposable database. The pinned local E5 model handled the semantic and hybrid queries. Responses were not mocked and the images were not edited or cropped.
+The six images were captured on 23 December 2026 from the application at revision `87a1d63`, now `d97a786` (`da61f82` before the [commit message cleanup](../publication-notes.md#privacy-and-provenance)), using installed Chrome 159 and Playwright. The files went through the normal upload, extraction, indexing and embedding steps in a disposable database. The pinned local E5 model handled the semantic and hybrid queries. Responses were not mocked and the images were not edited or cropped.
 
 Search and Evidence Discovery were captured at 1920×1080. Overview, the library and the comparison use 1440×900, and the workspace list uses 390×844. The other two workspaces in that list are empty.
 
