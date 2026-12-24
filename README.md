@@ -10,11 +10,10 @@ When a supplier agreement says 30 days and its amendment says 45, a ranked list 
 
 ### See Citelith in action
 
-A 57-second walkthrough of source comparison, semantic search and cross-language retrieval.
+A 57-second walkthrough of source comparison, semantic search
+and cross-language retrieval.
 
-<video controls playsinline preload="metadata" width="480" src="recordings/Citelith-Demo.mp4"></video>
-
-[Watch the demo (MP4)](recordings/Citelith-Demo.mp4)
+https://github.com/user-attachments/assets/ccfb9f8b-8843-4cc4-ae35-104e70fc703c
 
 ![Citelith comparing an amendment that sets a 45-day payment period with the agreement that sets 30 days](docs/portfolio/screenshots/source-comparison.png)
 
