@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { SessionClient } from '../api/session';
 import { WorkspaceSearch } from '../Search';
@@ -58,7 +58,9 @@ it('compares two then five in retrieval order, restores selection and keyboard f
   expect(compared().getAllByText(/^Rank /).map(el=>el.textContent)).toEqual([1,2,3,4,5].map(n=>'Rank '+n));
   authorize().mockResolvedValueOnce(Response.json(page()));
   click('Open source rank 4');
-  expect(await screen.findByLabelText('Extracted plain text')).toHaveFocus();
+  await waitFor(() => {
+    expect(screen.getByLabelText('Extracted plain text')).toHaveFocus();
+  });
   click(/Back to comparison/);
   expect(screen.getByRole('button',{name:'Open source rank 4'})).toHaveFocus();
   click(/Back to Evidence/);
