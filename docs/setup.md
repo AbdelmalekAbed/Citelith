@@ -1,18 +1,20 @@
 # Local setup and verification
 
-## Distribution upgrade
+For a fresh installation, work through these sections in order:
 
-For an existing verified installation, preserve the original environment. The renamed distribution needs a separate editable install. Select the interpreter and paths in [Verified binary writer](#verified-binary-writer) first, then run the following once from the checkout root.
+1. [Environment](#environment): what you need installed.
+2. [Verified binary writer](#verified-binary-writer): the private Python build used for PDF and DOCX extraction.
+3. [First setup](#first-setup-and-dependency-resolution): local credentials and frontend dependencies.
+4. [Database initialization](#database-initialization): PostgreSQL, restricted roles and migrations.
+5. [Start the application](#start-the-application), then create a [local account](authentication.md).
 
-```bash
-export UV_PROJECT_ENVIRONMENT="$R/citelith-0.1.0"
-test ! -e "$UV_PROJECT_ENVIRONMENT" &&
-uv sync --locked --python "$UV_PYTHON" --no-python-downloads &&
-source "$UV_PROJECT_ENVIRONMENT/bin/activate" &&
-python -IB scripts/check_parser_runtime.py
-```
+Lexical search works without a model. Semantic, Hybrid and Evidence Discovery also need the [embedding worker](embedding-worker.md). Upgrading an earlier installation? See [Distribution upgrade](#distribution-upgrade) and [Advancing a local main database from 0008](#advancing-a-local-main-database-from-0008).
 
-In subsequent shells, including the [release procedure](release-verification.md), override the environment path with the same new directory **after** the standard exports and **before** activation. Keep the original interpreter path. Existing module imports and database configuration stay unchanged. The old editable installation retains the previous distribution metadata and cannot satisfy the renamed lock as installed.
+## Environment
+
+Recommended Windows environment: WSL2 Ubuntu, VS Code Remote WSL, checkout in the Linux filesystem (for example `~/src/citelith`), Docker Desktop WSL integration. All project commands below run in Bash inside WSL/Linux, from repository root unless stated otherwise. Windows setup of WSL/Docker Desktop itself is outside these commands. Do not start a second Docker daemon inside WSL when using Docker Desktop.
+
+Required: private CPython 3.13.18, uv >=0.13.8,<1, Node 24.16.0 (see `.nvmrc`), npm, Git, Docker Engine and Compose v2+. Confirm version availability/security patches before installing; Lexical works without a model. Evidence discovery needs the pinned CPU E5 runtime and weights. Select the interpreter explicitly, as shown in the next section.
 
 ## Verified binary writer
 
@@ -71,33 +73,9 @@ Public hosting still requires independent acceptance, security and isolation
 review on the target host, operational backup and purge validation, and
 separate deployment authorization.
 
-## Current retrieval checkpoint
-
-V1 [evidence discovery](retrieval.md#evidence-discovery) uses the same restricted roles and E5 worker. For an existing 0008 installation follow [the operator procedure](#advancing-a-local-main-database-from-0008).
-
-The current API expects Alembic `0011_binary_profiles`. Read [setup and reproduction](#p23b2-local-passage-retrieval) before starting the worker and API.
-
-## P2.3b.1 worker
-
-Provision the restricted database role and apply migrations through the current head. Embedding processing uses the separately started local worker. Follow the [worker and model guide](embedding-worker.md) for exact commands, pinned artifacts, cancellation, cleanup and CI prerequisites. The lexical workflow works without a running model.
-
-## P2.3a local lexical baseline
-
-P2.2b was approved locally. P2.3a adds exact deterministic chunks and bounded workspace-native lexical search. Read the [indexing contract](indexing.md), [report](reports/P2.3a-chunking-lexical-report.md) and [evaluation reproduction](../evals/p2_3a/README.md). Existing [binary isolation](binary-sources.md), [TXT/Markdown provenance](extraction.md) and [private originals](documents.md) remain unchanged. Use the verified local writer above. Public deployment remains blocked.
-
-## Current verification status
-
-P1.1 is approved by the user's 2026-11-30 authorization. Its local verification passed PostgreSQL 18.7, pgvector 0.8.7, Alembic, all nine real database tests and direct/proxy readiness HTTP 200. An isolated marker survived the user's normal container restart; changed PostgreSQL start time and runtime recovery were independently verified. Database tests need no Docker access when PostgreSQL is already running. Sandbox TCP restrictions may require sanctioned host execution. See [P1.1 verification evidence](reports/P1.1-final-verification-report.md); its awaiting-review status is historical.
-
-## Environment
-
-Recommended Windows environment: WSL2 Ubuntu, VS Code Remote WSL, checkout in the Linux filesystem (for example `~/src/citelith`), Docker Desktop WSL integration. All project commands below run in Bash inside WSL/Linux, from repository root unless stated otherwise. Windows setup of WSL/Docker Desktop itself is outside these commands. Do not start a second Docker daemon inside WSL when using Docker Desktop.
-
-Required: private CPython 3.13.18, uv >=0.13.8,<1, Node 24.16.0 (see `.nvmrc`), npm, Git, Docker Engine and Compose v2+. Confirm version availability/security patches before installing; Lexical works without a model. Evidence discovery needs the pinned CPU E5 runtime and weights. The assessed environment was native Ubuntu 24.04 with only Python 3.12.3 initially available, default Node 22.16.0 and an additional Node 24.16.0 installation. It was not WSL. Initial uv 0.9.13 had a stale Python download catalogue; uv 0.13.8 was subsequently installed in the ignored project tool cache. Use the explicit interpreter selection above.
-
 ## First setup and dependency resolution
 
-In this existing workspace, the current uv was installed under ignored `.cache/bin`; select it with `export PATH="$PWD/.cache/bin:$PATH"` before uv commands. A fresh checkout must provide uv >=0.13.8 separately; the cache is deliberately not committed. The initial system uv 0.9.13 does not satisfy the project requirement.
+Install uv 0.13.8 or later (below 1.0) yourself. The guide also looks for a copy in the ignored `.cache/bin` directory, which a fresh checkout does not have.
 
 ```bash
 python3 scripts/init_local.py
@@ -138,7 +116,7 @@ uv run --no-sync python scripts/check_extraction_database.py
 
 Postgres publishes only to `127.0.0.1:55432`; local applications use that address. Database name is `evidoc`. The PostgreSQL 18 volume mounts the parent `/var/lib/postgresql` path. Container initialization creates the original owner/migrator/runtime roles, schemas and vector extension. The explicit offline provisioner adds restricted identity/NOLOGIN helper roles using the existing private bootstrap credential. Alembic applies `0001_foundation` through `0011_binary_profiles`, creating reviewed identity, workspace/membership and document entities/helpers. P2.1 adds the offline restricted NOLOGIN cleanup role, without a new runtime credential. Initialization is one-time on an empty volume: restarting does not rotate passwords or rerun SQL. Do not delete a volume to repair a credential mismatch. Keep original credentials, or perform a separately reviewed rotation with the database administrator.
 
-The official container entrypoint starts with root bootstrap and drops to postgres. Our small wrapper reads owner-only role-secret files before that drop, since local Compose bind-backed secrets do not portably remap ownership. The sourced init script clears those transient variables after role provisioning. The running database now has the expected roles, schemas and extension; Codex verified them over TCP after user-operated startup. Do not set executable mode on `infra/postgres/init.sh`; it must remain sourced by the official entrypoint. Do not enable shell tracing or SQL statement logging during secret provisioning.
+The official container entrypoint starts with root bootstrap and drops to postgres. Our small wrapper reads owner-only role-secret files before that drop, since local Compose bind-backed secrets do not portably remap ownership. The sourced init script clears those transient variables after role provisioning. Do not set executable mode on `infra/postgres/init.sh`; it must remain sourced by the official entrypoint. Do not enable shell tracing or SQL statement logging during secret provisioning.
 
 `evidoc_owner` is NOLOGIN and owns the database/application schema. `evidoc_migrator` is NOINHERIT and explicitly switches to owner only in the migration command. `evidoc_runtime` has CONNECT, schema USAGE and SELECT on Alembic metadata, with no ownership, CREATE, TEMP, TRUNCATE, superuser/BYPASSRLS or privileged role membership. The backend accepts only this runtime username. P1.2a adds a separate restricted `evidoc_identity` role with identity-table CRUD and a NOLOGIN `evidoc_session_fn` role with minimal column SELECT; the business runtime receives only EXECUTE on the validity helper. Neither login owns the database/schema or can assume privileged roles. P1.3a adds forced-RLS workspaces/memberships and a NOLOGIN policy helper with selected-column reads only. Runtime creation uses column INSERT grants and scoped policies, never a privileged write connection. P2.1 additionally protects documents/versions/operations with forced RLS and composite tenant-parent FKs; scoped deletion and offline reconciliation follow the document guide. P2.2a adds forced-RLS extraction runs/compact source spans and extends offline redaction; future worker/chunk/citation tables require later authorization. This bootstrap is local-only and does not prove tenant isolation.
 
@@ -199,7 +177,21 @@ After PostgreSQL accepts connections again, verify over TCP:
 python scripts/check_recovery.py --verify
 ```
 
-Expected: `PASS: PostgreSQL restart observed; marker persisted; runtime readiness recovered`. Successful verification removes only its probe table/schema and saved state. An unchanged server start time fails verification; failed manual verification keeps state for retry. Do not delete the volume or use a database reset. Five unit cases reject unsafe/invalid saved probe identifiers; actual persistence is proved separately against PostgreSQL. Without phase flags, the existing CI mode restarts through unprivileged Docker and cleans its own probe automatically; Codex does not run that mode where Docker requires sudo.
+Expected: `PASS: PostgreSQL restart observed; marker persisted; runtime readiness recovered`. Successful verification removes only its probe table/schema and saved state. An unchanged server start time fails verification; failed manual verification keeps state for retry. Do not delete the volume or use a database reset. Five unit cases reject unsafe/invalid saved probe identifiers; actual persistence is proved separately against PostgreSQL. Without phase flags, the existing CI mode restarts through unprivileged Docker and cleans its own probe automatically. It needs Docker access without sudo.
+
+## Distribution upgrade
+
+For an existing verified installation, preserve the original environment. The renamed distribution needs a separate editable install. Select the interpreter and paths in [Verified binary writer](#verified-binary-writer) first, then run the following once from the checkout root.
+
+```bash
+export UV_PROJECT_ENVIRONMENT="$R/citelith-0.1.0"
+test ! -e "$UV_PROJECT_ENVIRONMENT" &&
+uv sync --locked --python "$UV_PYTHON" --no-python-downloads &&
+source "$UV_PROJECT_ENVIRONMENT/bin/activate" &&
+python -IB scripts/check_parser_runtime.py
+```
+
+In subsequent shells, including the [release procedure](release-verification.md), override the environment path with the same new directory **after** the standard exports and **before** activation. Keep the original interpreter path. Existing module imports and database configuration stay unchanged. The old editable installation retains the previous distribution metadata and cannot satisfy the renamed lock as installed.
 
 ## Stop, restart and diagnose
 
@@ -215,21 +207,17 @@ docker compose down
 
 Do not use `down -v`, prune volumes or remove existing data without explicit authorization. A database outage should show service-not-ready; after restart, click Check again. A stopped backend may produce a proxy error and show connection-check-failed; a browser network failure shows unable-to-connect. Neither state claims readiness.
 
-- Docker socket denied: this native-Ubuntu host uses user-operated sudo for Docker administration. If PostgreSQL is already running, connect to 127.0.0.1:55432 directly; tests/migrations/readiness do not require Docker daemon access. Use the two-phase persistence workflow above when a restart needs user action. Do not change socket permissions/groups automatically. Sandbox TCP EPERM is a separate execution restriction; use sanctioned host execution or an ordinary user terminal. WSL/Desktop integration is not relevant to this host.
+- Docker socket denied: run the Docker commands with `sudo`. If PostgreSQL is already running, connect to 127.0.0.1:55432 directly; tests/migrations/readiness do not require Docker daemon access. Use the two-phase persistence workflow above when a restart needs user action. Do not change socket permissions or groups automatically.
 - Registry DNS/offline: restore network/DNS through the environment administrator. Existing caches did not contain the approved dependency set. Do not downgrade architecture silently to fit a cache.
 - Python missing: follow the verified build above. Stop if any prerequisite or checksum differs.
 - Port conflict: check local ports 55432/8000/5173; Vite uses strictPort to prevent an unnoticed proxy mismatch. Coordinate port changes across Compose/settings/proxy.
 - Readiness 503: verify Compose health, secrets match the persistent volume, offline identity provisioning and migrations completed, and both restricted-role grants exist. Health intentionally omits diagnostic details/secrets; inspect only safe local status.
-- Protected `.git`: the sandbox shows a synthetic read-only placeholder. Sanctioned host execution sees the actual writable checkout and permits normal local Git initialization/checkpointing. Do not delete/replace the sandbox mount, redirect metadata or change ownership. If the approved host path is unavailable, use an ordinary user terminal for the local checkpoint; do not create a remote or push.
 
 ## Private document storage and manual recovery
 
 Defaults are documented in .env.example: `.storage/documents`, private0700/0600,2 MiB per supported TXT/Markdown/PDF/DOCX original,64MiB aggregate original/staging budget. Existing .env files need no rewrite; settings supply defaults. Never place storage in frontend/public or change permissions to bypass refusal. Storage is database-bound; browser fixtures use a separate ignored root. No file bytes/names/credentials in browser storage, URL or logs.
 
 After a crash or logical deletion, use the bounded offline workflow in [documents](documents.md#cross-resource-consistency-and-recovery): `python scripts/reconcile_documents.py --limit 100`, repeat with its opaque next_cursor when needed. Existing private migrator assumes only the restricted cleanup role; API never loads that credential. Exit1 means a fault/missing blob/observed overdue obligation requiring investigation. Do not delete directories/volumes to repair it. Physical purge target24h requires the local operator; no scheduler, production deadline or backed-up restore guarantee exists. Immediate tombstone denial remains active throughout.
-
-Real PostgreSQL, Chrome, loopback servers, Starlette TestClient and Git metadata changes may require sanctioned host execution because the Codex sandbox can restrict sockets/event-loop wakeups or Git writes. Use the exact same commands in an ordinary terminal if that execution path is unavailable; do not weaken a test or policy. Remote GitHub Actions and human accessibility/TLS/restore verification remain separately reported NOT RUN.
-
 
 ## Extraction verification and maintenance
 
@@ -242,7 +230,6 @@ browser identities only after the backend checks. Browser storage remains
 original targets. Main migration is a separate operator decision.
 
 The existing offline `uv run --no-sync python scripts/reconcile_documents.py --limit 100` now also returns `extractions_recovered/extractions_purged` counts, redacts deleted derived text before original purge and fails stale running attempts after60s. Existing migrator assumes only the non-owner cleanup role; no runtime maintenance credential. Continue with `--after <next_cursor>` as needed. The24h target still requires operator action. The same offline command redacts PDF/DOCX locators. Scheduler, chunk, embedding, citation, history and backup deletion remain future work. Bounds and source-health limitations are in [extraction](extraction.md).
-
 
 ## PDF/DOCX parser prerequisite and gate
 
@@ -329,6 +316,5 @@ embeddings before reopening writes. No generator or verifier process is needed.
 If recovery requires restoration, isolate the failed state and restore the
 verified pair together under a separately approved recovery procedure.
 Never downgrade populated data or mix restored rows with newer originals.
-
 
 The [P3.1 offline generation probe](generation-feasibility.md) is an explicit developer command for fictional data. The standalone retrieval setup above is sufficient for normal local application use.

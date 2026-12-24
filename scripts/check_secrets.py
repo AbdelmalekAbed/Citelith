@@ -17,7 +17,10 @@ def git(*args: str) -> bytes:
 
 
 def main() -> None:
-    values = [p.read_text().strip() for p in (ROOT / ".secrets").iterdir() if p.is_file()]
+    # A clean clone has no local credentials yet; the pattern checks still apply.
+    secret_dir = ROOT / ".secrets"
+    secret_files = sorted(secret_dir.iterdir()) if secret_dir.is_dir() else []
+    values = [p.read_text().strip() for p in secret_files if p.is_file()]
     browser_state = ROOT / ".cache/p1.2b/browser-identity.json"
     if browser_state.exists():
         fixture: object = json.loads(browser_state.read_text())
@@ -34,12 +37,16 @@ def main() -> None:
             or stat.S_IMODE(browser_state.stat().st_mode) & 0o077
         ):
             raise SystemExit("FAIL: browser credential is not owner-private")
+    # The copyright holder is public by choice; any other local identity is private.
+    holder = re.search(r"^Copyright \(c\) \d{4} (.+)$", (ROOT / "LICENSE").read_text(), re.M)
+    public_name = holder[1].strip() if holder else None
     for key in ("user.name", "user.email"):
         result = subprocess.run(
             ["git", "config", "--get", key], cwd=ROOT, capture_output=True, text=True, check=False
         )
-        if result.stdout.strip():
-            values.append(result.stdout.strip())
+        identity = result.stdout.strip()
+        if identity and identity != public_name:
+            values.append(identity)
     names = set(git("ls-files", "-z").decode().split("\0"))
     names.update(git("ls-files", "--others", "--exclude-standard", "-z").decode().split("\0"))
     names.discard("")
@@ -79,12 +86,14 @@ def main() -> None:
                 raise SystemExit("FAIL: private key detected")
             if re.search(rb"(?:postgres(?:ql)?(?:\+\w+)?|https?)://[^\s/:]+:[^\s/@]+@", content):
                 raise SystemExit("FAIL: credential-bearing URL detected")
-    for path in [ROOT / ".env", ROOT / ".secrets", *(ROOT / ".secrets").iterdir()]:
+    for path in [ROOT / ".env", secret_dir, *secret_files]:
+        if not path.exists():
+            continue
         if path.stat().st_uid != os.getuid() or stat.S_IMODE(path.stat().st_mode) & 0o077:
             raise SystemExit("FAIL: local secret permissions are not private")
     print(
         f"PASS: {len(names)} source candidates; {len(staged - {''})} staged blobs; "
-        "actual local secrets/identity and key/URL scan"
+        f"{len(secret_files)} local secrets compared; identity and key/URL scan"
     )
 
 
