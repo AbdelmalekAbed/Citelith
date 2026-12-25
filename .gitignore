@@ -26,3 +26,9 @@ coverage/
 .codex/
 *.log
 /P*-review.zip
+
+# Local demo drafts, subtitles and cover. Only the published recording is tracked.
+recordings/Citelith-Demo-cover.png
+recordings/Citelith-v0.mp4
+recordings/Citelith.en.srt
+recordings/Citelith-v2.en.srt
