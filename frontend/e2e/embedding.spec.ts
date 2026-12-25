@@ -305,7 +305,7 @@ test('binary citations, later chunk, unavailable worker and logout', {tag:'@evid
         await expect(panel).toContainText('Table 1 · Row 1 · Cell 1');
         await expect(panel).toContainText('Paragraph 2');
       } else await expect(panel).toContainText(hit.start ? 'Kestrel ferry' : 'Physical page 2');
-      await expect(panel.locator('mark').first()).toBeVisible();
+      await expect(panel.locator('[data-passage]').first()).toBeVisible();
       const format = hit.original_filename.split('.').at(-1)!;
       await capture(page, format === 'txt' ? 'later-chunk' : format);
       await page.getByRole('button',{name:/Back to Evidence Discovery/}).click();

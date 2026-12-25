@@ -175,3 +175,34 @@ it('keeps words and identifiers intact at the compact boundary and preserves all
   expect(more).toHaveAttribute('aria-expanded','false');
   expect(screen.getByText('Short excerpt')).toBeVisible();
 });
+
+it('centres each excerpt on the matching words and keeps the full text', async () => {
+  const props = setup();
+  const filler = '🚀 Relevé fictif de marée. '.repeat(15);
+  const long = filler + 'Un modèle CNN–LSTM prévoit la marée. ' + filler;
+  const semantic = {start:0, end:[...long].length, locations:[]};
+  const items = [{...hit, text:long, end:[...long].length}, {...hit, chunk_id:id(6), text:'Rien ici.', end:9}]
+    .map(item => ({...item, representation:{...semantic, end:item.end}}));
+  props.request.mockResolvedValue(Response.json({requested_mode:'semantic', executed_mode:'semantic', state:'searched',
+    coverage:{lexical_documents:1, semantic_documents:1}, items}));
+  const {container} = render(<WorkspaceSearch {...props} />);
+  fireEvent.click(screen.getByLabelText('Semantic'));
+  fireEvent.change(screen.getByLabelText('Search indexed passages'), {target:{value:'Comment marche le modele CNN-LSTM ?'}});
+  fireEvent.click(screen.getByText('Search passages'));
+  const more = await screen.findByRole('button', {name:'Show more'});
+  const pre = container.querySelector('pre')!;
+  const marks = () => Array.from(pre.querySelectorAll('mark'), mark => mark.textContent);
+  expect(marks()).toEqual(['modèle', 'CNN–LSTM']);
+  for (const mark of pre.querySelectorAll('mark')) expect(mark).toBeVisible();
+  const [before, after] = pre.querySelectorAll('span');
+  expect(before).not.toBeVisible();
+  expect(after).not.toBeVisible();
+  const shown = [...long].length - [...before.textContent + after.textContent].length;
+  expect(shown).toBeGreaterThanOrEqual(240);
+  expect(shown).toBeLessThan(270);
+  expect(pre.textContent).toBe(long);
+  fireEvent.click(more);
+  expect(before).toBeVisible();
+  expect(pre.textContent).toBe(long);
+  expect(screen.getAllByText('Related by meaning. None of your exact words appear here.')).toHaveLength(1);
+});

@@ -1,5 +1,13 @@
 # Engineering decisions
 
+## Step 1 — find highlighted words in the browser (2026-12-25)
+
+A search result must show why it matched. PostgreSQL could return the matched ranges, but only for keyword search and only under its own rules. It cannot cover accents, dash variants, Semantic results or **Find in passage**, so the browser would still need its own matcher and the two could disagree. The browser therefore finds the words for every mode, and the API is unchanged.
+
+The cost is a copy of PostgreSQL's English stemmer and stop words in the frontend. It gave the same stem as PostgreSQL 18.7 for all 408,528 words tested. In 14,514 generated keyword matches, every passage had a word to mark. A later change to the keyword search configuration must update this copy.
+
+Matches are computed once on the cited passage in Unicode code points. They are shown only where the preview text equals that passage. [Rules](docs/retrieval.md#highlighting)
+
 ## Step 0 — accept Ubuntu security revisions of Expat (2026-12-25)
 
 An automatic Ubuntu update from `2.7.4-1ubuntu0.5` to `0.6` stopped all new PDF and DOCX extraction, because the guard accepted one exact version and file hash. The owner approved accepting any Ubuntu security revision of Expat 2.7.4 from `0.6`, if the loaded file matches the package checksum and the isolated child reproduces fixed samples. The trade-off is trust in Ubuntu's signed updates instead of a review of each binary. In return, fixes apply at once and unpatched systems are refused. A list of reviewed hashes was rejected because it breaks at every update.

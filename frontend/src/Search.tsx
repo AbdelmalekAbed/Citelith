@@ -201,7 +201,7 @@ function SearchSession({ session, workspace, onDenied, loaded, account, discover
         changeMode={next => { setMode(next); clearResults(); }}
         edit={value => { setQuery(value); clearResults(); }} />
     </div>
-    {source && <SourcePreview key={source.chunk_id} hit={source} {...{session, workspace, discovery, comparing, mode}}
+    {source && <SourcePreview key={source.chunk_id} hit={source} {...{session, workspace, discovery, comparing, mode, query}}
       back={() => { returning.current = 'passage-' + source.chunk_id; inspect(null); }}
       denied={() => { clearResults(); setNotice('Workspace or source access is no longer available.'); onDenied?.(); }} />}
   </>;

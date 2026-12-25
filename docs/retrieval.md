@@ -6,9 +6,23 @@ Lexical is the default. It uses the existing English text search profile and rem
 
 1. Select a workspace. An Owner or Admin uploads a supported fictional document, chooses **Inspect text**, then **Extract text**, **Index document** and **Generate embeddings**. Wait for completion with the [local worker](embedding-worker.md) running. Members can search without write access.
 2. Below Documents, choose **Evidence discovery**. Enter a question or keywords and select **Find evidence**. This sends a Semantic search for up to five passages. The coverage count includes indexed documents only. An unindexed upload is outside that count. When coverage is partial, finish embedding the remaining documents before relying on the search.
-3. Expand a filename to read the exact canonical excerpt. The range starts at zero and excludes the end. TXT and Markdown show lines, PDF uses physical pages and DOCX uses structural positions. Expand **All source locations** for intermediate locations on longer cards. **Open source** focuses the existing preview at the passage start. **Back to search** returns focus to the card when it is still present. The preview may include more context or require **Continue text**.
+3. Expand a filename to read the exact canonical excerpt. The range starts at zero and excludes the end. TXT and Markdown show lines, PDF uses physical pages and DOCX uses structural positions. Expand **All source locations** for intermediate locations on longer cards. Each card shows the part of the passage that contains the most query words. **Open source** shows a bar beside the lines of the retrieved passage, marks the query words inside it and scrolls to the first one. **Back to search** returns focus to the card when it is still present. The preview may include more context or require **Continue text**.
 4. Check **Compare** on two or more cards, then **Compare selected**. The selected passages stay in rank order and stack on narrow screens. **All passages** returns to the results. Editing the question, submitting a new search or leaving discovery clears the comparison. Selections are held in memory only.
 5. Check the documents yourself. A related date, price or policy can describe a different event. Rankings do not indicate truth or completeness. The interface makes no conflict or answerability judgment. No matches only describes this search. If the model is unavailable, check the worker or explicitly switch to **Search workspace** for Lexical.
+
+### Highlighting
+
+Highlighting explains a result. It never changes which passages are returned or their order. The browser finds the words, with the same rules for cards, comparison and the source preview:
+
+- Case, accents and the kind of dash are ignored, so `CNN-LSTM` marks `CNN–LSTM` and `modele` marks `modèle`.
+- English word endings follow the PostgreSQL stemmer, so `payments` marks `payment`. French endings have no rules of their own yet.
+- Common French and English filler words are skipped. If a keyword result contains only such words, they are marked and the card says so.
+- A term such as `CNN-LSTM` is marked whole. Its parts are marked separately only in a passage without the whole term.
+- A result with none of the query words says **Related by meaning. None of your exact words appear here.**
+
+Marked words are bold and underlined as well as coloured, and the preview lists them in text. Marks appear only after the displayed text has been checked against the cited passage. **Find in passage** looks for the typed text with the same case, accent and dash rules. If that text is absent, it looks for its words.
+
+If the keyword search configuration changes, update `frontend/src/search/stem.ts` and the stop words in `matching.ts` with it.
 
 ### Citation contract
 

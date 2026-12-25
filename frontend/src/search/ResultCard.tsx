@@ -1,29 +1,35 @@
 import { useState } from 'react';
 import { sourceLabel, type Hit, type Mode } from '../Search';
 import { Button, FileTypeIcon } from '../ui';
+import { Marked, MatchNote, passageMatches } from './Marked';
+import { excerpt, type Match } from './matching';
 import s from './Search.module.css';
 
 const scores = {lexical: 'Lexical score', semantic: 'Cosine similarity', hybrid: 'Reciprocal rank score'};
 
-function Excerpt({hit}: {hit: Hit}) {
+function Excerpt({hit, found}: {hit: Hit; found: Match[]}) {
   const [expanded, setExpanded] = useState(false);
   const points = [...hit.text];
-  // Break only between words. Keep unbroken references intact, even when long.
-  const boundary = points.findIndex((point, i) => i >= 240 && /\s/u.test(point));
-  if (boundary < 0 || points.length - boundary < 60) return <pre dir="auto">{hit.text}</pre>;
+  const {start, end} = excerpt(points, found);
+  if (!start && end === points.length) return <pre dir="auto"><Marked {...{points, found}} /></pre>;
   const id = 'excerpt-' + hit.chunk_id;
   return <>
-    <pre dir="auto" id={id} className={expanded ? undefined : s.short}>{points.slice(0,boundary).join('')}<span hidden={!expanded}>{points.slice(boundary).join('')}</span></pre>
+    <pre dir="auto" id={id} data-before={!expanded && start > 0} data-after={!expanded && end < points.length}>
+      {start > 0 && <span hidden={!expanded}><Marked {...{points, found}} end={start} /></span>}
+      <Marked {...{points, found, start, end}} />
+      {end < points.length && <span hidden={!expanded}><Marked {...{points, found}} start={end} /></span>}
+    </pre>
     <Button variant="ghost" aria-controls={id} aria-expanded={expanded}
       onClick={() => setExpanded(!expanded)}>{expanded ? 'Show less' : 'Show more'}</Button>
   </>;
 }
 
-export function ResultCard({hit, rank, mode, onInspect, checked, toggle, referenceLabel}: {
-  hit: Hit; rank: number; mode: Mode; onInspect: (hit: Hit) => void;
+export function ResultCard({hit, query, rank, mode, onInspect, checked, toggle, referenceLabel}: {
+  hit: Hit; query: string; rank: number; mode: Mode; onInspect: (hit: Hit) => void;
   referenceLabel?: string; checked?: boolean; toggle?: () => void;
 }) {
   const evidence = checked !== undefined;
+  const matches = passageMatches(query, hit, mode);
   return <li className={evidence ? s.evidence : s.result} data-selected={checked}>
     <div className={s.bar}>
       <div className={s.row}>
@@ -39,7 +45,8 @@ export function ResultCard({hit, rank, mode, onInspect, checked, toggle, referen
     {hit.locations.length > 0 && <div className={s.location}>Source · {sourceLabel(hit.locations[0])}
       {hit.locations.length > 1 && <> – {sourceLabel(hit.locations.at(-1)!)}</>}</div>}
     {referenceLabel && <strong>{referenceLabel}</strong>}
-    <Excerpt hit={hit} />
+    <MatchNote {...{matches, hit, mode}} />
+    <Excerpt hit={hit} found={matches.found} />
     <div className={s.bar}>
       <Provenance {...{hit, mode}} />
       <Button variant="ghost" id={`passage-${hit.chunk_id}`} onClick={() => onInspect(hit)}

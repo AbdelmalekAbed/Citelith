@@ -1,5 +1,6 @@
 import { sourceLabel, type Hit } from '../Search';
 import { Button } from '../ui';
+import { Marked, MatchNote, passageMatches } from './Marked';
 import { FormatBadge, Provenance } from './ResultCard';
 import s from './Search.module.css';
 
@@ -15,7 +16,9 @@ export function SourceComparison({query, passages, back, onInspect}: {
     <h1>Source comparison</h1>
     <div className={s.question}><strong>Question or query</strong><div dir="auto">{query}</div></div>
     <ol className={s.comparing} aria-label="Compared passages">
-      {passages.map(({hit, rank}, index) => <li className={s.sheet} tabIndex={-1} id={'compared-' + hit.chunk_id} key={hit.chunk_id}>
+      {passages.map(({hit, rank}, index) => {
+        const matches = passageMatches(query, hit, 'semantic');
+        return <li className={s.sheet} tabIndex={-1} id={'compared-' + hit.chunk_id} key={hit.chunk_id}>
         <div role="navigation" className={s.jump} aria-label={'Source ' + (index+1) + ' of ' + passages.length}>
           <strong>Source {index+1} of {passages.length}</strong>
           {passages.map(({hit: other}, i) => i !== index &&
@@ -29,11 +32,13 @@ export function SourceComparison({query, passages, back, onInspect}: {
         <h2><bdi>{hit.original_filename}</bdi></h2>
         <div className={s.location}>{sourceLabel(hit.locations[0])}
           {hit.locations.length > 1 && <> – {sourceLabel(hit.locations.at(-1)!)}</>}</div>
-        <pre dir="auto">{hit.text}</pre>
+        <MatchNote {...{matches, hit}} mode="semantic" />
+        <pre dir="auto"><Marked points={[...hit.text]} found={matches.found} /></pre>
         <Provenance hit={hit} mode="semantic" technical />
         <Button variant="secondary" id={'passage-' + hit.chunk_id} onClick={() => onInspect(hit)}
           aria-label={'Open source rank ' + rank}>Open source ↗</Button>
-      </li>)}
+      </li>;
+      })}
     </ol>
   </div>;
 }

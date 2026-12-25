@@ -116,6 +116,6 @@ export function SearchPanel({ discovery, mode, query, items, coverage, loaded, b
     </>}
     {discovery ? items.length > 0 && <EvidenceDiscovery {...{items, onInspect, query, comparing, compare}} /> :
       items.length > 0 && <ol className={s.list}>{items.map((hit, i) =>
-        <ResultCard key={hit.chunk_id} {...{hit, mode, onInspect}} referenceLabel={matches?.[i]} rank={i+1} />)}</ol>}
+        <ResultCard key={hit.chunk_id} {...{hit, query, mode, onInspect}} referenceLabel={matches?.[i]} rank={i+1} />)}</ol>}
   </section>;
 }

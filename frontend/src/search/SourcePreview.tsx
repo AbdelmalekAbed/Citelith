@@ -4,13 +4,15 @@ import type { SessionClient } from '../api/session';
 import { preview, run } from '../Extraction';
 import { sourceLabel, validCitation, type Hit, type Mode, type SearchProps } from '../Search';
 import { Button } from '../ui';
+import { Marked, missingWords, passageMatches } from './Marked';
+import { findLiteral, findWords, type Match, type Range as TextRange } from './matching';
 import { FormatBadge, Provenance } from './ResultCard';
 import s from './SourcePreview.module.css';
 
 type Segment = {label: string; text: string; start: unknown; end: unknown};
 type Page = {parts: Segment[]; next: number | null; end: number};
 type Props = Pick<SearchProps, 'session' | 'workspace'> & {
-  hit: Hit; mode: Mode; discovery: boolean; comparing: boolean;
+  hit: Hit; query: string; mode: Mode; discovery: boolean; comparing: boolean;
   back: () => void; denied: () => void;
 };
 
@@ -51,7 +53,8 @@ async function readPage(session: SessionClient, workspace: string, hit: Hit, off
 }
 
 // Verify all visible coordinates together before marking any part of a page.
-function reconstruct(page: Page, offset: number, hit: Hit, left: number, right: number) {
+// Return the passage bounds inside each part, in the code points of that part.
+function reconstruct(page: Page, offset: number, hit: Hit): TextRange[] | null {
   let cursor = offset;
   const points = page.parts.flatMap(part => [...part.text]);
   for (const part of page.parts) {
@@ -59,21 +62,46 @@ function reconstruct(page: Page, offset: number, hit: Hit, left: number, right: 
     cursor += [...part.text].length;
     if (part.end !== cursor) return null;
   }
-  const from = Math.max(offset, left), to = Math.min(page.end, right);
+  const from = Math.max(offset, hit.start), to = Math.min(page.end, hit.end);
   if (cursor !== page.end || from >= to ||
       points.slice(from-offset, to-offset).join('') !== [...hit.text].slice(from-hit.start, to-hit.start).join('')) return null;
-  return page.parts.map(part => {
-    const chars = [...part.text];
-    const a = Math.max(0, from - Number(part.start)), b = Math.min(chars.length, to - Number(part.start));
-    return b <= a ? part.text : <>{chars.slice(0,a).join('')}<mark>{chars.slice(a,b).join('')}</mark>{chars.slice(b).join('')}</>;
-  });
+  return page.parts.map(part => ({start: from - Number(part.start), end: to - Number(part.start)}));
+}
+
+// Delimit the retrieved region and mark the query words of the verified passage around it.
+function PartText({part, hit, target, bounds, found}: {
+  part: Segment; hit: Hit; target: TextRange; bounds?: TextRange; found: Match[];
+}) {
+  if (!bounds) return part.text;
+  const points = [...part.text], origin = Number(part.start);
+  const clamp = (value: number) => Math.min(points.length, Math.max(0, value));
+  const local = found.map(match => ({...match,
+    start: Math.max(bounds.start, hit.start - origin + match.start),
+    end: Math.min(bounds.end, hit.start - origin + match.end)}));
+  const start = clamp(Math.max(bounds.start, target.start - origin));
+  const end = Math.max(start, clamp(Math.min(bounds.end, target.end - origin)));
+  return <>
+    <Marked {...{points}} found={local} end={start} />
+    {end > start && <span data-passage><Marked {...{points, start, end}} found={local} /></span>}
+    <Marked {...{points}} found={local} start={end} />
+  </>;
+}
+
+// Say in text what the marks show, so that they do not depend on colour or on <mark> support.
+function ReaderNote({found, words, missing}: {found: number; words: string[]; missing: string | null}) {
+  return <p id="match-note" data-match-note className={s.note}>
+    {missing && <><strong>{missing}</strong> </>}
+    {words.length > 0 && <>Your words found here: {words.slice(0, 8).map((word, i) =>
+      <span key={word}>{i > 0 && ', '}<strong><bdi>{word}</bdi></strong></span>)}
+      {words.length > 8 && ` and ${words.length - 8} more`}. </>}
+    {found > 0 && !words.length && 'Your words appear in another part of this passage. '}
+    The bar on the left shows the retrieved passage.
+  </p>;
 }
 
 // DOM ranges use UTF-16 indices, independently of verified code-point offsets.
 // Walk only the source text nodes so labels and markup cannot enter a match.
-function occurrences(pre: HTMLPreElement, query: string) {
-  const text = pre.textContent;
-  if (!query || query.length > text.length) return [];
+function occurrences(pre: HTMLPreElement, matches: TextRange[]) {
   const nodes: {node: Text; start: number}[] = [];
   const walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
   let offset = 0;
@@ -81,14 +109,12 @@ function occurrences(pre: HTMLPreElement, query: string) {
     nodes.push({node:node as Text, start:offset});
     offset += (node as Text).length;
   }
-  const literal = new RegExp(query.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&'), 'giu');
   const ranges: Range[] = [];
   let cursor = 0;
-  for (const match of text.matchAll(literal)) {
+  for (const {start, end} of matches) {
     const range = document.createRange();
-    const end = match.index + match[0].length;
-    while (nodes[cursor+1]?.start <= match.index) cursor++;
-    range.setStart(nodes[cursor].node, match.index - nodes[cursor].start);
+    while (nodes[cursor+1]?.start <= start) cursor++;
+    range.setStart(nodes[cursor].node, start - nodes[cursor].start);
     while (nodes[cursor+1]?.start < end) cursor++;
     range.setEnd(nodes[cursor].node, end - nodes[cursor].start);
     ranges.push(range);
@@ -106,8 +132,11 @@ function FindPassage({reader}: {reader: RefObject<HTMLElement | null>}) {
     setQuery(value);
     setIndex(0);
     // Keep each location separate so a range can never include a source label.
-    const parts = reader.current?.querySelectorAll('pre') ?? [];
-    setRanges(Array.from(parts).flatMap(pre => occurrences(pre, value)));
+    const parts = Array.from(reader.current?.querySelectorAll('pre') ?? []);
+    const literal = parts.flatMap(pre => occurrences(pre, findLiteral(value, pre.textContent)));
+    // Without the literal text, find the same words as the search highlighting.
+    setRanges(literal.length ? literal :
+      parts.flatMap(pre => occurrences(pre, findWords(value, pre.textContent).found)));
   }
   useLayoutEffect(() => {
     if (!current) return;
@@ -146,7 +175,7 @@ function FindPassage({reader}: {reader: RefObject<HTMLElement | null>}) {
   </div>;
 }
 
-export function SourcePreview({session, workspace, hit, discovery, comparing, mode, back, denied}: Props) {
+export function SourcePreview({session, workspace, hit, query, discovery, comparing, mode, back, denied}: Props) {
   const target = discovery ? hit : hit.representation ?? hit;
   const [offset, move] = useState(target.start);
   const [page, show] = useState<Page | null>(null);
@@ -165,9 +194,18 @@ export function SourcePreview({session, workspace, hit, discovery, comparing, mo
     );
     return () => { active = false; };
   }, [session, workspace.id, hit, offset]);
-  useEffect(() => { if (page) reader.current?.focus(); }, [page]);
+  useEffect(() => {
+    // Open on the first match, or on the note that explains why there is none.
+    const opening = reader.current?.querySelector('mark') ?? document.getElementById('match-note');
+    reader.current?.focus({preventScroll: !!opening});
+    opening?.scrollIntoView?.({block: 'center'});
+  }, [page]);
 
-  const marked = page && reconstruct(page, offset, hit, target.start, target.end);
+  const bounds = page && reconstruct(page, offset, hit);
+  const matches = passageMatches(query, hit, mode);
+  const points = [...hit.text];
+  const seen = matches.found.filter(match => page && hit.start + match.end > offset && hit.start + match.start < page.end);
+  const words = new Map(seen.map(({start, end}) => points.slice(start, end).join('')).map(word => [word.toLowerCase(), word]));
   const locations = target.locations.length ? target.locations : hit.locations;
   return <section className={s.preview} aria-label="Source preview"
     onKeyDown={event => { if (event.key === 'Escape') back(); }}>
@@ -183,14 +221,15 @@ export function SourcePreview({session, workspace, hit, discovery, comparing, mo
       </header>
       {!page ? <p role="status">Checking source access…</p> : <>
         <FindPassage key={offset} reader={reader} />
-        <article tabIndex={-1} aria-label="Extracted plain text" ref={reader}>
+        {bounds && <ReaderNote found={matches.found.length} words={[...words.values()]} missing={missingWords(matches, hit, mode)} />}
+        <article tabIndex={-1} aria-label="Extracted plain text" aria-describedby={bounds ? 'match-note' : undefined} ref={reader}>
           {page.parts.map((part, i) => <div key={i} className={s.part}>
             <strong>{part.label}</strong>
-            <pre dir="auto">{marked?.[i] ?? part.text}</pre>
+            <pre dir="auto"><PartText {...{part, hit, target}} bounds={bounds?.[i]} found={matches.found} /></pre>
           </div>)}
         </article>
         <div className={s.bar}>
-          <span role="status">{marked ? 'Highlight verified against the passage' : 'Extracted text · No highlight on this page'}</span>
+          <span role="status">{bounds ? 'Highlight verified against the passage' : 'Extracted text · No highlight on this page'}</span>
           {page.next !== null && <Button variant="secondary" onClick={() => {
             show(null); move(page.next!);
           }}>Continue text</Button>}

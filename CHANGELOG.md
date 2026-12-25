@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Show why each search result was returned. Cards centre their excerpt on the matching words, and the source preview opens on the first one. Only those words are marked, and a thin bar shows the lines of the retrieved passage. Results that share no word with the query say so. [Rules](docs/retrieval.md#highlighting)
+- Ignore case, accents and dash variants when highlighting and in **Find in passage**. English word endings match keyword search, so `payments` marks `payment`.
+- Ranking, passages, the API and the database are unchanged. Add 59 frontend tests, for 236 in total. Four earlier frontend tests and two browser tests were adjusted, because a mark is now a word and not the whole passage.
 - Accept Ubuntu's libexpat1 `2.7.4-1ubuntu0.6` (CVE-2026-154165) and later 2.7.4 security revisions for PDF and DOCX extraction. The exact pin had refused every new extraction since the Ubuntu update. The parser must now match the package checksum and reproduce fixed samples in its sandbox. Older revisions are refused. [Rules](docs/binary-sources.md#binary-profile-compatibility-0011_binary_profiles)
 - Explain a refused parser in the interface instead of suggesting a retry that cannot work.
 - Profile identities, the database schema and extracted documents are unchanged. Add 37 backend unit, 1 backend integration and 3 frontend tests.

@@ -31,12 +31,16 @@
   font: clamp(1.05rem, 1.6vw, 1.25rem)/1.7 Georgia, serif;
   margin: 4px 0 0;
 }
+.part:has([data-passage]) { border-inline-start: 3px solid #5b9f88; padding-inline-start: 12px; }
 .part mark {
   color: inherit;
-  background: var(--ev-primary-subtle);
-  box-shadow: inset 0 -2px var(--ev-primary);
-  padding-block: 2px;
+  background: #c4ead9;
+  font-weight: 700;
+  text-decoration: underline 2px var(--ev-primary);
+  text-underline-offset: 3px;
 }
+.note { margin: 14px 0 0; font-size: var(--ev-body); color: var(--ev-secondary); }
+.note strong { color: var(--ev-text); }
 .paper details { border-top: var(--ev-line); }
 .paper summary { cursor: pointer; padding-block: 14px; }
 

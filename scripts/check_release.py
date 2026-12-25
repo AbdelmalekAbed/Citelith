@@ -104,13 +104,13 @@ def frontend(report: Path) -> None:
         for test in suite["assertionResults"]
     }
     if (
-        len(identities) != 177
+        len(identities) != 236
         or not results["success"]
-        or results["numTotalTests"] != 177
-        or results["numPassedTests"] != 177
+        or results["numTotalTests"] != 236
+        or results["numPassedTests"] != 236
     ):
-        raise RuntimeError("Frontend requires all 177 cases")
-    print("PASS 177 frontend cases")
+        raise RuntimeError("Frontend requires all 236 cases")
+    print("PASS 236 frontend cases")
     run("npm", "--prefix", "frontend", "run", "build")
 
 

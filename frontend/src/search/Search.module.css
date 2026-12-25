@@ -94,7 +94,15 @@
   .sheet pre { font-size: 1rem; }
 }
 
-.short::after { content: "…"; color: var(--ev-secondary); }
+.page pre[data-before=true]::before, .page pre[data-after=true]::after { content: "…"; color: var(--ev-secondary); }
+.page mark {
+  color: inherit;
+  background: #c4ead9;
+  font-weight: 700;
+  text-decoration: underline 2px var(--ev-primary);
+  text-underline-offset: 3px;
+}
+.page [data-match-note] { margin: 10px 0 0; color: var(--ev-secondary); font-style: italic; }
 .jump { display: none; }
 .sheet:focus-visible { outline: var(--ev-focus); outline-offset: 3px; }
 @media (max-width: 800px) {

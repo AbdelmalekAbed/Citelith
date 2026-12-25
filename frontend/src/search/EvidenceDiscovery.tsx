@@ -32,7 +32,7 @@ export function EvidenceDiscovery({items, query, onInspect, comparing, compare}:
     <ol className={s.list} aria-label="Evidence passages">
       {items.map((hit, index) => {
         const checked = selected.includes(hit.chunk_id);
-        return <ResultCard key={hit.chunk_id} {...{hit, onInspect, checked}} rank={index+1} mode="semantic"
+        return <ResultCard key={hit.chunk_id} {...{hit, query, onInspect, checked}} rank={index+1} mode="semantic"
           toggle={() => select(checked ? selected.filter(id => id !== hit.chunk_id) : [...selected, hit.chunk_id])} />;
       })}
     </ol>

@@ -23,19 +23,19 @@ function page(content = text, offset = start, more = false) {
       canonical_line_end:stop, original_line_byte_start:0,original_line_byte_end:100}]};
 }
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button',{name}));
-async function setup(discovery = false) {
+async function setup(discovery = false, query = 'When is payment due?', found = hits) {
   const session = new SessionClient();
   const auth = vi.spyOn(session,'getSnapshot').mockReturnValue({
     phase:'authenticated',busy:false,identity:{id:id(4)},notice:'',error:false,
   });
   const request = vi.spyOn(session,'workspaceRequest').mockResolvedValueOnce(Response.json(discovery ?
-    {requested_mode:'semantic',executed_mode:'semantic',state:'searched',items:hits,
-      coverage:{lexical_documents:1,semantic_documents:1}} : {items:hits.slice(0,2).map(hit => ({...hit,representation:undefined}))}));
+    {requested_mode:'semantic',executed_mode:'semantic',state:'searched',items:found,
+      coverage:{lexical_documents:1,semantic_documents:1}} : {items:found.slice(0,2).map(hit => ({...hit,representation:undefined}))}));
   const props = {session, workspace, revision:0, onDenied:vi.fn(),
     destination:discovery ? 'Evidence Discovery' as const : 'Search' as const};
   const view = render(<WorkspaceSearch {...props} />);
   const field = screen.getByLabelText(discovery ? 'Question or query' : 'Search indexed passages');
-  fireEvent.change(field,{target:{value:'When is payment due?'}});
+  fireEvent.change(field,{target:{value:query}});
   click(discovery ? 'Find evidence' : 'Search passages');
   await screen.findAllByText('Due.md');
   function authorize() {
@@ -73,11 +73,11 @@ it('checks the chunk on each page and highlights only the exact code points visi
   authorize().mockResolvedValueOnce(Response.json(first));
   openResult();
   await screen.findByLabelText('Extracted plain text');
-  expect(container.querySelector('mark')?.textContent).toBe('É📄e\u0301\n');
+  expect(container.querySelector('[data-passage]')?.textContent).toBe('É📄e\u0301\n');
   authorize().mockResolvedValueOnce(Response.json(first)).mockResolvedValueOnce(Response.json(page('<img src=x> context',start+5)));
   click('Continue text');
   const panel = await screen.findByLabelText('Extracted plain text');
-  expect(panel.querySelector('mark')?.textContent).toBe('<img src=x>');
+  expect(panel.querySelector('[data-passage]')?.textContent).toBe('<img src=x>');
   expect(panel.querySelector('pre')?.textContent).toBe('<img src=x> context');
   expect(container.querySelector('img')).toBeNull();
   expect(request.mock.calls[6][1]?.headers).toEqual({'X-Evidoc-Chunk':hits[0].chunk_id});
@@ -91,7 +91,8 @@ it.each(['coordinates','text'])('shows inert context without marking inconsisten
   authorize().mockResolvedValueOnce(Response.json(data));
   openResult();
   const panel = await screen.findByLabelText('Extracted plain text');
-  expect(panel.querySelector('mark')).toBeNull();
+  expect(panel.querySelector('[data-passage], mark')).toBeNull();
+  expect(document.getElementById('match-note')).toBeNull();
   expect(panel.querySelector('pre')?.textContent).toBe(data.lines[0].text);
 });
 
@@ -176,7 +177,7 @@ it('ignores a delayed successful page after a different overlapping passage open
   const panel = await screen.findByLabelText('Extracted plain text');
   await act(async()=>finish(Response.json(page(text+' stale'))));
   expect(panel.querySelector('pre')?.textContent).toBe(text+' current');
-  expect(panel.querySelector('mark')?.textContent).toBe(text);
+  expect(panel.querySelector('[data-passage]')?.textContent).toBe(text);
   expect(request.mock.calls[6][1]?.headers).toEqual({'X-Evidoc-Chunk':hits[1].chunk_id});
 });
 
@@ -200,6 +201,51 @@ it('finds literal text across a verification edge without changing marks or fetc
   expect(screen.getByText('No matches')).toBeVisible();
   click('Clear');
   expect(input).toHaveValue('');
-  expect(panel.querySelector('mark')?.textContent).toBe(text);
+  expect(panel.querySelector('[data-passage]')?.textContent).toBe(text);
   expect(request).toHaveBeenCalledTimes(calls);
+});
+
+// Fictional text. The last sentence is outside the cited passage.
+const cited = 'Un mode\u0300le CNN–LSTM 🚀 prévoit la marée.', outside = ' CNN–LSTM.';
+const passage = {...hits[0], text:cited, start, end:start + [...cited].length};
+function cite(discovery: boolean) {
+  const place = [{kind:'line', number:8, start, end:passage.end, intersection_start:start, intersection_end:passage.end}];
+  return {...passage, locations:place, representation:discovery ? {start, end:passage.end, locations:place} : undefined} as typeof hits[0];
+}
+it.each([
+  ['CNN-LSTM', false, ['CNN–LSTM'], 'Your words found here: CNN–LSTM.'],
+  ['modele', true, ['mode\u0300le'], 'Your words found here: mode\u0300le.'],
+  ['Quand la voiture est-elle partie ?', true, [], 'Related by meaning. None of your exact words appear here.'],
+  ['la voiture', false, ['la'], 'Only common words from your query appear here. Your words found here: la.'],
+  ['voiture', false, [], 'Keyword match. The matching word could not be located for highlighting.'],
+])('opens %s with only its words marked inside the cited passage', async (query, discovery, marks, note) => {
+  const scroll = vi.fn();
+  const original = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function () { scroll(this.tagName === 'MARK' ? this.textContent : this.id); };
+  try {
+    const {authorize} = await setup(discovery, query, [cite(discovery)]);
+    authorize().mockResolvedValueOnce(Response.json(page(cited + outside)));
+    click(discovery ? 'Open source rank 1' : 'Open source Due.md');
+    const panel = await screen.findByLabelText('Extracted plain text');
+    expect(Array.from(panel.querySelectorAll('mark'), mark => mark.textContent)).toEqual(marks);
+    expect(panel.querySelector('[data-passage]')?.textContent).toBe(cited);
+    expect(panel.querySelector('pre')?.textContent).toBe(cited + outside);
+    expect(panel).toHaveAccessibleDescription(note + ' The bar on the left shows the retrieved passage.');
+    expect(panel).toHaveFocus();
+    expect(scroll).toHaveBeenCalledExactlyOnceWith(marks[0] ?? 'match-note');
+  } finally { Element.prototype.scrollIntoView = original; }
+});
+
+it('finds folded text, then the same words as the search highlighting', async () => {
+  const {authorize} = await setup();
+  authorize().mockResolvedValueOnce(Response.json(page(text + ' CNN–LSTM modèle payment')));
+  openResult();
+  await screen.findByLabelText('Extracted plain text');
+  const find = (value:string) => fireEvent.change(screen.getByLabelText('Find in passage'),{target:{value}});
+  for (const value of ['cnn-lstm', 'MODELE', 'payments']) {
+    find(value);
+    expect(screen.getByText('1 of 1')).toBeVisible();
+  }
+  find('voiture');
+  expect(screen.getByText('No matches')).toBeVisible();
 });
