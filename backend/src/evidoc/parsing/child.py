@@ -11,10 +11,25 @@ from pathlib import Path
 
 from evidoc.parsing.formats import extract_parts
 from evidoc.parsing.limits import MAX_INPUT, ParseFailure
+from evidoc.parsing.samples import SAMPLES
 from evidoc.parsing.sandbox import isolate
 
 
+def outcome(mode: str, raw: bytes) -> dict[str, object]:
+    try:
+        return extract_parts(mode, raw)
+    except ParseFailure as error:
+        return {"error": error.code}
+    except (MemoryError, RecursionError):
+        return {"error": "resource_limit"}
+    except Exception:
+        return {"error": "malformed_binary"}
+
+
 def probe(mode: str) -> object:
+    if mode == "probe-writer":
+        samples = {name: outcome(*sample) for name, sample in SAMPLES.items()}
+        return {"access": probe("probe-access"), "samples": samples}
     if mode == "probe-access":
         path = sys.stdin.buffer.read(4096).decode("utf-8")
         denied = []
@@ -54,20 +69,12 @@ def main() -> int:
         isolate()
     except Exception:
         return 70
-    try:
-        if mode.startswith("probe-"):
-            result = probe(mode)
-        else:
-            raw = sys.stdin.buffer.read(MAX_INPUT + 1)
-            if len(raw) > MAX_INPUT:
-                raise ParseFailure("resource_limit")
-            result = extract_parts(mode, raw)
-    except ParseFailure as error:
-        result = {"error": error.code}
-    except (MemoryError, RecursionError):
-        result = {"error": "resource_limit"}
-    except Exception:
-        result = {"error": "malformed_binary"}
+    result: object
+    if mode.startswith("probe-"):
+        result = probe(mode)
+    else:
+        raw = sys.stdin.buffer.read(MAX_INPUT + 1)
+        result = {"error": "resource_limit"} if len(raw) > MAX_INPUT else outcome(mode, raw)
     sys.stdout.buffer.write(json.dumps(result, ensure_ascii=False).encode("utf-8"))
     return 0
 

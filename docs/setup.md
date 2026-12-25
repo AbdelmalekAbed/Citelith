@@ -21,8 +21,9 @@ Required: private CPython 3.13.18, uv >=0.13.8,<1, Node 24.16.0 (see `.nvmrc`), 
 Tested on Ubuntu 26.04.1 amd64 with GCC 15.2, GNU make, curl, dpkg, tar,
 xz, standard CPython build headers (including SSL, zlib and compression
 libraries), libseccomp, libffi8 3.5.2-4 and both libexpat1 and libexpat1-dev
-2.7.4-1ubuntu0.5. The writer requires Linux procfs and the reviewed Ubuntu
-library. A standalone interpreter with the same Python version can bundle
+2.7.4-1ubuntu0.6 or a later 2.7.4 security revision. Install the latest
+Ubuntu updates first, because older revisions are refused. The writer requires
+Linux procfs and the Ubuntu library. A standalone interpreter with the same Python version can bundle
 another Expat. The version file alone cannot select the correct build.
 
 From the repository root in a fresh Bash shell, select the private paths.
@@ -54,7 +55,9 @@ source "$UV_PROJECT_ENVIRONMENT/bin/activate" &&
 "$UV_PROJECT_ENVIRONMENT/bin/python" -IB scripts/check_parser_runtime.py
 ```
 
-Require a successful check before starting a writer. Keep the exports for
+Require a successful check before starting a writer. If Ubuntu updates
+libexpat1 while the API is running, restart the API. Until then it still has
+the old library loaded and refuses new PDF and DOCX extractions. Keep the exports for
 all uv commands and use the activated Python for the commands below.
 Avoid unqualified uv installs, automatic Python downloads and the retained
 baseline `.venv`. The [release runner](release-verification.md) selects
@@ -209,6 +212,7 @@ Do not use `down -v`, prune volumes or remove existing data without explicit aut
 
 - Docker socket denied: run the Docker commands with `sudo`. If PostgreSQL is already running, connect to 127.0.0.1:55432 directly; tests/migrations/readiness do not require Docker daemon access. Use the two-phase persistence workflow above when a restart needs user action. Do not change socket permissions or groups automatically.
 - Registry DNS/offline: restore network/DNS through the environment administrator. Existing caches did not contain the approved dependency set. Do not downgrade architecture silently to fit a cache.
+- PDF and DOCX extraction unavailable: install the latest Ubuntu updates and restart the API. If it continues, select the paths in [Verified binary writer](#verified-binary-writer) and run `python -IB scripts/check_parser_runtime.py` in the API's environment. If the check fails, compare the installed `libexpat1` version with the versions listed there. Never downgrade the library or bypass the check. TXT, Markdown and existing extractions keep working.
 - Python missing: follow the verified build above. Stop if any prerequisite or checksum differs.
 - Port conflict: check local ports 55432/8000/5173; Vite uses strictPort to prevent an unnoticed proxy mismatch. Coordinate port changes across Compose/settings/proxy.
 - Readiness 503: verify Compose health, secrets match the persistent volume, offline identity provisioning and migrations completed, and both restricted-role grants exist. Health intentionally omits diagnostic details/secrets; inspect only safe local status.

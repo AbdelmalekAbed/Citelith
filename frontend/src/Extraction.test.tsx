@@ -101,4 +101,32 @@ describe('format-aware source preview (mock HTTP)', () => {
     expect(await screen.findByText(/At least one PDF page has no supported text/)).toBeVisible();
     expect(screen.queryByLabelText('Extracted plain text')).toBeNull();
   });
+
+  it('explains a refused parser without leaving a request to confirm', async () => {
+    const { fetch } = await setup([me(), response(200, metadata()), csrf(),
+      response(503, { code: 'parser_unavailable' })], 'owner', docx);
+    await screen.findByText('Text has not been extracted.');
+    fireEvent.click(screen.getByRole('button', { name: 'Extract text' }));
+    expect(await screen.findByText(/unavailable on this computer.*Ubuntu updates, restart Citelith.*If this continues, see .*docs\/setup\.md/)).toBeVisible();
+    expect(screen.queryByText(/file is safe/)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Extract text' })).toBeEnabled();
+    expect(screen.queryByText(/blocked until this request is confirmed/)).toBeNull();
+    expect(location.hash).not.toContain('extraction_request');
+    expect(posts(fetch)).toHaveLength(1);
+  });
+
+  it('explains a recorded parser refusal', async () => {
+    await setup([me(), response(200, { ...metadata('failed'), error_code: 'parser_unavailable' })],
+      'owner', pdf);
+    expect(await screen.findByText(/extraction is unavailable on this computer/)).toBeVisible();
+  });
+
+  it('keeps the pending request for any other service failure', async () => {
+    await setup([me(), response(200, metadata()), csrf(),
+      response(503, { code: 'extraction_unavailable' })], 'owner', pdf);
+    await screen.findByText('Text has not been extracted.');
+    fireEvent.click(screen.getByRole('button', { name: 'Extract text' }));
+    expect(await screen.findByText(/Extraction could not be confirmed/)).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Retry same extraction' })).toBeEnabled();
+  });
 });

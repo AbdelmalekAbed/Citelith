@@ -1,6 +1,7 @@
 """Isolated PDF text and a narrow WordprocessingML body profile."""
 
-from io import BytesIO
+from io import SEEK_END, BytesIO
+from re import compile as pattern
 from re import fullmatch
 from xml.etree.ElementTree import Element, TreeBuilder
 from xml.parsers import expat
@@ -41,6 +42,16 @@ ANCILLARY = {
 OPTIONAL = (
     r"(?:word/theme/theme[0-9]+\.xml|word/(?:header|footer)[0-9]+\.xml|"
     r"word/(?:footnotes|endnotes|comments)\.xml|word/media/[A-Za-z0-9_.-]+\.(?:png|jpeg|jpg|gif))"
+)
+
+# Some websites send blank lines or a byte order mark before a PDF. When the declared
+# length ignores them, the end of the file is cut off by the same number of bytes.
+PDF_LEAD = pattern(rb"(?:\xef\xbb\xbf|[\x00\t\n\f\r ])*")
+PDF_LEAD_LIMIT = 1024
+PDF_END_MISSING = pattern(rb"[\r\n]startxref[\r\n ]+[0-9]{1,10}[\r\n ]+\Z")
+PDF_BLANK = b"\x00\t\n\f\r "
+PDF_LATER_REVISION = pattern(
+    rb"\A(?:[0-9]|xref)|[\r\n][0-9]{1,10} +[0-9]{1,5} +obj|[\r\n]startxref"
 )
 
 
@@ -254,15 +265,36 @@ def word_parts(main: Element, roots: dict[str, Element]) -> list[list[object]]:
     return parts
 
 
+def pdf_body(raw: bytes) -> bytes:
+    """Undo blank leading bytes and a missing end marker. Strict parsing checks the rest."""
+    lead = PDF_LEAD.match(raw, 0, PDF_LEAD_LIMIT)
+    body = raw[lead.end() :] if lead else raw
+    if not body.startswith(b"%PDF-"):
+        invalid()
+    return body + b"%%EOF\n" if PDF_END_MISSING.search(body[-64:]) else body
+
+
+def later_revision(pdf: PdfReader) -> bool:
+    """Whether an unfinished revision follows the end marker that pypdf read from.
+
+    pypdf searches backwards for a marker. If the last revision is cut off, it would
+    otherwise return the text of an older one without an error.
+    """
+    pdf.stream.seek(0, SEEK_END)
+    pdf._find_eof_marker(pdf.stream)
+    rest = pdf.stream.read().lstrip(PDF_BLANK)[len(b"%%EOF") :]
+    return PDF_LATER_REVISION.search(rest.lstrip(PDF_BLANK)) is not None
+
+
 def extract_parts(mode: str, raw: bytes) -> dict[str, object]:
     operation, fmt = mode.split("-")
     parts: list[list[object]] = []
     if fmt == "pdf":
-        if not raw.startswith(b"%PDF-"):
-            invalid()
-        pdf = PdfReader(BytesIO(raw), strict=True)
+        pdf = PdfReader(BytesIO(pdf_body(raw)), strict=True)
         if pdf.is_encrypted:
             raise ParseFailure("encrypted_binary")
+        if later_revision(pdf):
+            invalid()
         pages = len(pdf.pages)
         if not 1 <= pages <= MAX_PAGES:
             raise ParseFailure("resource_limit")

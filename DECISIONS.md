@@ -1,5 +1,17 @@
 # Engineering decisions
 
+## Step 0 — accept Ubuntu security revisions of Expat (2026-12-25)
+
+An automatic Ubuntu update from `2.7.4-1ubuntu0.5` to `0.6` stopped all new PDF and DOCX extraction, because the guard accepted one exact version and file hash. The owner approved accepting any Ubuntu security revision of Expat 2.7.4 from `0.6`, if the loaded file matches the package checksum and the isolated child reproduces fixed samples. The trade-off is trust in Ubuntu's signed updates instead of a review of each binary. In return, fixes apply at once and unpatched systems are refused. A list of reviewed hashes was rejected because it breaks at every update.
+
+Profile identities describe parsing behaviour, not a library build. The DOCX identity stays as it is, with no migration, because both revisions gave identical output on 63 cases. The sandbox and access probe are unchanged. Independent review approved this for local use and found that the samples missed the earlier `charmap` regression, so a ToUnicode PDF sample was added. Recording the runtime revision of each extraction is left for later. [Rules](docs/binary-sources.md#binary-profile-compatibility-0011_binary_profiles)
+
+During validation, a real PDF from a website was refused because it started with four blank lines and had lost its last four bytes. This was an older limit, not an effect of the Expat change. The owner asked for such files to be accepted. The sandboxed child now ignores up to 1,024 blank leading bytes and restores a missing end marker only when the offset before it is complete. Parsing stays strict, because lenient recovery could return incomplete text without a warning.
+
+The second independent review asked what happens when the last incremental revision is cut off. pypdf searched backwards and returned the previous revision's text, also before step 0. The child now refuses a file if an unfinished revision follows the end marker that pypdf used. This reuses pypdf's own marker search instead of a second PDF parser. The checks are structural and do not prove that a document is complete.
+
+The PDF identity does not change, and the review approved this. It describes how accepted content becomes text, while these rules decide which files are accepted. Intact files give the same output. Stored extractions stay readable. A new extraction of a stored original with a cut-off revision is refused.
+
 ## 0.1.0 publication — verification and history (2026-12-24)
 
 Publish the sanitized copy and keep the original development repository private. Treat the 824-case local release command as the release authority, because it includes PostgreSQL, the isolated parser, the E5 model and Chrome. Hosted CI stays limited to portable checks and is reported separately. Keep the history fixed after the message cleanup. Publish to a private GitHub repository first and require separate approval for visibility, the `v0.1.0` tag and the release. [Evidence](docs/publication-notes.md#release-gates)

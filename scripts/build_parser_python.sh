@@ -4,8 +4,13 @@ set -euo pipefail
 umask 077
 prefix="${HOME}/.local/share/evidoc/p51e/python"
 [[ ! -e "$prefix" && ! -L "$prefix" ]] || { echo "Use a fresh prefix" >&2; exit 1; }
+# The same rule as evidoc.parsing.contract: Expat 2.7.4 at security revision 6 or later.
 for package in libexpat1 libexpat1-dev; do
-    [[ $(dpkg-query -W -f='${Version}' "$package:amd64") == 2.7.4-1ubuntu0.5 ]]
+    version=$(dpkg-query -W -f='${Version}' "$package:amd64")
+    [[ $version =~ ^2\.7\.4-1ubuntu0\.([1-9][0-9]{0,3})$ ]] && (( BASH_REMATCH[1] >= 6 )) || {
+        echo "Unsupported $package $version. Install the latest Ubuntu updates." >&2
+        exit 1
+    }
 done
 [[ $(dpkg-query -W -f='${Version}' libffi8:amd64) == 3.5.2-4 ]]
 work=$(mktemp -d /tmp/evidoc-python-XXXXXX)

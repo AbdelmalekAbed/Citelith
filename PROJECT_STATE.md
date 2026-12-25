@@ -7,6 +7,10 @@
 - Hosted CI runs the portable checks on every push to `main`. It does not replace the local release command.
 - Generated QA is disabled. Public hosting of the application is blocked pending deployment and security review.
 
+## Step 0 — PDF and DOCX repair, validated by the owner (2026-12-25)
+
+New PDF and DOCX extraction works again after Ubuntu's libexpat1 update to `2.7.4-1ubuntu0.6`. Later 2.7.4 security revisions are accepted if they match the package checksum and reproduce the fixed samples in the sandbox. PDFs with blank leading bytes or a missing end marker are now accepted. A PDF whose last saved revision is cut off is refused. There is no migration, and stored documents and profile identities are unchanged. See the [rules](docs/binary-sources.md#binary-profile-compatibility-0011_binary_profiles) and [decision](DECISIONS.md#step-0--accept-ubuntu-security-revisions-of-expat-2026-12-25).
+
 The sections below are historical records. Their review requests, pending items and stop instructions describe the project at the date of each entry.
 
 ## Historical P5.2d.2 — local publication preparation (2026-12-23)

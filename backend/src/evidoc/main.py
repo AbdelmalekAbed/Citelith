@@ -144,7 +144,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             request,
             error.status,
             "Text extraction could not be completed",
-            "extraction_unavailable",
+            # The only distinct code: it describes this computer, never a document.
+            error.code if error.code == "parser_unavailable" else "extraction_unavailable",
         )
 
     @app.exception_handler(IndexFailure)

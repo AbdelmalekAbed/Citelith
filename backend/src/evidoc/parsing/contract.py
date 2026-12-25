@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import pyexpat
+import re
 import subprocess
 import sys
 from collections.abc import Callable
@@ -17,6 +18,7 @@ from xml.parsers import expat
 
 from evidoc.parsing.limits import MAX_CHARS, MAX_INPUT, MAX_LOCATORS, MAX_PAGES, ParseFailure
 from evidoc.parsing.runner import run_child
+from evidoc.parsing.samples import EXPECTED
 
 PDF = "application/pdf"
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -45,6 +47,8 @@ LEGACY_HASHES = MappingProxyType(
         "docx": _profile("docx", "pypdf7.3.1-expaths"),
     }
 )
+# These identities name parsing behaviour. The Expat revision records where it was first
+# verified. Later accepted revisions must reproduce the samples and keep the identity.
 CANDIDATE_HASHES = MappingProxyType(
     {
         "pdf": _profile("pdf", "pypdf7.4.2-cpython3.13.18"),
@@ -56,12 +60,13 @@ READ_HASHES = MappingProxyType(
 )
 PROFILE_HASHES = CANDIDATE_HASHES
 EXPAT_LIBRARY = Path("/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2")
-EXPAT_SHA256 = "0bd45d6c5148372bb7b2ec1aa859f53f230937dfd90edc8bc1b82e4ce17bd3c6"
 EXPAT_PACKAGE = "libexpat1:amd64"
-EXPAT_VERSION = "2.7.4-1ubuntu0.5"
+# Ubuntu security revisions of Expat 2.7.4, starting with the fix for CVE-2026-154165.
+EXPAT_REVISION = re.compile(r"install ok installed 2\.7\.4-1ubuntu0\.([1-9][0-9]{0,3})")
+EXPAT_MINIMUM_REVISION = 6
 
 
-def _loaded_expat() -> str:
+def _loaded_expat() -> bytes:
     # Resolve the extension's own dependency, then match the live mapping to disk.
     extension = ctypes.CDLL(pyexpat.__file__)
     address = ctypes.cast(extension.XML_ParserCreate, ctypes.c_void_p).value
@@ -79,7 +84,7 @@ def _loaded_expat() -> str:
                     and int(inode) == stat.st_ino
                     and os.makedev(int(major, 16), int(minor, 16)) == stat.st_dev
                 ):
-                    return hashlib.sha256(EXPAT_LIBRARY.read_bytes()).hexdigest()
+                    return EXPAT_LIBRARY.read_bytes()
                 break
     raise ValueError("unverified Expat mapping")
 
@@ -87,6 +92,7 @@ def _loaded_expat() -> str:
 def runtime_facts() -> dict[str, str]:
     import pypdf
 
+    loaded = _loaded_expat()
     return {
         "implementation": sys.implementation.name,
         "python": sys.version.split()[0],
@@ -94,7 +100,9 @@ def runtime_facts() -> dict[str, str]:
         "distribution": version("pypdf"),
         "expat": expat.EXPAT_VERSION,
         "library": str(EXPAT_LIBRARY),
-        "sha256": _loaded_expat(),
+        "sha256": hashlib.sha256(loaded).hexdigest(),
+        # The package manager records MD5. It detects drift, not a hostile root.
+        "md5": hashlib.md5(loaded, usedforsecurity=False).hexdigest(),
     }
 
 
@@ -110,15 +118,28 @@ def _package_query(*args: str) -> str:
     ).stdout.strip()
 
 
+def expat_supported(md5: str) -> bool:
+    """Accept the installed vendor file at a reviewed or later security revision."""
+    status = _package_query("-W", "-f=${Status} ${Version}", EXPAT_PACKAGE)
+    revision = EXPAT_REVISION.fullmatch(status)
+    manifest = _package_query("--control-show", EXPAT_PACKAGE, "md5sums").splitlines()
+    return (
+        revision is not None
+        and int(revision[1]) >= EXPAT_MINIMUM_REVISION
+        and _package_query("-S", str(EXPAT_LIBRARY)) == f"{EXPAT_PACKAGE}: {EXPAT_LIBRARY}"
+        and f"{md5}  {EXPAT_LIBRARY.relative_to('/')}" in manifest
+    )
+
+
 def _child_matches(facts: dict[str, str]) -> bool:
-    # Trusted bootstrap only. No document input or inspection after isolation.
+    # Trusted bootstrap only. Fixed samples, no document input or inspection after isolation.
     probe = (
         "import json,sys; from evidoc.parsing import child; "
         "from evidoc.parsing.contract import runtime_facts; "
         "print(json.dumps(runtime_facts()),flush=True); sys.exit(child.main())"
     )
     result = subprocess.run(
-        [sys.executable, "-IB", "-c", probe, "probe-access"],
+        [sys.executable, "-IB", "-c", probe, "probe-writer"],
         cwd="/",
         env={},
         input=b"/dev/null",
@@ -126,12 +147,12 @@ def _child_matches(facts: dict[str, str]) -> bool:
         check=True,
         timeout=5,
     )
-    identity, access = result.stdout.splitlines()
+    identity, report = result.stdout.splitlines()
     observed: object = json.loads(identity)
-    isolation: object = json.loads(access)
-    return observed == facts and isolation == {
-        "denied": [True, True, True],
-        "environment_empty": True,
+    behaviour: object = json.loads(report)
+    return observed == facts and behaviour == {
+        "access": {"denied": [True, True, True], "environment_empty": True},
+        "samples": dict(EXPECTED),
     }
 
 
@@ -144,10 +165,7 @@ def writer_compatible() -> bool:
             and facts["python"] == "3.13.18"
             and facts["pypdf"] == facts["distribution"] == "7.4.2"
             and facts["expat"] == "expat_2.7.4"
-            and facts["sha256"] == EXPAT_SHA256
-            and _package_query("-S", str(EXPAT_LIBRARY)) == f"{EXPAT_PACKAGE}: {EXPAT_LIBRARY}"
-            and _package_query("-W", "-f=${Status} ${Version}", EXPAT_PACKAGE)
-            == f"install ok installed {EXPAT_VERSION}"
+            and expat_supported(facts["md5"])
             and _child_matches(facts)
         )
     except (OSError, ValueError, ImportError, AttributeError, subprocess.SubprocessError):

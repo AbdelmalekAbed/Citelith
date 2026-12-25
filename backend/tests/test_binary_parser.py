@@ -1,8 +1,10 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
 from binary_samples import docx, pdf
+from evidoc.parsing.child import outcome
 from evidoc.parsing.contract import parse, validate_original, validate_parts
 from evidoc.parsing.limits import ParseFailure
 
@@ -26,6 +28,82 @@ def test_isolated_pdf_decodes_single_byte_to_unicode_map() -> None:
     result = parse("pdf", raw, lambda: None)
     assert result.text == "Café"
     assert result.locations == [{"kind": "page", "page": 1, "start": 0, "end": 4}]
+
+
+@pytest.mark.parametrize(
+    ("lead", "cut"),
+    [
+        (b"\n\n\n\n", 4),  # The real case: the end lost as many bytes as the start gained.
+        (b"\xef\xbb\xbf", 3),
+        (b"\xef\xbb\xbf\r\n \t", 0),
+        (b"\n" * 1024, 0),
+        (b"", 6),  # The end marker is missing, but the offset before it is complete.
+    ],
+)
+def test_pdf_with_blank_start_or_cut_end_marker_matches_intact_file(lead: bytes, cut: int) -> None:
+    intact = pdf("First page", "Second page")
+    damaged = lead + intact[: len(intact) - cut]
+    validate_original("pdf", damaged, lambda: None)
+    assert parse("pdf", damaged, lambda: None) == parse("pdf", intact, lambda: None)
+
+
+def revised(old: bytes) -> bytes:
+    """Append an incremental revision that replaces the only page's text."""
+    offset = int(old.split()[-2])
+    content = b"BT /F1 12 Tf 72 720 Td (New text) Tj ET"
+    obj = b"5 0 obj\n<< /Length %d >>\nstream\n%s\nendstream\nendobj\n" % (len(content), content)
+    return (
+        old
+        + obj
+        + (
+            b"xref\n5 1\n%010d 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R /Prev %d >>\n"
+            b"startxref\n%d\n%%%%EOF\n" % (len(old), offset, len(old) + len(obj))
+        )
+    )
+
+
+def shifted(raw: bytes, count: int) -> bytes:
+    """Add blank lines to the start and count every offset from the first blank line."""
+    raw = re.sub(rb"(\d{10})(?= 00000 n)", lambda m: b"%010d" % (int(m[0]) + count), raw)
+    raw = re.sub(rb"(?<=startxref\n)\d+", lambda m: b"%d" % (int(m[0]) + count), raw)
+    return b"\n" * count + raw
+
+
+def test_pdf_cut_inside_its_last_revision_never_returns_the_older_text() -> None:
+    old = pdf("Old text")
+    new = revised(old)
+    current = {"parts": [["page", 1, "New text"]]}
+    assert outcome("parse-pdf", new) == current
+    for size in range(len(old) + 1, len(new)):
+        # Only the end marker can be missing. Any earlier cut loses part of the revision.
+        expected = current if size >= len(new) - 6 else {"error": "malformed_binary"}
+        assert outcome("parse-pdf", new[:size]) == expected, size
+
+
+def test_unrelated_text_after_the_end_marker_is_still_ignored() -> None:
+    raw = pdf("Old text") + b"<!-- 12 ms -->\n"
+    assert parse("pdf", raw, lambda: None).text == "Old text"
+
+
+@pytest.mark.parametrize(
+    "damage",
+    ["text", "limit", "offset", "content", "keyword", "wrong-offset", "shifted", "revision"],
+)
+def test_pdf_with_other_damage_is_still_rejected(damage: str) -> None:
+    intact = pdf("First page", "Second page")
+    unmarked = intact.removesuffix(b"%%EOF\n")
+    raw = {
+        "text": b"Warning: failed\n" + intact,
+        "limit": b"\n" * 1025 + intact,
+        "offset": intact[:-8],  # The last digit of the final offset is lost.
+        "content": b"\n" * 200 + intact[:-200],
+        "keyword": unmarked.replace(b"\nstartxref", b"\nnotstartxref"),
+        "wrong-offset": re.sub(rb"\d+\n\Z", b"12\n", unmarked),
+        "shifted": shifted(intact, 4),
+        "revision": revised(pdf("Old text"))[:-60],
+    }[damage]
+    with pytest.raises(ParseFailure, match="malformed_binary"):
+        validate_original("pdf", raw, lambda: None)
 
 
 def test_docx_locates_headings_cells_and_paragraphs_in_order() -> None:

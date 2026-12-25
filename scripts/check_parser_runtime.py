@@ -20,7 +20,10 @@ EXPECTED = {
 
 def main() -> None:
     if not contract.writer_compatible():
-        raise SystemExit("Cannot verify parser runtime, vendor package or isolated child")
+        raise SystemExit(
+            "Cannot verify parser runtime, vendor package or isolated child. "
+            "Install the latest Ubuntu updates, then run this check again."
+        )
     if (
         contract.PROFILE_VERSION != "1.0.0"
         or {k: v[1] for k, v in EXPECTED.items()} != contract.PROFILE_HASHES
@@ -40,7 +43,7 @@ def main() -> None:
                 "executable": sys.executable,
                 "parent_and_child": contract.runtime_facts(),
                 "package": contract.EXPAT_PACKAGE,
-                "version": contract.EXPAT_VERSION,
+                "version": contract._package_query("-W", "-f=${Version}", contract.EXPAT_PACKAGE),
                 "isolated_parse": "passed",
                 "legacy_read": dict(contract.LEGACY_HASHES),
                 "current_read_write": dict(contract.PROFILE_HASHES),

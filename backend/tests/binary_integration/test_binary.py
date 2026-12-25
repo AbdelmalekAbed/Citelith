@@ -72,6 +72,21 @@ async def test_original_roundtrip_profile_preview_replay_and_tenant_denial(
         ).scalar_one()
 
 
+async def test_pdf_with_blank_start_is_extracted_and_keeps_its_original_bytes(
+    binary: TenantFixture, api: AsyncClient
+) -> None:
+    damaged = b"\n\n\n\n" + pdf("One page", "Second page")[:-4]
+    stored = await send(api, binary, "pdf", damaged)
+    assert stored.status_code == 201, stored.text
+    url = path(binary, stored.json())
+    assert (await api.get(url.removesuffix("extraction") + "source")).content == damaged
+    extracted = await api.post(url, headers=await headers(api))
+    assert extracted.status_code == 201, extracted.text
+    assert extracted.json()["input_sha"] == stored.json()["sha256"]
+    preview = (await api.get(url + "/preview")).json()
+    assert [item["text"] for item in preview["locations"]] == ["One page\n", "Second page"]
+
+
 def encrypted() -> bytes:
     writer = PdfWriter(clone_from=PdfReader(BytesIO(pdf("Fictional"))))
     writer.encrypt("fictional-fixture", algorithm="RC4-128")
@@ -269,6 +284,7 @@ async def test_real_child_failure_does_not_publish(
     monkeypatch.setattr(contract, "run_child", fault)
     result = await api.post(path(binary, doc), headers=await headers(api))
     assert result.status_code == (422 if mode == "probe-output" else 503)
+    assert result.json()["code"] == "extraction_unavailable"
     assert (await api.get(path(binary, doc))).json()["status"] == "failed"
     assert (await api.get(path(binary, doc) + "/preview")).status_code == 404
 

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Accept Ubuntu's libexpat1 `2.7.4-1ubuntu0.6` (CVE-2026-154165) and later 2.7.4 security revisions for PDF and DOCX extraction. The exact pin had refused every new extraction since the Ubuntu update. The parser must now match the package checksum and reproduce fixed samples in its sandbox. Older revisions are refused. [Rules](docs/binary-sources.md#binary-profile-compatibility-0011_binary_profiles)
+- Explain a refused parser in the interface instead of suggesting a retry that cannot work.
+- Profile identities, the database schema and extracted documents are unchanged. Add 37 backend unit, 1 backend integration and 3 frontend tests.
+- Accept PDFs that start with blank lines or a byte order mark, or that lost only their end marker, as some websites send them. Other structural damage is still refused, and the stored original keeps its exact bytes. [Rules](docs/binary-sources.md#supported-originals-and-coverage)
+- Refuse a PDF whose last saved revision is cut off. The parser used to return the text of the previous revision without a warning.
 - Run the portable checks on every push to `main`.
 - Let `scripts/check_secrets.py` run on a clean clone and accept the public copyright holder's name.
 - Reorder the [setup guide](docs/setup.md) for a fresh installation. Replace expired milestone instructions in `AGENTS.md`.

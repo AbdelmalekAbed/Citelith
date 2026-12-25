@@ -4,6 +4,7 @@
   "backend.tests.binary_integration.test_binary.test_member_reads_binary_locators_but_cannot_extract",
   "backend.tests.binary_integration.test_binary.test_original_roundtrip_profile_preview_replay_and_tenant_denial[docx]",
   "backend.tests.binary_integration.test_binary.test_original_roundtrip_profile_preview_replay_and_tenant_denial[pdf]",
+  "backend.tests.binary_integration.test_binary.test_pdf_with_blank_start_is_extracted_and_keeps_its_original_bytes",
   "backend.tests.binary_integration.test_binary.test_real_child_failure_does_not_publish[probe-exit]",
   "backend.tests.binary_integration.test_binary.test_real_child_failure_does_not_publish[probe-output]",
   "backend.tests.binary_integration.test_binary.test_real_child_failure_does_not_publish[probe-spin]",

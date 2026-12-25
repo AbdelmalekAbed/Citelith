@@ -59,12 +59,12 @@ def backend(report: Path, database: str | None = None) -> None:
     # Settings tests exercise local defaults. Only integration cases get DB overrides.
     flags: dict[str, str] = {}
     marker = "not integration"
-    expected = 184
+    expected = 221
     if database is not None:
         flags = {f"EVIDOC_RUN_{group}_TESTS": "1" for group in GROUPS}
         flags["EVIDOC_RUN_REAL_MODEL"] = "1"
         marker = "integration"
-        expected = 434
+        expected = 435
     run(
         PYTHON,
         "-m",
@@ -104,13 +104,13 @@ def frontend(report: Path) -> None:
         for test in suite["assertionResults"]
     }
     if (
-        len(identities) != 174
+        len(identities) != 177
         or not results["success"]
-        or results["numTotalTests"] != 174
-        or results["numPassedTests"] != 174
+        or results["numTotalTests"] != 177
+        or results["numPassedTests"] != 177
     ):
-        raise RuntimeError("Frontend requires all 174 cases")
-    print("PASS 174 frontend cases")
+        raise RuntimeError("Frontend requires all 177 cases")
+    print("PASS 177 frontend cases")
     run("npm", "--prefix", "frontend", "run", "build")
 
 

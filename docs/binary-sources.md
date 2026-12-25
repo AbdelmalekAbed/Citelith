@@ -6,11 +6,17 @@ P2.2b extends the [private originals contract](documents.md) and the [TXT/Markdo
 
 | Selection | Upload validation | Extraction |
 | --- | --- | --- |
-| `.pdf`, `application/pdf` | PDF signature, strict structure, 1–128 accessible physical pages, no encryption | pypdf plain text in physical page order. Reject the whole run if any page has no non-whitespace text. |
+| `.pdf`, `application/pdf` | PDF signature after at most 1,024 blank bytes, strict structure, 1–128 accessible physical pages, no encryption | pypdf plain text in physical page order. Reject the whole run if any page has no non-whitespace text. |
 | `.docx`, WordprocessingML MIME | ZIP signature and OPC main-document relationship/type, unique permitted names, bounded ZIP and XML, no encryption/DTDs/macros | Main document body paragraphs, built-in Heading1–Heading9 style markers, simple tables/cells and hyperlinks' visible text. |
 | `.txt` and `.md` | Existing strict UTF-8 contract | Existing line and original-byte provenance. |
 
 Unsupported extensions or declared profiles fail HTTP 415. Malformed packages, encrypted PDF and archive/processing limits are rejected with safe error codes. A structurally valid PDF with unavailable page text, or a DOCX with material structures outside the extraction profile, can remain available as an authorized original. Inspect its failed extraction status for the reason. Downloads preserve exact bytes, SHA-256 and attachment disposition. Files are never served directly from private storage. Original size remains 2 MiB and the original aggregate limit remains 64 MiB.
+
+Some websites send blank lines or a byte order mark before a PDF, and sometimes cut off the same number of bytes at the end. The child ignores those leading bytes and accepts a missing end marker if the cross-reference offset before it is complete. Strict parsing still checks the offsets. Text before the signature, more than 1,024 blank bytes, and offsets that count the leading blank bytes are refused. A PDF whose last saved revision is cut off is also refused, because reading its previous revision would return outdated text.
+
+These are structural checks. They do not prove that a document is complete: a file cut exactly at the end of an older revision is a valid PDF of that revision. This input policy is separate from the [extraction profile identity](#binary-profile-compatibility-0011_binary_profiles), which describes how accepted content becomes text.
+
+The stored original and its SHA-256 keep the exact uploaded bytes. DOCX validation is unchanged.
 
 PDF page numbering is physical and one-based. The service deliberately omits printed labels because layout text and labels are not independently verified. Plain extraction can misorder multi-column text and tables. Fonts, unknown encodings, ligatures and rotation can affect the text. Repeated headers and footers remain when returned by the parser. Figures and visual layout are outside the text profile. A text layer can contain hidden, OCR-derived or incorrect text. Even with non-whitespace text on every page, the result covers only this extraction profile. Empty text can have several causes. No OCR, action execution, linked resource fetching or attachment extraction occurs.
 
@@ -68,14 +74,41 @@ encoded as UTF-8. The historical descriptor spelling is intentional.
 
 Drain writers before switching. Follow [verified installation](setup.md#verified-binary-writer)
 and run `python -IB scripts/check_parser_runtime.py` with the selected environment.
-Only CPython 3.13.18, pypdf 7.4.2 and Ubuntu amd64 libexpat1 2.7.4-1ubuntu0.5
-can originate new binary attempts. The guard resolves a pyexpat symbol to its
-live file mapping, checks device, inode, SHA-256, package owner and installed
-revision, and compares parent facts with a clean child before its sandbox
-access probe. The probe receives no document. The checker also parses a known
-PDF through the ordinary isolated runner. Unverified runtimes block new
-binary claims with HTTP 503. Authorized reads and successful replay remain
-available. A package update requires renewed verification before writing.
+Only CPython 3.13.18, pypdf 7.4.2 and Ubuntu amd64 libexpat1 2.7.4 at security
+revision `2.7.4-1ubuntu0.6` or later can originate new binary attempts. Before
+each new attempt the guard
+
+- resolves a pyexpat symbol to its live file mapping and checks device and inode,
+- requires that file to belong to `libexpat1:amd64` and match the checksum the
+  package manager recorded for it,
+- requires a completely installed `2.7.4-1ubuntu0.N` revision with N of 6 or more,
+- compares the parent's facts, including the library's SHA-256, with a clean child,
+- requires that child, after isolation, to pass the access probe and reproduce
+  the exact result of the fixed [samples](../backend/src/evidoc/parsing/samples.py).
+
+The samples include a plain PDF, a PDF with a single-byte ToUnicode map, a DOCX
+and refused DOCX files with a DTD or malformed XML. The ToUnicode sample fails if
+the `charmap` codec is not loaded before isolation. The samples are a quick
+compatibility check and do not replace the release tests. The child receives no
+document. The checker also parses a known PDF through the ordinary
+isolated runner. Unverified runtimes block new binary claims with HTTP 503 and
+the code `parser_unavailable`, which the interface explains. Authorized reads
+and successful replay remain available.
+
+Ubuntu security revisions of Expat 2.7.4 are therefore accepted without a new
+review. This applies fixes at once and refuses unpatched systems. It also trusts
+Ubuntu's signed updates: a faulty revision that still reproduces the samples
+would be accepted, limited by the sandbox. The recorded checksum is MD5. It
+detects a corrupt or replaced file, not a hostile administrator. Another
+upstream Expat version still needs a review.
+
+The current identities describe extraction behaviour. The installed libexpat1
+revision is a separate fact, shown by `scripts/check_parser_runtime.py`. The
+DOCX descriptor keeps the revision it was first verified with, `0.5`. Revision
+`0.6` gave the same text and locations for all 37 repository files and 26
+synthetic cases, so the identity and stored rows are unchanged. The database
+does not record which revision produced a run. A change in extracted output
+needs a new identity and migration.
 Text configuration stays independent. No profile relabeling, automatic
 re-extraction, reindexing or embedding refresh occurs.
 
@@ -91,7 +124,7 @@ claim on the other profile is marked interrupted before a new claim.
 At exhaustion, authorized stale recovery commits an interrupted failure and clears the token before returning 409.
 No migration re-extracts, reindexes or changes stored content.
 
-The existing 21-case gate stays separate. With the same guarded PostgreSQL
+The existing 22-case gate stays separate. With the same guarded PostgreSQL
 fixture and binary, document and tenant test flags, run
 `python -m pytest backend/tests/binary_integration/test_profile_compatibility.py`
 sequentially. The tests migrate only the recorded disposable database.

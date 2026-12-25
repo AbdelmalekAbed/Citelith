@@ -9,7 +9,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 EXPECTED_CASES = frozenset(json.loads(Path(__file__).with_name("binary_cases.json").read_text()))
-EXPECTED_BINARY_TESTS = 21
+EXPECTED_BINARY_TESTS = 22
 
 
 def binary_results_passed(report: Path) -> bool:

@@ -260,7 +260,7 @@ def _extract(
                     )
             if not replay and not exhausted:
                 if fmt and not writer_compatible():
-                    raise ExtractionFailure(503, "parser_failed")
+                    raise ExtractionFailure(503, "parser_unavailable")
                 if rid is None:
                     rid = uuid4()
                     c.execute(

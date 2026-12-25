@@ -410,7 +410,8 @@ async def test_runtime_drift_blocks_writes_but_not_replay(
     assert (await api.post(saved, headers=await headers(api))).status_code == 201
     before = snapshot(binary)
     monkeypatch.setattr(contract, "version", lambda package: "7.3.1")
-    assert (await api.post(fresh, headers=await headers(api))).status_code == 503
+    refused = await api.post(fresh, headers=await headers(api))
+    assert refused.status_code == 503 and refused.json()["code"] == "parser_unavailable"
     assert (await api.post(saved, headers=await headers(api))).status_code == 200
     assert snapshot(binary) == before
 

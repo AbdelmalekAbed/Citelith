@@ -39,17 +39,17 @@ existing local files. No generator or evaluation run is part of this command.
 
 | Suite | Required unique cases |
 | --- | ---: |
-| Backend unit | 184 |
+| Backend unit | 221 |
 | Foundation, auth, tenant, documents | 9 + 60 + 65 + 80 |
-| Text extraction, binary, indexing | 54 + 21 + 67 |
+| Text extraction, binary, indexing | 54 + 22 + 67 |
 | Queue, actual model, retrieval, actual retrieval model | 16 + 10 + 11 + 2 |
 | Additional profile compatibility and lexical coverage | 22 + 17 |
-| Frontend Vitest | 174 |
+| Frontend Vitest | 177 |
 | Chrome original and accessibility | 29 + 3 |
 
-All 618 backend cases must pass across two complementary selections.
-The 184 unit cases need the normal configuration defaults, including the
-local-scope refusal tests. The 434 integration cases require the recorded
+All 656 backend cases must pass across two complementary selections.
+The 221 unit cases need the normal configuration defaults, including the
+local-scope refusal tests. The 435 integration cases require the recorded
 database and explicit test overrides. Each selection deselects the other.
 Both recovery and parser isolation are required. The eleven designated PostgreSQL gates
 repeat 395 of those cases. Each marker selects only its reviewed group.
@@ -90,10 +90,10 @@ python scripts/auth_test_database.py drop
 ## CI and historical checks
 
 Hosted CI uses a portable Python 3.13 environment on Ubuntu 24.04. Its
-unit selector excludes integration and three parser files (33 cases).
+unit selector excludes integration and three parser files (70 cases).
 Only the verified local runtime can attest CPython 3.13.18, pypdf 7.4.2,
-the exact Ubuntu libexpat1 2.7.4-1ubuntu0.5 package, loaded library digest
-and isolated child. Require the complete local result for the same
+the accepted Ubuntu libexpat1 package, the loaded library checksum and the
+isolated child with its fixed samples. Require the complete local result for the same
 revision even when portable checks pass. Hosted CI does not run the
 database, real model or Chrome gates. Publication requires separate
 approval and operational review.

@@ -45,8 +45,12 @@ function structuredPreview(row: Record<string, unknown>, pdf: boolean): LocatedT
   });
 }
 
+const parserRefused = 'PDF and DOCX extraction is unavailable on this computer because its document parser did not pass the safety check. Install the latest Ubuntu updates, restart Citelith, then try again. If this continues, see "Stop, restart and diagnose" in docs/setup.md.';
+
 function failedMessage(code: string | null): string {
   switch (code) {
+    case 'parser_unavailable':
+      return parserRefused;
     case 'empty_text':
       return 'No non-whitespace text was found. The original remains available.';
     case 'pdf_text_coverage':
@@ -150,6 +154,17 @@ export function ExtractionPanel({
     setAck(false);
     try {
       const response = await session.workspaceRequest(url,{method:'POST',headers:{'Idempotency-Key':key}});
+      if (response.status === 503) {
+        const problem: unknown = await response.json().catch(() => null);
+        if (problem && typeof problem === 'object' && 'code' in problem && problem.code === 'parser_unavailable') {
+          // A definite refusal. Nothing is left to confirm or retry with the same key.
+          if (!valid(g)) return;
+          setPending(null);
+          remember(account,workspace.id,doc,null);
+          setNotice(parserRefused);
+          return;
+        }
+      }
       if (!response.ok) throw new HttpFailure(response.status);
       const result = run(await response.json(),doc);
       if (!valid(g)) return;
