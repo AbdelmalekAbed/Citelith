@@ -44,7 +44,7 @@ existing local files. No generator or evaluation run is part of this command.
 | Text extraction, binary, indexing | 54 + 22 + 74 |
 | Queue, actual model, retrieval, actual retrieval model | 16 + 10 + 13 + 2 |
 | Additional profile compatibility and lexical coverage | 23 + 17 |
-| Frontend Vitest | 247 |
+| Frontend Vitest | 263 |
 | Chrome original and accessibility | 29 + 3 |
 
 All 754 backend cases must pass across two complementary selections.

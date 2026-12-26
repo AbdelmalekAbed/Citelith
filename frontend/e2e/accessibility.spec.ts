@@ -263,6 +263,13 @@ test('responsive workspace, preparation and verified evidence', async ({page}) =
     await button(page,'Find evidence').click();
     for (const rank of [1,2]) await page.getByLabel('Select rank '+rank+' for comparison').press('Space');
     await audit(page,'evidence');
+    // Returning to the window checks access again. The question and results must survive it.
+    const listed = page.waitForResponse(response => /\/documents$/.test(new URL(response.url()).pathname));
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    expect((await listed).status()).toBe(200);
+    await page.waitForTimeout(500);
+    await expect(page.getByLabel('Question or query')).toHaveValue('When are harbor inspections due?');
+    for (const rank of [1,2]) await expect(page.getByLabel('Select rank '+rank+' for comparison')).toBeChecked();
     const first = page.locator('#workspace-search ol > li').filter({has:page.getByRole('button',{name:/^Show (more|less)$/})}).first();
     const excerpt = first.locator('pre');
     const original = await excerpt.textContent();

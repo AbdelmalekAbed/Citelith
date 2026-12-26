@@ -45,6 +45,8 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
   const searching = view === 'Search' || view === 'Evidence Discovery';
   const [uploadOpen, showUpload] = useState(false);
   const [checks, setChecks] = useState<Checks>({});
+  const checked = useRef(new Set<string>()); // versions verified since the last refresh
+  const loaded = useRef({items, phase}); loaded.current = {items, phase};
   const panel = useRef<HTMLElement>(null);
   const confirmation = useRef<HTMLDivElement>(null);
   useEffect(() => { if (confirm) confirmation.current?.focus(); }, [confirm]);
@@ -77,7 +79,10 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
         return response;
       } finally {
         if (read) reads.delete(path);
-        if (index && ticket === generation.current) setChecks(previous => ({...previous, [version]:state}));
+        if (index && ticket === generation.current) {
+          checked.current.add(version);
+          setChecks(previous => ({...previous, [version]:state}));
+        }
       }
     }
     return new Proxy(session, {get(target, property) {
@@ -91,7 +96,7 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
     async function checkLoaded() {
       for (const item of items) {
         if (stopped || ticket !== generation.current) return;
-        if (item.status !== 'stored' || checks[item.version_id]) continue;
+        if (item.status !== 'stored' || checked.current.has(item.version_id)) continue;
         const url = base + '/' + item.id + '/versions/' + item.version_id;
         let state: Preparation = 'Unknown';
         try {
@@ -116,6 +121,7 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
             return;
           }
         }
+        checked.current.add(item.version_id);
         setChecks(previous => ({...previous, [item.version_id]:state}));
       }
     }
@@ -132,7 +138,7 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
   async function refresh(more = false) {
     if (working.current) return;
     const g = ++generation.current; working.current = true; setBusy(true); setConfirm(null); setInspection(null);
-    if (!more) { setChecks({}); setItems([]); setPhase('loading'); }
+    if (!more) { checked.current.clear(); setChecks({}); setItems([]); setPhase('loading'); }
     try {
       const response = await session.workspaceRequest(base + (more && next ? '?after='+next : ''));
       if (!response.ok) throw new HttpFailure(response.status);
@@ -159,11 +165,45 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
       if (valid(g)) { setItems([]); setNext(null); setPhase('uncertain'); setNotice('Document access could not be verified. Refresh before continuing.'); }
     } finally { if (generation.current === g) { working.current = false; setBusy(false); } }
   }
+  // Verify access again when the window regains focus, without blanking the page: that would
+  // discard a question, its results or an open source. Lost access still conceals everything.
+  async function recheck() {
+    if (working.current) return;
+    const shown = loaded.current;
+    if (shown.phase !== 'ready') { void refresh(); return; }
+    // The ticket stays the same, so an extraction or indexing request in progress still reports.
+    const g = generation.current;
+    try {
+      const rows = new Map<string, Original>();
+      let cursor: string | null = null;
+      do {
+        const response = await session.workspaceRequest(base + (cursor ? '?after=' + cursor : ''));
+        if (!response.ok) throw new HttpFailure(response.status);
+        const result = page(await response.json(), workspace.id);
+        if (cursor && result.next === cursor) throw new Error('Repeated cursor');
+        for (const row of result.items) rows.set(row.id, row);
+        cursor = result.next;
+      } while (cursor && rows.size < shown.items.length);
+      if (!valid(g) || working.current) return;
+      const kept = (row: Original) => rows.get(row.id)?.status === row.status && rows.get(row.id)?.version_id === row.version_id;
+      // A result may quote a document that has been deleted since.
+      if (!shown.items.every(kept)) setSearchRevision(value => value + 1);
+      setInspection(row => row && kept(row) ? row : null);
+      setConfirm(row => row && kept(row) ? row : null);
+      checked.current.clear();
+      setItems([...rows.values()]); setNext(cursor);
+    } catch {
+      if (valid(g) && !working.current) {
+        setItems([]); setNext(null); setConfirm(null); setInspection(null); setPhase('uncertain');
+        setNotice('Document access could not be verified. Refresh before continuing.');
+      }
+    }
+  }
   useEffect(() => {
     // Ignore the discarded first mount in React development Strict Mode.
     let mounted = true;
     queueMicrotask(() => { if (mounted) void refresh(); });
-    const focus = () => { if (document.visibilityState === 'visible') void refresh(); };
+    const focus = () => { if (document.visibilityState === 'visible') void recheck(); };
     window.addEventListener('focus',focus);
     return () => { mounted = false; ++generation.current; working.current = false; window.removeEventListener('focus',focus); };
   }, [session,workspace.id]);
