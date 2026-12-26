@@ -157,7 +157,7 @@ it('keeps partial and exact excerpts in their returned order without an absence 
 it('keeps words and identifiers intact at the compact boundary and preserves all whitespace', async () => {
   const props = setup();
   const prefix = '📄'.repeat(235) + ' AP-2025-014';
-  const long = prefix + '\n  other terms\t'.repeat(10);
+  const long = prefix + '\n  other terms\t'.repeat(30);
   const items = [long, 'Short excerpt'].map((text, i) =>
     ({...hit, chunk_id:id(6+i), text, end:[...text].length}));
   props.request.mockResolvedValue(Response.json({items}));

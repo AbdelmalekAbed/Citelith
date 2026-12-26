@@ -172,10 +172,16 @@ test('responsive workspace, preparation and verified evidence', async ({page}) =
   const worker = runWorker();
   try {
     await publish(page,name, review ?
-      'Harbor inspections take place every Friday at 08:00. The shift lead meets the crew at the east gate before the first ferry arrives.\n' +
+      'Harbor inspections take place every Friday at 08:00 and cover the east pier, the west pier, the ferry landing, the fuel berth, the service yard, ' +
+      'the pump house, the crane track, the mooring rings, the fire hydrants, the life buoys, the ladders, the gangways, the emergency lighting, the ' +
+      'drainage channels, the storage sheds, the electrical cabinets, the radio mast, the weather station, the visitor entrance, the bicycle shelter, ' +
+      'the waiting room, the ticket machines, the lost property office, the first aid post, the workshop, the paint store, the rope store, the slipway, ' +
+      'the fish market, the ice plant, the customs post and the car park behind the port office.\n' +
+      'The shift lead meets the crew at the east gate before the first ferry arrives.\n' +
       'Check the pump log against the meter reading and record the berth number on form NH-2026-014. Verify the emergency lighting at each landing.\n' +
       'Send photographs of any damage to the port office by noon. Keep a copy of the signed inspection sheet in the dispatch binder for the next shift.' :
-      'Harbor inspections take place every Friday. Reference ' + 'ABC'.repeat(65) +
+      // One sentence above 600 characters, so that its card needs Show more.
+      'Harbor inspections take place every Friday under the references' + (' ' + 'ABC'.repeat(65)).repeat(3) +
       '\nInspectors review the pump log before departure. Report any damage to the port office. '.repeat(4));
     await publish(page,'Schedule.md', review ?
       'The harbor inspection team submits a report on Monday. The report covers the previous Friday’s checks for the east pier, the ferry landing and the service yard.\n' +
@@ -257,7 +263,7 @@ test('responsive workspace, preparation and verified evidence', async ({page}) =
     await button(page,'Find evidence').click();
     for (const rank of [1,2]) await page.getByLabel('Select rank '+rank+' for comparison').press('Space');
     await audit(page,'evidence');
-    const first = page.locator('#workspace-search ol > li').first();
+    const first = page.locator('#workspace-search ol > li').filter({has:page.getByRole('button',{name:/^Show (more|less)$/})}).first();
     const excerpt = first.locator('pre');
     const original = await excerpt.textContent();
     await first.getByRole('button',{name:'Show more'}).press('Enter');

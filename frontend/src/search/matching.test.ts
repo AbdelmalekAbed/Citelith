@@ -65,6 +65,9 @@ it('shows the area with the most distinct words, cut between words', () => {
   expect(shown).toContain('alpha beta');
   expect(shown).toMatch(/^filler .* filler$/);
   expect(excerpt([...'short text'], [])).toEqual({start:0, end:10});
+  // The answer comes first here and the only matching word last.
+  const short = 'Merci à Mme Roux, qui a encadré ce travail. ' + 'Suite du texte. '.repeat(30) + '#Master';
+  expect(excerpt([...short], findInPassage('master', short, false).found)).toEqual({start:0, end:[...short].length});
 });
 
 // Expected values come from ts_lexize('pg_catalog.english_stem') in PostgreSQL 18.7.

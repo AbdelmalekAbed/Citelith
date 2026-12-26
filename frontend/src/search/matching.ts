@@ -129,7 +129,11 @@ export function findLiteral(query: string, text: string): Range[] {
 }
 
 // The part of a passage to show first, in code points: around the most distinct query words.
+// Most passages are short enough to show whole. Cutting one could hide the answer behind a
+// part that only repeats the words of the question.
+const WHOLE = 600;
 export function excerpt(points: string[], found: Match[], size = 240): Range {
+  if (points.length <= WHOLE) return { start: 0, end: points.length };
   let first: Match | undefined = found[0], last = first, best = 0;
   for (const match of found) {
     const near = found.filter(other => other.start >= match.start && other.end <= match.start + size);
