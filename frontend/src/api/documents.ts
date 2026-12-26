@@ -56,3 +56,6 @@ export function rememberDocument(account: string, workspace: string, pending: Pe
   if (pending) { params.set('document_request',pending.key); if (pending.target) params.set('delete_document',pending.target); }
   history.replaceState(null,'',location.pathname + location.search + '#' + params.toString());
 }
+
+// The largest number of passages the server stores for one document.
+export const MAX_PASSAGES = 2100;

@@ -7,7 +7,7 @@ const formats = {
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'DOCX',
 } as const;
 export const format = (item: Original) => formats[item.content_type];
-export type Preparation = 'Searchable' | 'Needs extraction' | 'Extracting' | 'Extraction failed' | 'Not indexed' | 'Indexing' | 'Index failed' | 'Unknown';
+export type Preparation = 'Searchable' | 'Needs extraction' | 'Extracting' | 'Extraction failed' | 'Not indexed' | 'Needs re-indexing' | 'Indexing' | 'Index failed' | 'Unknown';
 export type Checks = Partial<Record<string, Preparation>>;
 export function status(item: Original, checks: Checks) {
   return item.status === 'missing' ? 'Unavailable' : checks[item.version_id] ?? 'Checking';
@@ -32,7 +32,7 @@ export function DocumentRow({ item, checks, actions }: { item: Original; checks:
     <th scope="row"><div className={s.file}><FileTypeIcon format={format(item)} /><bdi>{name}</bdi></div></th>
     <td>{size(item.byte_size)}</td>
     <td><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleDateString(undefined, {dateStyle:'medium'})}</time></td>
-    <td><Badge tone={state === 'Searchable' ? 'success' : state === 'Unavailable' || state.endsWith('failed') ? 'error' : 'neutral'}>{state}</Badge></td>
+    <td><Badge tone={state === 'Searchable' ? 'success' : state === 'Needs re-indexing' ? 'warning' : state === 'Unavailable' || state.endsWith('failed') ? 'error' : 'neutral'}>{state}</Badge></td>
     {actions && <td><div className={s.actions}>
       <Button id={'inspect-' + item.id} variant="ghost" disabled={disabled} aria-label={'Inspect text ' + name} onClick={() => actions.inspect(item)}>Inspect text</Button>
       <details onBlur={event => {

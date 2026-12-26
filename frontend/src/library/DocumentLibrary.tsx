@@ -33,7 +33,7 @@ export function DocumentLibrary({ items, checks, actions, more }: List & { actio
         </Select>
         <Select label="Preparation" value={state} onChange={e => setState(e.target.value)}>
           <option value="">All statuses</option>
-          {['Searchable','Needs extraction','Extracting','Extraction failed','Not indexed','Indexing','Index failed','Unavailable','Unknown'].map(value => <option key={value}>{value}</option>)}
+          {['Searchable','Needs extraction','Extracting','Extraction failed','Not indexed','Needs re-indexing','Indexing','Index failed','Unavailable','Unknown'].map(value => <option key={value}>{value}</option>)}
         </Select>
       </div>
       <div className={s.bar}><span role="status">{visible.length} of {items.length} loaded · Filters apply to loaded documents only · {count} active</span>

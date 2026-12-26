@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { validID, type Original } from './api/documents';
+import { MAX_PASSAGES, validID, type Original } from './api/documents';
 import { HttpFailure, SessionClient } from './api/session';
 import { type Workspace } from './api/workspaces';
 
@@ -74,7 +74,7 @@ export function EmbeddingPanel({ session, workspace, document: doc, onDenied }: 
     }
     if (row.status !== 'not_requested') {
       const total = Number(row.total_chunks), done = Number(row.completed_chunks);
-      if (!validID(row.id) || !Number.isInteger(row.total_chunks) || total < 1 || total > 1536 ||
+      if (!validID(row.id) || !Number.isInteger(row.total_chunks) || total < 1 || total > MAX_PASSAGES ||
           !Number.isInteger(row.completed_chunks) || done < 0 || done > total) {
         throw new Error('Invalid embedding progress');
       }

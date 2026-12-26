@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { validID, type Original } from './api/documents';
+import { MAX_PASSAGES, validID, type Original } from './api/documents';
 import { HttpFailure, SessionClient } from './api/session';
 import { EmbeddingPanel } from './Embedding';
 import { type Workspace } from './api/workspaces';
 
-type IndexState = { status: 'not_requested' | 'running' | 'failed' | 'succeeded'; chunk_count: number | null };
+type IndexState = { status: 'not_requested' | 'running' | 'failed' | 'succeeded'; chunk_count: number | null; outdated?: boolean };
 
 function intent(account: string, workspace: string, doc: Original): string | null {
   const params = new URLSearchParams(location.hash.slice(1));
@@ -48,7 +48,7 @@ export function IndexPanel({ session, workspace, document: doc, revision, onDeni
     if (row.workspace_id !== workspace.id || row.document_id !== doc.id || row.version_id !== doc.version_id ||
       typeof row.status !== 'string' || !['not_requested', 'running', 'failed', 'succeeded'].includes(row.status) ||
       (row.chunk_count !== null && (!Number.isInteger(row.chunk_count) || (row.chunk_count as number) < 1 ||
-       (row.chunk_count as number) > 1536))) throw new Error('Invalid index');
+       (row.chunk_count as number) > MAX_PASSAGES))) throw new Error('Invalid index');
     return row as unknown as IndexState;
   }
   async function check() {
@@ -66,6 +66,7 @@ export function IndexPanel({ session, workspace, document: doc, revision, onDeni
         setNotice(data.status === 'succeeded' ? 'Document available for lexical search.' :
           data.status === 'running' ? 'Indexing is pending. Check before retrying.' :
           data.status === 'failed' ? 'Indexing did not complete. Retry explicitly when permitted.' :
+          data.outdated === true ? 'Indexed by an earlier version of Citelith. Index it again to include it in search.' :
           'Document has not been indexed.');
       }
     } catch (error) {
@@ -122,7 +123,7 @@ export function IndexPanel({ session, workspace, document: doc, revision, onDeni
     <button className="secondary-button" type="button" disabled={busy} onClick={() => void check()}>Check index</button>
     {workspace.role !== 'member' && (pending || (state && state.status !== 'succeeded')) &&
       <button data-primary className="secondary-button" type="button" disabled={busy} onClick={() => void publish()}>
-        {pending ? 'Retry same indexing' : 'Index document'}
+        {pending ? 'Retry same indexing' : state?.outdated === true ? 'Re-index document' : 'Index document'}
       </button>}
     {pending && <details><summary>Review pending indexing</summary>
       <label className="check-label"><input type="checkbox" checked={reviewed}

@@ -1,7 +1,7 @@
 import { useMemo, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { HttpFailure, SessionClient } from './api/session';
 import { type Workspace } from './api/workspaces';
-import { original, page, pendingDocument, rememberDocument, uploadContentType, type Original, type PendingDocument } from './api/documents';
+import { MAX_PASSAGES, original, page, pendingDocument, rememberDocument, uploadContentType, type Original, type PendingDocument } from './api/documents';
 import { ExtractionPanel } from './Extraction';
 import { IndexPanel } from './Indexing';
 import { WorkspaceSearch } from './Search';
@@ -11,14 +11,15 @@ import type { Navigation } from './shell/Shell';
 import { Overview } from './library/Overview';
 import { DocumentLibrary } from './library/DocumentLibrary';
 import type { Checks, Preparation } from './library/DocumentRow';
+import { Reindex } from './library/Reindex';
 import { UploadDialog } from './library/UploadDialog';
 import s from './library/Library.module.css';
 
 function preparation(data: Record<string, unknown>, path: string): Preparation {
   if (path !== `/api/v1/workspaces/${data.workspace_id}/documents/${data.document_id}/versions/${data.version_id}/index`) return 'Unknown';
   switch (data.status) {
-    case 'succeeded': return Number.isInteger(data.chunk_count) && Number(data.chunk_count) > 0 && Number(data.chunk_count) <= 1536 ? 'Searchable' : 'Unknown';
-    case 'not_requested': return 'Not indexed';
+    case 'succeeded': return Number.isInteger(data.chunk_count) && Number(data.chunk_count) > 0 && Number(data.chunk_count) <= MAX_PASSAGES ? 'Searchable' : 'Unknown';
+    case 'not_requested': return data.outdated === true ? 'Needs re-indexing' : 'Not indexed';
     case 'running': return 'Indexing';
     case 'failed': return 'Index failed';
     default: return 'Unknown';
@@ -242,6 +243,8 @@ export function Documents({ session, workspace, navigation }: { navigation?: Nav
     },
   };
   return <section className={s.library} hidden={view === 'Workspaces'} aria-busy={busy}>
+    <Reindex key={account + workspace.id} {...{session:preparationSession, workspace, writer}} onDenied={concealSources}
+      items={items.filter(item => item.status === 'stored' && checks[item.version_id] === 'Needs re-indexing')} />
     {view === 'Overview' && <Overview {...{workspace, items, checks}} ready={phase === 'ready'} upload={uploadButton}
       search={destination => navigation?.navigate(destination)} viewAll={() => { navigation?.navigate('Documents'); requestAnimationFrame(() => document.getElementById('documents-heading')?.focus()); }} />}
     {view === 'Documents' && <div className={s.bar}>
