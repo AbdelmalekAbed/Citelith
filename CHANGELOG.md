@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Split documents into passages of whole sentences, about 400 characters long, instead of fixed windows of 1,000 characters. A heading stays with its text, including the short headings of a CV, and very short lines join a neighbour. This works for TXT, Markdown, PDF and DOCX. [Rules](docs/indexing.md#passages) · [Evaluation](evals/step2_passages/README.md)
+- Existing documents need re-indexing. The app shows **Needs re-indexing** and an Owner or Admin can re-index all loaded documents with one button. Search leaves them out until then. Originals and extracted text do not change.
+- Migrations `0012_passage_profile` and `0013_passage_headings` are required. Back up first: re-indexing deletes each earlier index. [Upgrade](docs/setup.md#upgrading-to-0013-passages)
+- Raise the limit from 1,536 to 2,100 passages per document. The size limits for documents and stored text are unchanged.
+- Show passages of up to 600 characters in full on result cards.
+- Fix the question and results disappearing whenever the browser window lost and regained focus. They are now removed only if a listed document changed or access cannot be confirmed.
+- The embedding model, ranking, fusion and keyword language are unchanged. Add 88 backend unit, 10 backend integration and 27 frontend tests. Adjust earlier tests that expected fixed windows, and two browser samples.
 - Show why each search result was returned. Cards centre their excerpt on the matching words, and the source preview opens on the first one. Only those words are marked, and a thin bar shows the lines of the retrieved passage. A result without a marked word says so and asks the reader to check its relevance. [Rules](docs/retrieval.md#highlighting)
 - Ignore case, accents and dash variants when highlighting and in **Find in passage**. English word endings match keyword search, so `payments` marks `payment`.
 - Ranking, passages, the API and the database are unchanged. Add 59 frontend tests, for 236 in total. Four earlier frontend tests and two browser tests were adjusted, because a mark is now a word and not the whole passage.

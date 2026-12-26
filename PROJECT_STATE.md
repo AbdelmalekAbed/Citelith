@@ -7,6 +7,20 @@
 - Hosted CI runs the portable checks on every push to `main`. It does not replace the local release command.
 - Generated QA is disabled. Public hosting of the application is blocked pending deployment and security review.
 
+## Step 2 — better passages, validated by the owner (2026-12-26)
+
+Index profile 2.1.0 splits by paragraph and sentence. The owner tried profile 2.0.0 on their own database. The trial led to four corrections: short headings, the re-index message, passages shown in full, and results that disappeared when the window regained focus. After a new backup, the owner's database was upgraded to `0013_passage_headings` with all rows unchanged. All six active documents were then re-indexed, and their stored passages match the current rules. See the [rules](docs/indexing.md#passages), [upgrade](docs/setup.md#upgrading-to-0013-passages), [evaluation](evals/step2_passages/README.md) and [decision](DECISIONS.md#step-2--passages-of-whole-sentences-2026-12-26).
+
+An independent review first gave a conditional pass. Its five points were checked without changing the application, the ranking or the database design, and it then approved the step. The original target, no loss of retrieval quality anywhere, was not fully met: Recall@5 fell on very short documents, and this was accepted as a trade-off.
+
+Noted for later:
+
+- **Replacement guard (pending technical debt).** A 2.0.0 process that is still running after the upgrade could, when it finishes, remove another outdated index of the same document. It can never remove a current one. The risk is accepted for local use. The next migration that is needed anyway must add `NEW.config_sha='<current sha>'` to the condition of the `index_replace` trigger. Until then, stop every application process before an upgrade.
+- **Search reliability and speed (step 2.1, before step 3).** These problems are older than this change and equally present in the version before it. Search time grows with the number of documents in a workspace, because the row-level security checks are repeated for every document: a Semantic search over 15 small documents takes about 2.4 seconds. The API has two database connections, and a request that waits more than 3 seconds for one gets a 500. With 15 documents this happened at five simultaneous searches. Chrome sent the searches of five tabs one at a time, so one person did not cause it in that test. Other browsers were not tested. Right after many documents are indexed for the first time, Semantic and Hybrid search can also return 503 for about a minute. It stopped once PostgreSQL had collected statistics. That they are the cause is a hypothesis until execution plans confirm it.
+- **PDF preview (step 2.2).** The query words are marked, but the bar in the margin runs along the whole page instead of the passage. This came with the word highlighting of step 1. The bar should be attached to the passage itself.
+- **PDF text.** Some PDFs lose the space between words during extraction.
+- **Languages.** Questions in one language about a document in the other remain the main source of misses. The cause is not established; step 3 should investigate it.
+
 ## Step 1 — highlighting and excerpts, validated by the owner (2026-12-25)
 
 Result cards, the comparison view and the source preview now mark the query words instead of the whole passage. Excerpts are centred on those words, and a result without a marked word asks the reader to check its relevance. This is a frontend change. Ranking, passages, the API and the database are unchanged. The [demo](docs/portfolio/demo.md) screenshots still show the earlier highlighting. See the [rules](docs/retrieval.md#highlighting) and [decision](DECISIONS.md#step-1--find-highlighted-words-in-the-browser-2026-12-25).

@@ -1,5 +1,21 @@
 # Engineering decisions
 
+## Step 2 — passages of whole sentences (2026-12-26)
+
+Fixed windows cut sentences and mixed unrelated topics. Passages now consist of whole sentences. Sizes of 400, 600 and 900 characters were compared on the development questions Q01 to Q40, with and without an overlap of one sentence. 400 was chosen: it had the best first Semantic result. A reader finds the same evidence in less than half the text. Overlap raised Semantic Recall@5 (.656 to .688) but ranked the first useful passage lower (MRR .625 to .617) and repeated text, so there is none.
+
+The known cost is Recall@5 on short documents, because five short passages cover less of the text than five long ones. On the new French and English set it fell by about one question of 28 in every mode (Lexical .89 to .86, Semantic .96 to .93, Hybrid .93 to .89), while Recall@1 and MRR rose. On the development set it did not fall. The target of no loss anywhere was therefore not fully met. The independent review accepted this as a trade-off. The size was not adjusted to this set. [Evaluation](evals/step2_passages/README.md)
+
+Old and new indexes have different identities, so an old index is never searched with new rules. Mixing both during the change was rejected, because their scores and lengths are not comparable. The new index replaces the old one in the same transaction, through a database trigger, so the application role still has no right to delete. This keeps storage within its limits, but the way back is a backup. The user starts re-indexing. An automatic start would change data without a request. Step 5 can reuse the same path.
+
+The owner's trial showed that short headings in a CV stayed at the end of the previous passage. Correcting this needed a second profile, 2.1.0, and a second re-index. Migration 0012 had already run on their database, so 0013 was added instead of editing it. The rule reads only position and line length, not a list of words such as "Education", so it works in any language.
+
+After a change of window, the page used to clear everything until access was confirmed again. This removed the question and results each time. It now keeps them during the check, and clears them if a document changed or the check fails. The server still checks every request.
+
+The trigger that replaces an old index does not check that the new index has the current profile. Only an older process left running during an upgrade could use this, and only to remove another outdated index. The correction waits for the next migration, because a migration now would cost the owner another backup and upgrade for little protection. [Pending work](PROJECT_STATE.md)
+
+A very long document gets larger passages instead of a refusal. The passage limit rose to 2,100 because whole sentences do not fill every passage.
+
 ## Step 1 — find highlighted words in the browser (2026-12-25)
 
 A search result must show why it matched. PostgreSQL could return the matched ranges, but only for keyword search and only under its own rules. It cannot cover accents, dash variants, Semantic results or **Find in passage**, so the browser would still need its own matcher and the two could disagree. The browser therefore finds the words for every mode, and the API is unchanged.

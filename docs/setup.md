@@ -65,11 +65,11 @@ the activated writer for Chrome, including the frozen specs' helper and
 worker calls. It leaves the baseline environment and test sources intact.
 
 Drain all writers and wait for in-flight extractions before changing the
-checkout, runtime or schema. Require `0011_binary_profiles` and the
+checkout, runtime or schema. Require `0013_passage_headings` and the
 [compatible reader](binary-sources.md#binary-profile-compatibility-0011_binary_profiles).
 Keep the previous checkout revision and environment recoverable. An editable
 environment follows source edits, so changing environments alone cannot
-restore previous code. After current provenance exists, keep 0011 and
+restore previous code. After current provenance exists, keep 0011 or later and
 disable binary submissions during recovery. Restore the verified runtime
 and repeat the checker before resuming. Never downgrade populated data.
 Public hosting still requires independent acceptance, security and isolation
@@ -137,7 +137,7 @@ Terminal 2, repository root:
 npm --prefix frontend run dev
 ```
 
-Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic `0011_binary_profiles` revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
+Open `http://127.0.0.1:5173`. The Vite proxy forwards same-origin `/api` to port 8000. Backend base is `/api/v1`; liveness `/api/v1/health/live`, readiness `/api/v1/health/ready`, OpenAPI UI `/api/docs`. Readiness requires the restricted business runtime, expected Alembic `0013_passage_headings` revision and functioning restricted identity connection, not merely a responding process. Liveness stays available when Postgres fails. Nothing here claims production serving: `vite preview` does not provide the development API proxy; a deployment reverse proxy is later scope.
 
 Use `--no-access-log`: Citelith emits allowlisted structured request IDs/status/timing without URLs, query strings, credentials or exception bodies. Do not turn on SQL echo or copy raw configuration into issue reports. Browser service states distinguish loading, dependency-unready, disconnected and unexpected response; P1.2b adds login/restored session/logout and explicit uncertain-result recovery. For isolated real-browser checks, follow the [release guide](release-verification.md). The sandboxed Chrome groups use real PostgreSQL and private fixture storage.
 
@@ -245,12 +245,12 @@ python -m pytest backend/tests/test_parser_isolation.py backend/tests/test_binar
 ```
 
 The full release command also enforces the original 21 exact binary
-case identities and 22 additional profile cases. Physical reconciliation
+case identities and 23 additional profile cases. Physical reconciliation
 remains manual.
 
 ## Lexical evaluation and maintenance
 
-The release command includes the 67-case index gate. Follow the
+The release command includes the 74-case index gate. Follow the
 [operator procedure](#advancing-a-local-main-database-from-0008) for a
 separately approved upgrade.
 
@@ -262,11 +262,11 @@ Manual browser check: sign in, select/create a workspace, upload a fictional sup
 
 ### P2.3b.2 local passage retrieval
 
-Initialize the local query capability with `python scripts/init_local.py`. Existing credentials are reused. On the recorded disposable database, migrate through Alembic head and run the restricted catalog and PostgreSQL gates before selecting a rollout. The application expects `0011_binary_profiles`. Apply the ordinary `alembic upgrade head` command to your configured local application database when you are ready to run this checkpoint. Back up local application data following your existing procedure. Revision 0011 also expands the binary allowlist and enforces one live publication per version. They preserve original and derived data.
+Initialize the local query capability with `python scripts/init_local.py`. Existing credentials are reused. On the recorded disposable database, migrate through Alembic head and run the restricted catalog and PostgreSQL gates before selecting a rollout. The application expects `0013_passage_headings`. Apply the ordinary `alembic upgrade head` command to your configured local application database when you are ready to run this checkpoint. Back up local application data following your existing procedure. Revision 0011 also expands the binary allowlist and enforces one live publication per version. They preserve original and derived data.
 
 Use the [local worker guide](embedding-worker.md) and [search modes and errors](retrieval.md). In the browser, index two fictional documents and publish embeddings for one. Search with each explicit mode and inspect the actual source. Confirm the coverage shows one of two, and that stopping the owned worker leaves lexical search available. Delete an indexed source from the application and confirm search conceals its results.
 
-The recorded database must be the only target of fixture code. With the pinned offline model present, reproduce the lexical, scheduling and comparative reports in a fresh output location. Run these commands sequentially because the suites share the fixture.
+The recorded database must be the only target of fixture code. With the pinned offline model present, reproduce the lexical, scheduling and comparative reports in a fresh output location. These scripts index with the current profile. The recorded numbers used the fixed windows of profile 1.0.0, so check out `d54654d` to reproduce them. Run these commands sequentially because the suites share the fixture.
 
 ```bash
 python scripts/auth_test_database.py create
@@ -292,17 +292,17 @@ python -m alembic current &&
 python -m alembic heads
 ```
 
-Stop on any mismatch. Expect current `0008_embedding_worker` and only head `0011_binary_profiles`. The following owner-operated step applies the retrieval read policies and binary compatibility migration after separate approval for all three. P3.1-E adds no migrations. Stop on any failure.
+Stop on any mismatch. Expect current `0008_embedding_worker` and only head `0013_passage_headings`. The following owner-operated step applies the retrieval read policies and the binary compatibility and passage migrations after separate approval for all five. P3.1-E adds no migrations. Stop on any failure.
 
 ```bash
 python scripts/init_local.py &&
-python -m alembic upgrade 0011_binary_profiles &&
+python -m alembic upgrade 0013_passage_headings &&
 python -m alembic current &&
 python scripts/check_index_database.py &&
 python scripts/check_embedding_database.py
 ```
 
-Expect `0011_binary_profiles (head)` and both checks passing. With the existing pinned artifacts, verify the model and leave the worker running in a separate terminal.
+Expect `0013_passage_headings (head)` and both checks passing. Then [re-index](#upgrading-to-0013-passages) the existing documents. With the existing pinned artifacts, verify the model and leave the worker running in a separate terminal.
 
 ```bash
 python -m evidoc.embeddings.worker --verify-model --python .cache/p2.3b/runtime/bin/python --model-dir .cache/p2.3b/models/e5-small &&
@@ -320,5 +320,16 @@ embeddings before reopening writes. No generator or verifier process is needed.
 If recovery requires restoration, isolate the failed state and restore the
 verified pair together under a separately approved recovery procedure.
 Never downgrade populated data or mix restored rows with newer originals.
+
+### Upgrading to 0013 passages
+
+Migrations `0012_passage_profile` and `0013_passage_headings` admit the [paragraph and sentence passages](indexing.md#passages). They change no document, passage or vector by themselves. This code starts only on 0013, and earlier code does not start on it. A database already at 0012 needs the same steps, including the re-index.
+
+1. Stop the API and the worker, and check that no older process is still running. An older process that finishes an indexing run after the upgrade can remove another outdated index. Pair a restorable database backup with a copy of the private originals, as described above.
+2. Run `python -m alembic upgrade 0013_passage_headings` with the verified writer active, then `python scripts/check_index_database.py` and `python scripts/check_embedding_database.py`. Require both to pass.
+3. Start the API, the worker and the frontend from this checkout.
+4. As an Owner or Admin, open each workspace. If documents need re-indexing, select **Re-index**. Load more documents and repeat if the list is longer than one page. Keyword search returns after the re-index, Semantic search when the worker finishes.
+
+Re-indexing deletes the earlier index of each document. After the first one, the way back is the backup, not a downgrade.
 
 The [P3.1 offline generation probe](generation-feasibility.md) is an explicit developer command for fictional data. The standalone retrieval setup above is sufficient for normal local application use.
