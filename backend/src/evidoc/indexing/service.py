@@ -3,6 +3,7 @@
 import hashlib
 from collections.abc import Callable, Mapping
 from contextlib import suppress
+from itertools import batched
 from time import monotonic
 from typing import Any
 from uuid import UUID, uuid4, uuid5
@@ -14,10 +15,21 @@ from evidoc.auth.context import Actor
 from evidoc.documents.service import require_writer
 from evidoc.extraction.canonical import ExtractionFailure, WorkBudget
 from evidoc.extraction.service import run_result
-from evidoc.indexing.chunking import IndexFailure, windows
+from evidoc.indexing.chunking import IndexFailure
+from evidoc.indexing.passages import passages
 from evidoc.indexing.profile import CONFIG, NAME, VERSION
 from evidoc.storage.local import PrivateStorage
 from evidoc.workspaces.context import tenant_transaction
+
+BATCH = 128
+IDENTITY = (
+    "workspace_id",
+    "document_id",
+    "version_id",
+    "extraction_id",
+    "source_generation",
+    "span_id",
+)
 
 
 def eligible(
@@ -59,6 +71,14 @@ def descriptor(connection: Connection, source: Mapping[str, Any]) -> dict[str, A
         .mappings()
         .first()
     )
+    # An index from an earlier profile stays until its replacement succeeds, but is not searched.
+    outdated = (row is None or row["status"] != "succeeded") and connection.execute(
+        text(
+            "SELECT EXISTS(SELECT 1 FROM evidoc.index_runs WHERE workspace_id=:w "
+            "AND span_id=:span AND config_sha<>:config AND status='succeeded')"
+        ),
+        {"w": source["workspace_id"], "span": source["span_id"], "config": CONFIG},
+    ).scalar_one()
     return {
         "workspace_id": str(source["workspace_id"]),
         "document_id": str(source["document_id"]),
@@ -69,6 +89,7 @@ def descriptor(connection: Connection, source: Mapping[str, Any]) -> dict[str, A
         "profile_name": NAME,
         "profile_version": VERSION,
         "config_sha": CONFIG,
+        "outdated": bool(outdated),
         **(
             dict(row)
             if row
@@ -184,10 +205,19 @@ def _publish(
                     text(
                         "INSERT INTO evidoc.index_runs(id,workspace_id,document_id,version_id,"
                         "extraction_id,source_generation,span_id,initiated_by,last_attempt_by,"
-                        "attempt_token,input_sha) VALUES(:r,:workspace_id,:document_id,:version_id,"
-                        ":extraction_id,:source_generation,:span_id,:u,:u,:token,:output_sha)"
+                        "attempt_token,input_sha,profile_version,config_sha) "
+                        "VALUES(:r,:workspace_id,:document_id,:version_id,"
+                        ":extraction_id,:source_generation,:span_id,:u,:u,:token,:output_sha,"
+                        ":profile,:config)"
                     ),
-                    {**source, "r": run, "u": actor.user_id, "token": token},
+                    {
+                        **source,
+                        "r": run,
+                        "u": actor.user_id,
+                        "token": token,
+                        "profile": VERSION,
+                        "config": CONFIG,
+                    },
                 )
             else:
                 connection.execute(
@@ -202,7 +232,7 @@ def _publish(
             canonical = source["canonical_text"]
             if hashlib.sha256(canonical.encode()).hexdigest() != source["output_sha"]:
                 raise IndexFailure(503)
-            chunks = windows(canonical, [], "fixed", budget.check)
+            chunks = passages(canonical, source["format_locators"], budget.check)
             if not chunks:
                 raise IndexFailure()
             digest = hashlib.sha256(",".join(chunk.sha256 for chunk in chunks).encode()).hexdigest()
@@ -228,25 +258,29 @@ def _publish(
                 ).scalar_one_or_none()
                 if current_token != token:
                     raise IndexFailure(409)
-                for chunk in chunks:
+                # One statement per batch, so the capacity check does not run for every passage.
+                for batch in batched(chunks, BATCH, strict=False):
                     budget.check()
                     connection.execute(
                         text(
                             "INSERT INTO evidoc.chunks(id,workspace_id,document_id,version_id,"
                             "extraction_id,source_generation,span_id,index_id,ordinal,start_offset,"
-                            "end_offset,body,sha256) VALUES (:id,:workspace_id,:document_id,"
-                            ":version_id,"
-                            ":extraction_id,:source_generation,:span_id,:r,:ordinal,:start,:end,:body,:sha)"
+                            "end_offset,body,sha256) SELECT p.id,:workspace_id,:document_id,"
+                            ":version_id,:extraction_id,:source_generation,:span_id,:r,"
+                            "p.ordinal,p.lo,p.hi,p.body,p.sha FROM unnest(CAST(:ids AS uuid[]),"
+                            "CAST(:ordinals AS integer[]),CAST(:starts AS integer[]),"
+                            "CAST(:ends AS integer[]),CAST(:bodies AS text[]),"
+                            "CAST(:hashes AS text[])) AS p(id,ordinal,lo,hi,body,sha)"
                         ),
                         {
-                            **source,
-                            "id": uuid5(run, str(chunk.ordinal)),
+                            **{name: source[name] for name in IDENTITY},
                             "r": run,
-                            "ordinal": chunk.ordinal,
-                            "start": chunk.start,
-                            "end": chunk.end,
-                            "body": chunk.text,
-                            "sha": chunk.sha256,
+                            "ids": [uuid5(run, str(chunk.ordinal)) for chunk in batch],
+                            "ordinals": [chunk.ordinal for chunk in batch],
+                            "starts": [chunk.start for chunk in batch],
+                            "ends": [chunk.end for chunk in batch],
+                            "bodies": [chunk.text for chunk in batch],
+                            "hashes": [chunk.sha256 for chunk in batch],
                         },
                     )
                 budget.check()

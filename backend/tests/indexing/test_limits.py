@@ -6,6 +6,7 @@ import pytest
 from binary_samples import docx, pdf
 from documents.support import headers, route, store
 from evidoc.indexing import service
+from evidoc.indexing.profile import CONFIG, VERSION
 from evidoc.parsing.contract import DOCX, PDF
 from evidoc.workspaces.context import tenant_transaction
 from httpx2 import AsyncClient
@@ -16,6 +17,7 @@ from tenant.conftest import TenantFixture
 from .support import extracted, find, path
 
 pytestmark = [pytest.mark.anyio, pytest.mark.integration, pytest.mark.index_integration]
+PROFILE = {"profile": VERSION, "config": CONFIG}
 
 
 @pytest.mark.parametrize("fmt", ["txt", "md", "pdf", "docx"])
@@ -73,10 +75,18 @@ async def test_database_rejects_incomplete_or_forged_chunk_publication(
             text(
                 "INSERT INTO evidoc.index_runs(id,workspace_id,document_id,version_id,"
                 "extraction_id,source_generation,span_id,initiated_by,last_attempt_by,"
-                "attempt_token,input_sha) VALUES(:r,:workspace_id,:document_id,:version_id,"
-                ":extraction_id,:source_generation,:span_id,:u,:u,:token,:output_sha)"
+                "attempt_token,input_sha,profile_version,config_sha) "
+                "VALUES(:r,:workspace_id,:document_id,:version_id,"
+                ":extraction_id,:source_generation,:span_id,:u,:u,:token,:output_sha,"
+                ":profile,:config)"
             ),
-            {**source, "r": run, "u": indexing.actors[0].user_id, "token": uuid4()},
+            {
+                **source,
+                **PROFILE,
+                "r": run,
+                "u": indexing.actors[0].user_id,
+                "token": uuid4(),
+            },
         )
         body = "wrong text" if fault == "body" else source["canonical_text"]
         digest = hashlib.sha256(body.encode()).hexdigest()
@@ -132,10 +142,18 @@ async def test_composite_chunk_parent_rejects_foreign_version(
             text(
                 "INSERT INTO evidoc.index_runs(id,workspace_id,document_id,version_id,"
                 "extraction_id,source_generation,span_id,initiated_by,last_attempt_by,"
-                "attempt_token,input_sha) VALUES(:r,:workspace_id,:document_id,:version_id,"
-                ":extraction_id,:source_generation,:span_id,:u,:u,:token,:output_sha)"
+                "attempt_token,input_sha,profile_version,config_sha) "
+                "VALUES(:r,:workspace_id,:document_id,:version_id,"
+                ":extraction_id,:source_generation,:span_id,:u,:u,:token,:output_sha,"
+                ":profile,:config)"
             ),
-            {**source, "r": uuid4(), "u": indexing.actors[0].user_id, "token": uuid4()},
+            {
+                **source,
+                **PROFILE,
+                "r": uuid4(),
+                "u": indexing.actors[0].user_id,
+                "token": uuid4(),
+            },
         )
     assert getattr(failed.value.orig, "sqlstate", None) in {"42501", "23503"}
 
@@ -156,12 +174,13 @@ async def test_near_maximum_canonical_input_is_bounded_and_immutable(
             UUID(str(doc["version_id"])),
             uuid4(),
         )
-    assert 1000 < result["chunk_count"] <= 1536
+    assert 1000 < result["chunk_count"] <= 2100
     with tenant_transaction(indexing.runtime, indexing.actors[0], indexing.spaces[0]) as c:
         maximum = c.execute(
             text("SELECT max(length(body)),max(end_offset),sum(payload_bytes) FROM evidoc.chunks")
         ).one()
-        assert maximum[0] == 1000 and maximum[1] == len(raw) and maximum[2] < 67108864
+        assert maximum[0] <= 1000 and maximum[1] == len(raw.rstrip())
+        assert maximum[2] < 67108864
 
 
 async def test_multilingual_profile_behavior_is_explicit_and_no_language_inferred(
@@ -207,6 +226,7 @@ async def test_global_payload_capacity_uses_real_generated_accounting_and_reject
             remaining -= amount * unit
             did, vid, rid, sid, idx = uuid4(), uuid4(), uuid4(), uuid4(), uuid4()
             params = {
+                **PROFILE,
                 "w": indexing.spaces[0],
                 "d": did,
                 "v": vid,
@@ -259,7 +279,9 @@ async def test_global_payload_capacity_uses_real_generated_accounting_and_reject
                 text(
                     "INSERT INTO evidoc.index_runs(id,workspace_id,document_id,version_id,"
                     "extraction_id,source_generation,span_id,initiated_by,last_attempt_by,"
-                    "attempt_token,input_sha) VALUES(:idx,:w,:d,:v,:r,1,:s,:u,:u,:key,:sha)"
+                    "attempt_token,input_sha,profile_version,config_sha) "
+                    "VALUES(:idx,:w,:d,:v,:r,1,:s,:u,:u,:key,:sha,"
+                    ":profile,:config)"
                 ),
                 params,
             )
@@ -298,6 +320,7 @@ async def test_global_run_limit_rejects_257th_claim_without_partial_index(
         c.execute(text("ALTER TABLE evidoc.source_spans DISABLE TRIGGER extraction_capacity"))
         for _ in range(256):
             params = {
+                **PROFILE,
                 "w": indexing.spaces[0],
                 "u": indexing.actors[0].user_id,
                 "d": uuid4(),
@@ -350,7 +373,9 @@ async def test_global_run_limit_rejects_257th_claim_without_partial_index(
                 text(
                     "INSERT INTO evidoc.index_runs(id,workspace_id,document_id,version_id,"
                     "extraction_id,source_generation,span_id,initiated_by,last_attempt_by,"
-                    "attempt_token,input_sha) VALUES(:idx,:w,:d,:v,:r,1,:s,:u,:u,:key,:sha)"
+                    "attempt_token,input_sha,profile_version,config_sha) "
+                    "VALUES(:idx,:w,:d,:v,:r,1,:s,:u,:u,:key,:sha,"
+                    ":profile,:config)"
                 ),
                 params,
             )

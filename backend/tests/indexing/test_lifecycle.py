@@ -11,7 +11,8 @@ from documents.support import headers, root, store
 from evidoc.documents.recovery import reconcile
 from evidoc.documents.service import delete_document
 from evidoc.indexing import service
-from evidoc.indexing.chunking import IndexFailure, windows
+from evidoc.indexing.chunking import IndexFailure
+from evidoc.indexing.passages import passages
 from httpx2 import AsyncClient
 from sqlalchemy import event, text
 from tenant.conftest import TenantFixture
@@ -28,7 +29,7 @@ async def test_final_authority_change_denies_index_publication(
     doc = await extracted(api, indexing, space=2)
 
     def change_source(*args: object) -> object:
-        result = windows(*args)  # type: ignore[arg-type]
+        result = passages(*args)  # type: ignore[arg-type]
         assert indexing.runtime.pool.checkedout() == 0  # type: ignore[attr-defined]
         if change == "delete":
             delete_document(
@@ -56,7 +57,7 @@ async def test_final_authority_change_denies_index_publication(
             )
         return result
 
-    monkeypatch.setattr(service, "windows", change_source)
+    monkeypatch.setattr(service, "passages", change_source)
     result = await api.post(path(indexing, doc, 2), headers=await headers(api))
     assert (
         result.status_code
@@ -120,9 +121,9 @@ async def test_concurrent_index_requests_expose_pending_and_one_immutable_result
     def pause(*args: object) -> object:
         entered.set()
         assert release.wait(5)
-        return windows(*args)  # type: ignore[arg-type]
+        return passages(*args)  # type: ignore[arg-type]
 
-    monkeypatch.setattr(service, "windows", pause)
+    monkeypatch.setattr(service, "passages", pause)
     key = uuid4()
     with closing(store(indexing)) as storage, ThreadPoolExecutor(max_workers=1) as worker:
         future = worker.submit(
@@ -162,19 +163,19 @@ async def test_actual_request_cancellation_releases_lock_and_publishes_nothing(
     h = await headers(api)
 
     def wait_for_cancel(*args: object) -> object:
-        check = args[3]
+        check = args[2]
         while True:
             check()  # type: ignore[operator]
             time.sleep(0.01)
 
-    monkeypatch.setattr(service, "windows", wait_for_cancel)
+    monkeypatch.setattr(service, "passages", wait_for_cancel)
     with anyio.move_on_after(0.3) as scope:
         await api.post(path(indexing, doc), headers=h)
     assert scope.cancel_called
     state = (await api.get(path(indexing, doc))).json()
     assert state["status"] == "failed" and state["error_code"] == "cancelled"
     assert (await find(api, indexing, "pump")).json()["items"] == []
-    monkeypatch.setattr(service, "windows", windows)
+    monkeypatch.setattr(service, "passages", passages)
     assert (
         await api.post(
             path(indexing, doc), headers=await headers(api, key=UUID(h["Idempotency-Key"]))
@@ -190,7 +191,7 @@ async def test_deadline_and_bounded_attempts_leave_no_partial_index(
     def deadline(*args: object) -> object:
         raise IndexFailure(503, "deadline")
 
-    monkeypatch.setattr(service, "windows", deadline)
+    monkeypatch.setattr(service, "passages", deadline)
     key = uuid4()
     for _ in range(3):
         result = await api.post(path(indexing, doc), headers=await headers(api, key=key))
@@ -228,7 +229,7 @@ from evidoc.indexing import service
 p=json.load(sys.stdin)
 e=create_database_engine(Settings(environment='test',db_name=p['database']))
 s=PrivateStorage(Path(p['root']),2097152,67108864,p['database'])
-service.windows=lambda *a: os._exit(19)
+service.passages=lambda *a: os._exit(19)
 service.publish(e,s,Actor(UUID(p['user']),UUID(p['session'])),UUID(p['workspace']),UUID(p['document']),UUID(p['version']),UUID(p['key']))
 """
     proc = subprocess.run(

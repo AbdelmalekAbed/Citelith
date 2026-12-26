@@ -275,7 +275,7 @@ test('binary citations, later chunk, unavailable worker and logout', {tag:'@evid
   try {
     await publish(page,'Garnet.pdf', sample('f["pdf"]("Garnet repairs cost 35 credits.", "Inspection requires a booking. Payment is due in 45 days.")'), 'application/pdf');
     await publish(page,'Register.docx', sample('f["docx"]()'), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-    const body = 'Archived notes. '.repeat(65)+'The Kestrel ferry departs at dawn.';
+    const body = 'Archived notes. '.repeat(26)+'The Kestrel ferry departs at dawn.';
     await publish(page,'Ferry.txt',body);
     await button(page, 'Evidence Discovery').click();
     const result = await discover(page,'What is the Garnet inspection fee?');

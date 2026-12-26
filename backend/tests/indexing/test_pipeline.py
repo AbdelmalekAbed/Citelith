@@ -24,14 +24,14 @@ async def test_exact_chunks_lexical_search_provenance_and_idempotency(
     h = await headers(api)
     first = await api.post(url, headers=h)
     assert first.status_code == 201, first.text
-    assert first.json()["status"] == "succeeded" and first.json()["chunk_count"] == 3
+    assert first.json()["status"] == "succeeded" and first.json()["chunk_count"] == 7
     repeat = await api.post(url, headers=h)
     assert repeat.status_code == 200 and repeat.json() == first.json()
     with tenant_transaction(indexing.runtime, indexing.actors[0], indexing.spaces[0]) as c:
         rows = c.execute(
             text("SELECT ordinal,start_offset,end_offset,body FROM evidoc.chunks ORDER BY ordinal")
         ).all()
-        assert len(rows) == 3
+        assert len(rows) == 7
         for ordinal, start, end, body in rows:
             assert body == raw.decode()[start:end] and ordinal >= 1
             assert end - start <= 1000
@@ -43,9 +43,9 @@ async def test_exact_chunks_lexical_search_provenance_and_idempotency(
     assert raw.decode()[hits[0]["start"] : hits[0]["end"]] == hits[0]["text"]
     assert hits[0]["locations"][0]["original_line_byte_start"] == 0
     preview = url.removesuffix("/index") + "/extraction/preview"
-    second = next(hit for hit in hits if hit["start"] == 850)
+    second = next(hit for hit in hits if hit["start"] > 0)
     reference = {"X-Evidoc-Chunk": second["chunk_id"]}
-    opened = await api.get(preview + "?offset=850", headers=reference)
+    opened = await api.get(preview + f"?offset={second['start']}", headers=reference)
     assert opened.status_code == 200 and opened.json()["run_id"] == second["extraction_id"]
     assert (await api.get(preview + "?offset=0", headers=reference)).status_code == 404
     assert (await api.get(preview, headers={"X-Evidoc-Chunk": str(uuid4())})).status_code == 404

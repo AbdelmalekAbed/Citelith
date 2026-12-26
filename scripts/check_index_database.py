@@ -28,6 +28,7 @@ def main() -> None:
             for function, owner, security_definer, runtime in (
                 ("index_source_live", "evidoc_owner", False, True),
                 ("index_capacity", "evidoc_cleanup_fn", True, False),
+                ("index_replace", "evidoc_cleanup_fn", True, False),
                 ("index_transition", "evidoc_owner", False, False),
                 ("index_complete", "evidoc_owner", False, False),
             ):

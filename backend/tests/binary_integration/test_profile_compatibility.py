@@ -19,6 +19,7 @@ from evidoc.indexing.service import publish
 from evidoc.parsing.contract import CANDIDATE_HASHES, LEGACY_HASHES, Format, parse
 from extraction.test_pipeline import path
 from httpx2 import AsyncClient
+from indexing.support import FIRST_PASSAGES, age
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 from tenant.conftest import TenantFixture
@@ -27,7 +28,9 @@ from binary_integration.test_binary import send
 
 pytestmark = [pytest.mark.anyio, pytest.mark.integration]
 OLD = "0010_semantic_visibility"
-NEW = "0011_binary_profiles"
+WINDOWS = "0011_binary_profiles"
+FIRST = "0012_passage_profile"
+NEW = "0013_passage_headings"
 
 
 def revision(f: TenantFixture) -> str:
@@ -36,21 +39,29 @@ def revision(f: TenantFixture) -> str:
         return str(c.execute(text("SELECT version_num FROM evidoc.alembic_version")).scalar_one())
 
 
-def migrate(f: TenantFixture, target: str, *, refuse: bool = False) -> None:
+def migrate(
+    f: TenantFixture,
+    target: str,
+    *,
+    refuse: bool = False,
+    reason: bytes = b"ingestion_runs_legacy_only",
+    start: str = NEW,
+) -> None:
     db = f.settings.db_name
     recorded = json.loads(Path(".cache/p1.2a/test-database.json").read_text())["database"]
     if db != recorded or not re.fullmatch("evidoc_test_[0-9a-f]{12}", db):
         raise RuntimeError("Require recorded disposable database")
-    assert revision(f) == (NEW if target == OLD else OLD)
+    current = revision(f)
+    assert (current == start) if target != NEW else (current != NEW)
     result = subprocess.run(
-        [sys.executable, "-m", "alembic", "downgrade" if target == OLD else "upgrade", target],
+        [sys.executable, "-m", "alembic", "upgrade" if target == NEW else "downgrade", target],
         env={**os.environ, "EVIDOC_ENVIRONMENT": "test", "EVIDOC_DB_NAME": db},
         capture_output=True,
         timeout=60,
     )
     if refuse:
-        assert result.returncode != 0 and b"ingestion_runs_legacy_only" in result.stderr
-        assert revision(f) == NEW
+        assert result.returncode != 0 and reason in result.stderr
+        assert revision(f) == start
     else:
         assert result.returncode == 0 and revision(f) == target
 
@@ -218,10 +229,9 @@ async def test_populated_roundtrip(binary: TenantFixture, api: AsyncClient) -> N
             created = await api.post(url, headers=intent)
             assert created.status_code == (201 if config == CONFIG else 200)
             assert created.json()["config_sha"] == config
-            chunk = index(binary, doc)
-            preview = await api.get(url + "/preview", headers={"X-Evidoc-Chunk": chunk})
+            preview = await api.get(url + "/preview")
             assert preview.status_code == 200
-            saved.append((url, intent, created.json(), preview.json(), chunk))
+            saved.append((url, intent, created.json(), preview.json(), doc))
         rejected = (await send(api, binary, "pdf", pdf("One", ""))).json()
         seed(binary, rejected, "pdf", state="failed")
         bad = path(binary, rejected)
@@ -231,19 +241,23 @@ async def test_populated_roundtrip(binary: TenantFixture, api: AsyncClient) -> N
     finally:
         migrate(binary, NEW)
     assert snapshot(binary) == before
-    for url, intent, status, body, chunk in saved:
+    for url, intent, status, body, _ in saved:
         assert (await api.get(url)).json() == status
         repeat = await api.post(
             url, headers=await headers(api, key=UUID(intent["Idempotency-Key"]))
         )
         assert repeat.status_code == 200 and repeat.json() == status
-        assert (await api.get(url + "/preview", headers={"X-Evidoc-Chunk": chunk})).json() == body
+        assert (await api.get(url + "/preview")).json() == body
     assert (await api.get(bad)).json() == failure
     migrate(binary, OLD)
     try:
         assert snapshot(binary) == before
     finally:
         migrate(binary, NEW)
+    # The current writer needs the current schema, so historical text is indexed after it.
+    for url, _, _, body, doc in saved:
+        chunk = index(binary, doc)
+        assert (await api.get(url + "/preview", headers={"X-Evidoc-Chunk": chunk})).json() == body
 
 
 @pytest.mark.parametrize("fmt", ["pdf", "docx"])
@@ -256,6 +270,10 @@ async def test_candidate_replay_and_denial(
     assert (await api.post(url, headers=await headers(api))).status_code == 201
     status = (await api.get(url)).json()
     assert status["config_sha"] == CANDIDATE_HASHES[fmt] and status["status"] == "succeeded"
+    # Before indexing, so that the refusal comes from the extraction provenance.
+    before = snapshot(binary)
+    migrate(binary, OLD, refuse=True)
+    assert snapshot(binary) == before
     chunk = index(binary, doc)
     preview = (await api.get(url + "/preview", headers={"X-Evidoc-Chunk": chunk})).json()
     expected = parse(fmt, raw, lambda: None)
@@ -269,7 +287,6 @@ async def test_candidate_replay_and_denial(
         for loc in expected.locations
     ]
     assert (await api.get(path(binary, doc, 1) + "/preview")).status_code == 404
-    before = snapshot(binary)
     intent = await headers(api)
     for _ in range(2):
         repeat = await api.post(
@@ -290,8 +307,6 @@ async def test_candidate_replay_and_denial(
                 f"{doc['id']}:{doc['version_id']}:{CANDIDATE_HASHES[fmt]}".encode()
             ).hexdigest()
         )
-    migrate(binary, OLD, refuse=True)
-    assert snapshot(binary) == before
     if fmt == "pdf":
         assert (
             await api.delete(route(binary, 2) + "/" + doc["id"], headers=await headers(api))
@@ -572,3 +587,58 @@ async def test_activation_preserves_history_on_vendor_drift(
     current = await api.post(fresh, headers=await headers(api))
     assert current.status_code == 201 and current.json()["config_sha"] == CANDIDATE_HASHES[fmt]
     assert current.json()["output_sha"] == replay.json()["output_sha"]
+
+
+async def test_passage_profile_keeps_earlier_indexes_until_they_are_replaced(
+    binary: TenantFixture, api: AsyncClient
+) -> None:
+    doc = (await send(api, binary, "docx", docx())).json()
+    url = path(binary, doc)
+    assert (await api.post(url, headers=await headers(api))).status_code == 201
+    index(binary, doc)
+    old = age(binary, doc)
+
+    def rows() -> list[tuple[object, ...]]:
+        with binary.admin.connect() as c:
+            return [
+                tuple(row)
+                for row in c.execute(
+                    text(
+                        "SELECT to_jsonb(r),to_jsonb(c) FROM evidoc.index_runs r "
+                        "JOIN evidoc.chunks c ON c.index_id=r.id ORDER BY c.ordinal"
+                    )
+                )
+            ]
+
+    before = rows()
+    assert before
+    migrate(binary, WINDOWS)
+    try:
+        assert rows() == before
+        with binary.admin.connect() as c:
+            assert (
+                c.execute(text("SELECT to_regprocedure('evidoc.index_replace()')")).scalar_one()
+                is None
+            )
+    finally:
+        migrate(binary, NEW)
+    assert rows() == before
+    index(binary, doc)
+    after = rows()
+    assert after and old not in json.dumps(after)
+    migrate(binary, FIRST, refuse=True, reason=b"index_runs_first_passages_only")
+    assert rows() == after
+
+    # The same for an index made with the first passage rules, which 0011 cannot hold.
+    old = age(binary, doc, FIRST_PASSAGES)
+    before = rows()
+    migrate(binary, FIRST)
+    try:
+        assert rows() == before
+        migrate(binary, WINDOWS, refuse=True, reason=b"index_runs_fixed_windows_only", start=FIRST)
+    finally:
+        migrate(binary, NEW)
+    assert rows() == before
+    index(binary, doc)
+    after = rows()
+    assert after and old not in json.dumps(after)

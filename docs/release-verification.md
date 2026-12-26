@@ -39,21 +39,21 @@ existing local files. No generator or evaluation run is part of this command.
 
 | Suite | Required unique cases |
 | --- | ---: |
-| Backend unit | 221 |
+| Backend unit | 309 |
 | Foundation, auth, tenant, documents | 9 + 60 + 65 + 80 |
-| Text extraction, binary, indexing | 54 + 22 + 67 |
-| Queue, actual model, retrieval, actual retrieval model | 16 + 10 + 11 + 2 |
-| Additional profile compatibility and lexical coverage | 22 + 17 |
+| Text extraction, binary, indexing | 54 + 22 + 74 |
+| Queue, actual model, retrieval, actual retrieval model | 16 + 10 + 13 + 2 |
+| Additional profile compatibility and lexical coverage | 23 + 17 |
 | Frontend Vitest | 236 |
 | Chrome original and accessibility | 29 + 3 |
 
-All 656 backend cases must pass across two complementary selections.
-The 221 unit cases need the normal configuration defaults, including the
-local-scope refusal tests. The 435 integration cases require the recorded
+All 754 backend cases must pass across two complementary selections.
+The 309 unit cases need the normal configuration defaults, including the
+local-scope refusal tests. The 445 integration cases require the recorded
 database and explicit test overrides. Each selection deselects the other.
 Both recovery and parser isolation are required. The eleven designated PostgreSQL gates
-repeat 395 of those cases. Each marker selects only its reviewed group.
-The 22 profile and 17 lexical cases use the general integration marker
+repeat 404 of those cases. Each marker selects only its reviewed group.
+The 23 profile and 17 lexical cases use the general integration marker
 and stay outside the original manifests. Never add gate executions to
 the suite total. Require zero skipped, failed or flaky cases. A legitimate
 suite change requires reviewing the expected counts.
@@ -74,7 +74,7 @@ explicit target overrides when creating or dropping. Administration uses
 hexadecimal digits is admitted. Each fixture command gets the selected
 name, test environment and foundation fixture flag. The index and worker
 catalog audits run before and after the eleven gates. Require Alembic
-`0011_binary_profiles` and both restricted checks.
+`0013_passage_headings` and both restricted checks.
 
 Existing state blocks a new run. After an interruption, stop only owned
 processes and verify the private record belongs to that run. If the state,

@@ -60,7 +60,7 @@ async def test_worker_cannot_read_tables_or_use_foreign_capability(
             == []
         )
         batch = c.execute("SELECT * FROM evidoc.embedding_batch(%s,%s,0)", (jid, token)).fetchone()
-        assert batch is not None and batch[4] == "Harbor pump inspection policy.\n"
+        assert batch is not None and batch[4] == "Harbor pump inspection policy."
 
 
 async def test_workspace_queue_cap_and_explicit_cancel_retry(
@@ -208,7 +208,7 @@ async def test_bad_publication_rolls_back_without_visible_vectors(
     from psycopg.types.json import Jsonb
     from sqlalchemy import text
 
-    _, url = await indexed(api, embedding, b"Reference inspection. " * 80)
+    _, url = await indexed(api, embedding, b"Reference inspection. " * 30)
     queued = await api.post(url, headers=await headers(api))
     assert queued.status_code == 202
     with closing(connect(embedding)) as c:

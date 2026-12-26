@@ -13,6 +13,7 @@ from evidoc.documents.service import delete_document
 from evidoc.indexing.retrieval import semantic_rows
 from evidoc.workspaces.context import WorkspaceFailure, set_context, tenant_transaction
 from httpx2 import AsyncClient
+from indexing.support import age
 from psycopg.types.json import Jsonb
 from sqlalchemy import Engine, event, text
 from sqlalchemy.exc import DBAPIError
@@ -78,7 +79,7 @@ async def test_exact_distance_and_chunk_ties_precede_foreign_ranking(
         rows = semantic_rows(c, workspace, AXIS, 2)
         assert [str(row["document_id"]) for row in rows] == [local["id"], local["id"]]
         assert [row["ordinal"] for row in rows] == [1, 2]
-        assert [row["match_start"] for row in rows] == [500, 850]
+        assert [row["match_start"] for row in rows] == [175, 352]
         assert [row["match_ordinal"] for row in rows] == [2, 1]
         assert all(isclose(row["distance"], 0.4, abs_tol=1e-7) for row in rows)
     with (
@@ -151,6 +152,70 @@ async def test_partial_publication_and_incompatible_profile_are_not_searchable(
     assert result["executed_mode"] is None and result["state"] == "no_semantic_index"
     assert result["coverage"]["lexical_documents"] == 1
     assert result["coverage"]["semantic_documents"] == 0
+
+
+async def test_reindexing_replaces_the_job_and_vectors_of_an_earlier_index(
+    embedding: TenantFixture, api: AsyncClient
+) -> None:
+    doc, url = await indexed(api, embedding)
+    assert (await api.post(url, headers=await headers(api))).status_code == 202
+    publish_fixture(embedding)
+    old = age(embedding, doc)
+
+    def found() -> list[str]:
+        with tenant_transaction(embedding.runtime, embedding.actors[0], embedding.spaces[0]) as c:
+            rows = semantic_rows(c, embedding.spaces[0], AXIS, 5)
+            return [str(row["document_id"]) for row in rows]
+
+    def stored() -> tuple[int, int, int]:
+        with embedding.admin.connect() as c:
+            row = c.execute(
+                text(
+                    "SELECT (SELECT count(*) FROM evidoc.index_runs),"
+                    "(SELECT count(*) FROM evidoc.embedding_jobs),"
+                    "(SELECT count(*) FROM evidoc.embedding_vectors)"
+                )
+            ).one()
+            return row[0], row[1], row[2]
+
+    # The earlier vectors remain stored, but neither search nor a new job uses them.
+    assert found() == [] and stored() == (1, 1, 2)
+    assert (await api.post(url, headers=await headers(api))).status_code == 409
+    index = url.removesuffix("embeddings") + "index"
+    created = await api.post(index, headers=await headers(api))
+    assert created.status_code == 201 and created.json()["id"] != old
+    assert found() == [] and stored() == (1, 0, 0)
+    assert (await api.post(url, headers=await headers(api))).status_code == 202
+    publish_fixture(embedding)
+    assert found() == [doc["id"]] and stored() == (1, 1, 2)
+
+
+async def test_replacing_an_index_fences_the_job_a_worker_is_processing(
+    embedding: TenantFixture, api: AsyncClient
+) -> None:
+    doc, url = await indexed(api, embedding)
+    assert (await api.post(url, headers=await headers(api))).status_code == 202
+    index = url.removesuffix("embeddings") + "index"
+    with closing(connect(embedding)) as c:
+        claim = c.execute("SELECT * FROM evidoc.embedding_claim()").fetchone()
+        assert claim is not None
+        jid, token, _ = claim
+        age(embedding, doc)
+        assert (await api.post(index, headers=await headers(api))).status_code == 201
+        # The worker learns that its job is gone. It can neither read nor publish for it.
+        for statement in (
+            "SELECT evidoc.embedding_heartbeat(%s,%s,0)",
+            "SELECT evidoc.embedding_finish(%s,%s,'[]'::jsonb)",
+            "SELECT evidoc.embedding_fail(%s,%s,'authority_lost')",
+        ):
+            assert c.execute(statement, (jid, token)).fetchone() == (False,)
+        assert not c.execute(
+            "SELECT * FROM evidoc.embedding_batch(%s,%s,0)", (jid, token)
+        ).fetchall()
+    assert (await api.get(url)).json()["status"] == "not_requested"
+    assert (await api.post(url, headers=await headers(api))).status_code == 202
+    publish_fixture(embedding)
+    assert (await api.get(url)).json()["status"] == "succeeded"
 
 
 @pytest.mark.parametrize("change", ["delete", "session", "membership"])

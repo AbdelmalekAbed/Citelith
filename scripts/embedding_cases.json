@@ -40,7 +40,9 @@
     "backend.tests.embedding.test_retrieval.test_raw_vector_and_job_visibility_fail_closed[generation]",
     "backend.tests.embedding.test_retrieval.test_raw_vector_and_job_visibility_fail_closed[malformed]",
     "backend.tests.embedding.test_retrieval.test_raw_vector_and_job_visibility_fail_closed[missing]",
-    "backend.tests.embedding.test_retrieval.test_raw_vector_and_job_visibility_fail_closed[revoked]"
+    "backend.tests.embedding.test_retrieval.test_raw_vector_and_job_visibility_fail_closed[revoked]",
+    "backend.tests.embedding.test_retrieval.test_reindexing_replaces_the_job_and_vectors_of_an_earlier_index",
+    "backend.tests.embedding.test_retrieval.test_replacing_an_index_fences_the_job_a_worker_is_processing"
   ],
   "retrieval-model": [
     "backend.tests.embedding.test_retrieval_model.test_interactive_requests_are_isolated_and_worker_retains_progress",

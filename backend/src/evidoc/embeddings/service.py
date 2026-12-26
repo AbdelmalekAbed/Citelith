@@ -9,6 +9,7 @@ from sqlalchemy.exc import DBAPIError
 from evidoc.auth.context import Actor
 from evidoc.documents.service import require_writer, select_document
 from evidoc.indexing.chunking import IndexFailure
+from evidoc.indexing.profile import CONFIG
 from evidoc.workspaces.context import tenant_transaction
 
 Action = Literal["status", "enqueue", "retry", "cancel"]
@@ -33,9 +34,9 @@ def operate(
         index = c.execute(
             text(
                 "SELECT id FROM evidoc.index_runs WHERE workspace_id=:w AND document_id=:d "
-                "AND version_id=:v AND status='succeeded'"
+                "AND version_id=:v AND status='succeeded' AND config_sha=:config"
             ),
-            parameters,
+            {**parameters, "config": CONFIG},
         ).scalar_one_or_none()
         if index is None:
             raise IndexFailure(409, "index_required")

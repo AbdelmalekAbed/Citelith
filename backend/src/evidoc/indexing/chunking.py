@@ -1,4 +1,4 @@
-"""Exact Unicode slices for bounded character-window comparison and publication."""
+"""Shared passage bounds, and the fixed windows of index profile 1.0.0 for comparisons."""
 
 import hashlib
 from bisect import bisect_right
@@ -8,7 +8,7 @@ from typing import Literal
 
 SIZE = 1000
 OVERLAP = 150
-MAX_CHUNKS = 1536
+MAX_CHUNKS = 2100
 MAX_CHARACTERS = 1048576
 Strategy = Literal["fixed", "source"]
 

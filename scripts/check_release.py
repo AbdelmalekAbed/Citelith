@@ -59,12 +59,12 @@ def backend(report: Path, database: str | None = None) -> None:
     # Settings tests exercise local defaults. Only integration cases get DB overrides.
     flags: dict[str, str] = {}
     marker = "not integration"
-    expected = 221
+    expected = 309
     if database is not None:
         flags = {f"EVIDOC_RUN_{group}_TESTS": "1" for group in GROUPS}
         flags["EVIDOC_RUN_REAL_MODEL"] = "1"
         marker = "integration"
-        expected = 435
+        expected = 445
     run(
         PYTHON,
         "-m",
@@ -88,7 +88,7 @@ def backend(report: Path, database: str | None = None) -> None:
     ):
         raise RuntimeError(f"Incomplete backend coverage for {marker}")
     if database is not None and (
-        sum(name.endswith(".test_profile_compatibility") for name, _ in identities) != 22
+        sum(name.endswith(".test_profile_compatibility") for name, _ in identities) != 23
         or sum(name.endswith(".test_lexical_coverage") for name, _ in identities) != 17
     ):
         raise RuntimeError("Incomplete profile or lexical coverage")
