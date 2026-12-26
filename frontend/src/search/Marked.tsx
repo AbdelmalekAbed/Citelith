@@ -29,7 +29,7 @@ export function missingWords({ found, common }: Matches, hit: Hit, mode: Mode): 
   if (common) return 'Only common words from your query appear here.';
   if (found.length) return null;
   return keywordOnly(hit, mode) ? 'Keyword match. The matching word could not be located for highlighting.' :
-    'Related by meaning. None of your exact words appear here.';
+    'No matching keywords were highlighted. Check the passage for relevance.';
 }
 
 export function MatchNote({ matches, hit, mode }: { matches: Matches; hit: Hit; mode: Mode }) {

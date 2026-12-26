@@ -50,6 +50,7 @@ it('compares two then five in retrieval order, restores selection and keyboard f
   select(4); select(2); click('Compare selected (2)');
   const compared = () => within(screen.getByRole('list',{name:'Compared passages'}));
   expect(compared().getAllByText(/^Rank /).map(el=>el.textContent)).toEqual(['Rank 2','Rank 4']);
+  expect(compared().getAllByText('No matching keywords were highlighted. Check the passage for relevance.')).toHaveLength(2);
   expect(screen.getByText('When is payment due?')).toBeVisible();
   expect(screen.getByRole('button',{name:/Back to Evidence/})).toHaveFocus();
   click(/Back to Evidence/);
@@ -215,7 +216,7 @@ function cite(discovery: boolean) {
 it.each([
   ['CNN-LSTM', false, ['CNN–LSTM'], 'Your words found here: CNN–LSTM.'],
   ['modele', true, ['mode\u0300le'], 'Your words found here: mode\u0300le.'],
-  ['Quand la voiture est-elle partie ?', true, [], 'Related by meaning. None of your exact words appear here.'],
+  ['Quand la voiture est-elle partie ?', true, [], 'No matching keywords were highlighted. Check the passage for relevance.'],
   ['la voiture', false, ['la'], 'Only common words from your query appear here. Your words found here: la.'],
   ['voiture', false, [], 'Keyword match. The matching word could not be located for highlighting.'],
 ])('opens %s with only its words marked inside the cited passage', async (query, discovery, marks, note) => {

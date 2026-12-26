@@ -204,5 +204,15 @@ it('centres each excerpt on the matching words and keeps the full text', async (
   fireEvent.click(more);
   expect(before).toBeVisible();
   expect(pre.textContent).toBe(long);
-  expect(screen.getAllByText('Related by meaning. None of your exact words appear here.')).toHaveLength(1);
+  const note = 'No matching keywords were highlighted. Check the passage for relevance.';
+  expect(screen.getAllByText(note)).toHaveLength(1);
+  // The same note covers Hybrid, and a passage that shares only the ignored word "le".
+  const shared = {...items[1], text:'Le bilan.'};
+  props.request.mockResolvedValueOnce(Response.json({requested_mode:'hybrid', executed_mode:'hybrid', state:'searched',
+    coverage:{lexical_documents:1, semantic_documents:1}, items:[shared]}));
+  fireEvent.click(screen.getByLabelText('Hybrid'));
+  fireEvent.click(screen.getByText('Search passages'));
+  await screen.findByText('Le bilan.');
+  expect(screen.getAllByText(note)).toHaveLength(1);
+  expect(container.querySelector('mark')).toBeNull();
 });

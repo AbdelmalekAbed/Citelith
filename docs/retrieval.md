@@ -18,7 +18,7 @@ Highlighting explains a result. It never changes which passages are returned or 
 - English word endings follow the PostgreSQL stemmer, so `payments` marks `payment`. French endings have no rules of their own yet.
 - Common French and English filler words are skipped. If a keyword result contains only such words, they are marked and the card says so.
 - A term such as `CNN-LSTM` is marked whole. Its parts are marked separately only in a passage without the whole term.
-- A result with none of the query words says **Related by meaning. None of your exact words appear here.**
+- When no query word is marked, the result says **No matching keywords were highlighted. Check the passage for relevance.** The passage can still share filler words with the query, and retrieval alone does not establish that it is relevant.
 
 Marked words are bold and underlined as well as coloured, and the preview lists them in text. Marks appear only after the displayed text has been checked against the cited passage. **Find in passage** looks for the typed text with the same case, accent and dash rules. If that text is absent, it looks for its words.
 

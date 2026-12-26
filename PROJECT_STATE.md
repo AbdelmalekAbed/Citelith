@@ -9,7 +9,7 @@
 
 ## Step 1 — highlighting and excerpts, validated by the owner (2026-12-25)
 
-Result cards, the comparison view and the source preview now mark the query words instead of the whole passage. Excerpts are centred on those words, and a result without them says that it is related by meaning. This is a frontend change. Ranking, passages, the API and the database are unchanged. The [demo](docs/portfolio/demo.md) screenshots still show the earlier highlighting. See the [rules](docs/retrieval.md#highlighting) and [decision](DECISIONS.md#step-1--find-highlighted-words-in-the-browser-2026-12-25).
+Result cards, the comparison view and the source preview now mark the query words instead of the whole passage. Excerpts are centred on those words, and a result without a marked word asks the reader to check its relevance. This is a frontend change. Ranking, passages, the API and the database are unchanged. The [demo](docs/portfolio/demo.md) screenshots still show the earlier highlighting. See the [rules](docs/retrieval.md#highlighting) and [decision](DECISIONS.md#step-1--find-highlighted-words-in-the-browser-2026-12-25).
 
 ## Step 0 — PDF and DOCX repair, validated by the owner (2026-12-25)
 

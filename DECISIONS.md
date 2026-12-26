@@ -4,7 +4,7 @@
 
 A search result must show why it matched. PostgreSQL could return the matched ranges, but only for keyword search and only under its own rules. It cannot cover accents, dash variants, Semantic results or **Find in passage**, so the browser would still need its own matcher and the two could disagree. The browser therefore finds the words for every mode, and the API is unchanged.
 
-The cost is a copy of PostgreSQL's English stemmer and stop words in the frontend. It gave the same stem as PostgreSQL 18.7 for all 408,528 words tested. In 14,514 generated keyword matches, every passage had a word to mark. A later change to the keyword search configuration must update this copy.
+The cost is a copy of PostgreSQL's English stemmer and stop words in the frontend. It gave the same stem as PostgreSQL 18.7 for all 408,528 words tested. In 14,514 generated keyword matches, every passage had a word to mark. A later change to the keyword search configuration must update this copy. Step 4 should add an automated check of the copy against PostgreSQL.
 
 Matches are computed once on the cited passage in Unicode code points. They are shown only where the preview text equals that passage. [Rules](docs/retrieval.md#highlighting)
 
